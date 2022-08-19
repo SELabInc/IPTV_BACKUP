@@ -4,58 +4,75 @@
 <div class="row border-bottom white-bg">
     <nav class="navbar navbar-expand-lg navbar-static-top" role="navigation">
 
-        <a href="#" class="navbar-brand">Inspinia</a>
+        <a href="#" class="navbar-brand" style="background-color: red">SELAB-IPTV</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-label="Toggle navigation">
             <i class="fa fa-reorder"></i>
         </button>
 
         <div class="navbar-collapse collapse" id="navbar">
             <ul class="nav navbar-nav mr-auto">
-                <li class="active">
-                    <a aria-expanded="false" role="button" href="layouts.html"> Back to main Layout page</a>
-                </li>
                 <li class="dropdown">
-                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> Menu item</a>
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> 사용자</a>
                     <ul role="menu" class="dropdown-menu">
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
+                        <li><a href="">사용자 관리</a></li>
+                        <li><a href="">사용자</a></li>
+                        <li><a href="">그룹관리</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> Menu item</a>
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> 단말기</a>
                     <ul role="menu" class="dropdown-menu">
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
+                        <li><a href="">단말기 관리</a></li>
+                        <li><a href="">단말기</a></li>
+                        <li><a href="">그룹관리</a></li>
+                        <li><a href="">TCU 관리</a></li>
+                        <li><a href="">TCU</a></li>
+                        <li><a href="">TV 관리</a></li>
+                        <li><a href="">ACU 관리</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> Menu item</a>
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> 콘텐츠</a>
                     <ul role="menu" class="dropdown-menu">
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
+                        <li><a href="">콘텐츠 관리</a></li>
+                        <li><a href="">TTS  관리</a></li>
+                        <li><a href="">자막 관리</a></li>
+                        <li><a href="">스트리밍 관리</a></li>
+                        <li><a href="">접점 방송 관리</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown"> Menu item</a>
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown">TEMPLATE</a>
                     <ul role="menu" class="dropdown-menu">
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
-                        <li><a href="">Menu item</a></li>
+                        <li><a href="">TEMPLATE 관리</a></li>
                     </ul>
                 </li>
-
+                <li class="dropdown">
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown">스케쥴</a>
+                    <ul role="menu" class="dropdown-menu">
+                        <li><a href="">스케줄 관리</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a aria-expanded="false" role="button" href="#" class="dropdown-toggle" data-toggle="dropdown">시스템</a>
+                    <ul role="menu" class="dropdown-menu">
+                        <li><a href="">시스템 관리</a></li>
+                        <li><a href="">환경설정</a></li>
+                    </ul>
+                </li>
             </ul>
+            <div class="info">
+                <a href="#" class="d-block" sec:authentication="name"></a>
+            </div>
             <ul class="nav navbar-top-links navbar-right">
-                <li>
-                    <a href="login.html">
-                        <i class="fa fa-sign-out"></i> Log out
+                <li sec:authorize="isAuthenticated()">
+                    <a th:href="@{~/logout}">
+                        <i class="fa fa-sign-out-alt"></i> 로그아웃
+                    </a>
+                </li>
+                <li sec:authorize="isAnonymous()">
+                    <a th:href="@{~/login}">
+                        <i class="fa fa-sign-in-alt"></i> 로그인
                     </a>
                 </li>
             </ul>

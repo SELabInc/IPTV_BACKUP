@@ -27,15 +27,11 @@ public class IndexController {
         return "index";
     }
 
-    @RequestMapping("/optionTest")
-    public String getStyleOptionTestPage() {
-        return "styleOptionTestPage";
+    @RequestMapping("/test")
+    public String getRoot1() {
+        return "index_";
     }
 
-    @RequestMapping("/optionTes2")
-    public String getStyleOptionTestPageSideBar() {
-        return "styleOptionTestPageSideBar";
-    }
 
     @GetMapping("/register")
     public void getSignUp() {
