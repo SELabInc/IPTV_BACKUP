@@ -11,11 +11,11 @@
     </parent>
 
     <groupId>com.selab</groupId>
-    <artifactId>webexample</artifactId>
+    <artifactId>iptv</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
-    <name>web example</name>
-    <description>Demo project for Spring Boot Blue Prints</description>
+    <name>iptv</name>
+    <description>selab iptv project</description>
 
     <properties>
         <java.version>11</java.version>
