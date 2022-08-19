@@ -1,0 +1,31 @@
+<configuration debug="false">
+    <property resource="application.properties" />
+
+    <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashAccessTcpSocketAppender">
+        <destination>${logging.logstash.url}</destination>
+        <encoder class="net.logstash.logback.encoder.AccessEventCompositeJsonEncoder">
+            <providers>
+                <timestamp />
+                <pattern>
+                    <pattern>
+                        {
+                        "serviceID":"${spring.application.name}",
+                        "@type" : "access",
+                        "client-host" : "%clientHost",
+                        "remote-user" : "%user",
+                        "request-message" : "%requestMethod",
+                        "request-url" : "%requestURL",
+                        "request-uri" : "%requestURI",
+                        "status-code" : "#asLong{%statusCode}" ,
+                        "bytes-sent" : "#asLong{%bytesSent}",
+                        "elapsed-time" : "#asLong{%elapsedTime}",
+                        "message" : "%requestURL %statusCode"
+                        }
+                    </pattern>
+                </pattern>
+            </providers>
+        </encoder>
+    </appender>
+
+    <appender-ref ref="LOGSTASH" />
+</configuration>

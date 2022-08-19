@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{adminLTE/layout/loginRegisterLayout}">
+<head>
+    <title>log out</title>
+</head>
+<body class="hold-transition register-page">
+<div class="login-box">
+    <div class="login-logo">
+        <a href="../../index2.html"><b>Admin</b>LTE</a>
+    </div>
+    <div class="card">
+        <div class="card-body login-card-body">
+            <form th:action="logout" method="post">
+                <p class="login-box-msg">
+                    <span sec:authentication="name">UserName</span>
+                    <span class="small">님 지금 로그아웃하시겠습니까?</span>
+                </p>
+                <div class="row">
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary btn-block">Logout</button>
+                    </div>
+                </div>
+            </form>
+            <p class="mt-3 mb-1">
+                <a href="#" th:onclick="history.back()">Back</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
