@@ -27,8 +27,8 @@ public class AcuEntity {
     @Column(name = "PortName")
     private String portName;
     @Basic
-    @Column(name = "Baudrate")
-    private Integer baudrate;
+    @Column(name = "BaudRate")
+    private Integer baudRate;
     @Basic
     @Column(name = "DataBit")
     private Integer dataBit;

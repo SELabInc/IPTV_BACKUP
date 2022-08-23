@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Acu`
     `Name` VARCHAR(45) NOT NULL COMMENT 'acu 이름',
     `Description` VARCHAR(50) COMMENT 'acu 설명',
     `PortName` VARCHAR(10) COMMENT 'Port Name (COM1, COM2…)',
-    `Baudrate` INT COMMENT 'Serial Port 속도',
+    `BaudRate` INT COMMENT 'Serial Port 속도',
     `DataBit` INT COMMENT '	Data Bit',
     `ParityBit` INT COMMENT 'Parity Bit	',
     `StopBit` INT COMMENT 'Stop Bit',
@@ -149,6 +149,23 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
     `RelayServerId` INT COMMENT '중계서버 ID',
     `TcuGroupId` INT COMMENT 'TCU Group ID',
     `AcuId` INT COMMENT 'ACU ID',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
+    `Temp1` VARCHAR(50),
+    `Temp2` VARCHAR(50),
+    `Temp3` VARCHAR(50),
+    PRIMARY KEY (`Id`) ,
+    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
+)
+    ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`TerminalGroup`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroup`
+(
+    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
+    `Name` VARCHAR(45) NOT NULL COMMENT '단말기 group 이름',
+    `Description` VARCHAR(50) COMMENT '단말기 group 설명',
     `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     `Temp1` VARCHAR(50),
     `Temp2` VARCHAR(50),
