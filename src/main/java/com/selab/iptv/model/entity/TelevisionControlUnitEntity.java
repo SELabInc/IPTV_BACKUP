@@ -32,8 +32,8 @@ public class TelevisionControlUnitEntity {
     @Column(name = "Gateway")
     private String gateway;
     @Basic
-    @Column(name = "SubNatMask")
-    private String subNatMask;
+    @Column(name = "SubNetMask")
+    private String subNetMask;
     @Basic
     @Column(name = "GroupId")
     private Integer groupId;

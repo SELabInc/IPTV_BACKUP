@@ -30,8 +30,8 @@ public class TerminalEntity {
     @Column(name = "Gateway")
     private String gateway;
     @Basic
-    @Column(name = "SubNatMask")
-    private String subNatMask;
+    @Column(name = "SubNetMask")
+    private String subNetMask;
     @Basic
     @Column(name = "Mac")
     private String mac;
