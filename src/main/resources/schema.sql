@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroup`
 (
     `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
     `Name` VARCHAR(45) NOT NULL,
-    `Description` VARCHAR(50),
+    `Description` VARCHAR(300),
     `RegisterDate` DATETIME NOT NULL DEFAULT now(),
     `Temp1` VARCHAR(50),
     `Temp2` VARCHAR(50),
@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`User`
     `Approval`              BIGINT		NOT NULL default 0 COMMENT '사용자 사용 허가 ( 0 : 사용불가, 1 : 사용가능)',
     `UserGroupId`           BIGINT      NOT NULL default 1 COMMENT '사용자가 그룹에 속한 경우 그룹 ID',
     `RegisterDate`          DATETIME    NOT NULL DEFAULT now(),
+    `Description`           VARCHAR(300) COMMENT '비고',
     `Temp1`              	VARCHAR(50) COMMENT '예비1',
     `Temp2`              	VARCHAR(50) COMMENT '예비2',
     `Temp3`              	VARCHAR(50) COMMENT '예비3',
@@ -75,11 +76,11 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroupAuth`
 -- -----------------------------------------------------
 -- Table `IptvDB`.`Acu`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`Acu`
+CREATE TABLE IF NOT EXISTS `IptvDB`.`AudioControlUnit`
 (
     `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
     `Name` VARCHAR(45) NOT NULL COMMENT 'acu 이름',
-    `Description` VARCHAR(50) COMMENT 'acu 설명',
+    `Description` VARCHAR(300) COMMENT 'acu 설명',
     `PortName` VARCHAR(10) COMMENT 'Port Name (COM1, COM2…)',
     `BaudRate` INT COMMENT 'Serial Port 속도',
     `DataBit` INT COMMENT '	Data Bit',
@@ -97,11 +98,11 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Acu`
 -- -----------------------------------------------------
 -- Table `IptvDB`.`TcuGroup`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`TcuGroup`
+CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnitGroup`
 (
     `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
-    `Name` VARCHAR(45) NOT NULL COMMENT 'tcu group 이름',
-    `Description` VARCHAR(50) COMMENT 'tcu group 설명',
+    `Name` VARCHAR(45) NOT NULL COMMENT 'TelevisionControlUnit group 이름',
+    `Description` VARCHAR(300) COMMENT 'TelevisionControlUnit group 설명',
     `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     `Temp1` VARCHAR(50),
     `Temp2` VARCHAR(50),
@@ -114,15 +115,15 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TcuGroup`
 -- -----------------------------------------------------
 -- Table `IptvDB`.`Tcu`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`Tcu`
+CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnit`
 (
     `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
-    `Name` VARCHAR(45) NOT NULL COMMENT 'tcu 이름',
-    `Description` VARCHAR(50) COMMENT 'tcu 설명',
-    `Ip` VARCHAR(15) COMMENT 'TCU에 할당된 IP',
-    `Gateway` VARCHAR(15) COMMENT 'TCU의 gateway address',
-    `SubNatMask` VARCHAR(15) COMMENT 'TCU의 subnet mask',
-    `GroupId` INT COMMENT 'TCU Group ID',
+    `Name` VARCHAR(45) NOT NULL COMMENT 'TelevisionControlUnit 이름',
+    `Description` VARCHAR(300) COMMENT 'TelevisionControlUnit 설명',
+    `Ip` VARCHAR(15) COMMENT 'TelevisionControlUnit에 할당된 IP',
+    `Gateway` VARCHAR(15) COMMENT 'TelevisionControlUnit의 gateway address',
+    `SubNatMask` VARCHAR(15) COMMENT 'TelevisionControlUnit의 subnet mask',
+    `GroupId` INT COMMENT 'TelevisionControlUnit Group ID',
     `TvId` INT COMMENT 'TV ID',
     `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     `Temp1` VARCHAR(50),
@@ -165,7 +166,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroup`
 (
     `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
     `Name` VARCHAR(45) NOT NULL COMMENT '단말기 group 이름',
-    `Description` VARCHAR(50) COMMENT '단말기 group 설명',
+    `Description` VARCHAR(300) COMMENT '단말기 group 설명',
     `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     `Temp1` VARCHAR(50),
     `Temp2` VARCHAR(50),

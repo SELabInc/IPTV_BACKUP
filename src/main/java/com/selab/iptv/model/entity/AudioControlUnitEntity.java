@@ -4,15 +4,14 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.sql.Timestamp;
-import java.util.Objects;
 
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Entity
-@Table(name = "Acu", schema = "IptvDB")
-public class AcuEntity {
+@Table(name = "AudioControlUnit", schema = "IptvDB")
+public class AudioControlUnitEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")

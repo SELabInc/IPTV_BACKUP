@@ -13,8 +13,8 @@ import java.sql.Timestamp;
 @NoArgsConstructor
 @Getter
 @Entity
-@Table(name = "TcuGroup", schema = "IptvDB")
-public class TcuGroupEntity {
+@Table(name = "TelevisionControlUnit", schema = "IptvDB")
+public class TelevisionControlUnitEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
@@ -25,6 +25,21 @@ public class TcuGroupEntity {
     @Basic
     @Column(name = "Description")
     private String description;
+    @Basic
+    @Column(name = "Ip")
+    private String ip;
+    @Basic
+    @Column(name = "Gateway")
+    private String gateway;
+    @Basic
+    @Column(name = "SubNatMask")
+    private String subNatMask;
+    @Basic
+    @Column(name = "GroupId")
+    private Integer groupId;
+    @Basic
+    @Column(name = "TvId")
+    private Integer tvId;
     @Basic
     @Column(name = "RegisterDate")
     private Timestamp registerDate;
@@ -37,5 +52,4 @@ public class TcuGroupEntity {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
-
 }
