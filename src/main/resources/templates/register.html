@@ -1,104 +1,140 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{adminLTE/layout/loginRegisterLayout}">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
-    <title>Registration Page</title>
+    <title>IPTV 계정신청</title>
+
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" th:href="@{vendor/overlayScrollbars/css/OverlayScrollbars.min.css}">
+    <!-- Daterange picker -->
+    <link rel="stylesheet" th:href="@{vendor/daterangepicker/daterangepicker.css}">
+    <!-- summernote -->
+    <link rel="stylesheet" th:href="@{vendor/summernote/summernote-bs4.min.css}">
 </head>
-<body class="hold-transition register-page">
-<div class="register-box">
-    <div class="register-logo">
-        <a href="../../index2.html"><b>Admin</b>LTE</a>
-    </div>
+<body>
 
-    <div class="card">
-        <div class="card-body register-card-body">
-            <p class="login-box-msg">Register a new membership</p>
-
-            <form id="userForm" th:action="@{/register}" method="post">
-                <div class="input-group mb-3">
-                    <input type="text" name="username" class="form-control" placeholder="ID" minlength="5" maxlength="15">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-user"></span>
-                        </div>
-                    </div>
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0"> IPTV 계정신청 </h1>
                 </div>
-                <div class="input-group mb-3">
-                    <input type="password" id="inputPassword" name="password" class="form-control" placeholder="Password" minlength="5" maxlength="21">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-lock"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="input-group mb-3">
-                    <input type="password" id="repeatPassword" class="form-control" placeholder="Retype password" minlength="5" maxlength="21">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-lock"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-8">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="agreeTerms" name="terms" value="agree">
-                            <label for="agreeTerms">
-                                I agree to the <a href="#">terms</a>
-                            </label>
-                        </div>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-4">
-                        <button type="submit" id="registerBtn" class="btn btn-primary btn-block">Register</button>
-                    </div>
-                    <!-- /.col -->
-                </div>
-            </form>
-
-            <div class="social-auth-links text-center">
-                <p>- OR -</p>
-                <a href="#" class="btn btn-block btn-primary">
-                    <i class="fab fa-facebook mr-2"></i>
-                    Sign up using Facebook
-                </a>
-                <a href="#" class="btn btn-block btn-danger">
-                    <i class="fab fa-google-plus mr-2"></i>
-                    Sign up using Google+
-                </a>
             </div>
-
-            <a th:href="@{/login}" class="text-center">I already have a membership</a>
         </div>
-        <!-- /.form-box -->
-    </div><!-- /.card -->
-</div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <section class="content">
+                <div class="card">
+                    <div class="card-body row">
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                        <div class="col-10">
+                            <form id="userForm" th:action="@{/register}" method="post">
 
-<script th:inline="javascript">
-    $(document).ready(function () {
-        $("#registerBtn").on("click", function (event) {
-            event.preventDefault();
+                                <div class="form-group mt">
+                                    <label for="name">이름</label>
+                                    <input type="text" id="name" class="form-control" placeholder="이름을 입력해주세요"/>
+                                </div>
 
+                                <div class="form-group">
+                                    <label for="name">아이디 ( E-mail )</label>
+                                </div>
+                                <div class="input-group ">
+                                    <input type="text" name="username" id="id" class="form-control ml-3" placeholder="사용하실 email을 입력해주세요">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-info" th:onclick="check()">중복확인</button>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="name">비밀번호</label>
+                                    <input type="password" id="inputPassword" name="password" class="form-control" placeholder="비밀번호를 입력해 주세요">
+                                    <br>
+                                    <input type="password" id="repeatPassword" class="form-control" placeholder="비밀번호를 재 입력해 주세요 ">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">연락처 </label>
+                                    <input type="password" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 ">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">비고 </label>
+                                    <input type="password" name="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 ">
+                                </div>
+                            </form>
+                            <button type="button" id="cancleBtn" class="btn btn-danger float-right">취소</button>
+                            <button type="button" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">신청</button>
+                        </div>
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+        function register(){
+            alert('check')
             if ($("#inputPassword").val() != $("#repeatPassword").val()) {
                 alert("비밀번호가 일치하지 않습니다");
                 return;
             }
-
-            formAjax($("#userForm"), function (data, textStatus, xhr) {
-                if (data == 'NAME_NOT_VALID') {
-                    alert("ID가 유요하지 않습니다.");
-                } else if (data == 'PASSWORD_NOT_VALID') {
-                    alert("Password가 유효하지 않습니다.");
-                } else if (data == 'OK') {
-                    window.location.href = "/login";
-                } else {
-                    console.log(data);
+        }
+        function check(){
+            const id = $('#id').val()
+            if(id==""){
+                alert('아이디를 입력해주세요')
+            }
+            $.ajax({
+                type : 'POST',
+                url : '/check',
+                data: id,
+                success : function(result){
+                    if (data == 'ID_DUPLICATED') {
+                        alert("사용중인 아이디 입니다.");
+                    }else if (data == 'OK') {
+                        swal("사용가능한 아이디 입니다.", "success")
+                    }
                 }
             });
-        })
-    });
-</script>
+        }
+    </script>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- JQVMap -->
+    <script th:src="@{/vendor/jqvmap/jquery.vmap.min.js}"></script>
+    <script th:src="@{/vendor/jqvmap/maps/jquery.vmap.usa.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+    <!-- daterangepicker -->
+    <script th:src="@{/vendor/moment/moment.min.js}"></script>
+    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+    <!-- Summernote -->
+    <script th:src="@{/vendor/summernote/summernote-bs4.min.js}"></script>
+    <!-- overlayScrollbars -->
+    <script th:src="@{/vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js}"></script>
+    <!-- AdminLTE for demo purposes -->
+    <script th:src="@{/vendor/admin-lte/js/demo.js}"></script>
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
 </body>
 </html>

@@ -65,6 +65,9 @@ public class User {
     @DateTimeFormat(iso = ISO.DATE_TIME)
     private LocalDateTime registerDate;
 
+    @Column(name = "Description")
+    private String description;
+
     @Column(name = "Temp1")
     private String temp1;
 

@@ -40,7 +40,7 @@ public class IndexController {
 
     @ResponseBody
     @PostMapping("/register")
-    public ResponseEntity<PostUserResponseStatus> postUser(String username, String password) {
+    public ResponseEntity<PostUserResponseStatus> postUser(String username, String password, String contact, String description) {
         PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
 
         try {
@@ -53,5 +53,14 @@ public class IndexController {
 
         return resultValue.equals(PostUserResponseStatus.OK) ?
                 new ResponseEntity<>(resultValue, HttpStatus.CREATED) : new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @PostMapping("/check")
+    public PostUserResponseStatus idCheck(String username) {
+        PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
+        if(userService.isExist(username)){
+            resultValue = PostUserResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
     }
 }
