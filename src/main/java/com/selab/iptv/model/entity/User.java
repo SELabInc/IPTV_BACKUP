@@ -46,6 +46,34 @@ public class User {
     @Column(name = "Password")
     private String password;
 
+    @Column(name = "Name")
+    private String name;
+
+    @Column(name = "Contact")
+    private String contact;
+
+    @Column(name = "Approval")
+    private String approval;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "UserGroupId")
+    @ToString.Exclude
+    private UserGroup userGroup;
+
+    @Column(name = "RegisterDate")
+    @CreationTimestamp
+    @DateTimeFormat(iso = ISO.DATE_TIME)
+    private LocalDateTime registerDate;
+
+    @Column(name = "Temp1")
+    private String temp1;
+
+    @Column(name = "Temp2")
+    private String temp2;
+
+    @Column(name = "Temp3")
+    private String temp3;
+
     @Column(name = "Enabled")
     private Boolean enabled;
 
@@ -57,16 +85,6 @@ public class User {
 
     @Column(name = "CredentialsNonExpired")
     private Boolean credentialsNonExpired;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "UserGroupId")
-    @ToString.Exclude
-    private UserGroup userGroup;
-
-    @Column(name = "RegisterDate")
-    @CreationTimestamp
-    @DateTimeFormat(iso = ISO.DATE_TIME)
-    private LocalDateTime registerDate;
 
     @Transient
     @JsonIgnore
