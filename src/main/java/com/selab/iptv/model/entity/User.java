@@ -53,7 +53,7 @@ public class User {
     private String contact;
 
     @Column(name = "Approval")
-    private String approval;
+    private Long approval;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "UserGroupId")
