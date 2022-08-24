@@ -31,31 +31,31 @@
                     <div class="card-body row">
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                         <div class="col-10">
-                            <form id="userForm" th:action="@{/register}" method="post">
+                            <form id="userForm" th:action="@{/register}" method="post" name="userForm">
 
                                 <div class="form-group mt">
                                     <label for="name">이름</label>
-                                    <input type="text" id="name" class="form-control" placeholder="이름을 입력해주세요"/>
+                                    <input type="text" id="name" name="name" class="form-control" placeholder="이름을 입력해주세요"/>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="name">아이디 ( E-mail )</label>
                                 </div>
                                 <div class="input-group ">
-                                    <input type="text" name="username" id="id" class="form-control ml-3" placeholder="사용하실 email을 입력해주세요">
+                                    <input type="text" id="id" name="id"  class="form-control ml-3" placeholder="사용하실 email을 입력해주세요" required>
                                     <div class="input-group-append">
-                                        <button type="button" class="btn btn-info" th:onclick="check()">중복확인</button>
+                                        <button type="button"  id="idBtn" class="btn btn-info" th:onclick="check()">중복확인</button>
                                     </div>
                                 </div>
                                 <div class="form-group mt-3">
                                     <label for="name">비밀번호</label>
-                                    <input type="password" id="inputPassword" name="password" class="form-control" placeholder="비밀번호를 입력해 주세요">
-                                    <br>
-                                    <input type="password" id="repeatPassword" class="form-control" placeholder="비밀번호를 재 입력해 주세요 ">
+                                    <input type="password" id="inputPassword" name="password" class="form-control" placeholder="비밀번호를 입력해 주세요" required>
+                                    <p id="pwCheck"></p>
+                                    <input type="password" id="repeatPassword" class="form-control" placeholder="비밀번호를 재 입력해 주세요 " required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">연락처 </label>
-                                    <input type="password" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 ">
+                                    <input type="password" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">비고 </label>
@@ -63,7 +63,7 @@
                                 </div>
                             </form>
                             <button type="button" id="cancleBtn" class="btn btn-danger float-right">취소</button>
-                            <button type="button" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">신청</button>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">신청</button>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                     </div>
@@ -72,32 +72,67 @@
         </div>
     </div>
     <script type="text/javascript">
-
+        // $(document).ready(function () {
+        //     if ($("#inputPassword").val() != $("#repeatPassword").val()) {
+        //         $('#pwCheck').text('비밀번호가 일치하지 않습니다.');
+        //
+        //     }else{
+        //         $('#pwCheck').text('');
+        //     }
+        // })
         function register(){
-            alert('check')
-            if ($("#inputPassword").val() != $("#repeatPassword").val()) {
-                alert("비밀번호가 일치하지 않습니다");
+            if ($("#name").val().trim() =="") {
+                alert("이름을 입력하세요 ")
                 return;
             }
+            if ($("#id").val().trim() =="") {
+                alert("아이디를 입력하세요")
+                return;
+            }
+            if ($('#inputPassword').val() != $('#repeatPassword').val()) {
+                swal("비밀번호가 일치하지 않습니다","비밀번호를 확인해주세요 ", "error")
+                return;
+            }
+            if ($("#idBtn").attr("disabled") != "disabled") {
+                swal("아이디 중복 체크가 필요합니다.","중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+            if ($("#contact").val().trim() =="") {
+                alert("연락처를 입력하세요 ")
+                return;
+            }
+            document.userForm.submit();
         }
         function check(){
-            const id = $('#id').val()
-            if(id==""){
+            const id = $('#id').val().trim();
+            if(id.trim()==""){
                 alert('아이디를 입력해주세요')
+                return;
+            }else if(!emailCheck(id)){
+                alert("이메일 형식에 맞게 입력해주세요");
+                return;
             }
             $.ajax({
-                type : 'POST',
-                url : '/check',
+                type : 'GET',
+                url : '/check?id='+id,
                 data: id,
                 success : function(result){
-                    if (data == 'ID_DUPLICATED') {
-                        alert("사용중인 아이디 입니다.");
-                    }else if (data == 'OK') {
-                        swal("사용가능한 아이디 입니다.", "success")
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 ID 입니다. ","확인버튼을 눌러주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 ID 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#id').attr("readonly", true);
+                        $('#idBtn').attr("disabled", true);
+
                     }
                 }
             });
         }
+        function emailCheck(email) {
+            const reg = /^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i;
+            return reg.test(email);
+        }
+
     </script>
 </th:block>
 

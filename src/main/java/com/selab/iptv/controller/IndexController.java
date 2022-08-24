@@ -59,10 +59,11 @@ public class IndexController {
                 new ResponseEntity<>(resultValue, HttpStatus.CREATED) : new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
-    @PostMapping("/check")
-    public PostUserResponseStatus idCheck(String username) {
+    @GetMapping("/check")
+    @ResponseBody
+    public PostUserResponseStatus idCheck(String id) {
         PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
-        if(userService.isExist(username)){
+        if(userService.isExist(id)){
             resultValue = PostUserResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
