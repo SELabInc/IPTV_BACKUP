@@ -39,7 +39,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .and()
             .logout()
             .logoutUrl("/logout")
-            .logoutSuccessUrl("/login")
+            .logoutSuccessUrl("/")
             .invalidateHttpSession(true)
         .and()
             .rememberMe().key(rememberMeKey);
