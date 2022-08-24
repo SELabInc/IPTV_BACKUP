@@ -23,8 +23,8 @@ while getopts p:dh opts; do
                 ;;
         h) usage
                 ;;
-        \?) usage
-                ;;
+#        \?) usage
+#                ;;
         esac
 done
 # end of init
