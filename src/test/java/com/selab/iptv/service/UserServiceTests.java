@@ -327,7 +327,7 @@ public class UserServiceTests {
     public void loadUserByUsernameTest() {
         //given
         UserGroupAuth mockAuth = new UserGroupAuth();
-        mockAuth.setAuth(Auth.MEMBER);
+        mockAuth.setAuth(Auth.NONE);
 
         UserGroup mockGroup = new UserGroup();
         mockGroup.setName(EXIST_GROUP_NAME);

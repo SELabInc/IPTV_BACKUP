@@ -4,7 +4,7 @@ import org.springframework.security.core.GrantedAuthority;
 
 public enum Auth implements GrantedAuthority {
 
-	MEMBER,
+	NONE,
 	ADMIN;
 
 	@Override
