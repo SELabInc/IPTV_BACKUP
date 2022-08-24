@@ -37,6 +37,10 @@ public class IndexController {
     public void getSignUp() {
 
     }
+    @GetMapping("/forgot")
+    public void getForgotIdPwNoticePage() {
+
+    }
 
     @ResponseBody
     @PostMapping("/register")

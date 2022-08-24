@@ -25,7 +25,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 "this key must be secure and unique";
 
         http.authorizeRequests()
-        	.antMatchers("/", "/login", "/register", "/accessDenied", "/api/**","/test").permitAll()
+        	.antMatchers("/", "/login", "/register", "/accessDenied", "/api/**","/forgot").permitAll()
             .antMatchers(HttpMethod.POST, "/api/**").permitAll()
         	.antMatchers("/**").authenticated()
         .and()
