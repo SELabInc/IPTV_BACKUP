@@ -15,7 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 @EnableAspectJAutoProxy
 @SpringBootApplication
-public class WebApplication {
+public class IptvWebApplication {
 
     @Value("${spring.profiles.active:null}")
     private String activeProfile;
@@ -44,6 +44,6 @@ public class WebApplication {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(WebApplication.class, args);
+        SpringApplication.run(IptvWebApplication.class, args);
     }
 }
