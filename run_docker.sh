@@ -31,27 +31,27 @@ done
 
 if [ "$ACTIVE_DEBUGGER" = "true" ]
 then
-  docker build . -f Dockerfile.debug -t webexample
+  docker build . -f Dockerfile.debug -t iptv
 
-  docker rm -f webexample
+  docker rm -f iptv
 
   docker run -d --restart unless-stopped \
     -e SPRING_PROFILES_ACTIVE=$SPRING_PROFILES_ACTIVE \
     -e TZ=Asia/Seoul \
-    --name webexample \
-    -p 11000:11000 \
+    --name iptv \
+    -p 31000:31000 \
     -p 5005:5005 \
-    -v /docker_data/webexample:/webexample \
-    webexample
+    -v /docker_data/iptv:/iptv \
+    iptv
 else
-  docker build . -t webexample
+  docker build . -t iptv
 
-  docker rm -f webexample
+  docker rm -f iptv
 
   docker run -d --restart unless-stopped \
     -e SPRING_PROFILES_ACTIVE=$SPRING_PROFILES_ACTIVE \
     -e TZ=Asia/Seoul \
-    --name webexample -p 11000:11000 \
-    -v /docker_data/webexample:/webexample \
-    webexample
+    --name iptv -p 31000:31000 \
+    -v /docker_data/iptv:/iptv \
+    iptv
 fi

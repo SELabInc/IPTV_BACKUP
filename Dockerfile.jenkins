@@ -1,7 +1,7 @@
 FROM openjdk:11 as production
 
-COPY target/webexample-0.0.1-SNAPSHOT.jar /app/app.jar
+COPY target/iptv-0.0.1-SNAPSHOT.jar /app/app.jar
 
-EXPOSE 11000
+EXPOSE 31000
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
