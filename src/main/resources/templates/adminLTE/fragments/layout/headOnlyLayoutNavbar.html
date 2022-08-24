@@ -96,6 +96,14 @@
                         <div class="info">
                             <a href="#" class="d-block" sec:authentication="name">Alexander Pierce</a>
                         </div>
+                        <div class="info">
+                            <a th:href="@{/logout}" class="d-block" >
+                                <p class="h6" style="color:black">
+                                    <i class="left fas fa-sign-in-alt"></i>
+                                    LogOut
+                                </p>
+                            </a>
+                        </div>
                     </div>
                     <div sec:authorize="isAnonymous()" class="user-panel mt-3 pb-3 mb-3 d-flex justify-content-center">
                         <a th:href="@{/login}">
