@@ -23,11 +23,11 @@ public class IptvUserManagementController {
 
     private final UserService userService;
 
-    @GetMapping("/table")
+    @GetMapping("/list")
     public ModelAndView getUserTable(@RequestParam(defaultValue = "0") int page,
                                      @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
-        ModelAndView modelAndView = new ModelAndView("userManagement/management");
+        ModelAndView modelAndView = new ModelAndView("userManagement/list");
         Page<UserPageableInfoVO> userPage = userService.getAllUserList(pageable);
         Paginate paginate = new Paginate(userPage.getNumber(), userPage.getTotalPages());
 
