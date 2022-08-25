@@ -3,6 +3,7 @@ package com.selab.iptv.service;
 import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
+import com.selab.iptv.model.entity.User;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
 import com.selab.iptv.model.entity.projection.UserVO;
@@ -14,8 +15,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserService extends UserDetailsService {
-	void addUser(String name, String password, String groupName) throws UserNameValidationException, UserPasswordValidationException, UserGroupNotFoundException;
-	void addUser(String name, String password) throws UserNameValidationException, UserPasswordValidationException;
+	void addUser(String name, String password, String groupName) throws UserNameValidationException, UserPasswordValidationException, UserGroupNotFoundException;//삭제
+	void addUser(String name, String password) throws UserNameValidationException, UserPasswordValidationException;//삭제
+	void addUser(String name, String id, String password, String contact, String description) throws UserNameValidationException, UserPasswordValidationException;
 	Optional<UserVO> getUser(long id);
 	boolean isExist(String username);
 	Page<UserPageableInfoVO> getAllUserList(Pageable pageable);
@@ -25,4 +27,5 @@ public interface UserService extends UserDetailsService {
 	void enableUser(long id);
 	void removeUser(long id);
 	List<UserGroupVO> getUserGroupList();
+	Optional<User> getUser(String id);
 }
