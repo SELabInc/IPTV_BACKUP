@@ -19,13 +19,13 @@
         <div class="container">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h6 class="m-0 font-weight-bold text-primary">User Table</h6>
+                    <h6 class="m-0 font-weight-bold text-primary">사용자 관리</h6>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item"><a href="#">DataTable</a></li>
-                        <li class="breadcrumb-item active">Top Navigation</li>
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="#">사용자 관리</a></li>
+                        <li class="breadcrumb-item active">사용자 정보 수정/승인</li>
                     </ol>
                 </div>
             </div>
@@ -33,64 +33,49 @@
     </div>
     <div class="content">
         <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">사용자 목록</h3>
-                        </div>
-                        <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
-                                <thead>
-                                    <tr>
-                                        <th>No</th>
-                                        <th>User ID</th>
-                                        <th>User Name</th>
-                                        <th>User Phone</th>
-                                        <th>User Group</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="listBody">
-                                    <tr th:each="user : ${userPage.getContent()}">
-                                        <td th:text="${user.id}">00</td>
-                                        <td><a th:href="${'/userManagement/modify/' + user.id}" th:text="${user.username}">jinnyryu</a></td>
-                                        <td th:text="${user.name}">00</td>
-                                        <td th:text="${user.contact}">01066665555</td>
-                                        <td th:text="${user.groupName}">Dev</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="row" th:with="pageable = ${userPage.getPageable()}">
-                            <div class="col-sm-12 col-md-5">
-                                <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + userPage.getNumberOfElements()) + ' of ' + userPage.getTotalElements() + ' entries'}">
-                                    Showing 1 to 10 of 100 entries
+            <section class="content">
+                <div class="card">
+                    <div class="card-body row">
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                        <div class="col-10">
+                            <form id="userForm" th:action="@{/register}" method="post" name="userForm">
+
+                                <div class="form-group mt">
+                                    <label for="name">이름</label>
+                                    <input type="text" id="name" name="name" class="form-control" placeholder="이름을 입력해주세요"/>
                                 </div>
-                            </div>
-                            <div class="col-sm-12 col-md-7">
-                                <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                    <ul class="pagination justify-content-end">
-                                        <li th:if="${!userPage.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                               class="page-link">Previous</a>
-                                        </li>
-                                        <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                            th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                            class="paginate_button page-item">
-                                            <a th:href="${'./table?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                               class="page-link"
-                                               th:text="${paginateNum + 1}">1</a></li>
-                                        <li th:if="${!userPage.isLast()}" class="paginate_button">
-                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                               class="page-link">Next</a>
-                                        </li>
-                                    </ul>
+
+                                <div class="form-group">
+                                    <label for="name">아이디 ( E-mail )</label>
+                                    <p>test@selab.com </p>
                                 </div>
-                            </div>
+                                <div class="form-group">
+                                    <label for="name">연락처 </label>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">사용자 그룹</label>
+                                    <select id="inputStatus" class="form-control custom-select">
+                                        <option disabled="">Select one</option>
+                                        <option>On Hold</option>
+                                        <option>Canceled</option>
+                                        <option selected="">Success</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">비고 </label>
+                                    <input type="password" name="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 ">
+                                </div>
+                            </form>
+                            <button type="submit" id="approvalBtn" class="btn btn-primary float-right  mr-2" >승인</button>
+                            <button type="submit" id="registerBtn" class="btn btn-danger float-right  mr-2" >삭제</button>
+                            <button type="button" id="cancleBtn" class="btn btn-info float-right mr-2">수정</button>
+                            <button type="button" id="listBtn" class="btn btn-secondary float-right mr-2">목록</button>
                         </div>
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 
@@ -127,12 +112,6 @@
     <script th:src="@{/vendor/admin-lte/js/demo.js}"></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
-
-    <script>
-        $(document).ready(function () {
-            alert('hi')
-        })
-    </script>
 </th:block>
 
 <th:block layout:fragment="pageCustomCss">

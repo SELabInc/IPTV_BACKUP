@@ -1,7 +1,9 @@
 package com.selab.iptv.controller;
 
 
+import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
+import com.selab.iptv.model.entity.projection.UserVO;
 import com.selab.iptv.service.UserService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -9,11 +11,16 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.List;
 
 @Slf4j
 @Controller
@@ -33,6 +40,15 @@ public class IptvUserManagementController {
 
         modelAndView.addObject("userPage", userPage);
         modelAndView.addObject("paginate", paginate);
+
+        return modelAndView;
+    }
+
+    @GetMapping("/management/{id}")
+    public ModelAndView getModify(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("userManagement/management");
+
+
 
         return modelAndView;
     }
