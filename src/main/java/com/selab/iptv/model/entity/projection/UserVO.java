@@ -22,4 +22,9 @@ public interface UserVO {
    String getGroupName();
 
    LocalDateTime getRegisterDate();
+   String getContact();
+   String getName();
+   String getDescription();
+   int getApproval();
+
 }

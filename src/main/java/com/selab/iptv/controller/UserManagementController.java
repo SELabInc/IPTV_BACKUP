@@ -26,7 +26,7 @@ import java.util.List;
 
 @Slf4j
 @Controller
-@RequestMapping("/userManagement")
+@RequestMapping("/userManagementTest")
 @SuppressWarnings("EmptyMethod")
 @RequiredArgsConstructor
 public class UserManagementController {

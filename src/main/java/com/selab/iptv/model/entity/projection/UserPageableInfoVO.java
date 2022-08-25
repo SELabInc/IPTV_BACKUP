@@ -8,6 +8,14 @@ public interface UserPageableInfoVO {
 
     String getUsername();
 
+    String getName();
+
+    String getApproval();
+
+    String getDescription();
+
+    String getContact();
+
     boolean isEnabled();
 
     @Value("#{target.userGroup.name}")
