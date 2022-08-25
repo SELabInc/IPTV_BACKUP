@@ -2,11 +2,10 @@ package com.selab.iptv.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.selab.iptv.util.ValidationPattern;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.DynamicInsert;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.format.annotation.DateTimeFormat.ISO;
 
@@ -14,10 +13,12 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Getter
-@Setter
+@Builder
 @ToString
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity(name = "User")
+@DynamicInsert
 @NamedEntityGraphs({
         @NamedEntityGraph(name = "joinUserGroup", attributeNodes = {
                 @NamedAttributeNode("userGroup")
@@ -78,15 +79,19 @@ public class User {
     private String temp3;
 
     @Column(name = "Enabled")
+    @ColumnDefault("1")
     private Boolean enabled;
 
     @Column(name = "AccountNonExpired")
+    @ColumnDefault("1")
     private Boolean accountNonExpired;
 
     @Column(name = "AccountNonLocked")
+    @ColumnDefault("1")
     private Boolean accountNonLocked;
 
     @Column(name = "CredentialsNonExpired")
+    @ColumnDefault("1")
     private Boolean credentialsNonExpired;
 
     @Transient
@@ -137,5 +142,11 @@ public class User {
 
         return passwordLength >= MIN_PASSWORD_LENGTH &&
                 passwordLength <= MAX_PASSWORD_LENGTH;
+    }
+
+    public void setUserGroup(UserGroup userGroup) {
+    }
+
+    public void setUsername(String exist_user_name) {
     }
 }

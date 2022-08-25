@@ -55,7 +55,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">연락처 </label>
-                                    <input type="password" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " required>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">비고 </label>
@@ -72,14 +72,6 @@
         </div>
     </div>
     <script type="text/javascript">
-        // $(document).ready(function () {
-        //     if ($("#inputPassword").val() != $("#repeatPassword").val()) {
-        //         $('#pwCheck').text('비밀번호가 일치하지 않습니다.');
-        //
-        //     }else{
-        //         $('#pwCheck').text('');
-        //     }
-        // })
         function register(){
             if ($("#name").val().trim() =="") {
                 alert("이름을 입력하세요 ")
@@ -101,7 +93,23 @@
                 alert("연락처를 입력하세요 ")
                 return;
             }
-            document.userForm.submit();
+            const formValues = $("form[name=userForm]").serialize();
+            $.ajax({
+                type: 'POST',
+                url: '/register',
+                dataType : 'json',
+                data : formValues,
+                success: function (result) {
+                    swal({
+                        title : "계정 신청을 완료 했습니다.",
+                        text: "관리자 승인 이후 사용 가능합니다.",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }, function(){
+                        location.href = "/";
+                    });
+                }
+            })
         }
         function check(){
             const id = $('#id').val().trim();

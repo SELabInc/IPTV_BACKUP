@@ -44,11 +44,11 @@ public class IndexController {
 
     @ResponseBody
     @PostMapping("/register")
-    public ResponseEntity<PostUserResponseStatus> postUser(String username, String password, String contact, String description) {
+    public ResponseEntity<PostUserResponseStatus> postUser(String name, String id, String password, String contact, String description) {
         PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
 
         try {
-            userService.addUser(username, password);
+            userService.addUser(name, id, password, contact, description);
         } catch (UserNameValidationException e) {
             resultValue = PostUserResponseStatus.NAME_NOT_VALID;
         } catch (UserPasswordValidationException e) {

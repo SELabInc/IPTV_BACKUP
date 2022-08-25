@@ -40,27 +40,13 @@ public class UserServiceImpl implements UserService {
     private static final String DEFAULT_USER_GROUP_NAME = "None";
 
     @Override
-    public void addUser(String name, String password, String groupName)
-            throws UserNameValidationException, UserPasswordValidationException, UserGroupNotFoundException {
+    public void addUser(String name, String password, String groupName) throws UserNameValidationException, UserPasswordValidationException, UserGroupNotFoundException {
 
-        if (!User.isValidName(name)) {
-            throw new UserNameValidationException(String.format("User name is not valid {name:%s}", name));
-        } else if (!User.isValidPassword(password)) {
-            throw new UserPasswordValidationException();
-        }
-
-        Optional<UserGroup> groupOptional = userGroupRepository.findByName(groupName);
-        if (groupOptional.isEmpty()) {
-            throw new UserGroupNotFoundException(String.format("Not found user group(name:%s)", groupName));
-        }
-
-        String encryptionPassword = passwordEncoder.encode(password);
-        userRepository.save(new User(name, encryptionPassword, groupOptional.get()));
     }
 
     @Override
     public void addUser(String name, String password) throws UserNameValidationException, UserPasswordValidationException {
-        addUser(name, password, DEFAULT_USER_GROUP_NAME);
+
     }
 
     @Override
@@ -146,4 +132,22 @@ public class UserServiceImpl implements UserService {
     public List<UserGroupVO> getUserGroupList() {
         return userGroupRepository.findAllBy();
     }
+
+    @Override
+    public Optional<User> getUser(String id) {
+        return userRepository.findByUsername(id).isEmpty() ? Optional.empty() : userRepository.findByUsername(id);
+    }
+
+    @Override
+    public void addUser(String name, String id, String password, String contact, String description) throws UserNameValidationException, UserPasswordValidationException {
+        String encryptionPassword = passwordEncoder.encode(password);
+        User user = new User().builder()
+                .name(name)
+                .username(id)
+                .password(encryptionPassword)
+                .contact(contact)
+                .description(description).build();
+        userRepository.save(user);
+    }
+
 }
