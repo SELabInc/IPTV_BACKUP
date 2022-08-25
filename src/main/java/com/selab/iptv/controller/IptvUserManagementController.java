@@ -48,7 +48,14 @@ public class IptvUserManagementController {
     public ModelAndView getModify(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("userManagement/management");
 
+        UserVO userVO = userService.getUser(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        );
 
+        List<UserGroupVO> userGroups = userService.getUserGroupList();
+
+        modelAndView.addObject("user", userVO);
+        modelAndView.addObject("userGroups", userGroups);
 
         return modelAndView;
     }
