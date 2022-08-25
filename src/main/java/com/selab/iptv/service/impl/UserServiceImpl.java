@@ -1,6 +1,7 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.exception.UserGroupNotFoundException;
+import com.selab.iptv.model.bean.UserForGroupDTO;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
 import com.selab.iptv.model.entity.projection.UserVO;
@@ -26,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -148,6 +150,14 @@ public class UserServiceImpl implements UserService {
                 .contact(contact)
                 .description(description).build();
         userRepository.save(user);
+    }
+
+
+    @Override
+    public List<UserForGroupDTO> getAllUserList() {
+        List<User> userList = userRepository.findAll();
+
+        return userList.stream().map(user -> new UserForGroupDTO(user.getId(), user.getUsername(), user.getName(), user.getContact())).collect(Collectors.toList());
     }
 
 }
