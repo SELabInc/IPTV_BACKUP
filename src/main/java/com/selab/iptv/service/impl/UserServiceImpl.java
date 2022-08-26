@@ -2,6 +2,7 @@ package com.selab.iptv.service.impl;
 
 import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.model.bean.UserForGroupDTO;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
 import com.selab.iptv.model.entity.projection.UserVO;
@@ -40,16 +41,7 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     private static final String DEFAULT_USER_GROUP_NAME = "None";
-
-    @Override
-    public void addUser(String name, String password, String groupName) throws UserNameValidationException, UserPasswordValidationException, UserGroupNotFoundException {
-
-    }
-
-    @Override
-    public void addUser(String name, String password) throws UserNameValidationException, UserPasswordValidationException {
-
-    }
+    
 
     @Override
     @Transactional(readOnly = true)
@@ -72,31 +64,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void update(long id, String groupName) {
-        Optional<User> userOptional = userRepository.findById(id);
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
-            Optional<UserGroup> userGroupOptional = userGroupRepository.findByName(groupName);
-            if (userGroupOptional.isPresent()) {
-                user.setUserGroup(userGroupOptional.get());
-            } else {
-                log.error(String.format("user group field update fail: userGroup(name:%s) not found", groupName));
-            }
-
-            userRepository.save(user);
-        } else {
-            log.error(String.format("user update fail: user(id:%s) not found", id));
-        }
-    }
-
-    @Override
-    public void changePassword(long id, String password) throws UserPasswordValidationException {
-        if (!User.isValidPassword(password)) {
-            throw new UserPasswordValidationException("password is not valid");
-        }
-
-        String encryptedPassword = passwordEncoder.encode(password);
-        userRepository.updatePassword(id, encryptedPassword);
+    public void update(long id, UserUpdateDTO dto) {
+        //update 구현
     }
 
     @Override
@@ -120,16 +89,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void disableUser(long id) {
-        userRepository.updateEnabled(id, false);
-    }
-
-    @Override
-    public void enableUser(long id) {
-        userRepository.updateEnabled(id, true);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public List<UserGroupVO> getUserGroupList() {
         return userGroupRepository.findAllBy();
@@ -148,6 +107,7 @@ public class UserServiceImpl implements UserService {
                 .username(id)
                 .password(encryptionPassword)
                 .contact(contact)
+                .approval(0)
                 .description(description).build();
         userRepository.save(user);
     }
