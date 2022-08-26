@@ -73,4 +73,12 @@ public class IptvUserManagementController {
         }
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable long id) {
+        userService.removeUser(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
 }
