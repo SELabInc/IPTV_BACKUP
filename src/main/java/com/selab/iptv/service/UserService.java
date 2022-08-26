@@ -3,6 +3,7 @@ package com.selab.iptv.service;
 import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
+import com.selab.iptv.model.bean.UserForGroupDTO;
 import com.selab.iptv.model.entity.User;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
@@ -27,5 +28,6 @@ public interface UserService extends UserDetailsService {
 	void enableUser(long id);
 	void removeUser(long id);
 	List<UserGroupVO> getUserGroupList();
+	List<UserForGroupDTO> getAllUserList();
 	Optional<User> getUser(String id);
 }
