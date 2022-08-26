@@ -50,6 +50,8 @@ public class TerminalEntity {
     @Basic
     @Column(name = "AcuId")
     private Integer acuId;
+    @Column(name = "Status")
+    private Integer status;
     @Basic
     @Column(name = "RegisterDate")
     private Timestamp registerDate;
