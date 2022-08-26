@@ -150,6 +150,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
     `RelayServerId` INT COMMENT '중계서버 ID',
     `TcuGroupId` INT COMMENT 'TCU Group ID',
     `AcuId` INT COMMENT 'ACU ID',
+    `Status` INT COMMENT 'status ',
     `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     `Temp1` VARCHAR(50),
     `Temp2` VARCHAR(50),
