@@ -33,12 +33,12 @@
                         <a id="dropdownSubMenu2" href="#" data-toggle="dropdown" aria-haspopup="true"
                            aria-expanded="false" class="nav-link dropdown-toggle">단말기</a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                            <li><a href="#" class="dropdown-item">단말기 관리 </a></li>
-                            <li><a href="#" class="dropdown-item">단말기 그룹관리</a></li>
-                            <li><a href="#" class="dropdown-item">TCU 관리</a></li>
-                            <li><a href="#" class="dropdown-item">TCU</a></li>
-                            <li><a href="#" class="dropdown-item">TV 관리</a></li>
-                            <li><a href="#" class="dropdown-item">ACU 관리</a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/list}">단말기 관리 </a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/groupList}">단말기 그룹관리</a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/televisionControlUnit/groupList}">TCU 관리</a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/televisionControlUnit/list}">TCU</a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/televisionList}">TV 관리</a></li>
+                            <li><a href="#" class="dropdown-item" th:href="@{~/audioControlUnit/list}">ACU 관리</a></li>
 
                         </ul>
                     </li>
