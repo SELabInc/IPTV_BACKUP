@@ -68,9 +68,9 @@
                                     <input type="text" name="description" id="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 " th:value="${user.description}">
                                 </div>
                             </form>
-                            <button type="submit" id="approvalBtn" class="btn btn-primary float-right  mr-2" >승인</button>
+<!--                            <button type="button" id="approvalBtn" class="btn btn-primary float-right  mr-2" >승인</button>-->
                             <button type="button" id="deleteBtn" class="btn btn-danger float-right  mr-2" >삭제</button>
-                            <button type="button" id="updateBtn" class="btn btn-info float-right mr-2">수정</button>
+                            <button type="button" id="updateBtn" class="btn btn-info float-right mr-2">수정/승인</button>
                             <a th:href="@{/userManagement/list}" id="listBtn" class="btn btn-secondary float-right mr-2">
                                 <span class="text">목록</span>
                             </a>
@@ -122,6 +122,18 @@
             });
             $("#deleteBtn").on("click", function () {
                 if (!(confirm("사용자를 삭제하시겠습니까?"))) return;
+
+                $.ajax({
+                    url: "/userManagement/management/" + userId,
+                    type: "delete",
+                    success: function (result) {
+                        console.log(result)
+                        window.location.href = '/userManagement/list';
+                    }
+                })
+            });
+            $("#approvalBtn").on("click", function () {
+                if (!(confirm("관리자로 승인 하시겠습니까"))) return;
 
                 $.ajax({
                     url: "/userManagement/management/" + userId,
