@@ -65,7 +65,22 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void update(long id, UserUpdateDTO dto) {
-        //update 구현
+        Optional<User> userOptional = userRepository.findById(id);
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            Optional<UserGroup> userGroupOptional = userGroupRepository.findByName(dto.getGroupName());
+            if (userGroupOptional.isPresent()) {
+                user.setUserGroup(userGroupOptional.get());
+                user.setContact(dto.getContact());
+                user.setDescription(dto.getDescription());
+                user.setName(dto.getName());
+            } else {
+                log.error(String.format("user group field update fail: userGroup(name:%s) not found", dto.getGroupName()));
+            }
+            userRepository.save(user);
+        } else {
+            log.error(String.format("user update fail: user(id:%s) not found", id));
+        }
     }
 
     @Override

@@ -8,8 +8,14 @@ import javax.validation.constraints.Size;
 @Data
 public class UserUpdateDTO {
     @NotBlank
+    private String name;
+
+    @NotBlank
+    private String contact;
+
+    @NotBlank
     private String groupName;
 
-    @Size(max= 21)
-    private String password;
+    private String description;
+
 }

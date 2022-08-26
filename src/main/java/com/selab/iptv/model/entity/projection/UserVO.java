@@ -25,6 +25,6 @@ public interface UserVO {
    String getContact();
    String getName();
    String getDescription();
-   int getApproval();
+   long getApproval();
 
 }

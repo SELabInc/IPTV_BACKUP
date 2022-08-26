@@ -65,12 +65,12 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">비고 </label>
-                                    <input type="password" name="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 " th:value="${user.description}">
+                                    <input type="text" name="description" id="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 " th:value="${user.description}">
                                 </div>
                             </form>
                             <button type="submit" id="approvalBtn" class="btn btn-primary float-right  mr-2" >승인</button>
                             <button type="submit" id="registerBtn" class="btn btn-danger float-right  mr-2" >삭제</button>
-                            <button type="button" id="cancleBtn" class="btn btn-info float-right mr-2">수정</button>
+                            <button type="button" id="updateBtn" class="btn btn-info float-right mr-2">수정</button>
                             <button type="button" id="listBtn" class="btn btn-secondary float-right mr-2"  th:href="@{/userManagement/list}">목록</button>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
@@ -84,6 +84,46 @@
 </th:block>
 
 <th:block layout:fragment="pageCustomScript">
+    <script>
+
+        $(document).ready(function () {
+            let userId = [[${user.id}]];
+            let $userGroups = $("option", "select[name='userGroup.name']");
+
+            function getUserData() {
+                let user = {};
+                user.id = userId;
+                user.name = $('#name').val();
+                user.contact = $('#contact').val();
+                user.description = $('#description').val();
+                user.groupName = $userGroups.filter((idx, item) => item.selected).val();
+
+                return user;
+            }
+
+            $("#updateBtn").on("click", function (e) {
+                e.preventDefault();
+                if ($("#name").val().trim() =="") {
+                    alert("이름을 입력하세요 ")
+                    return;
+                }
+                if ($("#contact").val().trim() =="") {
+                    alert("연락처를 입력하세요 ")
+                    return;
+                }
+                $.ajax({
+                    url: "/userManagement/management/" + userId,
+                    type: "put",
+                    data: getUserData(),
+                    success: function (result) {
+                        swal("사용자 정보 수정 완료","관리자 승인 이후 사용 가능합니다.", "success")
+                    }
+                })
+            });
+        })
+
+
+    </script>
 
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>

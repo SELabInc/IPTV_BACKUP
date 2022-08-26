@@ -1,6 +1,9 @@
 package com.selab.iptv.controller;
 
 
+import com.selab.iptv.exception.UserPasswordValidationException;
+import com.selab.iptv.model.bean.PostUserResponseStatus;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
 import com.selab.iptv.model.entity.projection.UserVO;
@@ -12,14 +15,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @Slf4j
@@ -58,5 +60,17 @@ public class IptvUserManagementController {
         modelAndView.addObject("userGroups", userGroups);
 
         return modelAndView;
+    }
+
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostUserResponseStatus> putUser(@PathVariable long id, @Valid UserUpdateDTO dto) {
+        PostUserResponseStatus result = PostUserResponseStatus.OK;
+        try {
+            userService.update(id, dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostUserResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }

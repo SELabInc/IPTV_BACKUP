@@ -10,7 +10,7 @@ public interface UserPageableInfoVO {
 
     String getName();
 
-    String getApproval();
+    long getApproval();
 
     String getDescription();
 

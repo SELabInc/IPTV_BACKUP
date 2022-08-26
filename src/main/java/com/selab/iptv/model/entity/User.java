@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Builder
+@Setter
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
@@ -54,7 +55,7 @@ public class User {
     private String contact;
 
     @Column(name = "Approval")
-    private Long approval;
+    private long approval;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "UserGroupId")
@@ -142,11 +143,5 @@ public class User {
 
         return passwordLength >= MIN_PASSWORD_LENGTH &&
                 passwordLength <= MAX_PASSWORD_LENGTH;
-    }
-
-    public void setUserGroup(UserGroup userGroup) {
-    }
-
-    public void setUsername(String exist_user_name) {
     }
 }
