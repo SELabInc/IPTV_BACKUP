@@ -71,17 +71,17 @@
                                 <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
                                     <ul class="pagination justify-content-end">
                                         <li th:if="${!userPage.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                            <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
                                                class="page-link">Previous</a>
                                         </li>
                                         <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
                                             th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
                                             class="paginate_button page-item">
-                                            <a th:href="${'./table?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                            <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
                                                class="page-link"
                                                th:text="${paginateNum + 1}">1</a></li>
                                         <li th:if="${!userPage.isLast()}" class="paginate_button">
-                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                            <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
                                                class="page-link">Next</a>
                                         </li>
                                     </ul>
@@ -128,11 +128,11 @@
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
 
-    <script>
-        $(document).ready(function () {
-            alert('hi')
-        })
-    </script>
+<!--    <script>-->
+<!--        $(document).ready(function () {-->
+<!--            alert('hi')-->
+<!--        })-->
+<!--    </script>-->
 </th:block>
 
 <th:block layout:fragment="pageCustomCss">
