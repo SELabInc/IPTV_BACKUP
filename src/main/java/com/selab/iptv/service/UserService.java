@@ -26,4 +26,5 @@ public interface UserService extends UserDetailsService {
 	List<UserGroupVO> getUserGroupList();
 	List<UserForGroupDTO> getAllUserList();
 	Optional<User> getUser(String id);
+	void setUserGroup(List<Long> userList, Long groupId);
 }
