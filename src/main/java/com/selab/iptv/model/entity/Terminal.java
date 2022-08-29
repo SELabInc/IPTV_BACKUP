@@ -13,8 +13,8 @@ import java.sql.Timestamp;
 @NoArgsConstructor
 @Getter
 @Entity
-@Table(name = "TelevisionControlUnit", schema = "IptvDB")
-public class TelevisionControlUnitEntity {
+@Table(name = "Terminal", schema = "IptvDB")
+public class Terminal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
@@ -22,9 +22,6 @@ public class TelevisionControlUnitEntity {
     @Basic
     @Column(name = "Name")
     private String name;
-    @Basic
-    @Column(name = "Description")
-    private String description;
     @Basic
     @Column(name = "Ip")
     private String ip;
@@ -35,15 +32,28 @@ public class TelevisionControlUnitEntity {
     @Column(name = "SubNetMask")
     private String subNetMask;
     @Basic
-    @Column(name = "GroupId")
-    private Integer groupId;
+    @Column(name = "Mac")
+    private String mac;
     @Basic
-    @Column(name = "TvId")
-    private Integer tvId;
+    @Column(name = "MainServerId")
+    private Integer mainServerId;
+    @Basic
+    @Column(name = "DestServerId")
+    private Integer destServerId;
+    @Basic
+    @Column(name = "RelayServerId")
+    private Integer relayServerId;
+    @Basic
+    @Column(name = "TcuGroupId")
+    private Integer tcuGroupId;
+    @Basic
+    @Column(name = "AcuId")
+    private Integer acuId;
+    @Column(name = "Status")
+    private Integer status;
     @Basic
     @Column(name = "RegisterDate")
     private Timestamp registerDate;
-    @Basic
     @Column(name = "Temp1")
     private String temp1;
     @Basic
@@ -52,4 +62,5 @@ public class TelevisionControlUnitEntity {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
+
 }

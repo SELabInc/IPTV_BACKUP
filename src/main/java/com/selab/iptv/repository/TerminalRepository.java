@@ -1,7 +1,10 @@
 package com.selab.iptv.repository;
 
-import com.selab.iptv.model.entity.TerminalEntity;
+import com.selab.iptv.model.entity.Terminal;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface TerminalRepository extends JpaRepository<TerminalEntity, Long> {
+import java.util.Optional;
+
+public interface TerminalRepository extends JpaRepository<Terminal, Long> {
+    Optional<Terminal> findByName(String name);
 }

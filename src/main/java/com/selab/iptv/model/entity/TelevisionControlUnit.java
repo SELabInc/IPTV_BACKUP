@@ -1,6 +1,9 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.sql.Timestamp;
@@ -10,8 +13,8 @@ import java.sql.Timestamp;
 @NoArgsConstructor
 @Getter
 @Entity
-@Table(name = "AudioControlUnit", schema = "IptvDB")
-public class AudioControlUnitEntity {
+@Table(name = "TelevisionControlUnit", schema = "IptvDB")
+public class TelevisionControlUnit {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
@@ -23,20 +26,20 @@ public class AudioControlUnitEntity {
     @Column(name = "Description")
     private String description;
     @Basic
-    @Column(name = "PortName")
-    private String portName;
+    @Column(name = "Ip")
+    private String ip;
     @Basic
-    @Column(name = "BaudRate")
-    private Integer baudRate;
+    @Column(name = "Gateway")
+    private String gateway;
     @Basic
-    @Column(name = "DataBit")
-    private Integer dataBit;
+    @Column(name = "SubNetMask")
+    private String subNetMask;
     @Basic
-    @Column(name = "ParityBit")
-    private Integer parityBit;
+    @Column(name = "GroupId")
+    private Integer groupId;
     @Basic
-    @Column(name = "StopBit")
-    private Integer stopBit;
+    @Column(name = "TvId")
+    private Integer tvId;
     @Basic
     @Column(name = "RegisterDate")
     private Timestamp registerDate;

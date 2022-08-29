@@ -1,17 +1,20 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.sql.Timestamp;
-import java.util.Objects;
 
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
 @Entity
-@Table(name = "TerminalGroup", schema = "IptvDB")
-public class TerminalGroupEntity {
+@Table(name = "TelevisionControlUnitGroup", schema = "IptvDB")
+public class TelevisionControlUnitGroup {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
@@ -22,8 +25,7 @@ public class TerminalGroupEntity {
     @Basic
     @Column(name = "Description")
     private String description;
-    @Getter
-    @Setter
+    @Basic
     @Column(name = "RegisterDate")
     private Timestamp registerDate;
     @Basic
@@ -35,4 +37,5 @@ public class TerminalGroupEntity {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
+
 }
