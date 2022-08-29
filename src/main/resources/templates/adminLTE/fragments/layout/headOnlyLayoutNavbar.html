@@ -30,16 +30,84 @@
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a id="dropdownSubMenu2" href="#" data-toggle="dropdown" aria-haspopup="true"
+                        <a id="dropdownTerminal" href="#" data-toggle="dropdown" aria-haspopup="true"
                            aria-expanded="false" class="nav-link dropdown-toggle">단말기</a>
-                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/list}">단말기 관리 </a></li>
-                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/groupList}">단말기 그룹관리</a></li>
-                            <li><a href="#" class="dropdown-item" th:href="@{~/televisionControlUnit/groupList}">TCU 관리</a></li>
-                            <li><a href="#" class="dropdown-item" th:href="@{~/televisionControlUnit/list}">TCU</a></li>
-                            <li><a href="#" class="dropdown-item" th:href="@{~/terminal/televisionList}">TV 관리</a></li>
-                            <li><a href="#" class="dropdown-item" th:href="@{~/audioControlUnit/list}">ACU 관리</a></li>
-
+                        <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuTerminal" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">단말기 관리</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/terminal/list}">단말기 목록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">단말기 등록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">단말기 수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuTerminalGroup" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">단말기 그룹</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/terminal/groupList}">단말기 그룹 목록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">단말기 그룹 등록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">단말기 그룹 수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuTCU" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">TCU 관리</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/televisionControlUnit/groupList}">TCU 목록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">TCU 등록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">TCU 수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuTV" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">TV 관리</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/terminal/televisionList}">TV 목록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">TV 등록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">TV 수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuACU" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">ACU 관리</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/audioControlUnit/list}">ACU 목록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">ACU 등록</a>
+                                    </li>
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item">ACU 수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
                         </ul>
                     </li>
                 </ul>
