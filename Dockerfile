@@ -25,4 +25,4 @@ COPY --from=build ${DEPENDENCY}/BOOT-INF/classes /app
 
 EXPOSE 31000
 
-ENTRYPOINT ["java", "-cp", "app:app/lib/*", "com.selab.iptv.WebApplication"]
+ENTRYPOINT ["java", "-cp", "app:app/lib/*", "com.selab.iptv.IptvWebApplication"]
