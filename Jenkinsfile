@@ -1,9 +1,9 @@
 @Library('selab-shared') _
 
 dockerPipeline(
-  imageName: "springboot-blueprints-example",
-  deploymentName: "springboot-blueprints-example",
-  argoCdAppName: "springboot-blueprints-example",
+  imageName: "iptv",
+  deploymentName: "iptv",
+  argoCdAppName: "iptv",
   kindName: "Deployment",
   sourceBuildType: "maven",
   dockerFileName: "Dockerfile.jenkins"
