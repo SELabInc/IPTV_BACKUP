@@ -44,22 +44,20 @@
                                 <table id="example2" class="table table-bordered table-hover">
                                     <thead>
                                     <tr>
-<!--                                        <th>No</th>-->
+                                        <th>No</th>
                                         <th>Terminal Group Name</th>
                                         <th>Description</th>
                                         <th>RegisterDate</th>
                                     </tr>
                                     </thead>
                                     <tbody id="listBody">
-
                                         <tr th:each="data: ${pageData.getContent()}">
-<!--                                            <td th:text="${data.id}">00</td>-->
+                                            <td th:text="${data.id}">00</td>
                                             <td><a th:href="${'/terminal/managementGroup/' + data.id}"
                                                    th:text="${data.name}">jinnyryu</a></td>
                                             <td th:text="${data.description}">00</td>
                                             <td th:text="${data.registerDate}">01066665555</td>
                                         </tr>
-
                                     </tbody>
                                 </table>
                                 <div class="mt-4">

@@ -5,7 +5,9 @@ import com.selab.iptv.model.entity.TerminalGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public interface TerminalGroupRepository extends JpaRepository<TerminalGroup, Long> {
     Page<TerminalGroup> findAllBy(Pageable pageable);
 }

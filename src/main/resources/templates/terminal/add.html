@@ -24,7 +24,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a href="#">단말기</a></li>
+                        <li class="breadcrumb-item"><a href="/terminal/list">단말기</a></li>
                         <li class="breadcrumb-item active">단말기 등록</li>
                     </ol>
                 </div>
@@ -43,7 +43,7 @@
                                     <label for="name">단말기 명</label>
                                 </div>
                                 <div class="input-group mb-3">
-                                    <input type="text" id="id" name="id" class="form-control ml-3" required>
+                                    <input type="text" id="terminalName" name="terminalName" class="form-control ml-3" required>
                                     <div class="input-group-append">
                                         <button type="button" id="idBtn" class="btn btn-info" th:onclick="check()">
                                             중복확인
@@ -84,8 +84,8 @@
                                     </select>
                                 </div>
                             </form>
-                            <button type="button" id="cancleBtn" class="btn btn-danger float-right">목록</button>
                             <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">등록</button>
+                            <a th:href="@{~/terminal/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                     </div>
@@ -95,8 +95,27 @@
     </div>
     <script type="text/javascript">
 
-        function check() {
+        function check(){
+            const name = $('#terminalName').val().trim();
+            if(name.trim()==""){
+                alert('단말기 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/terminal/check?id='+id,
+                data: id,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 ID 입니다. ","확인버튼을 눌러주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 ID 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#id').attr("readonly", true);
+                        $('#idBtn').attr("disabled", true);
 
+                    }
+                }
+            });
         }
 
     </script>
