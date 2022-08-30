@@ -2,7 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.PostUserResponseStatus;
+import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.service.UserService;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -44,27 +44,27 @@ public class IndexController {
 
     @ResponseBody
     @PostMapping("/register")
-    public ResponseEntity<PostUserResponseStatus> postUser(String name, String id, String password, String contact, String description) {
-        PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
+    public ResponseEntity<PostResponseStatus> postUser(String name, String id, String password, String contact, String description) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
 
         try {
             userService.addUser(name, id, password, contact, description);
         } catch (UserNameValidationException e) {
-            resultValue = PostUserResponseStatus.NAME_NOT_VALID;
+            resultValue = PostResponseStatus.NAME_NOT_VALID;
         } catch (UserPasswordValidationException e) {
-            resultValue = PostUserResponseStatus.PASSWORD_NOT_VALID;
+            resultValue = PostResponseStatus.PASSWORD_NOT_VALID;
         }
 
-        return resultValue.equals(PostUserResponseStatus.OK) ?
+        return resultValue.equals(PostResponseStatus.OK) ?
                 new ResponseEntity<>(resultValue, HttpStatus.CREATED) : new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
     @GetMapping("/check")
     @ResponseBody
-    public PostUserResponseStatus idCheck(String id) {
-        PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
+    public PostResponseStatus idCheck(String id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
         if(userService.isExist(id)){
-            resultValue = PostUserResponseStatus.ID_DUPLICATED;
+            resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
     }

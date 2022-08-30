@@ -23,6 +23,11 @@ public class TelevisionControlUnitController {
 
     private final TelevisionControlUnitService televisionControlUnitService;
 
+    @GetMapping("/add")
+    public void terminalDataFormAdd() {
+
+    }
+
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "10") int size) {
@@ -52,5 +57,10 @@ public class TelevisionControlUnitController {
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
+    }
+
+    @GetMapping("/addGroup")
+    public void terminalGroupDataFormAdd() {
+
     }
 }

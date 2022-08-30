@@ -1,6 +1,7 @@
 package com.selab.iptv.controller;
 
-import com.selab.iptv.model.bean.PostUserResponseStatus;
+import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TerminalService;
@@ -10,11 +11,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 @Slf4j
@@ -30,12 +30,29 @@ public class TerminalController {
 
     }
 
+    @PostMapping("/register")
+    public ResponseEntity<PostResponseStatus> terminalData(TerminalDTO pram) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            terminalService.addTerminalData(pram);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @GetMapping("/addGroup")
+    public void terminalGroupDataFormAdd() {
+
+    }
+
+
     @GetMapping("/check")
     @ResponseBody
-    public PostUserResponseStatus idCheck(String name) {
-        PostUserResponseStatus resultValue = PostUserResponseStatus.OK;
+    public PostResponseStatus idCheck(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
         if(terminalService.isExist(name)){
-            resultValue = PostUserResponseStatus.ID_DUPLICATED;
+            resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
     }

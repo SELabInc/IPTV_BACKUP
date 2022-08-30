@@ -2,7 +2,7 @@ package com.selab.iptv.controller;
 
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.PostUserResponseStatus;
+import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.projection.UserGroupVO;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
@@ -64,12 +64,12 @@ public class IptvUserManagementController {
 
     @ResponseBody
     @PutMapping("/management/{id}")
-    public ResponseEntity<PostUserResponseStatus> putUser(@PathVariable long id, @Valid UserUpdateDTO dto) {
-        PostUserResponseStatus result = PostUserResponseStatus.OK;
+    public ResponseEntity<PostResponseStatus> putUser(@PathVariable long id, @Valid UserUpdateDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
         try {
             userService.update(id, dto);
         } catch (UserPasswordValidationException e) {
-            result = PostUserResponseStatus.FAILED;
+            result = PostResponseStatus.FAILED;
         }
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
