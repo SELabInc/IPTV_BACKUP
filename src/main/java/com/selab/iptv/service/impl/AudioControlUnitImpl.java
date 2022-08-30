@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -18,5 +20,10 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
     @Override
     public Page<AudioControlUnit> geAudioControlUnitList(Pageable pageable) {
         return audioControlUnitRepository.findAllBy(pageable);
+    }
+
+    @Override
+    public Optional<AudioControlUnit> getAudioControlUnit(long id) {
+        return audioControlUnitRepository.findById(id);
     }
 }
