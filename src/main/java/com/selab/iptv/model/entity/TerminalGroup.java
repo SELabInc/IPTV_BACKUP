@@ -1,9 +1,12 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Builder
 @AllArgsConstructor
@@ -23,7 +26,7 @@ public class TerminalGroup {
     @Column(name = "Description")
     private String description;
     @Column(name = "RegisterDate")
-    private Timestamp registerDate;
+    private LocalDateTime registerDate;
     @Basic
     @Column(name = "Temp1")
     private String temp1;

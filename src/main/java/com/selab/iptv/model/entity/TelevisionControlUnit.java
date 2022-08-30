@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Builder
 @AllArgsConstructor
@@ -42,7 +43,7 @@ public class TelevisionControlUnit {
     private Integer tvId;
     @Basic
     @Column(name = "RegisterDate")
-    private Timestamp registerDate;
+    private LocalDateTime registerDate;
     @Basic
     @Column(name = "Temp1")
     private String temp1;

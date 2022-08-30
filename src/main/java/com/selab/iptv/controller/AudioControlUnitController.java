@@ -22,6 +22,17 @@ public class AudioControlUnitController {
 
     private final AudioControlUnitService audioControlUnitService;
 
+    @GetMapping("/add")
+    public void audioControlUnitDataFormAdd() {
+
+    }
+
+
+    @GetMapping("/groupList")
+    public void getGroupList() {
+
+    }
+
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
@@ -37,10 +48,5 @@ public class AudioControlUnitController {
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
-    }
-
-    @GetMapping("/groupList")
-    public void getGroupList() {
-
     }
 }
