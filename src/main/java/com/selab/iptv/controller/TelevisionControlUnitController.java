@@ -49,6 +49,25 @@ public class TelevisionControlUnitController {
         return modelAndView;
 
     }
+    @GetMapping("/management/{id}")
+    public ModelAndView getModify(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/management");
+        Optional<TelevisionControlUnit> tcu = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnit(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        ));
+        modelAndView.addObject("pageData", tcu);
+        return modelAndView;
+    }
+
+    @GetMapping("/managementGroup/{id}")
+    public ModelAndView getModifyGroup(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/managementGroup");
+        Optional<TelevisionControlUnit> tcuGroup = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnit(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        ));
+        modelAndView.addObject("pageData", tcuGroup);
+        return modelAndView;
+    }
 
     @GetMapping("/groupList")
     public ModelAndView getGroupList(@RequestParam(defaultValue = "0") int page,
@@ -65,15 +84,7 @@ public class TelevisionControlUnitController {
         return modelAndView;
     }
 
-    @GetMapping("/management/{id}")
-    public ModelAndView getModifyGroup(@PathVariable long id) {
-        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/management");
-        Optional<TelevisionControlUnit> tcu = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnit(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
-        ));
-        modelAndView.addObject("pageData", tcu);
-        return modelAndView;
-    }
+
 
     @GetMapping("/addGroup")
     public void terminalGroupDataFormAdd() {

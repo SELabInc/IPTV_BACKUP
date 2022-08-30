@@ -35,4 +35,9 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     public Optional<TelevisionControlUnit> getTelevisionControlUnit(long id) {
         return televisionControlUnitRepository.findById(id);
     }
+
+    @Override
+    public Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id) {
+        return televisionControlUnitGroupRepository.findById(id);
+    }
 }

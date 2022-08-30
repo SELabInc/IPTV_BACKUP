@@ -14,6 +14,7 @@ public interface TelevisionControlUnitService {
     Page<TelevisionControlUnit> getAllTelevisionControlUnitList(Pageable pageable);
     Page<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList(Pageable pageable);
     Optional<TelevisionControlUnit> getTelevisionControlUnit(long id);
+    Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id);
 
 }
 
