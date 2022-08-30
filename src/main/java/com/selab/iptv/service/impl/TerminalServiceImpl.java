@@ -12,7 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.security.Timestamp;
+import java.util.Optional;
 
 import static java.time.LocalDate.now;
 
@@ -45,8 +45,13 @@ public class TerminalServiceImpl implements TerminalService {
         Terminal terminal = new Terminal().builder()
                 .name(pram.getName()).ip(pram.getIp()).gateway(pram.getGateway()).subNetMask(pram.getSubNetMask())
                 .mac(pram.getMac()).mainServerId(pram.getMainServerId()).destServerId(pram.getDestServerId()).relayServerId(pram.getRelayServerId())
-                .tcuGroupId(pram.getTcuGroupId()).acuId(pram.getAcuId()).registerDate(now().atStartOfDay())
+                .tcuGroupId(pram.getTcuGroupId()).acuId(pram.getAcuId()).registerDate(now().atStartOfDay()).description(pram.getDescription())
                 .build();
         terminalRepository.save(terminal);
+    }
+
+    @Override
+    public Optional<Terminal> getTerminal(long id) {
+        return terminalRepository.findById(id);
     }
 }

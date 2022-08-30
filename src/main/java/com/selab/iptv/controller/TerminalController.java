@@ -15,7 +15,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.Optional;
 
 @Slf4j
 @Controller
@@ -41,12 +44,6 @@ public class TerminalController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
-    @GetMapping("/addGroup")
-    public void terminalGroupDataFormAdd() {
-
-    }
-
-
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
@@ -59,7 +56,7 @@ public class TerminalController {
 
     @GetMapping("/list")
     public ModelAndView getTerminalList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                        @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("terminal/list");
 
@@ -69,6 +66,21 @@ public class TerminalController {
         modelAndView.addObject("terminalPage", terminalPage);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
+    }
+
+    @GetMapping("/management/{id}")
+    public ModelAndView getModify(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("terminal/management");
+        Optional<Terminal> terminal = Optional.ofNullable(terminalService.getTerminal(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        ));
+        modelAndView.addObject("pageData", terminal);
+        return modelAndView;
+    }
+
+    @GetMapping("/addGroup")
+    public void terminalGroupDataFormAdd() {
+
     }
 
 
