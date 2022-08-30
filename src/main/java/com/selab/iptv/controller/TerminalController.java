@@ -111,7 +111,7 @@ public class TerminalController {
     }
 
     @PostMapping("/registerGroup")
-    public ResponseEntity<PostResponseStatus> terminalGroupData(String name, String description) {
+    public ResponseEntity<PostResponseStatus> terminalGroupData(@PathVariable String name, String description) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             terminalService.addTerminalGroupData(name,description);

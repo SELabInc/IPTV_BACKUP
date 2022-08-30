@@ -52,24 +52,24 @@
                                 </div>
                                 <div class="form-group mt">
                                     <label for="name">단말기 설명</label>
-                                    <input type="text" id="name" name="name" class="form-control"/>
+                                    <input type="text" id="description" name="description" class="form-control"/>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">IP Address </label>
-                                    <input type="text" id="contact" name="contact" class="form-control"
+                                    <input type="text" id="ip" name="ip" class="form-control"
                                            placeholder="- 없이 숫자만 입력해 주세요 " required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">Gateway</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="numbers" name="gateway" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">SubnetMask</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="password" name="subnetmask" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">MacAddress</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="password" name="mac" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">중계서버</label>
@@ -126,7 +126,7 @@
                 swal("아이디 중복 체크가 필요합니다.","중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
-            const formValues = $("form[name=terminalForm]").serialize();
+            const formValues = $("form[name=groupForm]").serialize();
             $.ajax({
                 type: 'POST',
                 url: '/terminal/registerGroup',
@@ -139,7 +139,7 @@
                         type: "success",
                         closeOnClickOutside : true
                     }, function(){
-                        location.href = "/terminal/list";
+                        location.href = "/terminal/groupList";
                     });
                 }
             })

@@ -1,5 +1,6 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
@@ -39,5 +40,16 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id) {
         return televisionControlUnitGroupRepository.findById(id);
+    }
+
+    @Override
+    public void addTelevisionControlUnitData(TelevisionControlUnitDTO pram) {
+        TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder().build();
+        televisionControlUnitRepository.save(televisionControlUnit);
+    }
+
+    @Override
+    public boolean isExist(String name) {
+        return televisionControlUnitRepository.findByName(name).isPresent();
     }
 }
