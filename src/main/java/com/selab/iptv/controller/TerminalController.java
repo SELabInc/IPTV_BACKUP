@@ -110,6 +110,27 @@ public class TerminalController {
         return modelAndView;
     }
 
+    @PostMapping("/registerGroup")
+    public ResponseEntity<PostResponseStatus> terminalGroupData(String name, String description) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            terminalService.addTerminalGroupData(name,description);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @GetMapping("/checkGroup")
+    @ResponseBody
+    public PostResponseStatus checkGroupName(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(terminalService.isExistGroup(name)){
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
+    }
+
     @GetMapping("/televisionList")
     public void getTelevisionList() {
 

@@ -27,7 +27,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         http.authorizeRequests()
         	.antMatchers("/", "/login", "/register", "/accessDenied", "/api/**","/forgot","/check").permitAll()
             .antMatchers(HttpMethod.POST, "/api/**","/register").permitAll()
-            .antMatchers("/userManagement?").hasAnyRole("ROLE_ADMIN")
+            .antMatchers("/userManagement/**","/audioControlUnit/**","/televisionControlUnit/**","/terminal","/userGroup").hasAnyRole("ROLE_ADMIN")
         	.antMatchers("/**").authenticated()
         .and()
         	.csrf().ignoringAntMatchers("/api/**")

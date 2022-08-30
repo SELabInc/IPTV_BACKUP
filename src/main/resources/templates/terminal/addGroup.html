@@ -38,14 +38,14 @@
                     <div class="card-body row">
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                         <div class="col-10">
-                            <form id="userForm" th:action="@{/terminal/add}" method="post" name="userForm">
+                            <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
                                 <div class="form-group">
-                                    <label for="name">단말기 명</label>
+                                    <label for="name">단말기 그룹 이름</label>
                                 </div>
                                 <div class="input-group mb-3">
-                                    <input type="text" id="terminalName" name="terminalName" class="form-control ml-3" required>
+                                    <input type="text" id="groupName" name="name" class="form-control ml-3" required>
                                     <div class="input-group-append">
-                                        <button type="button" id="idBtn" class="btn btn-info" th:onclick="check()">
+                                        <button type="button" id="groupBtn" class="btn btn-info" th:onclick="check()">
                                             중복확인
                                         </button>
                                     </div>
@@ -84,7 +84,7 @@
                                     </select>
                                 </div>
                             </form>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">등록</button>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
                             <a th:href="@{~/terminal/groupList}" type="button" class="btn btn-danger float-right mr-2">목록</a>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
@@ -96,7 +96,53 @@
     <script type="text/javascript">
 
         function check(){
+            const name = $('#groupName').val().trim();
+            if(name.trim()==""){
+                alert('그룹 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/terminal/checkGroup?name='+name,
+                data: name,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 존재하는 그룹 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 그룹 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#groupName').attr("readonly", true);
+                        $('#groupBtn').attr("disabled", true);
 
+                    }
+                }
+            });
+        }
+        function register(){
+            if ($("#groupName").val().trim() =="") {
+                alert("그룹을 입력하세요 ")
+                return;
+            }
+            if ($("#groupBtn").attr("disabled") != "disabled") {
+                swal("아이디 중복 체크가 필요합니다.","중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+            const formValues = $("form[name=terminalForm]").serialize();
+            $.ajax({
+                type: 'POST',
+                url: '/terminal/registerGroup',
+                dataType : 'json',
+                data : formValues,
+                success: function (result) {
+                    swal({
+                        title : "단말기 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }, function(){
+                        location.href = "/terminal/list";
+                    });
+                }
+            })
         }
 
     </script>

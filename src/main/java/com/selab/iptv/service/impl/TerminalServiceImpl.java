@@ -59,4 +59,16 @@ public class TerminalServiceImpl implements TerminalService {
     public Optional<TerminalGroup> getTerminalGroup(long id) {
         return terminalGroupRepository.findById(id);
     }
+
+    @Override
+    public void addTerminalGroupData(String name, String description) {
+        TerminalGroup terminalGroup = new TerminalGroup().builder()
+                .name(name).description(description).registerDate(now().atStartOfDay()).build();
+        terminalGroupRepository.save(terminalGroup);
+    }
+
+    @Override
+    public boolean isExistGroup(String name) {
+        return terminalGroupRepository.findByName(name).isPresent();
+    }
 }
