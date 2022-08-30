@@ -11,6 +11,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -27,5 +29,10 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public Page<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList(Pageable pageable) {
         return televisionControlUnitGroupRepository.findAllBy(pageable);
+    }
+
+    @Override
+    public Optional<TelevisionControlUnit> getTelevisionControlUnit(long id) {
+        return televisionControlUnitRepository.findById(id);
     }
 }
