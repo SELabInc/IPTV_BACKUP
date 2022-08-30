@@ -1,6 +1,7 @@
 package com.selab.iptv.repository;
 
 import com.selab.iptv.model.entity.User;
+import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
 import com.selab.iptv.model.entity.projection.UserVO;
 import org.springframework.data.domain.Page;
@@ -11,6 +12,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -32,4 +34,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	@EntityGraph("joinUserGroup")
 	Page<UserPageableInfoVO> findAllBy(Pageable pageable);
+
+	List<User> findByUserGroupId(Long userGroupId);
+
+	@Modifying
+	@Query("UPDATE User u SET u.userGroup = :userGroup where u.id = :id")
+	void updateUserGroup(UserGroup userGroup, Long id);
 }
