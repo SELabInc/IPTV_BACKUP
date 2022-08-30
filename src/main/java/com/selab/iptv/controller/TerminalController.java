@@ -83,6 +83,16 @@ public class TerminalController {
 
     }
 
+    @GetMapping("/managementGroup/{id}")
+    public ModelAndView getModifyGroup(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("terminal/managementGroup");
+        Optional<TerminalGroup> terminalGroup = Optional.ofNullable(terminalService.getTerminalGroup(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        ));
+        modelAndView.addObject("pageData", terminalGroup);
+        return modelAndView;
+    }
+
 
     @GetMapping("/groupList")
     public ModelAndView getTerminalGroupList(@RequestParam(defaultValue = "0") int page,

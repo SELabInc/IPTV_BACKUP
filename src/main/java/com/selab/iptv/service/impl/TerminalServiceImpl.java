@@ -54,4 +54,9 @@ public class TerminalServiceImpl implements TerminalService {
     public Optional<Terminal> getTerminal(long id) {
         return terminalRepository.findById(id);
     }
+
+    @Override
+    public Optional<TerminalGroup> getTerminalGroup(long id) {
+        return terminalGroupRepository.findById(id);
+    }
 }

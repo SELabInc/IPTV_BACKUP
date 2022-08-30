@@ -16,4 +16,5 @@ public interface TerminalService {
     Page<TerminalGroup> getAllTerminalGroupList(Pageable pageable);
     void addTerminalData(TerminalDTO pram);
     Optional<Terminal> getTerminal(long id);
+    Optional<TerminalGroup> getTerminalGroup(long id);
 }
