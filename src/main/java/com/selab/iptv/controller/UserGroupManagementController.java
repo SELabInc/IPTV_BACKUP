@@ -33,7 +33,7 @@ public class UserGroupManagementController {
         ModelAndView modelAndView = new ModelAndView("userGroupManagement/list");
         Page<UserGroupListDTO> userGroupList = userGroupService.findALL(page, pageSize, sortBy);
         modelAndView.addObject("list",userGroupList);
-        modelAndView.addObject("total", userGroupService.totalCount());
+        modelAndView.addObject("total", userGroupList.getTotalElements());
         return modelAndView;
     }
 

@@ -9,5 +9,4 @@ public interface UserGroupService {
     boolean checkName(String name);
     long addGroup(UserGroup userGroup);
     Page<UserGroupListDTO> findALL(Integer pageNo, Integer pageSize, String sortBy);
-    long totalCount();
 }

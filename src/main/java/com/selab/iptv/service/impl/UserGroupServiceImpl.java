@@ -51,9 +51,4 @@ public class UserGroupServiceImpl implements UserGroupService {
         return userGroupList.map(userGroup -> new UserGroupListDTO(userGroup));
     }
 
-    @Override
-    public long totalCount() {
-
-        return userGroupRepository.count();
-    }
 }
