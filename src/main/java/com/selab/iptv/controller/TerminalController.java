@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.PostUserResponseStatus;
 import com.selab.iptv.model.entity.Terminal;
+import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TerminalService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -55,8 +56,19 @@ public class TerminalController {
 
 
     @GetMapping("/groupList")
-    public void getTerminalGroupList() {
+    public ModelAndView getTerminalGroupList(@RequestParam(defaultValue = "0") int page,
+                                     @RequestParam(defaultValue = "10") int size) {
 
+        Pageable pageable = PageRequest.of(page, size);
+        ModelAndView modelAndView = new ModelAndView("terminal/groupList");
+
+        Page<TerminalGroup> pageData = terminalService.getAllTerminalGroupList(pageable);
+
+        Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+        modelAndView.addObject("pageData", pageData);
+        modelAndView.addObject("paginate", paginate);
+
+        return modelAndView;
     }
 
     @GetMapping("/televisionList")

@@ -24,8 +24,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a href="#">단말기</a></li>
-                        <li class="breadcrumb-item active">단말기 목록</li>
+                        <li class="breadcrumb-item"><a href="/terminal/groupList">단말기 그룹</a></li>
+                        <li class="breadcrumb-item active">단말기 그룹 목록</li>
                     </ol>
                 </div>
             </div>
@@ -39,55 +39,63 @@
                         <div class="card-header">
                             <h3 class="card-title">단말기 그룹 목록</h3>
                         </div>
-                        <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
-                                <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>User ID</th>
-                                    <th>User Name</th>
-                                    <th>User Phone</th>
-                                    <th>User Group</th>
-                                </tr>
-                                </thead>
-                                <tbody id="listBody">
-                                <tr>
-                                    <td >00</td>
-                                    <td><a  >jinnyryu</a></td>
-                                    <td >00</td>
-                                    <td >01066665555</td>
-                                    <td>Dev</td>
-                                </tr>
-                                </tbody>
-                            </table>
+
+                            <div class="card-body">
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+                                    <tr>
+<!--                                        <th>No</th>-->
+                                        <th>Terminal Group Name</th>
+                                        <th>Description</th>
+                                        <th>RegisterDate</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="listBody">
+
+                                        <tr th:each="data: ${pageData.getContent()}">
+<!--                                            <td th:text="${data.id}">00</td>-->
+                                            <td><a th:href="${'/terminal/managementGroup/' + data.id}"
+                                                   th:text="${data.name}">jinnyryu</a></td>
+                                            <td th:text="${data.description}">00</td>
+                                            <td th:text="${data.registerDate}">01066665555</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                                <div class="mt-4">
+                                    <a th:href="@{~/terminal/add}" type="button" class="btn btn-info float-right">등록</a>
+                                </div>
+
                         </div>
-                        <!--                        <div class="row" th:with="pageable = ${userPage.getPageable()}">-->
-                        <!--                            <div class="col-sm-12 col-md-5">-->
-                        <!--                                <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + userPage.getNumberOfElements()) + ' of ' + userPage.getTotalElements() + ' entries'}">-->
-                        <!--                                    Showing 1 to 10 of 100 entries-->
-                        <!--                                </div>-->
-                        <!--                            </div>-->
-                        <!--                            <div class="col-sm-12 col-md-7">-->
-                        <!--                                <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">-->
-                        <!--                                    <ul class="pagination justify-content-end">-->
-                        <!--                                        <li th:if="${!userPage.isFirst()}" class="paginate_button" id="dataTable_previous">-->
-                        <!--                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
-                        <!--                                               class="page-link">Previous</a>-->
-                        <!--                                        </li>-->
-                        <!--                                        <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
-                        <!--                                            th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
-                        <!--                                            class="paginate_button page-item">-->
-                        <!--                                            <a th:href="${'./table?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
-                        <!--                                               class="page-link"-->
-                        <!--                                               th:text="${paginateNum + 1}">1</a></li>-->
-                        <!--                                        <li th:if="${!userPage.isLast()}" class="paginate_button">-->
-                        <!--                                            <a th:href="${'./table?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
-                        <!--                                               class="page-link">Next</a>-->
-                        <!--                                        </li>-->
-                        <!--                                    </ul>-->
-                        <!--                                </div>-->
-                        <!--                            </div>-->
-                        <!--                        </div>-->
+                        <div class="card-footer">
+                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
+                                <div class="col-sm-12 col-md-5">
+                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
+                                        Showing 1 to 10 of 100 entries
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-7">
+                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Previous</a>
+                                            </li>
+                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                class="paginate_button page-item">
+                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link"
+                                                   th:text="${paginateNum + 1}">1</a></li>
+                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Next</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -127,12 +135,6 @@
     <script th:src="@{/vendor/admin-lte/js/demo.js}"></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
-
-    <script>
-        $(document).ready(function () {
-            alert('hi')
-        })
-    </script>
 </th:block>
 
 <th:block layout:fragment="pageCustomCss">

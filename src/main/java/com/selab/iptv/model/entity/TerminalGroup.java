@@ -8,21 +8,20 @@ import java.sql.Timestamp;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
 @Entity
 @Table(name = "TerminalGroup", schema = "IptvDB")
 public class TerminalGroup {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
-    private long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     @Basic
     @Column(name = "Name")
     private String name;
     @Basic
     @Column(name = "Description")
     private String description;
-    @Getter
-    @Setter
     @Column(name = "RegisterDate")
     private Timestamp registerDate;
     @Basic

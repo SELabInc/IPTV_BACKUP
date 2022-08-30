@@ -1,6 +1,7 @@
 package com.selab.iptv.service;
 
 import com.selab.iptv.model.entity.Terminal;
+import com.selab.iptv.model.entity.TerminalGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -9,4 +10,5 @@ import org.springframework.stereotype.Service;
 public interface TerminalService {
     boolean isExist(String name);
     Page<Terminal> getAllTerminalList(Pageable pageable);
+    Page<TerminalGroup> getAllTerminalGroupList(Pageable pageable);
 }
