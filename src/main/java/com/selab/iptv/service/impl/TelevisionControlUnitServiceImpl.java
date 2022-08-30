@@ -1,6 +1,8 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.entity.TelevisionControlUnit;
+import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
+import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
 import com.selab.iptv.repository.TelevisionControlUnitRepository;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import lombok.RequiredArgsConstructor;
@@ -15,9 +17,15 @@ import org.springframework.stereotype.Service;
 public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitService {
 
     private final TelevisionControlUnitRepository televisionControlUnitRepository;
+    private final TelevisionControlUnitGroupRepository televisionControlUnitGroupRepository;
 
     @Override
     public Page<TelevisionControlUnit> getAllTelevisionControlUnitList(Pageable pageable) {
         return televisionControlUnitRepository.findAllBy(pageable);
+    }
+
+    @Override
+    public Page<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList(Pageable pageable) {
+        return televisionControlUnitGroupRepository.findAllBy(pageable);
     }
 }

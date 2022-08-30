@@ -1,6 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.model.entity.TelevisionControlUnit;
+import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -39,7 +40,17 @@ public class TelevisionControlUnitController {
     }
 
     @GetMapping("/groupList")
-    public void getGroupList() {
+    public ModelAndView getGroupList(@RequestParam(defaultValue = "0") int page,
+                             @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/groupList");
 
+
+        Page<TelevisionControlUnitGroup> pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);
+        Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+
+        modelAndView.addObject("pageData", pageData);
+        modelAndView.addObject("paginate", paginate);
+        return modelAndView;
     }
 }
