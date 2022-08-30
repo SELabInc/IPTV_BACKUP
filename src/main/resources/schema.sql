@@ -145,6 +145,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
     `Gateway` VARCHAR(15) COMMENT '단말기의 gateway address',
     `SubNetMask` VARCHAR(15) COMMENT '단말기의 subnet mask',
     `Mac` VARCHAR(12) COMMENT '단말기의 mac address',
+    `Description` VARCHAR(300) COMMENT '단말기 설명',
     `MainServerId` INT COMMENT '방송서버 ID',
     `DestServerId` INT COMMENT '배포서버 ID',
     `RelayServerId` INT COMMENT '중계서버 ID',

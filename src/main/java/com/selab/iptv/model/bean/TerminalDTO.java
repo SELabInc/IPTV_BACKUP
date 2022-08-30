@@ -18,6 +18,8 @@ public class TerminalDTO {
 
     private String mac;
 
+    private String description;
+
     private Integer mainServerId;
 
     private Integer destServerId;

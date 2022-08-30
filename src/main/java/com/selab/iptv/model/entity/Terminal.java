@@ -63,5 +63,7 @@ public class Terminal {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
+    @Column(name = "Description")
+    private String description;
 
 }
