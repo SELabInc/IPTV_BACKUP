@@ -18,6 +18,7 @@ import com.selab.iptv.repository.UserGroupRepository;
 import com.selab.iptv.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.config.annotation.web.configurers.oauth2.client.OAuth2LoginConfigurer;
@@ -43,6 +44,8 @@ public class UserServiceImpl implements UserService {
 
     private static final String DEFAULT_USER_GROUP_NAME = "None";
 
+    @Value("${defaultUserGroup}")
+    private Long defaultUserGroup;
 
     @Override
     @Transactional(readOnly = true)
