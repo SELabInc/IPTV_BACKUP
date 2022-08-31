@@ -136,7 +136,7 @@ public class UserServiceImpl implements UserService {
     public List<UserForGroupDTO> getAllUserList() {
         List<User> userList = userRepository.findByUserGroupId(1L);
 
-        return userList.stream().map(user -> new UserForGroupDTO(user.getId(), user.getUsername(), user.getName(), user.getContact())).collect(Collectors.toList());
+        return userList.stream().map(user -> new UserForGroupDTO(user)).collect(Collectors.toList());
     }
 
     @Override
