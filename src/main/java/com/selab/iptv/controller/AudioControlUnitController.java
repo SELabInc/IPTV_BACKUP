@@ -1,7 +1,8 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.model.bean.AudioControlUnitDTO;
+import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.entity.AudioControlUnit;
-import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.service.AudioControlUnitService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -10,11 +11,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -33,12 +32,10 @@ public class AudioControlUnitController {
 
     }
 
-
     @GetMapping("/groupList")
     public void getGroupList() {
 
     }
-
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
@@ -66,4 +63,24 @@ public class AudioControlUnitController {
         return modelAndView;
     }
 
+    @GetMapping("/check")
+    @ResponseBody
+    public PostResponseStatus idCheck(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(audioControlUnitService.isExist(name)){
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<PostResponseStatus> acuData(AudioControlUnitDTO pram) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            audioControlUnitService.addAcuData(pram);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
 }

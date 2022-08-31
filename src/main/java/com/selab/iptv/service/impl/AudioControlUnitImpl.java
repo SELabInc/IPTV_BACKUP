@@ -1,5 +1,6 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
 import com.selab.iptv.repository.AudioControlUnitRepository;
 import com.selab.iptv.service.AudioControlUnitService;
@@ -11,6 +12,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static java.time.LocalDateTime.now;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -21,9 +24,21 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
     public Page<AudioControlUnit> geAudioControlUnitList(Pageable pageable) {
         return audioControlUnitRepository.findAllBy(pageable);
     }
-
     @Override
     public Optional<AudioControlUnit> getAudioControlUnit(long id) {
         return audioControlUnitRepository.findById(id);
+    }
+
+    @Override
+    public boolean isExist(String name) {
+        return audioControlUnitRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public void addAcuData(AudioControlUnitDTO dto) {
+        AudioControlUnit acu = new AudioControlUnit().builder()
+                .name(dto.getName()).description(dto.getDescription()).portName(dto.getPortName()).registerDate(now())
+                .baudRate(dto.getBaudRate()).dataBit(dto.getDataBit()).parityBit(dto.getParityBit()).stopBit(dto.getStopBit()).build();
+        audioControlUnitRepository.save(acu);
     }
 }
