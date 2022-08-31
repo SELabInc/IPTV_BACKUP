@@ -55,7 +55,7 @@ public class AudioControlUnitController {
 
     @GetMapping("/management/{id}")
     public ModelAndView getModify(@PathVariable long id) {
-        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/management");
+        ModelAndView modelAndView = new ModelAndView("audioControlUnit/management");
         Optional<AudioControlUnit> acu = Optional.ofNullable(audioControlUnitService.getAudioControlUnit(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
         ));
