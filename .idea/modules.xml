@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/webexample.iml" filepath="$PROJECT_DIR$/webexample.iml" />
+      <module fileurl="file://$PROJECT_DIR$/iptv.iml" filepath="$PROJECT_DIR$/iptv.iml" />
     </modules>
   </component>
 </project>
