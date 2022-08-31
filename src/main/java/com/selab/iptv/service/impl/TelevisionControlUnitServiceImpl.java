@@ -51,11 +51,22 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
                 .description(pram.getDescription())
                 .registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
-
     }
 
     @Override
     public boolean isExist(String name) {
         return televisionControlUnitRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public void addTelevisionControlUnitDataGroup(String name, String description) {
+        TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
+                .name(name).description(description).registerDate(now()).build();
+        televisionControlUnitGroupRepository.save(group);
+    }
+
+    @Override
+    public boolean isExistGroup(String name) {
+        return televisionControlUnitGroupRepository.findByName(name).isPresent();
     }
 }

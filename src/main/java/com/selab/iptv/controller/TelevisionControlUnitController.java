@@ -63,7 +63,7 @@ public class TelevisionControlUnitController {
 
     @PostMapping("/register")
     @ResponseBody
-    public ResponseEntity<PostResponseStatus> terminalData(@Valid TelevisionControlUnitDTO pram) {
+    public ResponseEntity<PostResponseStatus> tcuData(@Valid TelevisionControlUnitDTO pram) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             televisionControlUnitService.addTelevisionControlUnitData(pram);
@@ -107,7 +107,27 @@ public class TelevisionControlUnitController {
         return modelAndView;
     }
 
+    @PostMapping("/registerGroup")
+    @ResponseBody
+    public ResponseEntity<PostResponseStatus> tcuGroupData(@RequestParam("name") String name, String description) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            televisionControlUnitService.addTelevisionControlUnitDataGroup(name,description);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
 
+    @GetMapping("/checkGroup")
+    @ResponseBody
+    public PostResponseStatus checkGroupName(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(televisionControlUnitService.isExistGroup(name)){
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
+    }
 
     @GetMapping("/addGroup")
     public void terminalGroupDataFormAdd() {

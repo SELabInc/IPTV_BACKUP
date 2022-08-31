@@ -43,17 +43,6 @@ public class TerminalController {
         }
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
-    @PostMapping("/registerGroup")
-    @ResponseBody
-    public ResponseEntity<PostResponseStatus> terminalGroupData(@RequestParam("name") String name, String description) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        try {
-            terminalService.addTerminalGroupData(name,description);
-        } catch (Exception e) {
-            resultValue = PostResponseStatus.FAILED;
-        }
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
-    }
 
     @GetMapping("/check")
     @ResponseBody
@@ -131,6 +120,18 @@ public class TerminalController {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
+    }
+
+    @PostMapping("/registerGroup")
+    @ResponseBody
+    public ResponseEntity<PostResponseStatus> terminalGroupData(@RequestParam("name") String name, String description) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            terminalService.addTerminalGroupData(name,description);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
     @GetMapping("/televisionList")

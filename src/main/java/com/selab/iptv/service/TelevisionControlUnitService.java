@@ -19,6 +19,8 @@ public interface TelevisionControlUnitService {
     Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id);
     void addTelevisionControlUnitData(TelevisionControlUnitDTO pram);
     boolean isExist(String name);
+    void addTelevisionControlUnitDataGroup(String name, String description);
+    boolean isExistGroup(String name);
 
 }
 
