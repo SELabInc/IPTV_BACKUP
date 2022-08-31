@@ -4,13 +4,6 @@
       layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
     <title>TCU 관리</title>
-
-    <!-- overlayScrollbars -->
-    <link rel="stylesheet" th:href="@{vendor/overlayScrollbars/css/OverlayScrollbars.min.css}">
-    <!-- Daterange picker -->
-    <link rel="stylesheet" th:href="@{vendor/daterangepicker/daterangepicker.css}">
-    <!-- summernote -->
-    <link rel="stylesheet" th:href="@{vendor/summernote/summernote-bs4.min.css}">
 </head>
 <body>
 
@@ -87,18 +80,10 @@
 
 <th:block layout:fragment="pageCustomScript">
     <script>
-
         $(document).ready(function () {
 
-
-
-
-
         })
-
-
     </script>
-
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
@@ -119,12 +104,6 @@
     <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
     <!-- Tempusdominus Bootstrap 4 -->
     <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
-    <!-- Summernote -->
-    <script th:src="@{/vendor/summernote/summernote-bs4.min.js}"></script>
-    <!-- overlayScrollbars -->
-    <script th:src="@{/vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js}"></script>
-    <!-- AdminLTE for demo purposes -->
-    <script th:src="@{/vendor/admin-lte/js/demo.js}"></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
 </th:block>
