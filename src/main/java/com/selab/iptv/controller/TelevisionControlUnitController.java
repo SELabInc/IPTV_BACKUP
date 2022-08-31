@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.validation.Valid;
 import java.util.Optional;
 
 @Slf4j
@@ -61,7 +62,8 @@ public class TelevisionControlUnitController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<PostResponseStatus> terminalData(TelevisionControlUnitDTO pram) {
+    @ResponseBody
+    public ResponseEntity<PostResponseStatus> terminalData(@Valid TelevisionControlUnitDTO pram) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             televisionControlUnitService.addTelevisionControlUnitData(pram);

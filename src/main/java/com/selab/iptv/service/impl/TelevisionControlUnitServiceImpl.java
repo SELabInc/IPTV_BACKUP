@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static java.time.LocalDateTime.now;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -44,8 +46,12 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public void addTelevisionControlUnitData(TelevisionControlUnitDTO pram) {
-        TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder().build();
+        TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder()
+                .name(pram.getName())
+                .description(pram.getDescription())
+                .registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
+
     }
 
     @Override
