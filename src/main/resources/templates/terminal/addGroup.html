@@ -71,18 +71,18 @@
                                     <label for="name">MacAddress</label>
                                     <input type="password" name="mac" class="form-control">
                                 </div>
-                                <div class="form-group">
-                                    <label for="name">중계서버</label>
-                                    <select id="inputStatus1" class="form-control custom-select" name="userGroup.name">
-                                        <option value="">메인서버</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">배포서버</label>
-                                    <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">
-                                        <option value="">배포서버</option>
-                                    </select>
-                                </div>
+<!--                                <div class="form-group">-->
+<!--                                    <label for="name">중계서버</label>-->
+<!--                                    <select id="inputStatus1" class="form-control custom-select" name="userGroup.name">-->
+<!--                                        <option value="">메인서버</option>-->
+<!--                                    </select>-->
+<!--                                </div>-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="name">배포서버</label>-->
+<!--                                    <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">-->
+<!--                                        <option value="">배포서버</option>-->
+<!--                                    </select>-->
+<!--                                </div>-->
                             </form>
                             <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
                             <a th:href="@{~/terminal/groupList}" type="button" class="btn btn-danger float-right mr-2">목록</a>
@@ -127,6 +127,7 @@
                 return;
             }
             const formValues = $("form[name=groupForm]").serialize();
+            console.log(formValues);
             $.ajax({
                 type: 'POST',
                 url: '/terminal/registerGroup',
