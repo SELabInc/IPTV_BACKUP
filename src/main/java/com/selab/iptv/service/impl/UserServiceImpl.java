@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.config.annotation.web.configurers.oauth2.client.OAuth2LoginConfigurer;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -41,7 +42,7 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     private static final String DEFAULT_USER_GROUP_NAME = "None";
-    
+
 
     @Override
     @Transactional(readOnly = true)
@@ -130,9 +131,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserForGroupDTO> getAllUserList() {
-        List<User> userList = userRepository.findAll();
+        List<User> userList = userRepository.findByUserGroupId(1L);
 
         return userList.stream().map(user -> new UserForGroupDTO(user.getId(), user.getUsername(), user.getName(), user.getContact())).collect(Collectors.toList());
     }
 
+    @Override
+    public void setUserGroup(List<Long> userList, Long groupId) {
+
+        UserGroup userGroup = new UserGroup();
+        userGroup.setId(groupId);
+
+        userList.stream().forEach(userId ->
+            userRepository.updateUserGroup(userGroup, userId)
+        );
+    }
 }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <meta charset="UTF-8">
+    <title>사용자 그룹 등록</title>
+</head>
+<body>
+    <th:block layout:fragment="content">
+        <div class="content-header">
+            <div class="container">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1 class="m-0">사용자 그룹 목록</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">홈</a></li>
+                            <li class="breadcrumb-item"><a href="#">사용자 그룹 관리</a></li>
+                            <li class="breadcrumb-item active">사용자 그룹 목록</li>
+                        </ol>
+                    </div>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <p th:text="'총 ' + ${total} + ' 건'"></p>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-head-fixed text-center" id="table1">
+                                    <thead>
+                                    <tr>
+                                        <th>번호</th>
+                                        <th>그룹명</th>
+                                        <th>비고</th>
+                                        <th>소속 사용자 수</th>
+                                        <th>신청일</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="userGroup : ${list}">
+                                        <td th:text="${userGroup.id}"></td>
+                                        <td th:text="${userGroup.name}"></td>
+                                        <td th:text="${userGroup.description}"></td>
+                                        <td th:text="${userGroup.userCount}"></td>
+                                        <td th:text="${userGroup.registerDate}"></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                                <nav class="mt-3 mb-1" aria-label="Page navigation example">
+                                    <ul class="pagination pagination-sm justify-content-center"
+                                        th:with="start=${T(Math).floor(list.number/10)*10 + 1},
+                                        last=(${start + 9 < list.totalPages ? start + 9 : list.totalPages})">
+                                        <th:block th:with=" firstAddr=@{/userGroup/list(page=0)},
+                                        prevAddr=@{/userGroup/list(page=${list.number} - 1)},
+                                        nextAddr=@{/userGroup/list(page=${list.number} + 1)},
+                                        lastAddr=@{/userGroup/list(page=${list.totalPages} - 1)}">
+
+                                            <li class="page-item">
+                                                <a class="page-link" th:href="${firstAddr}" aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                    <span class="sr-only">Previous</span>
+                                                </a>
+                                            </li>
+                                            <li class="page-item" th:class="${list.first} ? 'disabled'">
+                                                <a class="page-link" th:href="${list.first} ? '#' :${prevAddr}"
+                                                   aria-label="Previous">
+                                                    <span aria-hidden="true">&lt;</span>
+                                                </a>
+                                            </li>
+                                            <li class="page-item" th:each="page: ${#numbers.sequence(start, last)}"
+                                                th:class="${page == list.number + 1} ? 'active'">
+                                                <a class="page-link" th:text="${page}" th:href="@{/userGroup/list(page=${page}-1)}"></a>
+                                            </li>
+                                            <li class="page-item" th:class="${list.last} ? 'disabled'">
+                                                <a class="page-link" th:href="${list.last} ? '#' : ${nextAddr}"
+                                                   aria-label="Next">
+                                                    <span aria-hidden="true">&gt;</span>
+                                                </a>
+                                            </li>
+                                            <li class="page-item">
+                                                <a class="page-link" th:href="${lastAddr}" aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                        </th:block>
+                                    </ul>
+                                </nav>
+                                <button type="button" class="btn btn-block btn-dark btn-sm" onclick="location.href = '/userGroup/add'">등록</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+    <th:block layout:fragment="pageCustomScript">
+
+        <script th:inline="javascript">
+            $(document).ready(function () {
+            });
+        </script>
+    </th:block>
+
+    <th:block layout:fragment="pageCustomCss">
+    </th:block>
+</body>
+</html>
