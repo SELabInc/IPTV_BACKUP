@@ -1,26 +1,25 @@
 package com.selab.iptv.service.impl;
 
-import com.selab.iptv.exception.UserGroupNotFoundException;
-import com.selab.iptv.model.bean.UserForGroupDTO;
-import com.selab.iptv.model.bean.UserUpdateDTO;
-import com.selab.iptv.model.entity.projection.UserGroupVO;
-import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
-import com.selab.iptv.model.entity.projection.UserVO;
-import com.selab.iptv.service.UserService;
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.Auth;
 import com.selab.iptv.model.bean.UserDetailsImpl;
+import com.selab.iptv.model.bean.UserForGroupDTO;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.User;
 import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.model.entity.UserGroupAuth;
+import com.selab.iptv.model.entity.projection.UserGroupVO;
+import com.selab.iptv.model.entity.projection.UserPageableInfoVO;
+import com.selab.iptv.model.entity.projection.UserVO;
 import com.selab.iptv.repository.UserGroupRepository;
 import com.selab.iptv.repository.UserRepository;
+import com.selab.iptv.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.config.annotation.web.configurers.oauth2.client.OAuth2LoginConfigurer;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -43,6 +42,8 @@ public class UserServiceImpl implements UserService {
 
     private static final String DEFAULT_USER_GROUP_NAME = "None";
 
+    @Value("${defaultUserGroup}")
+    private Long defaultUserGroup;
 
     @Override
     @Transactional(readOnly = true)
@@ -130,10 +131,10 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public List<UserForGroupDTO> getAllUserList() {
-        List<User> userList = userRepository.findByUserGroupId(1L);
+    public List<UserForGroupDTO> getAllUserList(Long id) {
+        List<User> userList = userRepository.findByUserGroupId(id);
 
-        return userList.stream().map(user -> new UserForGroupDTO(user.getId(), user.getUsername(), user.getName(), user.getContact())).collect(Collectors.toList());
+        return userList.stream().map(user -> new UserForGroupDTO(user)).collect(Collectors.toList());
     }
 
     @Override
@@ -145,5 +146,34 @@ public class UserServiceImpl implements UserService {
         userList.stream().forEach(userId ->
             userRepository.updateUserGroup(userGroup, userId)
         );
+    }
+
+    @Override
+    public void updateGroup(Long groupId, List<Long> addedUsers, List<Long> excludedUsers) {
+
+        UserGroup newUserGroup = new UserGroup();
+        newUserGroup.setId(groupId);
+
+        UserGroup noUserGroup = new UserGroup();
+        noUserGroup.setId(defaultUserGroup);
+
+        addedUsers.stream().forEach(userId ->
+                userRepository.updateUserGroup(newUserGroup, userId)
+        );
+
+        excludedUsers.stream().forEach(userId ->
+                userRepository.updateUserGroup(noUserGroup, userId)
+        );
+    }
+
+    @Override
+    @Transactional
+    public void updateDeletedGroup(List<Long> userIds) {
+
+        UserGroup userGroup = new UserGroup();
+        userGroup.setId(defaultUserGroup);
+
+        userIds.forEach(id ->
+                userRepository.updateUserGroup(userGroup, id));
     }
 }

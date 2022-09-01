@@ -27,7 +27,7 @@ public class UserGroup {
 	private String name;
 
 	@Column(name = "Description")
-	private String Description;
+	private String description;
 
 	@Column(name = "RegisterDate")
 	@CreationTimestamp

@@ -1,6 +1,5 @@
 package com.selab.iptv.service;
 
-import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.UserForGroupDTO;
@@ -24,7 +23,9 @@ public interface UserService extends UserDetailsService {
 	void update(long id, UserUpdateDTO dto);
 	void removeUser(long id);
 	List<UserGroupVO> getUserGroupList();
-	List<UserForGroupDTO> getAllUserList();
+	List<UserForGroupDTO> getAllUserList(Long id);
 	Optional<User> getUser(String id);
 	void setUserGroup(List<Long> userList, Long groupId);
+    void updateGroup(Long id, List<Long> addedUsers, List<Long> excludedUsers);
+	void updateDeletedGroup(List<Long> userIds);
 }
