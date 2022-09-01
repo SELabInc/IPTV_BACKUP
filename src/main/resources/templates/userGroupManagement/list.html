@@ -63,30 +63,27 @@
                                         nextAddr=@{/userGroup/list(page=${list.number} + 1)},
                                         lastAddr=@{/userGroup/list(page=${list.totalPages} - 1)}">
 
-                                            <li class="page-item">
-                                                <a class="page-link" th:href="${firstAddr}" aria-label="Previous">
-                                                    <span aria-hidden="true">&laquo;</span>
-                                                    <span class="sr-only">Previous</span>
+                                            <li class="page-item" th:classappend ="${list.first} ? 'disabled'">
+                                                <a class="page-link" th:href="${firstAddr}" aria-label="First">
+                                                    <span>&laquo;</span>
                                                 </a>
                                             </li>
-                                            <li class="page-item" th:class="${list.first} ? 'disabled'">
-                                                <a class="page-link" th:href="${list.first} ? '#' :${prevAddr}"
-                                                   aria-label="Previous">
-                                                    <span aria-hidden="true">&lt;</span>
+                                            <li class="page-item" th:classappend ="${list.first} ? 'disabled'">
+                                                <a class="page-link" th:href="${prevAddr}" aria-label="Previous">
+                                                    <span>&lt;</span>
                                                 </a>
                                             </li>
-                                            <li class="page-item" th:each="page: ${#numbers.sequence(start, last)}"
-                                                th:class="${page == list.number + 1} ? 'active'">
+                                            <li class="page-item" th:each="page : ${#numbers.sequence(start, last)}"
+                                                th:classappend="${page == list.number + 1} ? 'active'">
                                                 <a class="page-link" th:text="${page}" th:href="@{/userGroup/list(page=${page}-1)}"></a>
                                             </li>
-                                            <li class="page-item" th:class="${list.last} ? 'disabled'">
-                                                <a class="page-link" th:href="${list.last} ? '#' : ${nextAddr}"
-                                                   aria-label="Next">
+                                            <li class="page-item" th:classappend ="${list.last} ? 'disabled'">
+                                                <a class="page-link" th:href="${nextAddr}" aria-label="Next">
                                                     <span aria-hidden="true">&gt;</span>
                                                 </a>
                                             </li>
-                                            <li class="page-item">
-                                                <a class="page-link" th:href="${lastAddr}" aria-label="Next">
+                                            <li class="page-item"  th:classappend ="${list.last} ? 'disabled'">
+                                                <a class="page-link" th:href="${lastAddr}" aria-label="Last">
                                                     <span aria-hidden="true">&raquo;</span>
                                                 </a>
                                             </li>
