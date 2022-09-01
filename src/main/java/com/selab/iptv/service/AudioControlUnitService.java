@@ -1,10 +1,16 @@
 package com.selab.iptv.service;
 
+import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.Optional;
+
 public interface AudioControlUnitService {
 
     Page<AudioControlUnit> geAudioControlUnitList(Pageable pageable);
+    Optional<AudioControlUnit> getAudioControlUnit(long id);
+    boolean isExist(String name);
+    void addAcuData(AudioControlUnitDTO dto);
 }

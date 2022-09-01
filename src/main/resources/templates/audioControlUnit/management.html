@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>ACU 관리</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h6 class="m-0 font-weight-bold text-primary">ACU 관리</h6>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/audioControlUnit/list">ACU 관리</a></li>
+                        <li class="breadcrumb-item active">ACU 정보 수정</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <section class="content">
+                <div class="card">
+                    <div class="card-body row">
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                        <div class="col-10">
+                            <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
+                                <div class="form-group">
+                                    <label for="name">ACU 명</label>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <input type="text" id="terminalName" name="name" class="form-control ml-3"  th:value="${pageData.get().name}">
+                                    <div class="input-group-append">
+                                        <button type="button" id="terminalNameBtn" class="btn btn-info" th:onclick="check()">
+                                            중복확인
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group mt">
+                                    <label for="name">ACU 설명</label>
+                                    <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">Port </label>
+                                    <input type="numbers" id="portName" name="portName" class="form-control"
+                                           placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().portName}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">BaudRate</label>
+                                    <input type="numbers" name="baudRate" class="form-control" th:value="${pageData.get().baudRate}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">DataBit</label>
+                                    <input type="numbers" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">ParityBit</label>
+                                    <input type="numbers" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">StopBit</label>
+                                    <input type="numbers" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">등록일</label>
+                                    <p th:text="${pageData.get().registerDate}">test@selab.com </p>
+                                </div>
+                            </form>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
+                            <a th:href="@{~/audioControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                        </div>
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</th:block>
+<th:block layout:fragment="pageCustomScript">
+    <script>
+        $(document).ready(function () {
+
+        })
+    </script>
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+    <!-- daterangepicker -->
+    <script th:src="@{/vendor/moment/moment.min.js}"></script>
+    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

@@ -1,42 +1,37 @@
 package com.selab.iptv.model.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+@Setter
 @Entity
-@Table(name = "TelevisionControlUnitGroup", schema = "IptvDB")
 public class TelevisionControlUnitGroup {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
-    @Column(name = "Id")
-    private long id;
-    @Basic
-    @Column(name = "Name")
-    private String name;
-    @Basic
-    @Column(name = "Description")
-    private String description;
-    @Basic
-    @Column(name = "RegisterDate")
-    private LocalDateTime registerDate;
-    @Basic
-    @Column(name = "Temp1")
-    private String temp1;
-    @Basic
-    @Column(name = "Temp2")
-    private String temp2;
-    @Basic
-    @Column(name = "Temp3")
-    private String temp3;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Id", nullable = false)
+    private Long id;
 
+    @Column(name = "Name", nullable = false, length = 45)
+    private String name;
+
+    @Column(name = "Description", length = 300)
+    private String description;
+
+    @Column(name = "RegisterDate", nullable = false)
+    private Instant registerDate;
+
+    @Column(name = "Temp1", length = 50)
+    private String temp1;
+
+    @Column(name = "Temp2", length = 50)
+    private String temp2;
+
+    @Column(name = "Temp3", length = 50)
+    private String temp3;
 }

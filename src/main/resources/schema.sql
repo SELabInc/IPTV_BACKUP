@@ -177,3 +177,90 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroup`
     UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
 )
     ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`Tv`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`Tv`
+(
+    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
+    `Name` VARCHAR(45) NOT NULL COMMENT 'TV 이름 (중복 불허)',
+    `Brand` VARCHAR(50) COMMENT 'TV 브랜드(Samsung, LG 두 브랜드만 지원)',
+    `ModelName` VARCHAR(50) COMMENT 'TV 모델명',
+    `PowerOffData` Int COMMENT '전원 끄기 데이터 값',
+    `PowerOnData` Int COMMENT '전원 켜기 데이터 값',
+    `PowerReData` Int COMMENT '전원 초기 데이터 값',
+    `ChannelData` Int COMMENT '채널 데이터 값',
+    `ChannelReData` Int COMMENT '채널 초기 데이터 값',
+    `InputData` Int COMMENT '입력 데이터 값',
+    `InputReData` Int COMMENT '입력 초기 데이터 값',
+    `VolumeData` Int COMMENT '볼륨 데이터 값',
+    `VolumeReData` Int COMMENT '볼륨 초기 데이터 값',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
+    `Temp1` VARCHAR(50),
+    `Temp2` VARCHAR(50),
+    `Temp3` VARCHAR(50),
+    PRIMARY KEY (`Id`) ,
+    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
+)
+    ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`Contents`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`Contents`
+(
+    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
+    `Name` VARCHAR(45) NOT NULL COMMENT 'Content 이름 (중복 불허)',
+    `Description` VARCHAR(300) COMMENT 'Content 설명',
+    `ContentType` Int COMMENT '1:동영상, 2:image, 3:url',
+    `FilePath` VARCHAR(300) COMMENT 'content type이 url 일 경우 비활성화',
+    `ThumbFilePath` VARCHAR(300) COMMENT 'image 일 경우 자동 생성',
+    `Url` VARCHAR(500) COMMENT 'web url',
+    `Sec` Int COMMENT '재생시간(초)',
+    `size` Int COMMENT 'MB',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
+    `Temp1` VARCHAR(50),
+    `Temp2` VARCHAR(50),
+    `Temp3` VARCHAR(50),
+    PRIMARY KEY (`Id`) ,
+    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
+)
+    ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`ContentsList`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentsList`
+(
+    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
+    `Name` VARCHAR(45) NOT NULL COMMENT 'Content list 이름(중복 불가)',
+    `Description` VARCHAR(300) COMMENT 'Content list 설명',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
+    `Temp1` VARCHAR(50),
+    `Temp2` VARCHAR(50),
+    `Temp3` VARCHAR(50),
+    PRIMARY KEY (`Id`) ,
+    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
+)
+    ENGINE = InnoDB;
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`ContentsListItem`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentsListItem`
+(
+    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
+    `ContentListId` BIGINT NOT NULL COMMENT 'Content list id',
+    `ContentId` BIGINT NOT NULL COMMENT 'Content list에 포함될 content id',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
+    `Temp1` VARCHAR(50),
+    `Temp2` VARCHAR(50),
+    `Temp3` VARCHAR(50),
+    KEY `fk_ContentsList_Id` (`ContentListId`),
+    CONSTRAINT `fk_ContentsList_Id` FOREIGN KEY (`ContentListId`) REFERENCES `ContentsList` (`Id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    KEY `fk_Contents_Id` (`ContentId`),
+    CONSTRAINT `fk_Contents_Id` FOREIGN KEY (`ContentId`) REFERENCES `Contents` (`Id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+    PRIMARY KEY (`Id`)
+)
+    ENGINE = InnoDB;

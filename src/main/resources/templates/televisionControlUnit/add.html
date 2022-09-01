@@ -4,13 +4,6 @@
       layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
     <title>IPTV TCU 등록</title>
-
-    <!-- overlayScrollbars -->
-    <link rel="stylesheet" th:href="@{vendor/overlayScrollbars/css/OverlayScrollbars.min.css}">
-    <!-- Daterange picker -->
-    <link rel="stylesheet" th:href="@{vendor/daterangepicker/daterangepicker.css}">
-    <!-- summernote -->
-    <link rel="stylesheet" th:href="@{vendor/summernote/summernote-bs4.min.css}">
 </head>
 <body>
 
@@ -38,38 +31,38 @@
                     <div class="card-body row">
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                         <div class="col-10">
-                            <form id="userForm" th:action="@{/terminal/add}" method="post" name="userForm">
+                            <form id="dataForm" th:action="@{/televisionControlUnit/add}" method="post" name="dataForm">
                                 <div class="form-group">
                                     <label for="name">단말기 명</label>
                                 </div>
                                 <div class="input-group mb-3">
-                                    <input type="text" id="terminalName" name="terminalName" class="form-control ml-3" required>
+                                    <input type="text" id="tcuName" name="name" class="form-control ml-3" required>
                                     <div class="input-group-append">
-                                        <button type="button" id="idBtn" class="btn btn-info" th:onclick="check()">
+                                        <button type="button" id="checkBtn" class="btn btn-info" th:onclick="check()">
                                             중복확인
                                         </button>
                                     </div>
                                 </div>
                                 <div class="form-group mt">
                                     <label for="name">단말기 설명</label>
-                                    <input type="text" id="name" name="name" class="form-control"/>
+                                    <input type="text" id="description" name="description" class="form-control"/>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">IP Address </label>
-                                    <input type="text" id="contact" name="contact" class="form-control"
+                                    <input type="text" id="ip" name="ip" class="form-control"
                                            placeholder="- 없이 숫자만 입력해 주세요 " required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">Gateway</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="text" name="gateway" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">SubnetMask</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="text" name="subnetmask" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">MacAddress</label>
-                                    <input type="password" name="description" class="form-control">
+                                    <input type="text" name="mac" class="form-control">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">중계서버</label>
@@ -84,7 +77,7 @@
                                     </select>
                                 </div>
                             </form>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">등록</button>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
                             <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
@@ -96,6 +89,49 @@
     <script type="text/javascript">
 
         function check(){
+            const name = $('#tcuName').val().trim();
+            if(name.trim()==""){
+                alert('단말기 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/televisionControlUnit/check?name='+name,
+                data: name,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#tcuName').attr("readonly", true);
+                        $('#checkBtn').attr("disabled", true);
+
+                    }
+                }
+            });
+        }
+        function register(){
+            if ($("#tcuName").val().trim() =="") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+            const formValues = $("form[name=dataForm]").serialize();
+            $.ajax({
+                type: 'POST',
+                url: '/televisionControlUnit/register',
+                dataType : 'json',
+                data : formValues,
+                success: function (result) {
+                    swal({
+                        title : "TCU 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }, function(){
+                        location.href = "/televisionControlUnit/list";
+                    });
+                }
+            })
         }
 
     </script>

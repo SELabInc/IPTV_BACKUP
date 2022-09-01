@@ -1,0 +1,68 @@
+package com.selab.iptv.model.entity;
+
+import lombok.*;
+
+import javax.persistence.*;
+import java.time.Instant;
+
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@Entity
+public class Tv {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Id", nullable = false)
+    private Long id;
+
+    @Column(name = "Name", nullable = false, length = 45)
+    private String name;
+
+    @Column(name = "Brand", length = 50)
+    private String brand;
+
+    @Column(name = "ModelName", length = 50)
+    private String modelName;
+
+    @Column(name = "PowerOffData")
+    private Integer powerOffData;
+
+    @Column(name = "PowerOnData")
+    private Integer powerOnData;
+
+    @Column(name = "PowerReData")
+    private Integer powerReData;
+
+    @Column(name = "ChannelData")
+    private Integer channelData;
+
+    @Column(name = "ChannelReData")
+    private Integer channelReData;
+
+    @Column(name = "InputData")
+    private Integer inputData;
+
+    @Column(name = "InputReData")
+    private Integer inputReData;
+
+    @Column(name = "VolumeData")
+    private Integer volumeData;
+
+    @Column(name = "VolumeReData")
+    private Integer volumeReData;
+
+    @Column(name = "RegisterDate", nullable = false)
+    private Instant registerDate;
+
+    @Column(name = "Temp1", length = 50)
+    private String temp1;
+
+    @Column(name = "Temp2", length = 50)
+    private String temp2;
+
+    @Column(name = "Temp3", length = 50)
+    private String temp3;
+
+}

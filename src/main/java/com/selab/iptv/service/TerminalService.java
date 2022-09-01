@@ -17,4 +17,10 @@ public interface TerminalService {
     void addTerminalData(TerminalDTO pram);
     Optional<Terminal> getTerminal(long id);
     Optional<TerminalGroup> getTerminalGroup(long id);
+    void addTerminalGroupData(String name, String description);
+    boolean isExistGroup(String name);
+    void update(long id, TerminalDTO dto);
+    void remove(long id);
+    void updateGroup(long id,String name, String description);
+    void removeGroup(long id);
 }
