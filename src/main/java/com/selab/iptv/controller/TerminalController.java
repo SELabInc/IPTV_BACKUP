@@ -1,7 +1,9 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TerminalService;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.validation.Valid;
 import java.util.Optional;
 
 @Slf4j
@@ -31,6 +34,24 @@ public class TerminalController {
     @GetMapping("/add")
     public void terminalDataFormAdd() {
 
+    }
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> updateTerminalData(@PathVariable long id, @Valid TerminalDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            terminalService.update(id, dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> delete(@PathVariable long id) {
+        terminalService.remove(id);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @PostMapping("/register")
@@ -91,6 +112,24 @@ public class TerminalController {
         ));
         modelAndView.addObject("pageData", terminalGroup);
         return modelAndView;
+    }
+
+    @ResponseBody
+    @PutMapping("/managementGroup/{id}")
+    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String name, String description) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            terminalService.updateGroup(id, name, description);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+    @ResponseBody
+    @DeleteMapping("/managementGroup/{id}")
+    public ResponseEntity<String> deleteGroup(@PathVariable long id) {
+        terminalService.remove(id);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 

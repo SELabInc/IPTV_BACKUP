@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.Optional;
 
 import static java.time.LocalDateTime.now;
@@ -61,7 +62,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public void addTelevisionControlUnitDataGroup(String name, String description) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
-                .name(name).description(description).registerDate(now()).build();
+                .name(name).description(description).registerDate(Instant.from(now())).build();
         televisionControlUnitGroupRepository.save(group);
     }
 

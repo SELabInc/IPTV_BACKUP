@@ -37,10 +37,10 @@ public class TelevisionControlUnit {
     private String subNetMask;
     @Basic
     @Column(name = "GroupId")
-    private Integer groupId;
+    private long groupId;
     @Basic
     @Column(name = "TvId")
-    private Integer tvId;
+    private long tvId;
     @Basic
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;

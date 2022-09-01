@@ -3,6 +3,8 @@ package com.selab.iptv.service.impl;
 import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.entity.User;
+import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.repository.TerminalGroupRepository;
 import com.selab.iptv.repository.TerminalRepository;
 import com.selab.iptv.service.TerminalService;
@@ -51,6 +53,28 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
+    public void update(long id, TerminalDTO dto) {
+        Optional<Terminal> terminalOptional = terminalRepository.findById(id);
+        if (terminalOptional.isPresent()) {
+            Terminal terminal = terminalOptional.get();
+            terminal.setName(dto.getName());
+            terminal.setIp(dto.getIp());
+            terminal.setGateway(dto.getGateway());
+            terminal.setDescription(dto.getDescription());
+            terminal.setSubNetMask(dto.getSubNetMask());
+            terminal.setMac(dto.getMac());
+            terminalRepository.save(terminal);
+        } else {
+            log.error(String.format(" update fail: terminal(id:%s) not found", id));
+        }
+    }
+
+    @Override
+    public void remove(long id) {
+        terminalRepository.deleteById(id);
+    }
+
+    @Override
     public Optional<Terminal> getTerminal(long id) {
         return terminalRepository.findById(id);
     }
@@ -70,5 +94,23 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public boolean isExistGroup(String name) {
         return terminalGroupRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public void updateGroup(long id, String name, String description) {
+        Optional<TerminalGroup> group = terminalGroupRepository.findById(id);
+        if (group.isPresent()) {
+            TerminalGroup terminalGroup = group.get();
+            terminalGroup.setName(name);
+            terminalGroup.setDescription(description);
+            terminalGroupRepository.save(terminalGroup);
+        } else {
+            log.error(String.format(" update fail: terminal(id:%s) not found", id));
+        }
+    }
+
+    @Override
+    public void removeGroup(long id) {
+        terminalGroupRepository.deleteById(id);
     }
 }

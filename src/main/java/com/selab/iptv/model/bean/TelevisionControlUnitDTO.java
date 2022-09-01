@@ -17,9 +17,9 @@ public class TelevisionControlUnitDTO {
 
     private String subNetMask;
 
-    private Integer groupId;
+    private long groupId;
 
-    private Integer tvId;
+    private long tvId;
 
     private LocalDateTime registerDate;
 }
