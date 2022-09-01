@@ -3,11 +3,13 @@ package com.selab.iptv.controller;
 import com.selab.iptv.model.bean.UserForGroupDTO;
 import com.selab.iptv.model.bean.UserGroupAddDTO;
 import com.selab.iptv.model.bean.UserGroupListDTO;
+import com.selab.iptv.model.bean.UserGroupUpdateDTO;
 import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.service.UserGroupService;
 import com.selab.iptv.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -25,6 +28,9 @@ public class UserGroupManagementController {
 
     private final UserService userService;
     private final UserGroupService userGroupService;
+
+    @Value("${defaultUserGroup}")
+    private Long defaultUserGroup;
 
     @GetMapping("/list")
     public ModelAndView getList( @RequestParam(defaultValue = "0") Integer page,
@@ -40,15 +46,14 @@ public class UserGroupManagementController {
     @GetMapping("/add")
     public ModelAndView getAdd() {
         ModelAndView modelAndView = new ModelAndView("userGroupManagement/add");
-        List<UserForGroupDTO> users = userService.getAllUserList();
+        List<UserForGroupDTO> users = userService.getAllUserList(defaultUserGroup);
         modelAndView.addObject("users", users);
         return modelAndView;
     }
 
     @GetMapping("/add/nameCheck")
     @ResponseBody
-    public ResponseEntity<String> checkName(@RequestParam("groupname") String name) {
-
+    public ResponseEntity<String> checkName(@RequestParam("groupName") String name) {
         if(userGroupService.checkName(name)){
             return new ResponseEntity<>(name, HttpStatus.OK);
         }else {
@@ -66,6 +71,38 @@ public class UserGroupManagementController {
 
         userService.setUserGroup(userGroupAddDTO.getUserList(), groupId);
 
-        return "redirect:userGroup/list";
+        return "redirect:/userGroup/list";
+    }
+
+    @GetMapping("/update/{id}")
+    public ModelAndView getUpdate(@PathVariable(name = "id") Long id) {
+
+        ModelAndView modelAndView = new ModelAndView("userGroupManagement/update");
+        List<UserForGroupDTO> users = userService.getAllUserList(defaultUserGroup);
+        modelAndView.addObject("users", users);
+        UserGroupUpdateDTO userGroupUpdateDTO = userGroupService.getUserGroup(id);
+        modelAndView.addObject("userGroup", userGroupUpdateDTO);
+        return modelAndView;
+    }
+
+    @PostMapping("/update")
+    public String updateGroup(UserGroupUpdateDTO userGroupUpdateDTO) {
+
+        userService.updateGroup(userGroupUpdateDTO.getId(), userGroupService.getAddedUsers(userGroupUpdateDTO), userGroupService.getExcludedUsers(userGroupUpdateDTO));
+        userGroupService.updateGroupInfo(userGroupUpdateDTO);
+
+        return "redirect:/userGroup/update/"+userGroupUpdateDTO.getId();
+    }
+
+    @GetMapping("/delete/{id}")
+    public ResponseEntity<String> deleteGroup(@PathVariable("id") Long id) {
+
+        List<Long> userIds = userService.getAllUserList(id).stream()
+                .map(UserForGroupDTO::getId)
+                .collect(Collectors.toList());
+        userService.updateDeletedGroup(userIds);
+        userGroupService.deleteGroupById(id);
+
+        return new ResponseEntity<>(id.toString(), HttpStatus.OK);
     }
 }

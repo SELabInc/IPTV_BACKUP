@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserGroupAuthRepository extends JpaRepository<UserGroupAuth, Long>{
-	
+	void deleteByUserGroupId(Long id);
 }
