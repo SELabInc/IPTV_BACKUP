@@ -21,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Optional;
 
 @Slf4j
@@ -32,8 +33,11 @@ public class TelevisionControlUnitController {
     private final TelevisionControlUnitService televisionControlUnitService;
 
     @GetMapping("/add")
-    public void terminalDataFormAdd() {
-
+    public ModelAndView terminalDataFormAdd() {
+        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/add");
+        List<TelevisionControlUnitGroup> groupList = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        modelAndView.addObject("groupList", groupList);
+        return modelAndView;
     }
 
     @GetMapping("/list")
