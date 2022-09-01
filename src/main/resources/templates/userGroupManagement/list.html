@@ -54,14 +54,19 @@
                                     </tr>
                                     </tbody>
                                 </table>
+                                <div class="col-lg-12 text-right">
+                                    <button type="button" class="btn btn-dark" onclick="location.href = '/userGroup/add'">등록</button>
+                                </div>
+                            </div>
+                            <div class="card-footer">
                                 <nav class="mt-3 mb-1" aria-label="Page navigation example">
                                     <ul class="pagination pagination-sm justify-content-center"
                                         th:with="start=${T(Math).floor(list.number/10)*10 + 1},
-                                        last=(${start + 9 < list.totalPages ? start + 9 : list.totalPages})">
+                                            last=(${start + 9 < list.totalPages ? start + 9 : list.totalPages})">
                                         <th:block th:with=" firstAddr=@{/userGroup/list(page=0)},
-                                        prevAddr=@{/userGroup/list(page=${list.number} - 1)},
-                                        nextAddr=@{/userGroup/list(page=${list.number} + 1)},
-                                        lastAddr=@{/userGroup/list(page=${list.totalPages} - 1)}">
+                                            prevAddr=@{/userGroup/list(page=${list.number} - 1)},
+                                            nextAddr=@{/userGroup/list(page=${list.number} + 1)},
+                                            lastAddr=@{/userGroup/list(page=${list.totalPages} - 1)}">
 
                                             <li class="page-item" th:classappend ="${list.first} ? 'disabled'">
                                                 <a class="page-link" th:href="${firstAddr}" aria-label="First">
@@ -90,7 +95,6 @@
                                         </th:block>
                                     </ul>
                                 </nav>
-                                <button type="button" class="btn btn-block btn-dark btn-sm" onclick="location.href = '/userGroup/add'">등록</button>
                             </div>
                         </div>
                     </div>

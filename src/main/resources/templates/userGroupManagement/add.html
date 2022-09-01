@@ -36,88 +36,88 @@
                             </div>
                             <div class="card-body">
                                 <form th:action="@{/userGroup/add}" method="post" id="addGroup">
-                                <div class="form-group row">
-                                    <label for="groupName" class="col-sm-2 col-form-label">* 그룹명</label>
-                                    <div class="col-sm-8">
-                                        <input type="text" class="form-control" id="groupName" name="name" placeholder="그룹1" required>
+                                    <div class="form-group row">
+                                        <label for="groupName" class="col-sm-2 col-form-label">* 그룹명</label>
+                                        <div class="col-sm-8">
+                                            <input type="text" class="form-control" id="groupName" name="name" placeholder="그룹1" required>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" id="nameCheck" class="btn btn-block btn-dark">중복확인</button>
+                                        </div>
+                                        <div class="col-12 mt-1"><span class="float-right" id="checkedName"></span></div>
                                     </div>
-                                    <div class="col-sm-2">
-                                        <button type="button" id="nameCheck" class="btn btn-block btn-dark">중복확인</button>
+                                    <hr>
+                                    <div class="form-group row">
+                                        <label for="description" class="col-sm-2 col-form-label">비 고</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" name="description" id="description" placeholder="용산 전체 관리 그룹">
+                                        </div>
                                     </div>
-                                    <div class="col-12 mt-1"><span class="float-right" id="checkedName"></span></div>
-                                </div>
-                                <hr>
-                                <div class="form-group row">
-                                    <label for="description" class="col-sm-2 col-form-label">비 고</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" class="form-control" name="description" id="description" placeholder="용산 전체 관리 그룹">
-                                    </div>
-                                </div>
-                                <hr>
-                                <div class="form-group row">
-                                    <div class="col-5">
-                                        <div class="card">
-                                            <div class="card-header text-center">
-                                                <span>전체 사용자 목록</span>
+                                    <hr>
+                                    <div class="form-group row">
+                                        <div class="col-5">
+                                            <div class="card">
+                                                <div class="card-header text-center">
+                                                    <span>전체 사용자 목록</span>
+                                                </div>
+                                                <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                    <table class="table table-head-fixed text-center" id="table1">
+                                                        <thead>
+                                                        <tr>
+                                                            <th></th>
+                                                            <th>이름</th>
+                                                            <th>Id</th>
+                                                            <th>연락처</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <tr th:each="user : ${users}">
+                                                            <td><input type="checkbox" name="check-tab1" th:value="${user.id}"></td>
+                                                            <td th:text="${user.name}"></td>
+                                                            <td th:text="${user.username}"></td>
+                                                            <td th:text="${user.contact}"></td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
-                                            <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                <table class="table table-head-fixed text-center" id="table1">
-                                                    <thead>
-                                                    <tr>
-                                                        <th></th>
-                                                        <th>이름</th>
-                                                        <th>Id</th>
-                                                        <th>연락처</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    <tr th:each="user : ${users}">
-                                                        <td><input type="checkbox" name="check-tab1" th:value="${user.id}"></td>
-                                                        <td th:text="${user.name}"></td>
-                                                        <td th:text="${user.username}"></td>
-                                                        <td th:text="${user.contact}"></td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
+                                        </div>
+                                        <div class="col-2 align-self-center">
+                                            <div>
+                                                <button type="button" id="plus" class="btn btn-block btn-outline-dark btn-sm mb-2">그룹추가&nbsp;></button>
+                                            </div>
+                                            <div>
+                                                <button type="button" id="minus" class="btn btn-block btn-outline-dark btn-sm"><&nbsp;그룹제외</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-5">
+                                            <div class="card">
+                                                <div class="card-header text-center">
+                                                    <span>그룹 사용자 목록</span>
+                                                </div>
+                                                <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                    <table class="table table-head-fixed text-center" id="table2">
+                                                        <thead>
+                                                        <tr>
+                                                            <th></th>
+                                                            <th>이름</th>
+                                                            <th>Id</th>
+                                                            <th>연락처</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                    <input type="hidden" id="userArray" name="userList">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-2 align-self-center">
-                                        <div>
-                                            <button type="button" id="plus" class="btn btn-block btn-outline-dark btn-sm mb-2">그룹추가&nbsp;></button>
-                                        </div>
-                                        <div>
-                                            <button type="button" id="minus" class="btn btn-block btn-outline-dark btn-sm"><&nbsp;그룹제외</button>
-                                        </div>
-                                    </div>
-                                    <div class="col-5">
-                                        <div class="card">
-                                            <div class="card-header text-center">
-                                                <span>그룹 사용자 목록</span>
-                                            </div>
-                                            <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                <table class="table table-head-fixed text-center" id="table2">
-                                                    <thead>
-                                                    <tr>
-                                                        <th></th>
-                                                        <th>이름</th>
-                                                        <th>Id</th>
-                                                        <th>연락처</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    </tbody>
-                                                </table>
-                                                <input type="hidden" id="userArray" name="userList">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group bg-light text-right">
-                                    <button type="button" class="btn btn-block btn-outline-dark btn-sm float-right" onclick="location.href = '/userGroup/list'">목록</button>
-                                    <button type="button" class="btn btn-block btn-dark btn-sm float-right" id="submitBtn">등록</button>
-                                </div>
                                 </form>
+                            </div>
+                            <div class="card-footer text-right">
+                                <button type="button" class="btn btn-outline-dark" onclick="location.href = '/userGroup/list'">목록</button>
+                                <button type="button" class="btn btn-dark mr-2" id="submitBtn">등록</button>
                             </div>
                         </div>
                     </div>
