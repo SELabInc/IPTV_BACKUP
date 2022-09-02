@@ -35,21 +35,21 @@ public class Terminal {
     private String mac;
     @Basic
     @Column(name = "MainServerId")
-    private Integer mainServerId;
+    private long mainServerId;
     @Basic
     @Column(name = "DestServerId")
-    private Integer destServerId;
+    private long destServerId;
     @Basic
     @Column(name = "RelayServerId")
-    private Integer relayServerId;
+    private long relayServerId;
     @Basic
     @Column(name = "TcuGroupId")
-    private Integer tcuGroupId;
+    private long tcuGroupId;
     @Basic
     @Column(name = "AcuId")
-    private Integer acuId;
+    private long acuId;
     @Column(name = "Status")
-    private Integer status;
+    private long status;
     @Basic
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
