@@ -1,5 +1,6 @@
 package com.selab.iptv.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import javax.persistence.*;
@@ -68,6 +69,7 @@ public class Tv {
     private String temp3;
 
     @OneToMany(mappedBy = "tv")
+    @JsonIgnore
     private Set<TelevisionControlUnit> televisionControlUnits = new LinkedHashSet<>();
 
 }
