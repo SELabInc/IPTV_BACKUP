@@ -4,6 +4,8 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Builder
 @AllArgsConstructor
@@ -34,4 +36,7 @@ public class TelevisionControlUnitGroup {
 
     @Column(name = "Temp3", length = 50)
     private String temp3;
+
+    @OneToMany(mappedBy = "group")
+    private Set<TelevisionControlUnit> televisionControlUnits = new LinkedHashSet<>();
 }

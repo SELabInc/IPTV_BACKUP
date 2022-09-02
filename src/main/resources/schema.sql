@@ -113,26 +113,28 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnitGroup`
     ENGINE = InnoDB;
 
 -- -----------------------------------------------------
--- Table `IptvDB`.`Tcu`
+-- Table `IptvDB`.`TelevisionControlUnit`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnit`
-(
-    `Id`   BIGINT      NOT NULL AUTO_INCREMENT,
-    `Name` VARCHAR(45) NOT NULL COMMENT 'TelevisionControlUnit 이름',
-    `Description` VARCHAR(300) COMMENT 'TelevisionControlUnit 설명',
-    `Ip` VARCHAR(15) COMMENT 'TelevisionControlUnit에 할당된 IP',
-    `Gateway` VARCHAR(15) COMMENT 'TelevisionControlUnit의 gateway address',
-    `SubNetMask` VARCHAR(15) COMMENT 'TelevisionControlUnit의 subnet mask',
-    `GroupId` INT COMMENT 'TelevisionControlUnit Group ID',
-    `TvId` INT COMMENT 'TV ID',
-    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
-    `Temp1` VARCHAR(50),
-    `Temp2` VARCHAR(50),
-    `Temp3` VARCHAR(50),
-    PRIMARY KEY (`Id`) ,
-    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
-)
-    ENGINE = InnoDB;
+CREATE TABLE `TelevisionControlUnit` (
+     `Id` bigint(20) NOT NULL AUTO_INCREMENT,
+     `Name` varchar(45) COLLATE utf8_unicode_ci NOT NULL COMMENT 'tcu 이름',
+     `Description` varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT 'tcu 설명',
+     `Ip` varchar(15) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT 'TCU에 할당된 IP',
+     `Gateway` varchar(15) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT 'TCU의 gateway address',
+     `SubNetMask` varchar(15) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT 'TCU의 subnet mask',
+     `GroupId` bigint(20) DEFAULT 1 COMMENT 'TCU Group ID',
+     `TvId` bigint(20) DEFAULT 1 COMMENT 'TV ID',
+     `RegisterDate` datetime NOT NULL COMMENT '단말기 등록일',
+     `Temp1` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL,
+     `Temp2` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL,
+     `Temp3` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL,
+     PRIMARY KEY (`Id`),
+     UNIQUE KEY `Name_UNIQUE` (`Name`),
+     KEY `fk_televisionControlUnit_tvId` (`TvId`),
+     KEY `fk_televisionControlUnit_groupId` (`GroupId`),
+     CONSTRAINT `TelevisionControlUnit_GroupId_FK` FOREIGN KEY (`GroupId`) REFERENCES `TelevisionControlUnitGroup` (`Id`),
+     CONSTRAINT `TelevisionControlUnit_TvId_FK` FOREIGN KEY (`TvId`) REFERENCES `Tv` (`Id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -----------------------------------------------------
 -- Table `IptvDB`.`Terminal`

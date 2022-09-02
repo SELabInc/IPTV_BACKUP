@@ -2,13 +2,11 @@ package com.selab.iptv.service;
 
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TerminalDTO;
-import com.selab.iptv.model.entity.TelevisionControlUnit;
-import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
-import com.selab.iptv.model.entity.Terminal;
-import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.entity.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface TelevisionControlUnitService {
@@ -21,6 +19,8 @@ public interface TelevisionControlUnitService {
     boolean isExist(String name);
     void addTelevisionControlUnitDataGroup(String name, String description);
     boolean isExistGroup(String name);
+    List<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList();
+    List<Tv> getAllTvList();
 
 }
 

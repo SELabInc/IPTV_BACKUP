@@ -1,56 +1,55 @@
 package com.selab.iptv.model.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import org.hibernate.annotations.DynamicInsert;
 
 import javax.persistence.*;
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+@Setter
 @Entity
-@Table(name = "TelevisionControlUnit", schema = "IptvDB")
+@DynamicInsert
 public class TelevisionControlUnit {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
-    @Column(name = "Id")
-    private long id;
-    @Basic
-    @Column(name = "Name")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Id", nullable = false)
+    private Long id;
+
+    @Column(name = "Name", nullable = false, length = 45)
     private String name;
-    @Basic
-    @Column(name = "Description")
+
+    @Column(name = "Description", length = 300)
     private String description;
-    @Basic
-    @Column(name = "Ip")
+
+    @Column(name = "Ip", length = 15)
     private String ip;
-    @Basic
-    @Column(name = "Gateway")
+
+    @Column(name = "Gateway", length = 15)
     private String gateway;
-    @Basic
-    @Column(name = "SubNetMask")
+
+    @Column(name = "SubNetMask", length = 15)
     private String subNetMask;
-    @Basic
-    @Column(name = "GroupId")
-    private long groupId;
-    @Basic
-    @Column(name = "TvId")
-    private long tvId;
-    @Basic
-    @Column(name = "RegisterDate")
-    private LocalDateTime registerDate;
-    @Basic
-    @Column(name = "Temp1")
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "GroupId")
+    private TelevisionControlUnitGroup group;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "TvId")
+    private Tv tv;
+
+    @Column(name = "RegisterDate", nullable = false)
+    private Instant registerDate;
+
+    @Column(name = "Temp1", length = 50)
     private String temp1;
-    @Basic
-    @Column(name = "Temp2")
+
+    @Column(name = "Temp2", length = 50)
     private String temp2;
-    @Basic
-    @Column(name = "Temp3")
+
+    @Column(name = "Temp3", length = 50)
     private String temp3;
 }

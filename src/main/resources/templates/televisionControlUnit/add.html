@@ -65,15 +65,30 @@
                                     <input type="text" name="mac" class="form-control">
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">중계서버</label>
-                                    <select id="inputStatus1" class="form-control custom-select" name="userGroup.name">
-                                        <option value="">메인서버</option>
+                                    <label for="name">TCU 그룹</label>
+                                    <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
+                                        <option th:each="groupList : ${groupList}"
+                                                th:value="${groupList.name}"
+                                                th:text="${groupList.name}">NONE
+                                        </option>
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">배포서버</label>
-                                    <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">
-                                        <option value="">배포서버</option>
+                                    <label for="name">TV 브랜드</label>
+                                    <select id="tvBrand" class="form-control custom-select" name="groupList.name">
+                                        <option th:each="groupList : ${groupList}"
+                                                th:value="${groupList.name}"
+                                                th:text="${groupList.name}">NONE
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">TV 모델명</label>
+                                    <select id="tvModel" class="form-control custom-select" name="groupList.name">
+                                        <option th:each="groupList : ${groupList}"
+                                                th:value="${groupList.name}"
+                                                th:text="${groupList.name}">NONE
+                                        </option>
                                     </select>
                                 </div>
                             </form>
@@ -158,12 +173,6 @@
     <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
     <!-- Tempusdominus Bootstrap 4 -->
     <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
-    <!-- Summernote -->
-    <script th:src="@{/vendor/summernote/summernote-bs4.min.js}"></script>
-    <!-- overlayScrollbars -->
-    <script th:src="@{/vendor/overlayScrollbars/js/jquery.overlayScrollbars.min.js}"></script>
-    <!-- AdminLTE for demo purposes -->
-    <script th:src="@{/vendor/admin-lte/js/demo.js}"></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
 </th:block>

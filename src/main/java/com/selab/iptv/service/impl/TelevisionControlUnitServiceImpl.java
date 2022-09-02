@@ -3,8 +3,10 @@ package com.selab.iptv.service.impl;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
+import com.selab.iptv.model.entity.Tv;
 import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
 import com.selab.iptv.repository.TelevisionControlUnitRepository;
+import com.selab.iptv.repository.TvRepository;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +15,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import static java.time.LocalDateTime.now;
@@ -24,6 +27,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     private final TelevisionControlUnitRepository televisionControlUnitRepository;
     private final TelevisionControlUnitGroupRepository televisionControlUnitGroupRepository;
+    private final TvRepository tvrepository;
 
     @Override
     public Page<TelevisionControlUnit> getAllTelevisionControlUnitList(Pageable pageable) {
@@ -47,10 +51,12 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public void addTelevisionControlUnitData(TelevisionControlUnitDTO pram) {
+        Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
         TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder()
                 .name(pram.getName())
+                .group(tcuGroup.get())
                 .description(pram.getDescription())
-                .registerDate(now()).build();
+                .registerDate(Instant.from(now())).build();
         televisionControlUnitRepository.save(televisionControlUnit);
     }
 
@@ -69,5 +75,15 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public boolean isExistGroup(String name) {
         return televisionControlUnitGroupRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public List<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList() {
+        return televisionControlUnitGroupRepository.findAll();
+    }
+
+    @Override
+    public List<Tv> getAllTvList() {
+        return tvrepository.findAll();
     }
 }

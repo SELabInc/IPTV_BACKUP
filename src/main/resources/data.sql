@@ -80,3 +80,8 @@ SELECT 'test11','010',0, 1, 1, 1, 1, '$2a$12$/kwx9QzXMuR0WU.H88uq5OM0d91GMhnimG7
 FROM `UserGroup`
 WHERE Name = 'NONE'
 ;
+INSERT INTO `Tv`(Name, Brand, ModelName, PowerOffData, PowerOnData, PowerReData, ChannelData, ChannelReData, InputData, InputReData, VolumeData, VolumeReData, RegisterDate, Temp1, Temp2, Temp3)
+VALUES('할당되지 않음', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, now(), NULL, NULL, NULL);
+
+INSERT INTO `TelevisionControlUnitGroup`(Name, Description, RegisterDate, Temp1, Temp2, Temp3)
+VALUES('test tcup group', NULL, now(), NULL, NULL, NULL);
