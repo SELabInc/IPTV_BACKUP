@@ -58,35 +58,29 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">SubnetMask</label>
-                                    <input type="text" name="subnetmask" class="form-control">
+                                    <input type="text" name="subNetMask" class="form-control">
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">MacAddress</label>
-                                    <input type="text" name="mac" class="form-control">
+                                    <label for="name">TV 브랜드</label>
+                                    <select id="tvBrand" class="form-control custom-select" name="tvList.brand" th:onchange="changeBrand()">
+                                        <option value="Samsung" selected>Samsung</option>
+                                        <option value="LG">LG</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">TV 모델명</label>
+                                    <select id="tvModel" class="form-control custom-select" name="tvList.name">
+                                        <option th:each="tvList : ${tvList}"
+                                                th:value="${tvList.id}"
+                                                th:text="${tvList.id}">NONE
+                                        </option>
+                                    </select>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">TCU 그룹</label>
                                     <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
                                         <option th:each="groupList : ${groupList}"
-                                                th:value="${groupList.name}"
-                                                th:text="${groupList.name}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 브랜드</label>
-                                    <select id="tvBrand" class="form-control custom-select" name="groupList.name">
-                                        <option th:each="groupList : ${groupList}"
-                                                th:value="${groupList.name}"
-                                                th:text="${groupList.name}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 모델명</label>
-                                    <select id="tvModel" class="form-control custom-select" name="groupList.name">
-                                        <option th:each="groupList : ${groupList}"
-                                                th:value="${groupList.name}"
+                                                th:value="${groupList.id}"
                                                 th:text="${groupList.name}">NONE
                                         </option>
                                     </select>
@@ -103,6 +97,9 @@
     </div>
     <script type="text/javascript">
 
+        window.onload = function(){
+            changeBrand()
+        }
         function check(){
             const name = $('#tcuName').val().trim();
             if(name.trim()==""){
@@ -130,12 +127,11 @@
                 alert("이름을 입력하세요 ")
                 return;
             }
-            const formValues = $("form[name=dataForm]").serialize();
             $.ajax({
                 type: 'POST',
                 url: '/televisionControlUnit/register',
                 dataType : 'json',
-                data : formValues,
+                data : getTCUData(),
                 success: function (result) {
                     swal({
                         title : "TCU 등록을 완료했습니다.",
@@ -147,6 +143,37 @@
                     });
                 }
             })
+        }
+        function changeBrand() {
+            let data = $("option", "select[name='tvList.brand']");
+            let brand = data.filter((idx, item) => item.selected).val()
+            $.ajax({
+                url: "/televisionControlUnit/tvBrand?brand=" +brand ,
+                type: "get",
+                success: function (result) {
+                    console.log(result)
+                    $( '#tvModel' ).empty();
+                    result.forEach(function(object,index){
+                        console.log(object.modelName)
+                        $( '#tvModel' ).append( '<option value="'+object.id+'">' + object.modelName+ '</option>' );
+                    })
+                }
+            })
+        }
+        function getTCUData() {
+            let $tcuGroup = $("option", "select[name='groupList.name']");
+            let $tvList = $("option", "select[name='tvList.name']");
+            let tcu = {};
+            tcu.name = $('#tcuName').val();
+            tcu.description = $('#description').val();
+            tcu.ip = $('#ip').val();
+            tcu.subNetMask = $('#subNetMask').val();
+            tcu.gateway = $('#gateway').val();
+            tcu.gateway = $('#gateway').val();
+            tcu.groupId = $tcuGroup.filter((idx, item) => item.selected).val();
+            tcu.tvId = $tvList.filter((idx, item) => item.selected).val();
+            console.log(tcu)
+            return tcu;
         }
 
     </script>

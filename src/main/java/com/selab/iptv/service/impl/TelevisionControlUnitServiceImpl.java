@@ -52,11 +52,14 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public void addTelevisionControlUnitData(TelevisionControlUnitDTO pram) {
         Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
+        Optional<Tv> tv = tvrepository.findById(pram.getTvId());
         TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder()
+                .tv(tv.get())
+                .group(tcuGroup.get())
                 .name(pram.getName())
                 .group(tcuGroup.get())
                 .description(pram.getDescription())
-                .registerDate(Instant.from(now())).build();
+                .registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
     }
 

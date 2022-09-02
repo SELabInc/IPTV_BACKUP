@@ -2,11 +2,11 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
-import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.entity.Tv;
 import com.selab.iptv.service.TelevisionControlUnitService;
+import com.selab.iptv.service.TvService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,13 +31,29 @@ import java.util.Optional;
 public class TelevisionControlUnitController {
 
     private final TelevisionControlUnitService televisionControlUnitService;
+    private final TvService tvService;
 
     @GetMapping("/add")
     public ModelAndView terminalDataFormAdd() {
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/add");
         List<TelevisionControlUnitGroup> groupList = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<Tv> tvList = tvService.getTvList();
+
         modelAndView.addObject("groupList", groupList);
+        modelAndView.addObject("tvList", tvList);
         return modelAndView;
+    }
+
+    @GetMapping("/tvBrand")
+    @ResponseBody
+    public List<Tv> getTvModels(String brand) {//수정
+        List<Tv> resultValue = tvService.getTvModelList(brand);
+
+        for(Tv t : resultValue){
+            log.info("check {}",resultValue);
+        }
+
+        return resultValue;
     }
 
     @GetMapping("/list")

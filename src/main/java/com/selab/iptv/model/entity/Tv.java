@@ -2,6 +2,7 @@ package com.selab.iptv.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
+import org.hibernate.annotations.DynamicInsert;
 
 import javax.persistence.*;
 import java.time.Instant;
@@ -14,6 +15,7 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
+@DynamicInsert
 public class Tv {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

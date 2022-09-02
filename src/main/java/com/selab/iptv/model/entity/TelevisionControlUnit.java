@@ -5,6 +5,7 @@ import org.hibernate.annotations.DynamicInsert;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 @Builder
 @AllArgsConstructor
@@ -42,7 +43,7 @@ public class TelevisionControlUnit {
     private Tv tv;
 
     @Column(name = "RegisterDate", nullable = false)
-    private Instant registerDate;
+    private LocalDateTime registerDate;
 
     @Column(name = "Temp1", length = 50)
     private String temp1;

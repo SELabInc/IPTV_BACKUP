@@ -85,3 +85,7 @@ VALUES('할당되지 않음', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NU
 
 INSERT INTO `TelevisionControlUnitGroup`(Name, Description, RegisterDate, Temp1, Temp2, Temp3)
 VALUES('test tcup group', NULL, now(), NULL, NULL, NULL);
+
+INSERT INTO `Terminal`
+(Name, Ip, Gateway, SubNetMask, Mac, MainServerId, DestServerId, RelayServerId, TcuGroupId, AcuId, RegisterDate, Temp1, Temp2, Temp3, Status, Description)
+VALUES('test', NULL, NULL, NULL, NULL, 1, 1, 1, 1, 1, now(), NULL, NULL, NULL, 1, NULL);
