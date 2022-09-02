@@ -47,7 +47,8 @@
                                     <tbody>
                                     <tr th:each="userGroup : ${list}">
                                         <td th:text="${userGroup.id}"></td>
-                                        <td th:text="${userGroup.name}"></td>
+                                        <td><a th:href="${'/userGroup/update/' + userGroup.id}"
+                                               th:text="${userGroup.name}"></a></td>
                                         <td th:text="${userGroup.description}"></td>
                                         <td th:text="${userGroup.userCount}"></td>
                                         <td th:text="${userGroup.registerDate}"></td>
@@ -59,42 +60,33 @@
                                 </div>
                             </div>
                             <div class="card-footer">
-                                <nav class="mt-3 mb-1" aria-label="Page navigation example">
-                                    <ul class="pagination pagination-sm justify-content-center"
-                                        th:with="start=${T(Math).floor(list.number/10)*10 + 1},
-                                            last=(${start + 9 < list.totalPages ? start + 9 : list.totalPages})">
-                                        <th:block th:with=" firstAddr=@{/userGroup/list(page=0)},
-                                            prevAddr=@{/userGroup/list(page=${list.number} - 1)},
-                                            nextAddr=@{/userGroup/list(page=${list.number} + 1)},
-                                            lastAddr=@{/userGroup/list(page=${list.totalPages} - 1)}">
-
-                                            <li class="page-item" th:classappend ="${list.first} ? 'disabled'">
-                                                <a class="page-link" th:href="${firstAddr}" aria-label="First">
-                                                    <span>&laquo;</span>
-                                                </a>
-                                            </li>
-                                            <li class="page-item" th:classappend ="${list.first} ? 'disabled'">
-                                                <a class="page-link" th:href="${prevAddr}" aria-label="Previous">
-                                                    <span>&lt;</span>
-                                                </a>
-                                            </li>
-                                            <li class="page-item" th:each="page : ${#numbers.sequence(start, last)}"
-                                                th:classappend="${page == list.number + 1} ? 'active'">
-                                                <a class="page-link" th:text="${page}" th:href="@{/userGroup/list(page=${page}-1)}"></a>
-                                            </li>
-                                            <li class="page-item" th:classappend ="${list.last} ? 'disabled'">
-                                                <a class="page-link" th:href="${nextAddr}" aria-label="Next">
-                                                    <span aria-hidden="true">&gt;</span>
-                                                </a>
-                                            </li>
-                                            <li class="page-item"  th:classappend ="${list.last} ? 'disabled'">
-                                                <a class="page-link" th:href="${lastAddr}" aria-label="Last">
-                                                    <span aria-hidden="true">&raquo;</span>
-                                                </a>
-                                            </li>
-                                        </th:block>
-                                    </ul>
-                                </nav>
+                                <div class="row" th:with="pageable = ${list.getPageable()}">
+                                    <div class="col-sm-12 col-md-5">
+                                        <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + list.getNumberOfElements()) + ' of ' + list.getTotalElements() + ' entries'}">
+                                            Showing 1 to 10 of 100 entries
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-7">
+                                        <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                            <ul class="pagination justify-content-end">
+                                                <li th:if="${!list.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                    <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link">Previous</a>
+                                                </li>
+                                                <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                    th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                    class="paginate_button page-item">
+                                                    <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link"
+                                                       th:text="${paginateNum + 1}">1</a></li>
+                                                <li th:if="${!list.isLast()}" class="paginate_button">
+                                                    <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link">Next</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

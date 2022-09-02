@@ -7,6 +7,7 @@ import com.selab.iptv.model.bean.UserGroupUpdateDTO;
 import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.service.UserGroupService;
 import com.selab.iptv.service.UserService;
+import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,8 +39,9 @@ public class UserGroupManagementController {
                                  @RequestParam(defaultValue = "id") String sortBy) {
         ModelAndView modelAndView = new ModelAndView("userGroupManagement/list");
         Page<UserGroupListDTO> userGroupList = userGroupService.findALL(page, pageSize, sortBy);
+        Paginate paginate = new Paginate(userGroupList.getNumber(), userGroupList.getTotalPages());
         modelAndView.addObject("list",userGroupList);
-        modelAndView.addObject("total", userGroupList.getTotalElements());
+        modelAndView.addObject("paginate", paginate);
         return modelAndView;
     }
 
