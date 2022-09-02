@@ -4,6 +4,7 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -26,7 +27,7 @@ public class ContentsList {
     private String description;
 
     @Column(name = "RegisterDate", nullable = false)
-    private Instant registerDate;
+    private LocalDateTime registerDate;
 
     @Column(name = "Temp1", length = 50)
     private String temp1;

@@ -71,7 +71,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     public void addTelevisionControlUnitDataGroup(String name, String description) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
-                .name(name).description(description).registerDate(Instant.from(now())).build();
+                .name(name).description(description).registerDate(now()).build();
         televisionControlUnitGroupRepository.save(group);
     }
 
