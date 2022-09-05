@@ -106,6 +106,13 @@ public class TelevisionControlUnitController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> deleteTcu(@PathVariable long id) {
+        televisionControlUnitService.removeTelevisionControlUnit(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
