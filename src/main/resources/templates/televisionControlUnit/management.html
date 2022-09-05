@@ -61,6 +61,16 @@
                                     <input type="numbers" name="subnetmask" class="form-control" th:value="${pageData.get().subNetMask}">
                                 </div>
                                 <div class="form-group">
+                                    <label for="name">사용자 그룹</label>
+                                    <select id="inputStatus" class="form-control custom-select" name="groups.name">
+                                        <option th:each="groups : ${groups}"
+                                                th:value="${groups.name}"
+                                                th:selected="${pageData.get().group.name == groups.name}"
+                                                th:text="${groups.name}">NONE
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <label for="name">등록일</label>
                                     <p th:text="${pageData.get().registerDate}">test@selab.com </p>
                                 </div>

@@ -38,11 +38,10 @@
                                 <tr>
                                     <th>No</th>
                                     <th>TCU Name</th>
+                                    <th>TCU 설명</th>
                                     <th>Ip</th>
-                                    <th>GateWay</th>
-                                    <th>SubNetMask</th>
-                                    <th>Description</th>
-                                    <th>RegisterDate</th>
+                                    <th>그룹</th>
+                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -50,10 +49,9 @@
                                     <td th:text="${data.id}">00</td>
                                     <td><a th:href="${'/televisionControlUnit/management/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
-                                    <td th:text="${data.ip}">00</td>
-                                    <td th:text="${data.gateway}">00</td>
-                                    <td th:text="${data.subNetMask}">00</td>
                                     <td th:text="${data.description}">00</td>
+                                    <td th:text="${data.ip}">00</td>
+                                    <td th:text="${data.group.name}">00</td>
                                     <td th:text="${data.registerDate}">01066665555</td>
                                 </tr>
                                 </tbody>
