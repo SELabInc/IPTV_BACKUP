@@ -36,16 +36,18 @@
                                     <label for="name">단말기 명</label>
                                 </div>
                                 <div class="input-group mb-3">
-                                    <input type="text" id="terminalName" name="name" class="form-control ml-3"  th:value="${pageData.get().name}">
+                                    <input type="text" id="tcuName" name="name" class="form-control ml-3"
+                                           th:value="${pageData.get().name}">
                                     <div class="input-group-append">
-                                        <button type="button" id="terminalNameBtn" class="btn btn-info" th:onclick="check()">
+                                        <button type="button" id="tcuNameBtn" class="btn btn-info">
                                             중복확인
                                         </button>
                                     </div>
                                 </div>
                                 <div class="form-group mt">
                                     <label for="name">단말기 설명</label>
-                                    <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
+                                    <input type="text" id="description" name="description" class="form-control"
+                                           th:value="${pageData.get().description}"/>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">IP Address </label>
@@ -54,17 +56,36 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">Gateway</label>
-                                    <input type="numbers" name="gateway" class="form-control" th:value="${pageData.get().gateway}">
+                                    <input type="numbers" id="gateWay" name="gateWay" class="form-control"
+                                           th:value="${pageData.get().gateway}">
                                 </div>
                                 <div class="form-group">
                                     <label for="name">SubnetMask</label>
-                                    <input type="numbers" name="subnetmask" class="form-control" th:value="${pageData.get().subNetMask}">
+                                    <input type="numbers"id="subNetMask" name="subNetMask" class="form-control"
+                                           th:value="${pageData.get().subNetMask}">
                                 </div>
                                 <div class="form-group">
-                                    <label for="name">사용자 그룹</label>
-                                    <select id="inputStatus" class="form-control custom-select" name="groups.name">
+                                    <label for="name">TV 브랜드</label>
+                                    <select id="tvBrand" class="form-control custom-select" name="tvList.brand" th:onchange="changeBrand()">
+                                        <option value="Samsung" selected>Samsung</option>
+                                        <option value="LG">LG</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">TV 모델명</label>
+                                    <select id="tvModel" class="form-control custom-select" name="tvList.name">
+                                        <option th:each="tvList : ${tvList}"
+                                                th:value="${tvList.id}"
+                                                th:selected="${pageData.get().tv.getId() == tvList.id}"
+                                                th:text="${tvList.id}">NONE
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">TCU 그룹</label>
+                                    <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
                                         <option th:each="groups : ${groups}"
-                                                th:value="${groups.name}"
+                                                th:value="${groups.id}"
                                                 th:selected="${pageData.get().group.name == groups.name}"
                                                 th:text="${groups.name}">NONE
                                         </option>
@@ -75,8 +96,9 @@
                                     <p th:text="${pageData.get().registerDate}">test@selab.com </p>
                                 </div>
                             </form>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                            <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">수정</button>
+                            <a th:href="@{~/televisionControlUnit/list}" type="button"
+                               class="btn btn-danger float-right mr-2">목록</a>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                     </div>
@@ -91,8 +113,79 @@
 <th:block layout:fragment="pageCustomScript">
     <script>
         $(document).ready(function () {
+            let tcuId = [[${pageData.get().id}]];
+            changeBrand();
 
-        })
+            function changeBrand() {
+                let data = $("option", "select[name='tvList.brand']");
+                let brand = data.filter((idx, item) => item.selected).val()
+                $.ajax({
+                    url: "/televisionControlUnit/tvBrand?brand=" +brand ,
+                    type: "get",
+                    success: function (result) {
+                        console.log(result)
+                        $( '#tvModel' ).empty();
+                        result.forEach(function(object,index){
+                            console.log(object.modelName)
+                            $( '#tvModel' ).append( '<option value="'+object.id+'">' + object.modelName+ '</option>' );
+                        })
+                    }
+                })
+            }
+            function getTcuData() {
+                let $tcuGroup = $("option", "select[name='groupList.name']");
+                let tcu = {};
+                tcu.id = tcuId;
+                tcu.description = $('#description').val();
+                tcu.ip = $('#ip').val();
+                tcu.gateWay = $('#gateWay').val();
+                tcu.subNetMask = $('#subNetMask').val();
+                tcu.groupId = $tcuGroup.filter((idx, item) => item.selected).val();
+                return tcu;
+            }
+
+            $("#tcuNameBtn").on("click", function (e) {
+                const name = $('#tcuName').val();
+                alert(name);
+                if ($("#terminalName").val() == "") {
+                    alert("이름을 입력하세요 ")
+                    return;
+                }
+                $.ajax({
+                    type: 'GET',
+                    url: '/televisionControlUnit/check?name=' + name,
+                    data: name,
+                    success: function (result) {
+                        if (result == 'ID_DUPLICATED') {
+                            swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error")
+                        } else if (result == 'OK') {
+                            swal("사용가능한 이름 입니다.", "확인버튼을 눌러주세요 ", "success")
+                            $('#tcuName').attr("readonly", true);
+                            $('#tcuNameBtn').attr("disabled", true);
+                        }
+                    }
+                });
+            });
+            $("#registerBtn").on("click", function (e) {
+                e.preventDefault();
+                if ($("#terminalName").val() == "") {
+                    alert("이름을 입력하세요 ")
+                    return;
+                }
+                if ($("#tcuNameBtn").attr("disabled") != "disabled") {
+                    swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                    return;
+                }
+                $.ajax({
+                    url: "/televisionControlUnit/management/" + tcuId,
+                    type: "put",
+                    data: getTcuData(),
+                    success: function (result) {
+                        swal("사용자 정보 수정 완료", "관리자 승인 이후 사용 가능합니다.", "success")
+                    }
+                })
+            });
+        });
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>

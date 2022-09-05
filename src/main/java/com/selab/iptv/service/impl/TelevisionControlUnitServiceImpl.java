@@ -1,15 +1,15 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.entity.TelevisionControlUnit;
-import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
-import com.selab.iptv.model.entity.Tv;
+import com.selab.iptv.model.bean.TelevisionControlUnitVO;
+import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
 import com.selab.iptv.repository.TelevisionControlUnitRepository;
 import com.selab.iptv.repository.TvRepository;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.time.LocalDateTime.now;
 
@@ -31,7 +32,8 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public Page<TelevisionControlUnit> getAllTelevisionControlUnitList(Pageable pageable) {
-        return televisionControlUnitRepository.findAllBy(pageable);
+        Page<TelevisionControlUnit> tcu = televisionControlUnitRepository.findAllBy(pageable);
+        return tcu;
     }
 
     @Override
@@ -69,6 +71,23 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
+    public void update(long id, TelevisionControlUnitDTO pram) {
+        Optional<TelevisionControlUnit> tcuOptional = televisionControlUnitRepository.findById(id);
+        if(tcuOptional.isPresent()){
+            TelevisionControlUnit tcu = tcuOptional.get();
+            Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
+//            Optional<Tv> tv = tvrepository.findById(pram.getTvId());
+            tcu.setName(pram.getName());
+            tcu.setDescription(pram.getDescription());
+            tcu.setIp(pram.getIp());
+            tcu.setGateway(pram.getGateway());
+            tcu.setSubNetMask(pram.getSubNetMask());
+            tcu.setGroup(tcuGroup.get());
+//            tcu.setTv(tv.get());
+        }
+    }
+
+    @Override
     public void addTelevisionControlUnitDataGroup(String name, String description) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
                 .name(name).description(description).registerDate(now()).build();
@@ -89,4 +108,6 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     public List<Tv> getAllTvList() {
         return tvrepository.findAll();
     }
+
+
 }

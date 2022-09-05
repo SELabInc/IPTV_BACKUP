@@ -1,7 +1,9 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -46,13 +48,8 @@ public class TelevisionControlUnitController {
 
     @GetMapping("/tvBrand")
     @ResponseBody
-    public List<Tv> getTvModels(String brand) {//수정
+    public List<Tv> getTvModels(String brand) {
         List<Tv> resultValue = tvService.getTvModelList(brand);
-
-        for(Tv t : resultValue){
-            log.info("check {}",resultValue);
-        }
-
         return resultValue;
     }
 
@@ -63,7 +60,7 @@ public class TelevisionControlUnitController {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/list");
 
-        Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable);
+        Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable); //엔티티 확인하기
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
 
         modelAndView.addObject("pageData", pageData);
@@ -77,8 +74,24 @@ public class TelevisionControlUnitController {
         Optional<TelevisionControlUnit> tcu = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnit(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
         ));
+        List<TelevisionControlUnitGroup> tcuGroups = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<Tv> tvList = tvService.getTvList();
         modelAndView.addObject("pageData", tcu);
+        modelAndView.addObject("groups", tcuGroups);
+        modelAndView.addObject("tvList", tvList);
         return modelAndView;
+    }
+
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> putTcuData(@PathVariable long id, @Valid TelevisionControlUnitDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            televisionControlUnitService.update(id, dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
     @PostMapping("/register")
