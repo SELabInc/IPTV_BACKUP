@@ -77,7 +77,6 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
             TelevisionControlUnit tcu = tcuOptional.get();
             Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
             Optional<Tv> tv = tvrepository.findById(pram.getTvId());
-            tcu.setName(pram.getName());
             tcu.setDescription(pram.getDescription());
             tcu.setIp(pram.getIp());
             tcu.setGateway(pram.getGateway());
@@ -98,7 +97,6 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         Optional<TelevisionControlUnitGroup> tcuGroupOptional = televisionControlUnitGroupRepository.findById(id);
         if(tcuGroupOptional.isPresent()){
             TelevisionControlUnitGroup tcuGroup = tcuGroupOptional.get();
-            tcuGroup.setName(name);
             tcuGroup.setDescription(description);
             televisionControlUnitGroupRepository.save(tcuGroup);
         }

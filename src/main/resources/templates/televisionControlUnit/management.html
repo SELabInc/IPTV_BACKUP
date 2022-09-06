@@ -34,15 +34,7 @@
                             <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
                                 <div class="form-group">
                                     <label for="name">단말기 명</label>
-                                </div>
-                                <div class="input-group mb-3">
-                                    <input type="text" id="tcuName" name="name" class="form-control ml-3"
-                                           th:value="${pageData.get().name}">
-                                    <div class="input-group-append">
-                                        <button type="button" id="tcuNameBtn" class="btn btn-info">
-                                            중복확인
-                                        </button>
-                                    </div>
+                                    <p th:text="${pageData.get().description}">test@selab.com </p>
                                 </div>
                                 <div class="form-group mt">
                                     <label for="name">단말기 설명</label>
@@ -157,7 +149,6 @@
             let $tvList = $("option", "select[name='tvList.name']");
             let tcu = {};
             tcu.id = tcuId;
-            tcu.name = $('#tcuName').val();
             tcu.description = $('#description').val();
             tcu.ip = $('#ip').val();
             tcu.gateWay = $('#gateWay').val();
@@ -167,36 +158,10 @@
             return tcu;
         }
 
-        $("#tcuNameBtn").on("click", function (e) {
-            const name = $('#tcuName').val();
-            alert(name);
-            if ($("#terminalName").val() == "") {
-                alert("이름을 입력하세요 ")
-                return;
-            }
-            $.ajax({
-                type: 'GET',
-                url: '/televisionControlUnit/check?name=' + name,
-                data: name,
-                success: function (result) {
-                    if (result == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error")
-                    } else if (result == 'OK') {
-                        swal("사용가능한 이름 입니다.", "확인버튼을 눌러주세요 ", "success")
-                        $('#tcuName').attr("readonly", true);
-                        $('#tcuNameBtn').attr("disabled", true);
-                    }
-                }
-            });
-        });
         $("#registerBtn").on("click", function (e) {
             e.preventDefault();
             if ($("#terminalName").val() == "") {
                 alert("이름을 입력하세요 ")
-                return;
-            }
-            if ($("#tcuNameBtn").attr("disabled") != "disabled") {
-                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
             $.ajax({

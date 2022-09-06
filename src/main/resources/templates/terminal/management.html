@@ -34,14 +34,7 @@
               <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
                 <div class="form-group">
                   <label for="name">단말기 명</label>
-                </div>
-                <div class="input-group mb-3">
-                  <input type="text" id="terminalName" name="name" class="form-control ml-3"  th:value="${pageData.get().name}">
-                  <div class="input-group-append">
-                    <button type="button" id="terminalNameBtn" class="btn btn-info" th:onclick="check()">
-                      중복확인
-                    </button>
-                  </div>
+                  <p th:text="${pageData.get().name}">test@selab.com </p>
                 </div>
                 <div class="form-group mt">
                   <label for="name">단말기 설명</label>
