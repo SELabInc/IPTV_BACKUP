@@ -28,49 +28,45 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
-                                <div class="form-group">
-                                    <label for="name">ACU 명</label>
-                                    <p th:text="${pageData.get().name}">test@selab.com </p>
-                                </div>
-                                <div class="form-group mt">
-                                    <label for="name">ACU 설명</label>
-                                    <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">Port </label>
-                                    <input type="text" id="portName" name="portName" class="form-control"
-                                           placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().portName}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">BaudRate</label>
-                                    <input type="number" name="baudRate" class="form-control" th:value="${pageData.get().baudRate}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">DataBit</label>
-                                    <input type="number" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">ParityBit</label>
-                                    <input type="number" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">StopBit</label>
-                                    <input type="number" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">등록일</label>
-                                    <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
-                                </div>
-                            </form>
-                            <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                            <a th:href="@{~/audioControlUnit/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    <div class="card-body">
+                        <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
+                            <div class="form-group">
+                                <label for="name">ACU 명</label>
+                                <p th:text="${pageData.get().name}">test@selab.com </p>
+                            </div>
+                            <div class="form-group mt">
+                                <label for="name">ACU 설명</label>
+                                <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Port </label>
+                                <input type="number" id="portName" name="portName" class="form-control"
+                                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().portName}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">BaudRate</label>
+                                <input type="number" name="baudRate" class="form-control" th:value="${pageData.get().baudRate}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">DataBit</label>
+                                <input type="number" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">ParityBit</label>
+                                <input type="number" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">StopBit</label>
+                                <input type="number" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">등록일</label>
+                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
+                            </div>
+                        </form>
+                        <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
+                        <a th:href="@{~/audioControlUnit/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>

@@ -28,28 +28,24 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
-                                <div class="form-group">
-                                    <label for="name">TCU 그룹 명</label>
-                                    <p th:text="${pageData.get().name}">test@selab.com </p>
-                                </div>
-                                <div class="form-group mt">
-                                    <label for="name">TCU 설명</label>
-                                    <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">등록일</label>
-                                    <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
-                                </div>
-                            </form>
-                            <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                            <a th:href="@{~/televisionControlUnit/groupList}" type="button" class="btn btn-info float-right mr-2">목록</a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    <div class="card-body">
+                        <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
+                            <div class="form-group">
+                                <label for="name">TCU 그룹 명</label>
+                                <p th:text="${pageData.get().name}">test@selab.com </p>
+                            </div>
+                            <div class="form-group mt">
+                                <label for="name">TCU 설명</label>
+                                <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">등록일</label>
+                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
+                            </div>
+                        </form>
+                        <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
+                        <a th:href="@{~/televisionControlUnit/groupList}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>

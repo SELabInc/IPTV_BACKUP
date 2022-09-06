@@ -35,47 +35,43 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="userForm" th:action="@{/register}" method="post" name="userForm">
+                    <div class="card-body">
+                        <form id="userForm" th:action="@{/register}" method="post" name="userForm">
 
-                                <div class="form-group mt">
-                                    <label for="name">이름</label>
-                                    <input type="text" id="name" name="name" class="form-control" th:value="${user.name}"/>
-                                </div>
+                            <div class="form-group mt">
+                                <label for="name">이름</label>
+                                <input type="text" id="name" name="name" class="form-control" th:value="${user.name}"/>
+                            </div>
 
-                                <div class="form-group">
-                                    <label for="name">아이디 ( E-mail )</label>
-                                    <p th:text="${user.username}">test@selab.com </p>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">연락처 </label>
-                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " th:value="${user.contact}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">사용자 그룹</label>
-                                    <select id="inputStatus" class="form-control custom-select" name="userGroup.name">
-                                        <option th:each="userGroup : ${userGroups}"
-                                                th:value="${userGroup.name}"
-                                                th:selected="${user.groupName == userGroup.name}"
-                                                th:text="${userGroup.name}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">비고 </label>
-                                    <input type="text" name="description" id="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 " th:value="${user.description}">
-                                </div>
-                            </form>
+                            <div class="form-group">
+                                <label for="name">아이디 ( E-mail )</label>
+                                <p th:text="${user.username}">test@selab.com </p>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">연락처 </label>
+                                <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" id="contact" name="contact" class="form-control" placeholder="- 없이 숫자만 입력해 주세요 " th:value="${user.contact}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">사용자 그룹</label>
+                                <select id="inputStatus" class="form-control custom-select" name="userGroup.name">
+                                    <option th:each="userGroup : ${userGroups}"
+                                            th:value="${userGroup.name}"
+                                            th:selected="${user.groupName == userGroup.name}"
+                                            th:text="${userGroup.name}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">비고 </label>
+                                <input type="text" name="description" id="description" class="form-control" placeholder="소속 정보 및 가입 시 문의사항을 입력해 주세요 " th:value="${user.description}">
+                            </div>
+                        </form>
 <!--                            <button type="button" id="approvalBtn" class="btn btn-primary float-right  mr-2" >승인</button>-->
-                            <button type="button" id="deleteBtn" class="btn btn-danger float-right  mr-2" >삭제</button>
-                            <button type="button" id="updateBtn" class="btn btn-primary float-right mr-2">수정/승인</button>
-                            <a th:href="@{/userManagement/list}" id="listBtn" class="btn btn-info float-right mr-2">
-                                <span class="text">목록</span>
-                            </a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                        <button type="button" id="deleteBtn" class="btn btn-danger float-right  mr-2" >삭제</button>
+                        <button type="button" id="updateBtn" class="btn btn-primary float-right mr-2">수정/승인</button>
+                        <a th:href="@{/userManagement/list}" id="listBtn" class="btn btn-info float-right mr-2">
+                            <span class="text">목록</span>
+                        </a>
                     </div>
                 </div>
             </section>

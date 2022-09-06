@@ -28,72 +28,68 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
-                                <div class="form-group">
-                                    <label for="name">단말기 명</label>
-                                    <p th:text="${pageData.get().description}">test@selab.com </p>
-                                </div>
-                                <div class="form-group mt">
-                                    <label for="name">단말기 설명</label>
-                                    <input type="text" id="description" name="description" class="form-control"
-                                           th:value="${pageData.get().description}"/>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">IP Address </label>
-                                    <input type="numbers" id="ip" name="ip" class="form-control"
-                                           placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().ip}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">Gateway</label>
-                                    <input type="numbers" id="gateWay" name="gateWay" class="form-control"
-                                           th:value="${pageData.get().gateway}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">SubnetMask</label>
-                                    <input type="numbers" id="subNetMask" name="subNetMask" class="form-control"
-                                           th:value="${pageData.get().subNetMask}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 브랜드</label>
-                                    <select id="tvBrand" class="form-control custom-select" name="tvList.brand">
-                                        <option value="Samsung" selected>Samsung</option>
-                                        <option value="LG">LG</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 모델명</label>
-                                    <select id="tvModel" class="form-control custom-select" name="tvList.name">
-                                        <option th:each="tvList : ${tvList}"
-                                                th:value="${tvList.id}"
-                                                th:selected="${pageData.get().tv.getId() == tvList.id}"
-                                                th:text="${tvList.id}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TCU 그룹</label>
-                                    <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
-                                        <option th:each="groups : ${groups}"
-                                                th:value="${groups.id}"
-                                                th:selected="${pageData.get().group.name == groups.name}"
-                                                th:text="${groups.name}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">등록일</label>
-                                    <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
-                                </div>
-                            </form>
-                            <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">수정</button>
-                            <a th:href="@{~/televisionControlUnit/list}" type="button"
-                               class="btn btn-info float-right mr-2">목록</a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    <div class="card-body">
+                        <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
+                            <div class="form-group">
+                                <label for="name">단말기 명</label>
+                                <p th:text="${pageData.get().name}">test@selab.com </p>
+                            </div>
+                            <div class="form-group mt">
+                                <label for="name">단말기 설명</label>
+                                <input type="text" id="description" name="description" class="form-control"
+                                       th:value="${pageData.get().description}"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">IP Address </label>
+                                <input type="text" id="ip" name="ip" class="form-control"
+                                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().ip}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Gateway</label>
+                                <input type="text" id="gateWay" name="gateWay" class="form-control"
+                                       th:value="${pageData.get().gateway}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">SubnetMask</label>
+                                <input type="text" id="subNetMask" name="subNetMask" class="form-control"
+                                       th:value="${pageData.get().subNetMask}">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TV 브랜드</label>
+                                <select id="tvBrand" class="form-control custom-select" name="tvList.brand">
+                                    <option value="Samsung" selected>Samsung</option>
+                                    <option value="LG">LG</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TV 모델명</label>
+                                <select id="tvModel" class="form-control custom-select" name="tvList.name">
+                                    <option th:each="tvList : ${tvList}"
+                                            th:value="${tvList.id}"
+                                            th:selected="${pageData.get().tv.getId() == tvList.id}"
+                                            th:text="${tvList.id}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TCU 그룹</label>
+                                <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
+                                    <option th:each="groups : ${groups}"
+                                            th:value="${groups.id}"
+                                            th:selected="${pageData.get().group.name == groups.name}"
+                                            th:text="${groups.name}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">등록일</label>
+                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
+                            </div>
+                        </form>
+                        <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2">수정</button>
+                        <a th:href="@{~/televisionControlUnit/list}" type="button"
+                           class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
