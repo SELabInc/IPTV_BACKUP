@@ -28,69 +28,66 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="dataForm" th:action="@{/televisionControlUnit/add}" method="post" name="dataForm">
-                                <div class="form-group">
-                                    <label for="name">단말기 명</label>
+                    <div class="card-body">
+                        <form id="dataForm" th:action="@{/televisionControlUnit/add}" method="post" name="dataForm">
+                            <div class="form-group">
+                                <label for="name">단말기 명</label>
+                            </div>
+                            <div class="input-group mb-3">
+                                <input type="text" id="tcuName" name="name" class="form-control" required>
+                                <div class="input-group-append">
+                                    <button type="button" id="checkBtn" class="btn btn-info" th:onclick="check()">
+                                        중복확인
+                                    </button>
                                 </div>
-                                <div class="input-group mb-3">
-                                    <input type="text" id="tcuName" name="name" class="form-control ml-3" required>
-                                    <div class="input-group-append">
-                                        <button type="button" id="checkBtn" class="btn btn-info" th:onclick="check()">
-                                            중복확인
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="form-group mt">
-                                    <label for="name">단말기 설명</label>
-                                    <input type="text" id="description" name="description" class="form-control"/>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">IP Address </label>
-                                    <input type="text" id="ip" name="ip" class="form-control"
-                                           placeholder="- 없이 숫자만 입력해 주세요 " required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">Gateway</label>
-                                    <input type="text" name="gateway" class="form-control">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">SubnetMask</label>
-                                    <input type="text" name="subNetMask" class="form-control">
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 브랜드</label>
-                                    <select id="tvBrand" class="form-control custom-select" name="tvList.brand" th:onchange="changeBrand()">
-                                        <option value="Samsung" selected>Samsung</option>
-                                        <option value="LG">LG</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TV 모델명</label>
-                                    <select id="tvModel" class="form-control custom-select" name="tvList.name">
-                                        <option th:each="tvList : ${tvList}"
-                                                th:value="${tvList.id}"
-                                                th:text="${tvList.id}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="name">TCU 그룹</label>
-                                    <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
-                                        <option th:each="groupList : ${groupList}"
-                                                th:value="${groupList.id}"
-                                                th:text="${groupList.name}">NONE
-                                        </option>
-                                    </select>
-                                </div>
-                            </form>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                            <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                            </div>
+                            <div class="form-group mt">
+                                <label for="name">단말기 설명</label>
+                                <input type="text" id="description" name="description" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">IP Address </label>
+                                <input type="text" id="ip" name="ip" class="form-control"
+                                       placeholder="- 없이 숫자만 입력해 주세요 " required>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Gateway</label>
+                                <input type="text" name="gateway" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">SubnetMask</label>
+                                <input type="text" name="subNetMask" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TV 브랜드</label>
+                                <select id="tvBrand" class="form-control custom-select" name="tvList.brand" th:onchange="changeBrand()">
+                                    <option value="Samsung" selected>Samsung</option>
+                                    <option value="LG">LG</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TV 모델명</label>
+                                <select id="tvModel" class="form-control custom-select" name="tvList.name">
+                                    <option th:each="tvList : ${tvList}"
+                                            th:value="${tvList.id}"
+                                            th:text="${tvList.id}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TCU 그룹</label>
+                                <select id="tcuGroup" class="form-control custom-select" name="groupList.name">
+                                    <option th:each="groupList : ${groupList}"
+                                            th:value="${groupList.id}"
+                                            th:text="${groupList.name}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                        </form>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                        <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
                     </div>
+
                 </div>
             </section>
         </div>

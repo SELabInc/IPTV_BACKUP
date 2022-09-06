@@ -79,7 +79,7 @@ public class UserGroupManagementController {
     @GetMapping("/update/{id}")
     public ModelAndView getUpdate(@PathVariable(name = "id") Long id) {
 
-        ModelAndView modelAndView = new ModelAndView("userGroupManagement/update");
+        ModelAndView modelAndView = new ModelAndView("userGroupManagement/management");
         List<UserForGroupDTO> users = userService.getAllUserList(defaultUserGroup);
         modelAndView.addObject("users", users);
         UserGroupUpdateDTO userGroupUpdateDTO = userGroupService.getUserGroup(id);
