@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV TV 등록</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h6 class="m-0 font-weight-bold text-primary">TV 관리</h6>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/tv/list">TV</a></li>
+                        <li class="breadcrumb-item active">TV 등록</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <section class="content">
+                <div class="card">
+                    <div class="card-body row">
+                        <div class="text-center d-flex align-items-center justify-content-center"></div>
+                        <div class="col-10">
+                            <form id="tvForm" th:action="@{/tv/add}" method="post" name="tvForm">
+                                <div class="form-group">
+                                    <label for="tvName">TV 명</label>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <input type="text" id="tvName" name="name" class="form-control ml-3" required>
+                                    <div class="input-group-append">
+                                        <button type="button" id="tvNameBtn" class="btn btn-info" th:onclick="check()">
+                                            중복확인
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group mt">
+                                    <label>TV 브랜드</label>
+                                    <select class="form-control" name="brand" style="width: 100%;" required>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="LG">LG</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mt">
+                                    <label>TV 모델명</label>
+                                    <input type="text" name="modelName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>전원 끄기 데이터</label>
+                                    <input type="number" min="0" max="100" name="powerOffData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>전원 켜기 데이터</label>
+                                    <input type="number" min="0" max="100" name="powerOnData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>전원 초기 데이터</label>
+                                    <input type="number" min="0" max="100" name="powerReData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>채널 데이터</label>
+                                    <input type="number" min="0" max="100" name="channelData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>채널 초기 데이터</label>
+                                    <input type="number" min="0" max="100" name="channelReData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>입력 데이터</label>
+                                    <input type="number" min="0" max="100" name="inputData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>입력 초기 데이터</label>
+                                    <input type="number" min="0" max="100" name="inputReData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>볼륨 데이터</label>
+                                    <input type="number" min="0" max="100" name="volumeData" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>볼륨 초기 데이터</label>
+                                    <input type="number" min="0" max="100" name="volumeReData" class="form-control" required>
+                                </div>
+                            </form>
+                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                            <a th:href="@{~/tv/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                        </div>
+                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+        function check(){
+            const name = $('#tvName').val().trim();
+            if(name.trim()==""){
+                alert('tv 이름을 입력하세요')
+                return;
+            }
+            fetch('/tv/check?name='+name)
+                .then((response) => {
+                    console.log("status", response.status);
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (data == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#tvName').attr("readonly", true);
+                        $('#tvNameBtn').attr("disabled", true);
+
+                    }
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+
+        function register(){
+            if ($("#tvName").val().trim() =="") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+            let payload = new FormData(document.getElementById('tvForm'));
+            fetch('/tv/register', {method:'post', body: payload})
+                .then((response) => {
+                    swal({
+                        title : "TV 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }).then(function() {
+                        location.href = "/tv/list";
+                    });
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+    </script>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- JQVMap -->
+    <script th:src="@{/vendor/jqvmap/jquery.vmap.min.js}"></script>
+    <script th:src="@{/vendor/jqvmap/maps/jquery.vmap.usa.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+    <!-- daterangepicker -->
+    <script th:src="@{/vendor/moment/moment.min.js}"></script>
+    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

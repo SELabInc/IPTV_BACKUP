@@ -1,23 +1,21 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TelevisionControlUnitVO;
-import com.selab.iptv.model.entity.*;
+import com.selab.iptv.model.entity.TelevisionControlUnit;
+import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
+import com.selab.iptv.model.entity.Tv;
 import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
 import com.selab.iptv.repository.TelevisionControlUnitRepository;
 import com.selab.iptv.repository.TvRepository;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import static java.time.LocalDateTime.now;
 
