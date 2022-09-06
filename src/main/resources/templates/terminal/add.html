@@ -115,6 +115,10 @@
                 alert("이름을 입력하세요 ")
                 return;
             }
+            if ($("#terminalNameBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
             const formValues = $("form[name=terminalForm]").serialize();
             $.ajax({
                 type: 'POST',

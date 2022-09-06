@@ -1,12 +1,14 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
-import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.entity.Tv;
 import com.selab.iptv.service.TelevisionControlUnitService;
+import com.selab.iptv.service.TvService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,13 +33,24 @@ import java.util.Optional;
 public class TelevisionControlUnitController {
 
     private final TelevisionControlUnitService televisionControlUnitService;
+    private final TvService tvService;
 
     @GetMapping("/add")
     public ModelAndView terminalDataFormAdd() {
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/add");
         List<TelevisionControlUnitGroup> groupList = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<Tv> tvList = tvService.getTvList();
+
         modelAndView.addObject("groupList", groupList);
+        modelAndView.addObject("tvList", tvList);
         return modelAndView;
+    }
+
+    @GetMapping("/tvBrand")
+    @ResponseBody
+    public List<Tv> getTvModels(String brand) {
+        List<Tv> resultValue = tvService.getTvModelList(brand);
+        return resultValue;
     }
 
     @GetMapping("/list")
@@ -47,7 +60,7 @@ public class TelevisionControlUnitController {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/list");
 
-        Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable);
+        Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable); //엔티티 확인하기
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
 
         modelAndView.addObject("pageData", pageData);
@@ -61,8 +74,24 @@ public class TelevisionControlUnitController {
         Optional<TelevisionControlUnit> tcu = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnit(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
         ));
+        List<TelevisionControlUnitGroup> tcuGroups = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<Tv> tvList = tvService.getTvList();
         modelAndView.addObject("pageData", tcu);
+        modelAndView.addObject("groups", tcuGroups);
+        modelAndView.addObject("tvList", tvList);
         return modelAndView;
+    }
+
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> putTcuData(@PathVariable long id, @Valid TelevisionControlUnitDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            televisionControlUnitService.update(id, dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
     @PostMapping("/register")
@@ -75,6 +104,13 @@ public class TelevisionControlUnitController {
             resultValue = PostResponseStatus.FAILED;
         }
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> deleteTcu(@PathVariable long id) {
+        televisionControlUnitService.removeTelevisionControlUnit(id);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @GetMapping("/check")
