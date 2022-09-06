@@ -13,4 +13,6 @@ public interface AudioControlUnitService {
     Optional<AudioControlUnit> getAudioControlUnit(long id);
     boolean isExist(String name);
     void addAcuData(AudioControlUnitDTO dto);
+    void updateAcuData(Long id, AudioControlUnitDTO dto);
+    void removeAcuData(Long id);
 }

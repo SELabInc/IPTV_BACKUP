@@ -1,7 +1,9 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
 import com.selab.iptv.service.AudioControlUnitService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.validation.Valid;
 import java.util.Optional;
 
 @Slf4j
@@ -39,7 +42,7 @@ public class AudioControlUnitController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                        @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size) {
 
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("audioControlUnit/list");
@@ -63,11 +66,30 @@ public class AudioControlUnitController {
         return modelAndView;
     }
 
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> putTcuData(@PathVariable long id, @Valid AudioControlUnitDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            audioControlUnitService.updateAcuData(id, dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> deleteTcu(@PathVariable long id) {
+        audioControlUnitService.removeAcuData(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(audioControlUnitService.isExist(name)){
+        if (audioControlUnitService.isExist(name)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;

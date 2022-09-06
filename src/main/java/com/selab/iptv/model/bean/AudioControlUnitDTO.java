@@ -6,7 +6,7 @@ import javax.validation.constraints.NotBlank;
 
 @Data
 public class AudioControlUnitDTO {
-    @NotBlank
+
     private String name;
 
     private String description;

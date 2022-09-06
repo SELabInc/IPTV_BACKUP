@@ -41,4 +41,24 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
                 .baudRate(dto.getBaudRate()).dataBit(dto.getDataBit()).parityBit(dto.getParityBit()).stopBit(dto.getStopBit()).build();
         audioControlUnitRepository.save(acu);
     }
+
+    @Override
+    public void updateAcuData(Long id, AudioControlUnitDTO dto) {
+        Optional<AudioControlUnit> optionalACU = audioControlUnitRepository.findById(id);
+        if(optionalACU.isPresent()){
+            AudioControlUnit acu = optionalACU.get();
+            acu.setDescription(dto.getDescription());
+            acu.setPortName(dto.getPortName());
+            acu.setBaudRate(dto.getBaudRate());
+            acu.setDataBit(dto.getDataBit());
+            acu.setParityBit(dto.getParityBit());
+            acu.setStopBit(dto.getStopBit());
+            audioControlUnitRepository.save(acu);
+        }
+    }
+
+    @Override
+    public void removeAcuData(Long id) {
+        audioControlUnitRepository.deleteById(id);
+    }
 }
