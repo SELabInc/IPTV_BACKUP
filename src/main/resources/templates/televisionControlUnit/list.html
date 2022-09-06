@@ -52,7 +52,7 @@
                                     <td th:text="${data.description}">00</td>
                                     <td th:text="${data.ip}">00</td>
                                     <td th:text="${data.group.name}">00</td>
-                                    <td th:text="${data.registerDate}">01066665555</td>
+                                    <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>

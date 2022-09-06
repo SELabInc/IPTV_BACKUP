@@ -42,7 +42,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">등록일</label>
-                                    <p th:text="${pageData.get().registerDate}">test@selab.com </p>
+                                    <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
                                 </div>
                             </form>
                             <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>

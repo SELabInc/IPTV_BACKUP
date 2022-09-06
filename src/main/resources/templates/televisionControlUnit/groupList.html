@@ -48,7 +48,7 @@
                                     <td><a th:href="${'/televisionControlUnit/managementGroup/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
                                     <td th:text="${data.description}">00</td>
-                                    <td th:text="${data.registerDate}">01066665555</td>
+                                    <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>
