@@ -28,73 +28,67 @@
         <div class="container">
             <section class="content">
                 <div class="card">
-                    <div class="card-body row">
-                        <div class="text-center d-flex align-items-center justify-content-center"></div>
-                        <div class="col-10">
-                            <form id="tvForm" th:action="@{/tv/add}" method="post" name="tvForm">
-                                <div class="form-group">
-                                    <label for="tvName">TV 명</label>
+                    <div class="card-body">
+                        <form id="tvForm" th:action="@{/tv/add}" method="post" name="tvForm">
+                            <div class="form-group">
+                                <label for="tvName">TV 명</label>
+                                <div class="input-group">
+                                    <input type="text" id="tvName" name="name"  class="form-control" required>
+                                    <span class="input-group-append">
+                                        <button type="button" class="btn btn-info" th:onclick="check()">중복확인</button>
+                                    </span>
                                 </div>
-                                <div class="input-group mb-3">
-                                    <input type="text" id="tvName" name="name" class="form-control ml-3" required>
-                                    <div class="input-group-append">
-                                        <button type="button" id="tvNameBtn" class="btn btn-info" th:onclick="check()">
-                                            중복확인
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="form-group mt">
-                                    <label>TV 브랜드</label>
-                                    <select class="form-control" name="brand" style="width: 100%;" required>
-                                        <option value="Samsung">Samsung</option>
-                                        <option value="LG">LG</option>
-                                    </select>
-                                </div>
-                                <div class="form-group mt">
-                                    <label>TV 모델명</label>
-                                    <input type="text" name="modelName" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>전원 끄기 데이터</label>
-                                    <input type="number" min="0" max="100" name="powerOffData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>전원 켜기 데이터</label>
-                                    <input type="number" min="0" max="100" name="powerOnData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>전원 초기 데이터</label>
-                                    <input type="number" min="0" max="100" name="powerReData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>채널 데이터</label>
-                                    <input type="number" min="0" max="100" name="channelData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>채널 초기 데이터</label>
-                                    <input type="number" min="0" max="100" name="channelReData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>입력 데이터</label>
-                                    <input type="number" min="0" max="100" name="inputData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>입력 초기 데이터</label>
-                                    <input type="number" min="0" max="100" name="inputReData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>볼륨 데이터</label>
-                                    <input type="number" min="0" max="100" name="volumeData" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>볼륨 초기 데이터</label>
-                                    <input type="number" min="0" max="100" name="volumeReData" class="form-control" required>
-                                </div>
-                            </form>
-                            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                            <a th:href="@{~/tv/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
-                        </div>
-                        <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>TV 브랜드</label>
+                                <select class="form-control" name="brand" style="width: 100%;" required>
+                                    <option value="Samsung">Samsung</option>
+                                    <option value="LG">LG</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>TV 모델명</label>
+                                <input type="text" name="modelName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>전원 끄기 데이터</label>
+                                <input type="number" min="0" max="100" name="powerOffData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>전원 켜기 데이터</label>
+                                <input type="number" min="0" max="100" name="powerOnData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>전원 초기 데이터</label>
+                                <input type="number" min="0" max="100" name="powerReData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>채널 데이터</label>
+                                <input type="number" min="0" max="100" name="channelData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>채널 초기 데이터</label>
+                                <input type="number" min="0" max="100" name="channelReData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>입력 데이터</label>
+                                <input type="number" min="0" max="100" name="inputData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>입력 초기 데이터</label>
+                                <input type="number" min="0" max="100" name="inputReData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>볼륨 데이터</label>
+                                <input type="number" min="0" max="100" name="volumeData" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>볼륨 초기 데이터</label>
+                                <input type="number" min="0" max="100" name="volumeReData" class="form-control" required>
+                            </div>
+                        </form>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                        <a th:href="@{~/tv/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
