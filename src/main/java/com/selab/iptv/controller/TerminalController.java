@@ -173,9 +173,4 @@ public class TerminalController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
-    @GetMapping("/televisionList")
-    public void getTelevisionList() {
-
-    }
-
 }
