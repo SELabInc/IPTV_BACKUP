@@ -21,6 +21,6 @@ public interface TerminalService {
     boolean isExistGroup(String name);
     void update(long id, TerminalDTO dto);
     void remove(long id);
-    void updateGroup(long id,String name, String description);
+    void updateGroup(long id, String description);
     void removeGroup(long id);
 }

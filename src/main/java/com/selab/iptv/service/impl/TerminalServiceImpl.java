@@ -97,11 +97,10 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
-    public void updateGroup(long id, String name, String description) {
+    public void updateGroup(long id, String description) {
         Optional<TerminalGroup> group = terminalGroupRepository.findById(id);
         if (group.isPresent()) {
             TerminalGroup terminalGroup = group.get();
-            terminalGroup.setName(name);
             terminalGroup.setDescription(description);
             terminalGroupRepository.save(terminalGroup);
         } else {

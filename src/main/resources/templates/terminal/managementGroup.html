@@ -31,7 +31,7 @@
                     <div class="card-body row">
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                         <div class="col-10">
-                            <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
+                            <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
                                 <div class="form-group">
                                     <label for="name">단말기 그룹 명</label>
                                     <p th:text="${pageData.get().name}">test@selab.com </p>
@@ -45,8 +45,9 @@
                                     <p th:text="${pageData.get().registerDate}">test@selab.com </p>
                                 </div>
                             </form>
+                            <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
                             <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                            <a th:href="@{~/terminal/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                            <a th:href="@{~/terminal/groupList}" type="button" class="btn btn-info float-right mr-2">목록</a>
                         </div>
                         <div class="col-1 text-center d-flex align-items-center justify-content-center"></div>
                     </div>
@@ -60,9 +61,40 @@
 
 <th:block layout:fragment="pageCustomScript">
     <script>
-        $(document).ready(function () {
+        let terminalGroupId = [[${pageData.get().id}]];
+        function register(){
+            const formValues = $("form[name=groupForm]").serialize();
+            console.log(formValues);
+            $.ajax({
+                type: 'put',
+                url: '/terminal/managementGroup/'+ terminalGroupId,
+                dataType : 'json',
+                data : formValues,
+                success: function (result) {
+                    swal({
+                        title : "등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }, function(){
+                        location.href = "/terminal/groupList";
+                    });
+                }
+            })
+        }
+        $("#deleteBtn").on("click", function () {
+            if (!(confirm(" 삭제하시겠습니까?"))) return;
 
-        })
+            $.ajax({
+                url: "/terminal/managementGroup/" + terminalGroupId,
+                type: "delete",
+                success: function (result) {
+                    console.log(result)
+                    window.location.href = '/terminal/groupList';
+                }
+            })
+        });
+
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>

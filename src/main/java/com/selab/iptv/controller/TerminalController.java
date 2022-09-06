@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.bean.UserUpdateDTO;
 import com.selab.iptv.model.entity.Terminal;
@@ -116,10 +117,10 @@ public class TerminalController {
 
     @ResponseBody
     @PutMapping("/managementGroup/{id}")
-    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String name, String description) {
+    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String description) {
         PostResponseStatus result = PostResponseStatus.OK;
         try {
-            terminalService.updateGroup(id, name, description);
+            terminalService.updateGroup(id, description);
         } catch (UserPasswordValidationException e) {
             result = PostResponseStatus.FAILED;
         }
