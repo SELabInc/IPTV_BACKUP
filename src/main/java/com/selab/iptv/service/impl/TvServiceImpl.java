@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Slf4j
 @Service
@@ -20,6 +21,16 @@ import java.time.LocalDateTime;
 public class TvServiceImpl implements TvService {
 
     private final TvRepository tvRepository;
+
+    @Override
+    public List<Tv> getTvList() {
+        return tvRepository.findAll();
+    }
+
+    @Override
+    public List<Tv> getTvModelList(String brand) {
+        return tvRepository.findByBrand(brand);
+    }
 
     @Override
     public boolean isExist(String name) {
