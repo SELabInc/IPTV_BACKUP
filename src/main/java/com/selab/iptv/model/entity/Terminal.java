@@ -48,6 +48,9 @@ public class Terminal {
     @Basic
     @Column(name = "AcuId")
     private long acuId;
+    @Basic
+    @Column(name = "TerminalGroupId")
+    private long terminalGroupId;
     @Column(name = "Status")
     private long status;
     @Basic
