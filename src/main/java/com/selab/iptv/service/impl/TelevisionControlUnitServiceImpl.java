@@ -94,6 +94,22 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
+    public void updateGroup(long id, String name, String description) {
+        Optional<TelevisionControlUnitGroup> tcuGroupOptional = televisionControlUnitGroupRepository.findById(id);
+        if(tcuGroupOptional.isPresent()){
+            TelevisionControlUnitGroup tcuGroup = tcuGroupOptional.get();
+            tcuGroup.setName(name);
+            tcuGroup.setDescription(description);
+            televisionControlUnitGroupRepository.save(tcuGroup);
+        }
+    }
+
+    @Override
+    public void removeTelevisionControlUnitGroup(long id) {
+        televisionControlUnitGroupRepository.deleteById(id);
+    }
+
+    @Override
     public void addTelevisionControlUnitDataGroup(String name, String description) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
                 .name(name).description(description).registerDate(now()).build();

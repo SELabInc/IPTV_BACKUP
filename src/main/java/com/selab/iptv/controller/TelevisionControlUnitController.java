@@ -68,6 +68,7 @@ public class TelevisionControlUnitController {
         return modelAndView;
 
     }
+
     @GetMapping("/management/{id}")
     public ModelAndView getModify(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/management");
@@ -117,11 +118,13 @@ public class TelevisionControlUnitController {
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(televisionControlUnitService.isExist(name)){
+        if (televisionControlUnitService.isExist(name)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
     }
+
+
 
     @GetMapping("/managementGroup/{id}")
     public ModelAndView getModifyGroup(@PathVariable long id) {
@@ -133,9 +136,21 @@ public class TelevisionControlUnitController {
         return modelAndView;
     }
 
+    @ResponseBody
+    @PutMapping("/managementGroup/{id}")
+    public ResponseEntity<PostResponseStatus> putTcuGroupData(@PathVariable long id, String name, String description) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            televisionControlUnitService.updateGroup(id, name, description);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
     @GetMapping("/groupList")
     public ModelAndView getGroupList(@RequestParam(defaultValue = "0") int page,
-                             @RequestParam(defaultValue = "10") int size) {
+                                     @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/groupList");
 
@@ -152,7 +167,19 @@ public class TelevisionControlUnitController {
     public ResponseEntity<PostResponseStatus> tcuGroupData(@RequestParam("name") String name, String description) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
-            televisionControlUnitService.addTelevisionControlUnitDataGroup(name,description);
+            televisionControlUnitService.addTelevisionControlUnitDataGroup(name, description);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/managementGroup/{id}")
+    public ResponseEntity<PostResponseStatus> deleteTcuGroup(@PathVariable long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            televisionControlUnitService.removeTelevisionControlUnitGroup(id);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
         }
@@ -163,7 +190,7 @@ public class TelevisionControlUnitController {
     @ResponseBody
     public PostResponseStatus checkGroupName(String name) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(televisionControlUnitService.isExistGroup(name)){
+        if (televisionControlUnitService.isExistGroup(name)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
