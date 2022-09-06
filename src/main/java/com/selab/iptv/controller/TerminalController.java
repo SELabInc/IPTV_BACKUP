@@ -129,7 +129,7 @@ public class TerminalController {
     @ResponseBody
     @DeleteMapping("/managementGroup/{id}")
     public ResponseEntity<String> deleteGroup(@PathVariable long id) {
-        terminalService.remove(id);
+        terminalService.removeGroup(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
