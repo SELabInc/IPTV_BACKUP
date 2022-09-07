@@ -3,7 +3,7 @@ package com.selab.iptv.controller;
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.UserUpdateDTO;
+import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -154,7 +154,7 @@ public class TelevisionControlUnitController {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/groupList");
 
-        Page<TelevisionControlUnitGroup> pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);
+        Page<TelevisionControlUnitGroupDTO> pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
 
         modelAndView.addObject("pageData", pageData);

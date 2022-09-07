@@ -1,9 +1,6 @@
 package com.selab.iptv.service;
 
-import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TelevisionControlUnitVO;
-import com.selab.iptv.model.bean.TerminalDTO;
-import com.selab.iptv.model.bean.UserUpdateDTO;
+import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,7 +12,7 @@ public interface TelevisionControlUnitService {
 
     Page<TelevisionControlUnit> getAllTelevisionControlUnitList(Pageable pageable);
 
-    Page<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList(Pageable pageable);
+    Page<TelevisionControlUnitGroupDTO> getAllTelevisionControlUnitGroupList(Pageable pageable);
     Optional<TelevisionControlUnit> getTelevisionControlUnit(long id);
     Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id);
     void addTelevisionControlUnitData(TelevisionControlUnitDTO pram);

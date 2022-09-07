@@ -1,6 +1,7 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
+import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -9,7 +10,6 @@ import com.selab.iptv.repository.TelevisionControlUnitRepository;
 import com.selab.iptv.repository.TvRepository;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,6 @@ import java.util.Optional;
 
 import static java.time.LocalDateTime.now;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitService {
@@ -35,8 +34,9 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
-    public Page<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList(Pageable pageable) {
-        return televisionControlUnitGroupRepository.findAllBy(pageable);
+    public Page<TelevisionControlUnitGroupDTO> getAllTelevisionControlUnitGroupList(Pageable pageable) {
+        Page<TelevisionControlUnitGroup> groupList = televisionControlUnitGroupRepository.findAllBy(pageable);
+        return groupList.map(group -> new TelevisionControlUnitGroupDTO(group));
     }
 
     @Override

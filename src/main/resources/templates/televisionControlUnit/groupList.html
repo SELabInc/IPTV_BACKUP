@@ -37,9 +37,10 @@
                                 <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>TCU Group Name</th>
-                                    <th>Description</th>
-                                    <th>RegisterDate</th>
+                                    <th>TCU 그룹 이름</th>
+                                    <th>비고</th>
+                                    <th>소속 TCU 수</th>
+                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -48,6 +49,7 @@
                                     <td><a th:href="${'/televisionControlUnit/managementGroup/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
                                     <td th:text="${data.description}">00</td>
+                                    <td th:text="${data.groupCount}">00</td>
                                     <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
                                 </tr>
                                 </tbody>
