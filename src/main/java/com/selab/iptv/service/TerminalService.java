@@ -1,6 +1,7 @@
 package com.selab.iptv.service;
 
 import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
 import org.springframework.data.domain.Page;
@@ -13,7 +14,7 @@ import java.util.Optional;
 public interface TerminalService {
     boolean isExist(String name);
     Page<Terminal> getAllTerminalList(Pageable pageable);
-    Page<TerminalGroup> getAllTerminalGroupList(Pageable pageable);
+    Page<TerminalGroupDTO> getAllTerminalGroupList(Pageable pageable);
     void addTerminalData(TerminalDTO pram);
     Optional<Terminal> getTerminal(long id);
     Optional<TerminalGroup> getTerminalGroup(long id);

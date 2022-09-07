@@ -1,10 +1,9 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
-import com.selab.iptv.model.entity.User;
-import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.repository.TerminalGroupRepository;
 import com.selab.iptv.repository.TerminalRepository;
 import com.selab.iptv.service.TerminalService;
@@ -37,9 +36,9 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
-    public Page<TerminalGroup> getAllTerminalGroupList(Pageable pageable) {
-        Page<TerminalGroup> pageData = terminalGroupRepository.findAllBy(pageable);
-        return pageData.isEmpty() ? Page.empty() : pageData;
+    public Page<TerminalGroupDTO> getAllTerminalGroupList(Pageable pageable) {
+        Page<TerminalGroup> groupList = terminalGroupRepository.findAllBy(pageable);
+        return  groupList.map(group -> new TerminalGroupDTO(group));
     }
 
     @Override

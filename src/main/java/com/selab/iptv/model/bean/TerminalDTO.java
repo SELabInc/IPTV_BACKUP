@@ -1,34 +1,43 @@
 package com.selab.iptv.model.bean;
 
+import com.selab.iptv.model.entity.Terminal;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import java.time.LocalDateTime;
 
 @Data
 public class TerminalDTO {
-
-    @NotBlank
+    private long id;
     private String name;
-
     private String ip;
-
     private String gateway;
-
     private String subNetMask;
-
     private String mac;
-
     private String description;
+    private LocalDateTime registerDate;
+    private long mainServerId;
+    private long destServerId;
+    private long relayServerId;
+    private long tcuGroupId;
+    private long acuId;
+    private long terminalGroupId;
+    private long status;
 
-    private Integer mainServerId;
-
-    private Integer destServerId;
-
-    private Integer relayServerId;
-
-    private Integer tcuGroupId;
-
-    private Integer acuId;
-
-    private Integer status;
+    public TerminalDTO(Terminal terminal) {
+        this.id = terminal.getId();
+        this.name = terminal.getName();
+        this.ip = terminal.getIp();
+        this.gateway = terminal.getGateway();
+        this.subNetMask = terminal.getSubNetMask();
+        this.mac = terminal.getMac();
+        this.description = terminal.getDescription();
+        this.registerDate = terminal.getRegisterDate();
+        this.mainServerId = terminal.getMainServerId();
+        this.destServerId = terminal.getDestServerId();
+        this.relayServerId = terminal.getRelayServerId();
+        this.tcuGroupId = terminal.getTcuGroupId();
+        this.acuId = terminal.getAcuId();
+        this.terminalGroupId = terminal.getTerminalGroup().getId();
+        this.status = terminal.getStatus();
+    }
 }

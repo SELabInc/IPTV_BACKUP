@@ -48,9 +48,11 @@ public class Terminal {
     @Basic
     @Column(name = "AcuId")
     private long acuId;
-    @Basic
-    @Column(name = "TerminalGroupId")
-    private long terminalGroupId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "TerminalGroupId")
+    private TerminalGroup terminalGroup;
+
     @Column(name = "Status")
     private long status;
     @Basic

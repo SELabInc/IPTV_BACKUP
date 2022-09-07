@@ -4,6 +4,8 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Builder
 @AllArgsConstructor
@@ -34,4 +36,7 @@ public class TerminalGroup {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
+
+    @OneToMany(mappedBy = "terminalGroup")
+    private List<Terminal> terminalList = new ArrayList<>();
 }

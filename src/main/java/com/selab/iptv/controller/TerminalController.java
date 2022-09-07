@@ -1,10 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TerminalDTO;
-import com.selab.iptv.model.bean.UserUpdateDTO;
+import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TerminalService;
@@ -141,7 +138,7 @@ public class TerminalController {
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("terminal/groupList");
 
-        Page<TerminalGroup> pageData = terminalService.getAllTerminalGroupList(pageable);
+        Page<TerminalGroupDTO> pageData = terminalService.getAllTerminalGroupList(pageable);
 
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
         modelAndView.addObject("pageData", pageData);
