@@ -4,7 +4,9 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Builder
@@ -57,5 +59,5 @@ public class Content {
     private String temp3;
 
     @OneToMany(mappedBy = "content")
-    private Set<ContentsListItem> contentsListItems = new LinkedHashSet<>();
+    private List<ContentsListItem> contentsListItems = new ArrayList<>();
 }

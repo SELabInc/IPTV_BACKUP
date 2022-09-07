@@ -7,7 +7,9 @@ import org.hibernate.annotations.DynamicInsert;
 import javax.persistence.*;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 @Builder
@@ -73,6 +75,6 @@ public class Tv {
 
     @OneToMany(mappedBy = "tv")
     @JsonIgnore
-    private Set<TelevisionControlUnit> televisionControlUnits = new LinkedHashSet<>();
+    private List<TelevisionControlUnit> televisionControlUnits = new ArrayList<>();
 
 }

@@ -4,10 +4,9 @@ import lombok.*;
 import org.hibernate.annotations.DynamicInsert;
 
 import javax.persistence.*;
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Builder
 @AllArgsConstructor
@@ -41,5 +40,5 @@ public class TelevisionControlUnitGroup {
     private String temp3;
 
     @OneToMany(mappedBy = "group")
-    private Set<TelevisionControlUnit> televisionControlUnits = new LinkedHashSet<>();
+    private List<TelevisionControlUnit> televisionControlUnits = new ArrayList<>();
 }
