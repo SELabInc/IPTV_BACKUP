@@ -45,10 +45,10 @@ public class Terminal {
     @Basic
     @Column(name = "TcuGroupId")
     private long tcuGroupId;
-    @Basic
-    @Column(name = "AcuId")
-    private long acuId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "AcuId")
+    private AudioControlUnit audioControlUnit;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "TerminalGroupId")
     private TerminalGroup terminalGroup;

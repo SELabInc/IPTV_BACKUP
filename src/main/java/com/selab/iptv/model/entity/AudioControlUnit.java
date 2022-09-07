@@ -5,6 +5,8 @@ import lombok.*;
 import javax.persistence.*;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Builder
 @AllArgsConstructor
@@ -51,4 +53,7 @@ public class AudioControlUnit {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
+
+    @OneToMany(mappedBy = "audioControlUnit")
+    private List<Terminal> acuList = new ArrayList<>();
 }
