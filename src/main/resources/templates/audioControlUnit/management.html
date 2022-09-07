@@ -35,29 +35,53 @@
                                 <p th:text="${pageData.get().name}">test@selab.com </p>
                             </div>
                             <div class="form-group mt">
-                                <label for="name">ACU 설명</label>
+                                <label for="name">비고</label>
                                 <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
                             </div>
-                            <div class="form-group">
-                                <label for="name">Port </label>
-                                <input type="number" id="portName" name="portName" class="form-control"
-                                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().portName}">
-                            </div>
-                            <div class="form-group">
-                                <label for="name">BaudRate</label>
-                                <input type="number" name="baudRate" class="form-control" th:value="${pageData.get().baudRate}">
-                            </div>
-                            <div class="form-group">
-                                <label for="name">DataBit</label>
-                                <input type="number" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
-                            </div>
-                            <div class="form-group">
-                                <label for="name">ParityBit</label>
-                                <input type="number" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
-                            </div>
-                            <div class="form-group">
-                                <label for="name">StopBit</label>
-                                <input type="number" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
+                            <div>
+                                <div class="form-group col-3 float-left pl-0">
+                                    <label for="name">COM Port </label>
+                                    <select id="portName" class="form-control custom-select" name="portName">
+                                        <option th:selected="${pageData.get().portName}=='COM1'" value="COM1">COM1</option>
+                                        <option th:selected="${pageData.get().portName}=='COM2'" value="COM2">COM2</option>
+                                        <option th:selected="${pageData.get().portName}=='COM3'" value="COM3">COM3</option>
+                                        <option th:selected="${pageData.get().portName}=='COM4'" value="COM4">COM4</option>
+                                        <option th:selected="${pageData.get().portName}=='COM5'" value="COM5">COM5</option>
+                                        <option th:selected="${pageData.get().portName}=='COM6'" value="COM6">COM6</option>
+                                        <option th:selected="${pageData.get().portName}=='COM7'" value="COM7">COM7</option>
+                                        <option th:selected="${pageData.get().portName}=='COM8'" value="COM8">COM8</option>
+                                        <option th:selected="${pageData.get().portName}=='COM9'" value="COM9">COM9</option>
+                                        <option th:selected="${pageData.get().portName}=='COM10'" value="COM10">COM10</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3 float-left">
+                                    <label for="name">COM BaudRate </label>
+                                    <select id="baudRate" class="form-control custom-select" name="baudRate">
+                                        <option th:selected="${pageData.get().baudRate}==1200" value="1200">1200 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==2400" value="2400">2400 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==4800" value="4800">4800 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==9600" value="9600">9600 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==14400" value="14400">14400 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==19200" value="19200">19200 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==28800" value="28800">28800 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==38400" value="38400">38400 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==56000" value="56000">56000 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==57600" value="57600">57600 BPS</option>
+                                        <option th:selected="${pageData.get().baudRate}==115200" value="115200">115200 BPS</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-2 float-left">
+                                    <label for="name">DataBit</label>
+                                    <input type="number" id="dataBit" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
+                                </div>
+                                <div class="form-group col-2 float-left">
+                                    <label for="name">ParityBit</label>
+                                    <input type="number" id="parityBit" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
+                                </div>
+                                <div class="form-group col-2 float-left">
+                                    <label for="name">StopBit</label>
+                                    <input type="number" id="stopBit" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for="name">등록일</label>
@@ -76,6 +100,19 @@
 <th:block layout:fragment="pageCustomScript">
     <script>
         let acuId = [[${pageData.get().id}]];
+        function getData() {
+            let $portName = $("option", "select[name='portName']");
+            let $baudRate = $("option", "select[name='baudRate']");
+            let data = {};
+            data.id = acuId;
+            data.description = $('#description').val();
+            data.dataBit = $('#dataBit').val();
+            data.parityBit = $('#parityBit').val();
+            data.stopBit = $('#stopBit').val();
+            data.portName = $portName.filter((idx, item) => item.selected).val();
+            data.baudRate = $baudRate.filter((idx, item) => item.selected).val();
+            return data;
+        }
         function register(){
             const formValues = $("form[name=acuForm]").serialize();
             console.log(formValues);
@@ -83,7 +120,7 @@
                 type: 'put',
                 url: '/audioControlUnit/management/'+ acuId,
                 dataType : 'json',
-                data : formValues,
+                data : getData(),
                 success: function (result) {
                     swal({
                         title : "등록을 완료했습니다.",

@@ -45,39 +45,49 @@
                 <label for="name">단말기 설명</label>
                 <input type="text" id="description" name="description" class="form-control"/>
               </div>
-              <div class="form-group">
-                <label for="name">Port </label>
-                <input type="text" id="port" name="portName" class="form-control"
-                       placeholder="- 없이 숫자만 입력해 주세요 " required>
+              <div class="form-group col-3 float-left pl-0">
+                <label for="name">COM Port </label>
+                <select id="portName" class="form-control custom-select" name="portName">
+                  <option  value="COM1">COM1</option>
+                  <option  value="COM2">COM2</option>
+                  <option  value="COM3">COM3</option>
+                  <option  value="COM4">COM4</option>
+                  <option  value="COM5">COM5</option>
+                  <option  value="COM6">COM6</option>
+                  <option  value="COM7">COM7</option>
+                  <option  value="COM8">COM8</option>
+                  <option  value="COM9">COM9</option>
+                  <option value="COM10">COM10</option>
+                </select>
               </div>
-              <div class="form-group">
-                <label for="name">BaudRate</label>
-                <input type="text" name="baudRate" class="form-control">
+              <div class="form-group col-3 float-left">
+                <label for="name">COM BaudRate </label>
+                <select id="baudRate" class="form-control custom-select" name="baudRate">
+                    <option value="1200">1200 BPS</option>
+                    <option value="2400">2400 BPS</option>
+                    <option value="4800">4800 BPS</option>
+                    <option value="9600">9600 BPS</option>
+                    <option value="14400">14400 BPS</option>
+                    <option value="19200">19200 BPS</option>
+                    <option value="28800">28800 BPS</option>
+                    <option value="38400">38400 BPS</option>
+                    <option value="57600">57600 BPS</option>
+                    <option value="56000">56000 BPS</option>
+                    <option value="115200">115200 BPS</option>
+                </select>
               </div>
-              <div class="form-group">
+              <div class="form-group col-2 float-left">
                 <label for="name">DataBit</label>
-                <input type="text" name="dataBit" class="form-control">
+                <input type="number" id="dataBit" name="dataBit" class="form-control">
               </div>
-              <div class="form-group">
+              <div class="form-group col-2 float-left">
                 <label for="name">ParityBit</label>
-                <input type="paritybit" name="parityBit" class="form-control">
+                <input type="number" id="parityBit" name="parityBit" class="form-control">
               </div>
-              <div class="form-group">
+              <div class="form-group col-2 float-left">
                 <label for="name">StopBit</label>
-                <input type="stopbit" name="stopBit" class="form-control">
+                <input type="number" id="stopBit" name="stopBit" class="form-control">
               </div>
-<!--                <div class="form-group">-->
-<!--                  <label for="name">중계서버</label>-->
-<!--                  <select id="inputStatus1" class="form-control custom-select" name="userGroup.name">-->
-<!--                    <option value="">메인서버</option>-->
-<!--                  </select>-->
-<!--                </div>-->
-<!--                <div class="form-group">-->
-<!--                  <label for="name">배포서버</label>-->
-<!--                  <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">-->
-<!--                    <option value="">배포서버</option>-->
-<!--                  </select>-->
-<!--                </div>-->
             </form>
             <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
             <a th:href="@{~/audioControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
@@ -109,17 +119,33 @@
         }
       });
     }
+    function getData() {
+      let $portName = $("option", "select[name='portName']");
+      let $baudRate = $("option", "select[name='baudRate']");
+      let data = {};
+      data.name = $('#acuName').val();
+      data.description = $('#description').val();
+      data.dataBit = $('#dataBit').val();
+      data.parityBit = $('#parityBit').val();
+      data.stopBit = $('#stopBit').val();
+      data.portName = $portName.filter((idx, item) => item.selected).val();
+      data.baudRate = $baudRate.filter((idx, item) => item.selected).val();
+      return data;
+    }
     function register(){
       if ($("#acuName").val().trim() =="") {
         alert("이름을 입력하세요 ")
         return;
       }
-      const formValues = $("form[name=acuForm]").serialize();
+      if ($("#acuBtn").attr("disabled") != "disabled") {
+        swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+        return;
+      }
       $.ajax({
         type: 'POST',
         url: '/audioControlUnit/register',
         dataType : 'json',
-        data : formValues,
+        data : getData(),
         success: function (result) {
           swal({
             title : "단말기 등록을 완료했습니다.",

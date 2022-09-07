@@ -37,8 +37,13 @@
                                 <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>ACU Name</th>
-                                    <th>Description</th>
+                                    <th>ACU 명</th>
+                                    <th>비고</th>
+                                    <th>COM Port</th>
+                                    <th>Baud Rate</th>
+                                    <th>Data bit</th>
+                                    <th>Parity bit</th>
+                                    <th>Stop bit</th>
                                     <th>RegisterDate</th>
                                 </tr>
                                 </thead>
@@ -48,6 +53,11 @@
                                     <td><a th:href="${'/audioControlUnit/management/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
                                     <td th:text="${data.description}">00</td>
+                                    <td th:text="${data.portName}">00</td>
+                                    <td th:text="${data.baudRate}">00</td>
+                                    <td th:text="${data.dataBit}">00</td>
+                                    <td th:text="${data.parityBit}">00</td>
+                                    <td th:text="${data.stopBit}">00</td>
                                     <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
                                 </tr>
                                 </tbody>
