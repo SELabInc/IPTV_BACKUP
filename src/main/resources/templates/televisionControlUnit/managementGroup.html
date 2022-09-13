@@ -115,9 +115,7 @@
                             </form>
                         </div>
                         <div class="card-footer text-right">
-                            <button type="button" class="btn btn-outline-dark mr-2"
-                                    onclick="location.href = '/televisionControlUnit/groupList'">목록
-                            </button>
+                            <button type="button" class="btn btn-outline-dark mr-2" onclick="location.href = '/televisionControlUnit/groupList'">목록</button>
                             <button type="button" class="btn btn-outline-dark mr-2" id="deleteBtn">삭제</button>
                             <button type="button" class="btn btn-dark" id="updateBtn">수정</button>
                         </div>
@@ -149,19 +147,14 @@
                         let newRow = table2.insertRow(table2.length),
                             cell1 = newRow.insertCell(0),
                             cell2 = newRow.insertCell(1),
-                            cell3 = newRow.insertCell(2),
-                            cell4 = newRow.insertCell(3);
+                            cell3 = newRow.insertCell(2);
                         // add values to the cells
                         cell1.innerHTML = table1.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab1', 'check-tab2');
                         cell2.innerHTML = table1.rows[i + 1].cells[1].innerHTML;
                         cell3.innerHTML = table1.rows[i + 1].cells[2].innerHTML;
-                        cell4.innerHTML = table1.rows[i + 1].cells[3].innerHTML;
 
-                        // remove the transfered rows from the first table [table1]
                         let index = table1.rows[i + 1].rowIndex;
                         table1.deleteRow(index);
-                        // we have deleted some rows so the checkboxes.length have changed
-                        // so we have to decrement the value of i
                         i--;
                         console.log(checkboxes.length);
                     }
@@ -179,19 +172,14 @@
                         let newRow = table1.insertRow(table1.length),
                             cell1 = newRow.insertCell(0),
                             cell2 = newRow.insertCell(1),
-                            cell3 = newRow.insertCell(2),
-                            cell4 = newRow.insertCell(3);
+                            cell3 = newRow.insertCell(2);
                         // add values to the cells
                         cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
                         cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
                         cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
-                        cell4.innerHTML = table2.rows[i + 1].cells[3].innerHTML;
 
-                        // remove the transfered rows from the second table [table2]
                         let index = table2.rows[i + 1].rowIndex;
                         table2.deleteRow(index);
-                        // we have deleted some rows so the checkboxes.length have changed
-                        // so we have to decrement the value of i
                         i--;
                         console.log(checkboxes.length);
                     }
@@ -212,10 +200,10 @@
                     .then((willDelete) => {
                         if (willDelete) {
                             let groupId = document.getElementById('groupId').value;
-                            fetch('/userGroup/delete/' + groupId)
+                            fetch('/**/delete/' + groupId)
                                 .then((response) => {
                                     console.log(response);
-                                    if (response.status == 200) {
+                                    if(response.status == 200) {
                                         console.log('Request successful', text);
                                         swal("삭제되었습니다!", {
                                             icon: "success",
@@ -225,7 +213,7 @@
                                 .catch(function (err) {
                                     console.log('Request failed', error);
                                 });
-                            window.location.href = '/userGroup/list';
+                            window.location.href = '/televisionControlUnit/groupList';
                         } else {
                             swal("삭제를 취소했습니다!");
                         }
@@ -233,23 +221,24 @@
 
             }
 
-            document.getElementById('updateBtn').addEventListener('click', function () {
+            document.getElementById('updateBtn').addEventListener('click', function(){
                 tab2read();
                 sendForm();
             });
 
             function tab2read() {
                 let checkboxes = document.getElementsByName("check-tab2");
-                let userList = [];
-                for (let checkbox of checkboxes) {
-                    userList.push(checkbox.value);
+                let groupList = [];
+                for(let checkbox of checkboxes) {
+                    groupList.push(checkbox.value);
                 }
-                console.log(userList);
-                document.getElementById('userArray').value = userList;
+                console.log(groupList);
+                document.getElementById('groupArray').value=groupList;
+                alert(groupList)
             }
 
             function sendForm() {
-                document.getElementById("updateGroup").submit();
+                document.getElementById("groupForm").submit();
             }
         })
     </script>
