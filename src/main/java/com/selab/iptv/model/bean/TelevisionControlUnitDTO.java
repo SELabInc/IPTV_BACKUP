@@ -1,12 +1,13 @@
 package com.selab.iptv.model.bean;
 
+import com.selab.iptv.model.entity.TelevisionControlUnit;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Data
 public class TelevisionControlUnitDTO {
-
+    private Long id;
     private String name;
 
     private String description;
@@ -22,4 +23,16 @@ public class TelevisionControlUnitDTO {
     private long tvId;
 
     private LocalDateTime registerDate;
+
+    public TelevisionControlUnitDTO(TelevisionControlUnit tcu) {
+        this.id = tcu.getId();
+        this.name = tcu.getName();
+        this.description = tcu.getDescription();
+        this.ip = tcu.getIp();
+        this.gateway = tcu.getGateway();
+        this.subNetMask = tcu.getSubNetMask();
+        this.groupId = tcu.getGroup().getId();
+        this.tvId = tcu.getTv().getId();
+        this.registerDate = tcu.getRegisterDate();
+    }
 }

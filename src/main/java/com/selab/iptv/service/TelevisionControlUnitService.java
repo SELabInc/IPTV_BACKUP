@@ -25,6 +25,7 @@ public interface TelevisionControlUnitService {
     void removeTelevisionControlUnit(long id);
     void updateGroup(long id, String name ,String description);
     void removeTelevisionControlUnitGroup(long id);
+    List<TelevisionControlUnitDTO> getAllTcuList(long id);
 
 }
 

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.time.LocalDateTime.now;
 
@@ -61,6 +62,12 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
                 .description(pram.getDescription())
                 .registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
+    }
+
+    @Override
+    public List<TelevisionControlUnitDTO> getAllTcuList(long id) {
+        List<TelevisionControlUnit> TcuList = televisionControlUnitRepository.findByGroupId(id);
+        return TcuList.stream().map(tcu -> new TelevisionControlUnitDTO(tcu)).collect(Collectors.toList());
     }
 
     @Override

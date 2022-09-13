@@ -126,13 +126,15 @@ public class TelevisionControlUnitController {
 
 
 
-    @GetMapping("/managementGroup/{id}")
+    @GetMapping("/managementGroup/{id}")// 그룹 요청시 id에 해당하는 tcu 리스트 조회 필요
     public ModelAndView getModifyGroup(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/managementGroup");
+        List<TelevisionControlUnitDTO> tcuList = televisionControlUnitService.getAllTcuList(id);
         Optional<TelevisionControlUnitGroup> tcuGroup = Optional.ofNullable(televisionControlUnitService.getTelevisionControlUnitGroup(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
         ));
         modelAndView.addObject("pageData", tcuGroup);
+        modelAndView.addObject("tcuList", tcuList);
         return modelAndView;
     }
 
