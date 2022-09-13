@@ -107,10 +107,12 @@ public class TerminalController {
     public ModelAndView getModifyGroup(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/managementGroup");
         List<TerminalDTO> terminalList = terminalService.getAllTerminalList(id);
+        List<TerminalDTO> terminalNoneGroup = terminalService.getAllTerminalList(1L);
         Optional<TerminalGroup> terminalGroup = Optional.ofNullable(terminalService.getTerminalGroup(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
         ));
         modelAndView.addObject("pageData", terminalGroup);
+        modelAndView.addObject("none", terminalNoneGroup);
         modelAndView.addObject("terminalList", terminalList);
         return modelAndView;
     }

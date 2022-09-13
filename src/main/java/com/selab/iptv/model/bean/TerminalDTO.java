@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Data
 public class TerminalDTO {
-    private long id;
+    private Long id;
     private String name;
     private String ip;
     private String gateway;

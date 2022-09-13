@@ -55,7 +55,7 @@
                                     <div class="col-5">
                                         <div class="card">
                                             <div class="card-header text-center">
-                                                <span>전체 TCU 목록</span>
+                                                <span>소속되지 않은 TCU 목록</span>
                                             </div>
                                             <div class="card-body table-responsive p-0" style="height: 300px;">
                                                 <table class="table table-head-fixed text-center" id="table1">
@@ -67,10 +67,10 @@
                                                     </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr th:each="tcu : ${tcuList}">
-                                                        <td><input type="checkbox" name="check-tab1" th:value="${tcu.id}"></td>
-                                                        <td th:text="${tcu.name}"></td>
-                                                        <td th:text="${tcu.description}"></td>
+                                                    <tr th:each="none : ${none}">
+                                                        <td><input type="checkbox" name="check-tab1" th:value="${none.id}"></td>
+                                                        <td th:text="${none.name}"></td>
+                                                        <td th:text="${none.description}"></td>
                                                     </tr>
                                                     </tbody>
                                                 </table>
@@ -92,7 +92,7 @@
                                     <div class="col-5">
                                         <div class="card">
                                             <div class="card-header text-center">
-                                                <span>그룹 TCU 목록</span>
+                                                <span>그룹 소속된 TCU 목록</span>
                                             </div>
                                             <div class="card-body table-responsive p-0" style="height: 300px;">
                                                 <table class="table table-head-fixed text-center" id="table2">
@@ -104,13 +104,11 @@
                                                     </tr>
                                                     </thead>
                                                     <tbody>
-<!--                                                    <tr th:each="thisUser : ${userGroup.getUserList()}">-->
-<!--                                                        <td><input type="checkbox" name="check-tab2"-->
-<!--                                                                   th:value="${thisUser.id}"></td>-->
-<!--                                                        <td th:text="${thisUser.name}"></td>-->
-<!--                                                        <td th:text="${thisUser.username}"></td>-->
-<!--                                                        <td th:text="${thisUser.contact}"></td>-->
-<!--                                                    </tr>-->
+                                                    <tr th:each="tcu : ${tcuList}">
+                                                        <td><input type="checkbox" name="check-tab1" th:value="${tcu.id}"></td>
+                                                        <td th:text="${tcu.name}"></td>
+                                                        <td th:text="${tcu.description}"></td>
+                                                    </tr>
                                                     </tbody>
                                                 </table>
                                                 <input type="hidden" id="userArray" name="newUserList">
