@@ -153,19 +153,14 @@
                         let newRow = table2.insertRow(table2.length),
                             cell1 = newRow.insertCell(0),
                             cell2 = newRow.insertCell(1),
-                            cell3 = newRow.insertCell(2),
-                            cell4 = newRow.insertCell(3);
+                            cell3 = newRow.insertCell(2);
                         // add values to the cells
                         cell1.innerHTML = table1.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab1', 'check-tab2');
                         cell2.innerHTML = table1.rows[i + 1].cells[1].innerHTML;
                         cell3.innerHTML = table1.rows[i + 1].cells[2].innerHTML;
-                        cell4.innerHTML = table1.rows[i + 1].cells[3].innerHTML;
 
-                        // remove the transfered rows from the first table [table1]
                         let index = table1.rows[i + 1].rowIndex;
                         table1.deleteRow(index);
-                        // we have deleted some rows so the checkboxes.length have changed
-                        // so we have to decrement the value of i
                         i--;
                         console.log(checkboxes.length);
                     }
@@ -183,19 +178,14 @@
                         let newRow = table1.insertRow(table1.length),
                             cell1 = newRow.insertCell(0),
                             cell2 = newRow.insertCell(1),
-                            cell3 = newRow.insertCell(2),
-                            cell4 = newRow.insertCell(3);
+                            cell3 = newRow.insertCell(2);
                         // add values to the cells
                         cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
                         cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
                         cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
-                        cell4.innerHTML = table2.rows[i + 1].cells[3].innerHTML;
 
-                        // remove the transfered rows from the second table [table2]
                         let index = table2.rows[i + 1].rowIndex;
                         table2.deleteRow(index);
-                        // we have deleted some rows so the checkboxes.length have changed
-                        // so we have to decrement the value of i
                         i--;
                         console.log(checkboxes.length);
                     }
