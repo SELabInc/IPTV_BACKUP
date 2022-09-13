@@ -200,7 +200,7 @@
                     .then((willDelete) => {
                         if (willDelete) {
                             let groupId = document.getElementById('groupId').value;
-                            fetch('/**/delete/' + groupId)
+                            fetch('/**/delete/' + groupId)//수정
                                 .then((response) => {
                                     console.log(response);
                                     if(response.status == 200) {

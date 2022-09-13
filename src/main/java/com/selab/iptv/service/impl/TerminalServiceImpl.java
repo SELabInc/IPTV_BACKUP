@@ -1,10 +1,10 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
-import com.selab.iptv.model.entity.AudioControlUnit;
-import com.selab.iptv.model.entity.Terminal;
-import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.bean.UpdateTerminalDTO;
+import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.AudioControlUnitRepository;
 import com.selab.iptv.repository.TerminalGroupRepository;
 import com.selab.iptv.repository.TerminalRepository;
@@ -15,6 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -43,7 +44,7 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public Page<TerminalGroupDTO> getAllTerminalGroupList(Pageable pageable) {
         Page<TerminalGroup> groupList = terminalGroupRepository.findAllBy(pageable);
-        return  groupList.map(group -> new TerminalGroupDTO(group));
+        return groupList.map(group -> new TerminalGroupDTO(group));
     }
 
     @Override
@@ -81,6 +82,8 @@ public class TerminalServiceImpl implements TerminalService {
         terminalRepository.deleteById(id);
     }
 
+
+
     @Override
     public Optional<Terminal> getTerminal(long id) {
         return terminalRepository.findById(id);
@@ -103,17 +106,17 @@ public class TerminalServiceImpl implements TerminalService {
         return terminalGroupRepository.findByName(name).isPresent();
     }
 
-    @Override
-    public void updateGroup(long id, String description) {
-        Optional<TerminalGroup> group = terminalGroupRepository.findById(id);
-        if (group.isPresent()) {
-            TerminalGroup terminalGroup = group.get();
-            terminalGroup.setDescription(description);
-            terminalGroupRepository.save(terminalGroup);
-        } else {
-            log.error(String.format(" update fail: terminal(id:%s) not found", id));
-        }
-    }
+//    @Override
+//    public void updateGroup(long id, String description) {
+//        Optional<TerminalGroup> group = terminalGroupRepository.findById(id);
+//        if (group.isPresent()) {
+//            TerminalGroup terminalGroup = group.get();
+//            terminalGroup.setDescription(description);
+//            terminalGroupRepository.save(terminalGroup);
+//        } else {
+//            log.error(String.format(" update fail: terminal(id:%s) not found", id));
+//        }
+//    }
 
     @Override
     public void removeGroup(long id) {
@@ -123,6 +126,67 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public List<TerminalDTO> getAllTerminalList(Long id) {
         List<Terminal> terminalList = terminalRepository.findByTerminalGroupId(id);
-        return terminalList.stream().map(terminal-> new TerminalDTO(terminal)).collect(Collectors.toList());
+        return terminalList.stream().map(terminal -> new TerminalDTO(terminal)).collect(Collectors.toList());
+    }
+
+
+    @Override
+    public void updateGroupInfo(UpdateTerminalDTO dto) {
+        if(dto.getDescription() != terminalGroupRepository.findById(dto.getId()).orElseThrow().getDescription()){
+            terminalGroupRepository.updateDescription(dto.getDescription(),dto.getId());
+        }
+    }
+
+    @Override
+    public void updateGroup(Long id, List<Long> addedData, List<Long> excludedData) {
+        TerminalGroup newTerminalGroup = new TerminalGroup();
+        newTerminalGroup.setId(id);
+
+        TerminalGroup noneTerminalGroup = new TerminalGroup();
+        noneTerminalGroup.setId(1L);
+
+        addedData.stream().forEach(terminalId ->
+                terminalRepository.updateTcuGroup(newTerminalGroup.getId(), terminalId)
+        );
+
+        excludedData.stream().forEach(terminalId ->
+                terminalRepository.updateTcuGroup(noneTerminalGroup.getId(), terminalId)
+        );
+
+    }
+    @Override
+    public void updateDeletedGroup(List<Long> Ids) {
+
+    }
+
+    @Override
+    public List<Long> getAddedData(UpdateTerminalDTO dto) {
+        List<Long> exData = terminalGroupRepository.findById(dto.getId())
+                .orElseThrow(() -> new UserGroupNotFoundException("Group not found")).getTerminalList()
+                .stream().map(Terminal::getId).collect(Collectors.toList());
+
+        List<Long> added = new ArrayList<>();
+
+        dto.getNewGroupList().forEach(newTerminal -> {
+            if(!exData.contains(newTerminal)) {
+                added.add(newTerminal);
+            }
+        });
+        return added;
+    }
+
+    @Override
+    public List<Long> getExcludedData(UpdateTerminalDTO dto) {
+        List<Long> exData = terminalGroupRepository.findById(dto.getId())
+                .orElseThrow(() -> new UserGroupNotFoundException("Group not found")).getTerminalList()
+                .stream().map(Terminal::getId).collect(Collectors.toList());
+
+        List<Long> excluded = new ArrayList<>();
+        exData.forEach(exTerminal -> {
+            if(!dto.getNewGroupList().contains(exTerminal)) {
+                excluded.add(exTerminal);
+            }
+        });
+        return excluded;
     }
 }

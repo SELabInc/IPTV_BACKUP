@@ -34,6 +34,7 @@ public class TerminalController {
     public void terminalDataFormAdd() {
 
     }
+
     @ResponseBody
     @PutMapping("/management/{id}")
     public ResponseEntity<PostResponseStatus> updateTerminalData(@PathVariable long id, @Valid TerminalDTO dto) {
@@ -68,7 +69,7 @@ public class TerminalController {
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(terminalService.isExist(name)){
+        if (terminalService.isExist(name)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
@@ -117,17 +118,25 @@ public class TerminalController {
         return modelAndView;
     }
 
-    @ResponseBody
-    @PutMapping("/managementGroup/{id}")
-    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String description) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        try {
-            terminalService.updateGroup(id, description);
-        } catch (UserPasswordValidationException e) {
-            result = PostResponseStatus.FAILED;
-        }
-        return new ResponseEntity<>(result, HttpStatus.OK);
+    //    @ResponseBody
+//    @PutMapping("/managementGroup/{id}")
+//    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String description) {
+//        PostResponseStatus result = PostResponseStatus.OK;
+//        try {
+//            terminalService.updateGroup(id, description);
+//        } catch (UserPasswordValidationException e) {
+//            result = PostResponseStatus.FAILED;
+//        }
+//        return new ResponseEntity<>(result, HttpStatus.OK);
+//    }
+    @PostMapping("/updateGroup")
+    public String updateGroup(UpdateTerminalDTO dto) {
+        terminalService.updateGroup(dto.getId(), terminalService.getAddedData(dto), terminalService.getExcludedData(dto));
+        terminalService.updateGroupInfo(dto);
+
+        return "redirect:/terminal/managementGroup/" + dto.getId();
     }
+
     @ResponseBody
     @DeleteMapping("/managementGroup/{id}")
     public ResponseEntity<String> deleteGroup(@PathVariable long id) {
@@ -138,7 +147,7 @@ public class TerminalController {
 
     @GetMapping("/groupList")
     public ModelAndView getTerminalGroupList(@RequestParam(defaultValue = "0") int page,
-                                     @RequestParam(defaultValue = "10") int size) {
+                                             @RequestParam(defaultValue = "10") int size) {
 
         Pageable pageable = PageRequest.of(page, size);
         ModelAndView modelAndView = new ModelAndView("terminal/groupList");
@@ -153,12 +162,11 @@ public class TerminalController {
     }
 
 
-
     @GetMapping("/checkGroup")
     @ResponseBody
     public PostResponseStatus checkGroupName(String name) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(terminalService.isExistGroup(name)){
+        if (terminalService.isExistGroup(name)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
@@ -169,7 +177,7 @@ public class TerminalController {
     public ResponseEntity<PostResponseStatus> terminalGroupData(@RequestParam("name") String name, String description) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
-            terminalService.addTerminalGroupData(name,description);
+            terminalService.addTerminalGroupData(name, description);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
         }

@@ -4,7 +4,10 @@ import com.selab.iptv.model.entity.Terminal;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,4 +17,8 @@ public interface TerminalRepository extends JpaRepository<Terminal, Long> {
 
     Page<Terminal> findAllBy(Pageable pageable);
     List<Terminal> findByTerminalGroupId(Long id);
+    @Modifying
+    @Query("UPDATE Terminal t SET t.terminalGroup.id = :groupId where t.id = :terminalId")
+    @Transactional
+    void updateTcuGroup(Long groupId, Long terminalId);
 }
