@@ -42,9 +42,6 @@ public class Terminal {
     @Basic
     @Column(name = "RelayServerId")
     private long relayServerId;
-    @Basic
-    @Column(name = "TcuGroupId")
-    private long tcuGroupId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AcuId")

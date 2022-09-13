@@ -35,8 +35,8 @@ public class TerminalDTO {
         this.mainServerId = terminal.getMainServerId();
         this.destServerId = terminal.getDestServerId();
         this.relayServerId = terminal.getRelayServerId();
-        this.tcuGroupId = terminal.getTcuGroupId();
-        this.acuId = terminal.getAcuId();
+        this.tcuGroupId = terminal.getTerminalGroup().getId();
+        this.acuId = terminal.getAudioControlUnit().getId();
         this.terminalGroupId = terminal.getTerminalGroup().getId();
         this.status = terminal.getStatus();
     }
