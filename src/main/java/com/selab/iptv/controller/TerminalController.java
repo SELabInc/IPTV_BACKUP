@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Optional;
 
 @Slf4j
@@ -105,10 +106,12 @@ public class TerminalController {
     @GetMapping("/managementGroup/{id}")
     public ModelAndView getModifyGroup(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/managementGroup");
+        List<TerminalDTO> terminalList = terminalService.getAllTerminalList(id);
         Optional<TerminalGroup> terminalGroup = Optional.ofNullable(terminalService.getTerminalGroup(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
         ));
         modelAndView.addObject("pageData", terminalGroup);
+        modelAndView.addObject("terminalList", terminalList);
         return modelAndView;
     }
 

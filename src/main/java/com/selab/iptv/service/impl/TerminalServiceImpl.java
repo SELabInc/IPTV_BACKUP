@@ -15,7 +15,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.time.LocalDate.now;
 
@@ -116,5 +118,11 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public void removeGroup(long id) {
         terminalGroupRepository.deleteById(id);
+    }
+
+    @Override
+    public List<TerminalDTO> getAllTerminalList(Long id) {
+        List<Terminal> terminalList = terminalRepository.findByTerminalGroupId(id);
+        return terminalList.stream().map(terminal-> new TerminalDTO(terminal)).collect(Collectors.toList());
     }
 }

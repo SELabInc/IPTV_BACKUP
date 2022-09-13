@@ -3,16 +3,16 @@
       xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
       layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
-    <title>단말기 그룹 관리</title>
+    <meta charset="UTF-8">
+    <title>단말기 그룹 수정</title>
 </head>
 <body>
-
 <th:block layout:fragment="content">
     <div class="content-header">
         <div class="container">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h6 class="m-0 font-weight-bold text-primary">단말기 그룹 관리</h6>
+                    <h1 class="m-0">단말기 그룹 관리</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
@@ -22,103 +22,246 @@
                     </ol>
                 </div>
             </div>
+            <hr>
         </div>
     </div>
     <div class="content">
         <div class="container">
-            <section class="content">
-                <div class="card">
-                    <div class="card-body">
-                        <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
-                            <div class="form-group">
-                                <label for="name">단말기 그룹 명</label>
-                                <p th:text="${pageData.get().name}">test@selab.com </p>
-                            </div>
-                            <div class="form-group mt">
-                                <label for="name">단말기 그룹 설명</label>
-                                <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
-                            </div>
-                            <div class="form-group">
-                                <label for="name">등록일</label>
-                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
-                            </div>
-                        </form>
-                        <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                        <a th:href="@{~/terminal/groupList}" type="button" class="btn btn-info float-right mr-2">목록</a>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title m-0">정보를 입력해 주세요</h5>
+                            <span class="float-right">* 필수입력</span>
+                        </div>
+                        <div class="card-body">
+                            <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
+                                <div class="form-group row">
+                                    <input type="hidden" id="groupId" name="id" th:value="${pageData.get().id}">
+                                    <label for="groupName" class="col-sm-2 col-form-label">단말기 그룹명</label>
+                                    <div class="col-sm-5">
+                                        <input type="text" class="form-control" id="groupName" name="name" th:placeholder="${pageData.get().name}" th:value="${pageData.get().name}" disabled>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-group row">
+                                    <label for="description" class="col-sm-2 col-form-label">비 고</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control" name="description" id="description" th:value="${pageData.get().description}">
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-group row">
+                                    <div class="col-5">
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>전체 단말기 목록</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center" id="table1">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>이름</th>
+                                                        <th>설명</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr th:each="terminalList : ${terminalList}">
+                                                        <td><input type="checkbox" name="check-tab1" th:value="${terminalList.id}"></td>
+                                                        <td th:text="${terminalList.name}"></td>
+                                                        <td th:text="${terminalList.description}"></td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 align-self-center">
+                                        <div>
+                                            <button type="button" id="plus"
+                                                    class="btn btn-block btn-outline-dark btn-sm mb-2">그룹추가&nbsp;>
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <button type="button" id="minus"
+                                                    class="btn btn-block btn-outline-dark btn-sm"><&nbsp;그룹제외
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-5">
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>그룹에 소속된 단말기 목록</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center" id="table2">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>이름</th>
+                                                        <th>설명</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <!--                                                    <tr th:each="thisUser : ${userGroup.getUserList()}">-->
+                                                    <!--                                                        <td><input type="checkbox" name="check-tab2"-->
+                                                    <!--                                                                   th:value="${thisUser.id}"></td>-->
+                                                    <!--                                                        <td th:text="${thisUser.name}"></td>-->
+                                                    <!--                                                        <td th:text="${thisUser.username}"></td>-->
+                                                    <!--                                                        <td th:text="${thisUser.contact}"></td>-->
+                                                    <!--                                                    </tr>-->
+                                                    </tbody>
+                                                </table>
+                                                <input type="hidden" id="userArray" name="newUserList">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer text-right">
+                            <button type="button" class="btn btn-outline-dark mr-2"
+                                    onclick="location.href = '/terminal/groupList'">목록
+                            </button>
+                            <button type="button" class="btn btn-outline-dark mr-2" id="deleteBtn">삭제</button>
+                            <button type="button" class="btn btn-dark" id="updateBtn">수정</button>
+                        </div>
                     </div>
                 </div>
-            </section>
+            </div>
         </div>
     </div>
-
-
 </th:block>
-
 <th:block layout:fragment="pageCustomScript">
-    <script>
-        let terminalGroupId = [[${pageData.get().id}]];
-        function register(){
-            const formValues = $("form[name=groupForm]").serialize();
-            console.log(formValues);
-            $.ajax({
-                type: 'put',
-                url: '/terminal/managementGroup/'+ terminalGroupId,
-                dataType : 'json',
-                data : formValues,
-                success: function (result) {
-                    swal({
-                        title : "등록을 완료했습니다.",
-                        text: "확인 버튼을 눌러주세요 ",
-                        type: "success",
-                        closeOnClickOutside : true
-                    }, function(){
-                        location.href = "/terminal/groupList";
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script th:inline="javascript">
+        $(document).ready(function () {
+
+            let plus = document.getElementById('plus');
+            plus.addEventListener('click', tab1_To_tab2);
+
+            let minus = document.getElementById('minus');
+            minus.addEventListener('click', tab2_To_tab1);
+
+            function tab1_To_tab2() {
+                let table1 = document.getElementById("table1"),
+                    table2 = document.getElementById("table2"),
+                    checkboxes = document.getElementsByName("check-tab1");
+                console.log("Val1 = " + checkboxes.length);
+                for (let i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        // create new row and cells
+                        let newRow = table2.insertRow(table2.length),
+                            cell1 = newRow.insertCell(0),
+                            cell2 = newRow.insertCell(1),
+                            cell3 = newRow.insertCell(2),
+                            cell4 = newRow.insertCell(3);
+                        // add values to the cells
+                        cell1.innerHTML = table1.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab1', 'check-tab2');
+                        cell2.innerHTML = table1.rows[i + 1].cells[1].innerHTML;
+                        cell3.innerHTML = table1.rows[i + 1].cells[2].innerHTML;
+                        cell4.innerHTML = table1.rows[i + 1].cells[3].innerHTML;
+
+                        // remove the transfered rows from the first table [table1]
+                        let index = table1.rows[i + 1].rowIndex;
+                        table1.deleteRow(index);
+                        // we have deleted some rows so the checkboxes.length have changed
+                        // so we have to decrement the value of i
+                        i--;
+                        console.log(checkboxes.length);
+                    }
+                }
+            }
+
+            function tab2_To_tab1() {
+                let table1 = document.getElementById("table1"),
+                    table2 = document.getElementById("table2"),
+                    checkboxes = document.getElementsByName("check-tab2");
+                console.log("Val2 = " + checkboxes.length);
+                for (let i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        // create new row and cells
+                        let newRow = table1.insertRow(table1.length),
+                            cell1 = newRow.insertCell(0),
+                            cell2 = newRow.insertCell(1),
+                            cell3 = newRow.insertCell(2),
+                            cell4 = newRow.insertCell(3);
+                        // add values to the cells
+                        cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
+                        cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
+                        cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
+                        cell4.innerHTML = table2.rows[i + 1].cells[3].innerHTML;
+
+                        // remove the transfered rows from the second table [table2]
+                        let index = table2.rows[i + 1].rowIndex;
+                        table2.deleteRow(index);
+                        // we have deleted some rows so the checkboxes.length have changed
+                        // so we have to decrement the value of i
+                        i--;
+                        console.log(checkboxes.length);
+                    }
+                }
+            }
+
+            let deleteBtn = document.getElementById('deleteBtn');
+            deleteBtn.addEventListener('click', fetchDelete);
+
+            function fetchDelete() {
+                swal({
+                    title: "Are you sure?",
+                    text: "Once deleted, you will not be able to recover this imaginary file!",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            let groupId = document.getElementById('groupId').value;
+                            fetch('/userGroup/delete/' + groupId)
+                                .then((response) => {
+                                    console.log(response);
+                                    if (response.status == 200) {
+                                        console.log('Request successful', text);
+                                        swal("삭제되었습니다!", {
+                                            icon: "success",
+                                        })
+                                    }
+                                })
+                                .catch(function (err) {
+                                    console.log('Request failed', error);
+                                });
+                            window.location.href = '/userGroup/list';
+                        } else {
+                            swal("삭제를 취소했습니다!");
+                        }
                     });
-                }
-            })
-        }
-        $("#deleteBtn").on("click", function () {
-            if (!(confirm(" 삭제하시겠습니까?"))) return;
 
-            $.ajax({
-                url: "/terminal/managementGroup/" + terminalGroupId,
-                type: "delete",
-                success: function (result) {
-                    console.log(result)
-                    window.location.href = '/terminal/groupList';
-                }
-            })
-        });
+            }
 
+            document.getElementById('updateBtn').addEventListener('click', function () {
+                tab2read();
+                sendForm();
+            });
+
+            function tab2read() {
+                let checkboxes = document.getElementsByName("check-tab2");
+                let userList = [];
+                for (let checkbox of checkboxes) {
+                    userList.push(checkbox.value);
+                }
+                console.log(userList);
+                document.getElementById('userArray').value = userList;
+            }
+
+            function sendForm() {
+                document.getElementById("updateGroup").submit();
+            }
+        })
     </script>
-    <!-- jQuery UI 1.11.4 -->
-    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
-    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-    <script>
-        $.widget.bridge('uibutton', $.ui.button)
-    </script>
-    <!-- ChartJS -->
-    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
-    <!-- Sparkline -->
-    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
-    <!-- JQVMap -->
-    <script th:src="@{/vendor/jqvmap/jquery.vmap.min.js}"></script>
-    <script th:src="@{/vendor/jqvmap/maps/jquery.vmap.usa.js}"></script>
-    <!-- jQuery Knob Chart -->
-    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
-    <!-- daterangepicker -->
-    <script th:src="@{/vendor/moment/moment.min.js}"></script>
-    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
-    <!-- Tempusdominus Bootstrap 4 -->
-    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
-    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
 </th:block>
 
 <th:block layout:fragment="pageCustomCss">
-
 </th:block>
-
 </body>
 </html>

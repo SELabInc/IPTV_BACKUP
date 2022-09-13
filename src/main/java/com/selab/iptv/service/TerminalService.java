@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -24,4 +25,5 @@ public interface TerminalService {
     void remove(long id);
     void updateGroup(long id, String description);
     void removeGroup(long id);
+    List<TerminalDTO> getAllTerminalList(Long id);
 }
