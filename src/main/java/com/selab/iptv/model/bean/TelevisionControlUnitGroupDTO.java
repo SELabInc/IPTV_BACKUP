@@ -1,10 +1,15 @@
 package com.selab.iptv.model.bean;
 
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-
+import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+
+
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class TelevisionControlUnitGroupDTO {
 
     private Long id;

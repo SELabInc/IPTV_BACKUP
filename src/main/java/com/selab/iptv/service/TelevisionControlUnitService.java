@@ -26,6 +26,11 @@ public interface TelevisionControlUnitService {
     void updateGroup(long id, String name ,String description);
     void removeTelevisionControlUnitGroup(long id);
     List<TelevisionControlUnitDTO> getAllTcuList(long id);
+    void updateGroup(Long id, List<Long> addedData, List<Long> excludedData);
+    void updateDeletedGroup(List<Long> Ids);
+    List<Long> getAddedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
+    List<Long> getExcludedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
+    void updateGroupInfo(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
 
 }
 

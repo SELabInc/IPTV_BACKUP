@@ -1,7 +1,9 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.exception.UserGroupNotFoundException;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
+import com.selab.iptv.model.bean.UpdateTelevisionControlUnitGroupDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -13,7 +15,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -134,5 +138,65 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         return tvrepository.findAll();
     }
 
+    @Override
+    public void updateGroup(Long id, List<Long> addedData, List<Long> excludedData) {
+        TelevisionControlUnitGroup newTCUGroup = new TelevisionControlUnitGroup();
+        newTCUGroup.setId(id);
+
+        TelevisionControlUnitGroup noneTCUGroup = new TelevisionControlUnitGroup();
+        noneTCUGroup.setId(1L);
+
+        addedData.stream().forEach(tcuId ->
+                televisionControlUnitRepository.updateTcuGroup(newTCUGroup.getId(), tcuId)
+        );
+
+        excludedData.stream().forEach(tcuId ->
+                televisionControlUnitRepository.updateTcuGroup(noneTCUGroup.getId(), tcuId)
+        );
+    }
+
+    @Override
+    public void updateDeletedGroup(List<Long> Ids) {
+
+    }
+
+    @Override
+    public List<Long> getAddedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto) {
+        List<Long> exData = televisionControlUnitGroupRepository.findById(updateTcuDto.getId())
+                .orElseThrow(() -> new UserGroupNotFoundException("Group not found")).getTelevisionControlUnits()
+                .stream().map(TelevisionControlUnit::getId).collect(Collectors.toList());
+
+        List<Long> added = new ArrayList<>();
+
+        updateTcuDto.getNewGroupList().forEach(newTcu -> {
+            if(!exData.contains(newTcu)) {
+                added.add(newTcu);
+            }
+        });
+
+        return added;
+    }
+
+    @Override
+    public List<Long> getExcludedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto) {
+        List<Long> exData = televisionControlUnitGroupRepository.findById(updateTcuDto.getId())
+                .orElseThrow(() -> new UserGroupNotFoundException("Group not found")).getTelevisionControlUnits()
+                .stream().map(TelevisionControlUnit::getId).collect(Collectors.toList());
+        List<Long> excluded = new ArrayList<>();
+        exData.forEach(exTcu -> {
+            if(!updateTcuDto.getNewGroupList().contains(exTcu)) {
+                excluded.add(exTcu);
+            }
+        });
+        return excluded;
+    }
+
+    @Override
+    @Transactional
+    public void updateGroupInfo(UpdateTelevisionControlUnitGroupDTO updateTcuDto) {
+        if(updateTcuDto.getDescription() != televisionControlUnitGroupRepository.findById(updateTcuDto.getId()).orElseThrow().getDescription()){
+            televisionControlUnitGroupRepository.updateDescription(updateTcuDto.getDescription(),updateTcuDto.getId());
+        }
+    }
 
 }

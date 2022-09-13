@@ -4,6 +4,7 @@ import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
+import com.selab.iptv.model.bean.UpdateTelevisionControlUnitGroupDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -140,16 +141,12 @@ public class TelevisionControlUnitController {
         return modelAndView;
     }
 
-    @ResponseBody
-    @PutMapping("/managementGroup/{id}")
-    public ResponseEntity<PostResponseStatus> putTcuGroupData(@PathVariable long id, String name, String description) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        try {
-            televisionControlUnitService.updateGroup(id, name, description);
-        } catch (UserPasswordValidationException e) {
-            result = PostResponseStatus.FAILED;
-        }
-        return new ResponseEntity<>(result, HttpStatus.OK);
+    @PostMapping("/updateGroup")
+    public String updateGroup(UpdateTelevisionControlUnitGroupDTO dto) {
+            televisionControlUnitService.updateGroup(dto.getId(),televisionControlUnitService.getAddedData(dto),televisionControlUnitService.getExcludedData(dto));
+            televisionControlUnitService.updateGroupInfo(dto);
+
+        return "redirect:/televisionControlUnit/managementGroup/"+dto.getId();
     }
 
     @GetMapping("/groupList")

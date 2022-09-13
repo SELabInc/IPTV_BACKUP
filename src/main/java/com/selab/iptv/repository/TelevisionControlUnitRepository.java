@@ -1,11 +1,14 @@
 package com.selab.iptv.repository;
 
 import com.selab.iptv.model.entity.TelevisionControlUnit;
+import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,4 +28,8 @@ public interface TelevisionControlUnitRepository extends JpaRepository<Televisio
     Optional<TelevisionControlUnit> findById(long id);
 
     List<TelevisionControlUnit> findByGroupId(Long id);
+    @Modifying
+    @Query("UPDATE TelevisionControlUnit tcu SET tcu.group.id = :id where tcu.id = :tcuId")
+    @Transactional
+    void updateTcuGroup(long id, Long tcuId);
 }
