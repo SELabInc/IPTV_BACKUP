@@ -21,6 +21,7 @@ import org.springframework.web.servlet.ModelAndView;
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -117,18 +118,6 @@ public class TerminalController {
         modelAndView.addObject("terminalList", terminalList);
         return modelAndView;
     }
-
-    //    @ResponseBody
-//    @PutMapping("/managementGroup/{id}")
-//    public ResponseEntity<PostResponseStatus> updateTerminalGroup(@PathVariable long id, String description) {
-//        PostResponseStatus result = PostResponseStatus.OK;
-//        try {
-//            terminalService.updateGroup(id, description);
-//        } catch (UserPasswordValidationException e) {
-//            result = PostResponseStatus.FAILED;
-//        }
-//        return new ResponseEntity<>(result, HttpStatus.OK);
-//    }
     @PostMapping("/updateGroup")
     public String updateGroup(UpdateTerminalDTO dto) {
         terminalService.updateGroup(dto.getId(), terminalService.getAddedData(dto), terminalService.getExcludedData(dto));
@@ -137,10 +126,13 @@ public class TerminalController {
         return "redirect:/terminal/managementGroup/" + dto.getId();
     }
 
-    @ResponseBody
-    @DeleteMapping("/managementGroup/{id}")
+    @GetMapping("/groupDelete/{id}")
     public ResponseEntity<String> deleteGroup(@PathVariable long id) {
-        terminalService.removeGroup(id);
+        List<Long> ids = terminalService.getAllTerminalList(id).stream()
+                .map(TerminalDTO::getId)
+                .collect(Collectors.toList());
+        terminalService.updateDeletedGroup(ids);
+        terminalService.deleteGroupById(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 

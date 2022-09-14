@@ -31,6 +31,7 @@ public interface TelevisionControlUnitService {
     List<Long> getAddedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
     List<Long> getExcludedData(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
     void updateGroupInfo(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
+    void deleteGroupById(Long id);
 
 }
 

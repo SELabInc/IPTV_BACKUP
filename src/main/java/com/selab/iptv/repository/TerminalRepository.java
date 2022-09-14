@@ -20,5 +20,5 @@ public interface TerminalRepository extends JpaRepository<Terminal, Long> {
     @Modifying
     @Query("UPDATE Terminal t SET t.terminalGroup.id = :groupId where t.id = :terminalId")
     @Transactional
-    void updateTcuGroup(Long groupId, Long terminalId);
+    void updateTerminalGroup(Long groupId, Long terminalId);
 }

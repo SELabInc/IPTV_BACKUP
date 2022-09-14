@@ -32,4 +32,5 @@ public interface TerminalService {
     List<Long> getAddedData(UpdateTerminalDTO updateTcuDto);
     List<Long> getExcludedData(UpdateTerminalDTO updateTcuDto);
     void updateGroupInfo(UpdateTerminalDTO dto);
+    void deleteGroupById(Long id);
 }

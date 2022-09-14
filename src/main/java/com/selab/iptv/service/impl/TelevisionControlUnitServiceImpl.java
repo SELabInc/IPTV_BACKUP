@@ -157,7 +157,10 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
+        TelevisionControlUnitGroup tcuGroup = new TelevisionControlUnitGroup();
+        tcuGroup.setId(1L);
 
+        Ids.forEach(id -> televisionControlUnitRepository.updateTcuGroup(tcuGroup.getId(),id));
     }
 
     @Override
@@ -197,6 +200,11 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         if(updateTcuDto.getDescription() != televisionControlUnitGroupRepository.findById(updateTcuDto.getId()).orElseThrow().getDescription()){
             televisionControlUnitGroupRepository.updateDescription(updateTcuDto.getDescription(),updateTcuDto.getId());
         }
+    }
+
+    @Override
+    public void deleteGroupById(Long id) {
+        televisionControlUnitGroupRepository.deleteById(id);
     }
 
 }

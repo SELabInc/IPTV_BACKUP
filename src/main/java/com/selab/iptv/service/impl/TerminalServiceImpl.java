@@ -106,18 +106,6 @@ public class TerminalServiceImpl implements TerminalService {
         return terminalGroupRepository.findByName(name).isPresent();
     }
 
-//    @Override
-//    public void updateGroup(long id, String description) {
-//        Optional<TerminalGroup> group = terminalGroupRepository.findById(id);
-//        if (group.isPresent()) {
-//            TerminalGroup terminalGroup = group.get();
-//            terminalGroup.setDescription(description);
-//            terminalGroupRepository.save(terminalGroup);
-//        } else {
-//            log.error(String.format(" update fail: terminal(id:%s) not found", id));
-//        }
-//    }
-
     @Override
     public void removeGroup(long id) {
         terminalGroupRepository.deleteById(id);
@@ -146,17 +134,19 @@ public class TerminalServiceImpl implements TerminalService {
         noneTerminalGroup.setId(1L);
 
         addedData.stream().forEach(terminalId ->
-                terminalRepository.updateTcuGroup(newTerminalGroup.getId(), terminalId)
+                terminalRepository.updateTerminalGroup(newTerminalGroup.getId(), terminalId)
         );
 
         excludedData.stream().forEach(terminalId ->
-                terminalRepository.updateTcuGroup(noneTerminalGroup.getId(), terminalId)
+                terminalRepository.updateTerminalGroup(noneTerminalGroup.getId(), terminalId)
         );
 
     }
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
-
+        TerminalGroup terminalGroup = new TerminalGroup();
+        terminalGroup.setId(1L);
+        Ids.forEach(id-> terminalRepository.updateTerminalGroup(terminalGroup.getId(),id));
     }
 
     @Override
@@ -189,4 +179,10 @@ public class TerminalServiceImpl implements TerminalService {
         });
         return excluded;
     }
+
+    @Override
+    public void deleteGroupById(Long id) {
+        terminalGroupRepository.deleteById(id);
+    }
+
 }
