@@ -6,6 +6,7 @@ import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.bean.UpdateTerminalDTO;
 import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.AudioControlUnitRepository;
+import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
 import com.selab.iptv.repository.TerminalGroupRepository;
 import com.selab.iptv.repository.TerminalRepository;
 import com.selab.iptv.service.TerminalService;
@@ -20,7 +21,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static java.time.LocalDate.now;
+import static java.time.LocalDateTime.now;
+
 
 @Slf4j
 @Service
@@ -30,6 +32,8 @@ public class TerminalServiceImpl implements TerminalService {
     private final TerminalRepository terminalRepository;
     private final TerminalGroupRepository terminalGroupRepository;
     private final AudioControlUnitRepository audioControlUnitRepository;
+    private final TelevisionControlUnitGroupRepository televisionControlUnitGroupRepository;
+
 
     @Override
     public boolean isExist(String name) {
@@ -50,12 +54,23 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public void addTerminalData(TerminalDTO pram) {
         Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(pram.getAcuId());
-        Optional<TerminalGroup> tcuGroup = terminalGroupRepository.findById(pram.getTcuGroupId());
+//        Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getTcuId());
+        Optional<TerminalGroup> terminalGroup = terminalGroupRepository.findById(pram.getTerminalGroupId());
+        //todo tcu, acu 로직 추가 예정
         Terminal terminal = new Terminal().builder()
-                .name(pram.getName()).ip(pram.getIp()).gateway(pram.getGateway()).subNetMask(pram.getSubNetMask())
-                .mac(pram.getMac()).mainServerId(pram.getMainServerId()).destServerId(pram.getDestServerId()).relayServerId(pram.getRelayServerId())
-                .terminalGroup(tcuGroup.get()).registerDate(now().atStartOfDay()).description(pram.getDescription())
-                .audioControlUnit(acu.get()).build();
+                .name(pram.getName())
+                .ip(pram.getIp())
+                .gateway(pram.getGateway())
+                .subNetMask(pram.getSubNetMask())
+                .mac(pram.getMac())
+                .mainServerId(pram.getMainServerId())
+                .destServerId(pram.getDestServerId())
+                .relayServerId(pram.getRelayServerId())
+                .terminalGroup(terminalGroup.get())
+                .registerDate(now())
+                .description(pram.getDescription())
+                .audioControlUnit(acu.get())
+                .build();
 
         terminalRepository.save(terminal);
     }
@@ -97,7 +112,7 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public void addTerminalGroupData(String name, String description) {
         TerminalGroup terminalGroup = new TerminalGroup().builder()
-                .name(name).description(description).registerDate(now().atStartOfDay()).build();
+                .name(name).description(description).registerDate(now()).build();
         terminalGroupRepository.save(terminalGroup);
     }
 
@@ -185,4 +200,10 @@ public class TerminalServiceImpl implements TerminalService {
         terminalGroupRepository.deleteById(id);
     }
 
+    @Override
+    public List<TerminalGroup> getAllTerminalGroupList() {
+        return terminalGroupRepository.findAll();
+    }
+
 }
+

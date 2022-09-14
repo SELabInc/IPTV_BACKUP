@@ -2,10 +2,12 @@ package com.selab.iptv.model.bean;
 
 import com.selab.iptv.model.entity.Terminal;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Data
+@NoArgsConstructor
 public class TerminalDTO {
     private Long id;
     private String name;
@@ -18,7 +20,8 @@ public class TerminalDTO {
     private long mainServerId;
     private long destServerId;
     private long relayServerId;
-    private long tcuGroupId;
+
+    private long tcuId;
     private long acuId;
     private long terminalGroupId;
     private long status;
@@ -35,7 +38,7 @@ public class TerminalDTO {
         this.mainServerId = terminal.getMainServerId();
         this.destServerId = terminal.getDestServerId();
         this.relayServerId = terminal.getRelayServerId();
-        this.tcuGroupId = terminal.getTerminalGroup().getId();
+//        this.tcuId = terminal.getTerminalGroup().getId();
         this.acuId = terminal.getAudioControlUnit().getId();
         this.terminalGroupId = terminal.getTerminalGroup().getId();
         this.status = terminal.getStatus();

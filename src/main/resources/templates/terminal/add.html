@@ -55,12 +55,18 @@
                                 <input type="numbers" name="gateway" class="form-control">
                             </div>
                             <div class="form-group">
-                                <label for="name">SubnetMask</label>
-                                <input type="numbers" name="subnetmask" class="form-control">
+                                <label for="name">SubNetMask</label>
+                                <input type="numbers" name="subNetMask" class="form-control">
                             </div>
                             <div class="form-group">
                                 <label for="name">MacAddress</label>
                                 <input type="numbers" name="mac" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">방송서버</label>
+                                <select id="inputStatus0" class="form-control custom-select" name="userGroup.name">
+                                    <option value="">메인서버</option>
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label for="name">중계서버</label>
@@ -72,6 +78,33 @@
                                 <label for="name">배포서버</label>
                                 <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">
                                   <option value="">배포서버</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">TCU 그룹</label>
+                                <select id="tcuGroup" class="form-control custom-select" name="tcuList.name">
+                                    <option th:each="tcuList : ${tcuList}"
+                                            th:value="${tcuList.id}"
+                                            th:text="${tcuList.name}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">ACU</label>
+                                <select id="acu" class="form-control custom-select" name="acu.name">
+                                    <option th:each="acuList : ${acuList}"
+                                            th:value="${acuList.id}"
+                                            th:text="${acuList.name}">NONE
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">터미널 그룹</label>
+                                <select id="terminalGroup" class="form-control custom-select" name="terminalGroupList.name">
+                                    <option th:each="terminalGroupList : ${terminalGroupList}"
+                                            th:value="${terminalGroupList.id}"
+                                            th:text="${terminalGroupList.name}">NONE
+                                    </option>
                                 </select>
                             </div>
                         </form>
@@ -106,6 +139,23 @@
                 }
             });
         }
+        function getTerminalData() {
+            let $tcuGroup = $("option", "select[name='tcuList.name']");
+            let $acuList = $("option", "select[name='acu.name']");
+            let $terminalGroupList = $("option", "select[name='terminalGroupList.name']");
+            let acu = {};
+            acu.name = $('#terminalName').val();
+            acu.description = $('#description').val();
+            acu.ip = $('#ip').val();
+            acu.gateway = $('#gateway').val();
+            acu.subNetMask = $('#subNetMask').val();
+            acu.mac = $('#mac').val();
+            // acu.tcuGroupId = $tcuGroup.filter((idx, item) => item.selected).val(); todo tcu_group_id -> tcu_id 로 수정해서 다시
+            acu.terminalGroupId = $terminalGroupList.filter((idx, item) => item.selected).val();
+            acu.acuId = $acuList.filter((idx, item) => item.selected).val();
+            console.log(acu)
+            return acu;
+        }
         function register(){
             if ($("#terminalName").val().trim() =="") {
                 alert("이름을 입력하세요 ")
@@ -115,12 +165,11 @@
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
-            const formValues = $("form[name=terminalForm]").serialize();
             $.ajax({
                 type: 'POST',
                 url: '/terminal/register',
                 dataType : 'json',
-                data : formValues,
+                data : getTerminalData(),
                 success: function (result) {
                     swal({
                         title : "단말기 등록을 완료했습니다.",
