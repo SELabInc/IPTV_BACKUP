@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,12 +99,19 @@ public class TerminalServiceImpl implements TerminalService {
         terminalRepository.deleteById(id);
     }
 
-
-
     @Override
-    public Optional<Terminal> getTerminal(long id) {
-        return terminalRepository.findById(id);
+    public TerminalDTO getTerminal(long id) {
+        Terminal terminal = terminalRepository.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+        );
+        return entityToDTO(terminal);
     }
+
+
+//    @Override
+//    public Optional<Terminal> getTerminal(long id) {
+//        return terminalRepository.findById(id);
+//    }
 
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
@@ -135,8 +144,8 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public void updateGroupInfo(UpdateTerminalDTO dto) {
-        if(dto.getDescription() != terminalGroupRepository.findById(dto.getId()).orElseThrow().getDescription()){
-            terminalGroupRepository.updateDescription(dto.getDescription(),dto.getId());
+        if (dto.getDescription() != terminalGroupRepository.findById(dto.getId()).orElseThrow().getDescription()) {
+            terminalGroupRepository.updateDescription(dto.getDescription(), dto.getId());
         }
     }
 
@@ -157,11 +166,12 @@ public class TerminalServiceImpl implements TerminalService {
         );
 
     }
+
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
         TerminalGroup terminalGroup = new TerminalGroup();
         terminalGroup.setId(1L);
-        Ids.forEach(id-> terminalRepository.updateTerminalGroup(terminalGroup.getId(),id));
+        Ids.forEach(id -> terminalRepository.updateTerminalGroup(terminalGroup.getId(), id));
     }
 
     @Override
@@ -173,7 +183,7 @@ public class TerminalServiceImpl implements TerminalService {
         List<Long> added = new ArrayList<>();
 
         dto.getNewGroupList().forEach(newTerminal -> {
-            if(!exData.contains(newTerminal)) {
+            if (!exData.contains(newTerminal)) {
                 added.add(newTerminal);
             }
         });
@@ -188,7 +198,7 @@ public class TerminalServiceImpl implements TerminalService {
 
         List<Long> excluded = new ArrayList<>();
         exData.forEach(exTerminal -> {
-            if(!dto.getNewGroupList().contains(exTerminal)) {
+            if (!dto.getNewGroupList().contains(exTerminal)) {
                 excluded.add(exTerminal);
             }
         });
@@ -203,6 +213,11 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public List<TerminalGroup> getAllTerminalGroupList() {
         return terminalGroupRepository.findAll();
+    }
+
+
+    TerminalDTO entityToDTO(Terminal terminal) {
+        return new TerminalDTO(terminal);
     }
 
 }

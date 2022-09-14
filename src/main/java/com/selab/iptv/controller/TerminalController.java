@@ -1,9 +1,16 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.*;
+import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.bean.TerminalGroupDTO;
+import com.selab.iptv.model.bean.UpdateTerminalDTO;
+import com.selab.iptv.model.entity.AudioControlUnit;
+import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.service.AudioControlUnitService;
+import com.selab.iptv.service.TelevisionControlUnitService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -30,10 +37,21 @@ import java.util.stream.Collectors;
 public class TerminalController {
 
     private final TerminalService terminalService;
+    private final TelevisionControlUnitService televisionControlUnitService;
+    private final AudioControlUnitService audioControlUnitService;
 
     @GetMapping("/add")
-    public void terminalDataFormAdd() {
+    public ModelAndView terminalDataFormAdd() {
+        ModelAndView modelAndView = new ModelAndView("terminal/add");
+    //todo tcu,auc 로직 추가
+        List<TelevisionControlUnitGroup> tcuList = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<AudioControlUnit> acuList = audioControlUnitService.getAllAudioControlUnitList();
+        List<TerminalGroup> terminalGroupList = terminalService.getAllTerminalGroupList();
 
+        modelAndView.addObject("tcuList", tcuList);
+        modelAndView.addObject("acuList", acuList);
+        modelAndView.addObject("terminalGroupList", terminalGroupList);
+        return modelAndView;
     }
 
     @ResponseBody
@@ -58,6 +76,7 @@ public class TerminalController {
     @PostMapping("/register")
     public ResponseEntity<PostResponseStatus> terminalData(TerminalDTO pram) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
+        //todo tcu,auc 로직 추가
         try {
             terminalService.addTerminalData(pram);
         } catch (Exception e) {
@@ -93,9 +112,10 @@ public class TerminalController {
     @GetMapping("/management/{id}")
     public ModelAndView getModify(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/management");
-        Optional<Terminal> terminal = Optional.ofNullable(terminalService.getTerminal(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
-        ));
+//        Optional<Terminal> terminal = Optional.ofNullable(terminalService.getTerminal(id).orElseThrow(() ->
+//                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
+//        ));
+        TerminalDTO terminal = terminalService.getTerminal(id);
         modelAndView.addObject("pageData", terminal);
         return modelAndView;
     }
