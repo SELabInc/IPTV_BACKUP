@@ -222,6 +222,8 @@
             }
 
             function fetchDelete1() {
+                let header = document.querySelector('meta[name="_csrf_header"]').content;
+                let token = document.querySelector('meta[name="_csrf"]').content;
                 swal({
                     title: "그룹을 삭제 하시겠습니까?",
                     text: "버튼을 누르면 그룹이 삭제됩니다",
@@ -233,7 +235,12 @@
                         if (willDelete) {
                             let groupId = document.getElementById('groupId').value;
                             let csrfKeyValue = csrfHeader + ":" + csrfToken
-                            fetch('/televisionControlUnit/groupDelete/' + groupId,{method: 'POST',headers:{'Content-Type': '*/*','Access-Control-Allow-Origin':'*', csrfKeyValue}})
+                            fetch('/televisionControlUnit/groupDelete/' + groupId,{method: 'POST',headers: {
+                                    'header': header,
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                    "Content-Type": "application/json",
+                                    'X-CSRF-Token': token
+                                }})
                                 .then((response) => {
                                     console.log(response);
                                     if(response.status == 200) {
