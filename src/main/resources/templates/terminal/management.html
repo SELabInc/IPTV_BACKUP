@@ -67,6 +67,36 @@
                   <option value="">배포서버</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label for="name">TCU 그룹</label>
+                <select id="tcuGroup" class="form-control custom-select" name="tcuList.name">
+                  <option th:each="tcuList : ${tcuList}"
+                          th:value="${tcuList.id}"
+                          th:selected="${pageData.getTcuId() == tcuList.id}"
+                          th:text="${tcuList.name}">NONE
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">ACU</label>
+                <select id="acu" class="form-control custom-select" name="acu.name">
+                  <option th:each="acuList : ${acuList}"
+                          th:value="${acuList.id}"
+                          th:selected="${pageData.getAcuId() == acuList.id}"
+                          th:text="${acuList.name}">NONE
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">터미널 그룹</label>
+                <select id="terminalGroup" class="form-control custom-select" name="terminalGroupList.name">
+                  <option th:each="terminalGroupList : ${terminalGroupList}"
+                          th:value="${terminalGroupList.id}"
+                          th:selected="${pageData.getTerminalGroupId() == terminalGroupList.id}"
+                          th:text="${terminalGroupList.name}">NONE
+                  </option>
+                </select>
+              </div>
             </form>
             <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
             <a th:href="@{~/terminal/list}" type="button" class="btn btn-info float-right mr-2">목록</a>

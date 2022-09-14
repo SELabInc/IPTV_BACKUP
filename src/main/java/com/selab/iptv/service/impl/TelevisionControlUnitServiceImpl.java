@@ -139,6 +139,15 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
+    public List<TelevisionControlUnit> getAllTelevisionControlUnitList() {
+        return televisionControlUnitRepository.findAll();
+    }
+
+
+
+
+
+    @Override
     public void updateGroup(Long id, List<Long> addedData, List<Long> excludedData) {
         TelevisionControlUnitGroup newTCUGroup = new TelevisionControlUnitGroup();
         newTCUGroup.setId(id);

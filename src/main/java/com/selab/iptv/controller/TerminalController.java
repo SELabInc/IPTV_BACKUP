@@ -5,10 +5,7 @@ import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.bean.UpdateTerminalDTO;
-import com.selab.iptv.model.entity.AudioControlUnit;
-import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
-import com.selab.iptv.model.entity.Terminal;
-import com.selab.iptv.model.entity.TerminalGroup;
+import com.selab.iptv.model.entity.*;
 import com.selab.iptv.service.AudioControlUnitService;
 import com.selab.iptv.service.TelevisionControlUnitService;
 import com.selab.iptv.service.TerminalService;
@@ -44,7 +41,7 @@ public class TerminalController {
     public ModelAndView terminalDataFormAdd() {
         ModelAndView modelAndView = new ModelAndView("terminal/add");
     //todo tcu,auc 로직 추가
-        List<TelevisionControlUnitGroup> tcuList = televisionControlUnitService.getAllTelevisionControlUnitGroupList();
+        List<TelevisionControlUnit> tcuList = televisionControlUnitService.getAllTelevisionControlUnitList();
         List<AudioControlUnit> acuList = audioControlUnitService.getAllAudioControlUnitList();
         List<TerminalGroup> terminalGroupList = terminalService.getAllTerminalGroupList();
 
@@ -112,11 +109,16 @@ public class TerminalController {
     @GetMapping("/management/{id}")
     public ModelAndView getModify(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/management");
-//        Optional<Terminal> terminal = Optional.ofNullable(terminalService.getTerminal(id).orElseThrow(() ->
-//                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id))
-//        ));
+        //todo 상세페이지, tcu, acu, terminal group select box 데이터 필요함, tcu 연관관계 추가 이후에 구현
+        List<TerminalGroup> terminalGroupList = terminalService.getAllTerminalGroupList();
+        List<AudioControlUnit> acuList = audioControlUnitService.getAllAudioControlUnitList();
+        List<TelevisionControlUnit> tcuList = televisionControlUnitService.getAllTelevisionControlUnitList();
+
         TerminalDTO terminal = terminalService.getTerminal(id);
         modelAndView.addObject("pageData", terminal);
+        modelAndView.addObject("tcuList", tcuList);
+        modelAndView.addObject("acuList", acuList);
+        modelAndView.addObject("terminalGroupList", terminalGroupList);
         return modelAndView;
     }
 
