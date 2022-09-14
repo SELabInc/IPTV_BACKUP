@@ -1,10 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
-import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
-import com.selab.iptv.model.bean.UpdateTelevisionControlUnitGroupDTO;
+import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import com.selab.iptv.model.entity.Tv;
@@ -26,6 +23,7 @@ import org.springframework.web.servlet.ModelAndView;
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -97,8 +95,7 @@ public class TelevisionControlUnitController {
     }
 
     @PostMapping("/register")
-    @ResponseBody
-    public ResponseEntity<PostResponseStatus> tcuData(@Valid TelevisionControlUnitDTO pram) {
+    public ResponseEntity<PostResponseStatus> tcuData(TelevisionControlUnitDTO pram) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             televisionControlUnitService.addTelevisionControlUnitData(pram);
@@ -175,15 +172,22 @@ public class TelevisionControlUnitController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
-    @ResponseBody
-    @DeleteMapping("/managementGroup/{id}")
+
+    @GetMapping("/groupDelete/{id}")
     public ResponseEntity<PostResponseStatus> deleteTcuGroup(@PathVariable long id) {
+        List<Long> tcuIds = televisionControlUnitService.getAllTcuList(id).stream()
+                .map(TelevisionControlUnitDTO::getId)
+                .collect(Collectors.toList());
+        televisionControlUnitService.updateDeletedGroup(tcuIds);
+        televisionControlUnitService.deleteGroupById(id);
+        return new ResponseEntity<>( HttpStatus.OK);
+    }
+
+    @PostMapping("/groupDelete/{id}")
+    public ResponseEntity<PostResponseStatus> deleteTcuGrouptest(@PathVariable long id) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        try {
-            televisionControlUnitService.removeTelevisionControlUnitGroup(id);
-        } catch (Exception e) {
-            resultValue = PostResponseStatus.FAILED;
-        }
+        // add
+        log.info("id check : {} ",id);
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
