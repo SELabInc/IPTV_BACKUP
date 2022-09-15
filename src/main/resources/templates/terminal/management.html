@@ -40,20 +40,19 @@
               </div>
               <div class="form-group">
                 <label for="name">IP Address </label>
-                <input type="numbers" id="ip" name="ip" class="form-control"
-                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.ip}">
+                <input type="text" id="ip" name="ip" class="form-control" th:value="${pageData.ip}">
               </div>
               <div class="form-group">
                 <label for="name">Gateway</label>
-                <input type="numbers" name="gateway" class="form-control" th:value="${pageData.gateway}">
+                <input type="text" name="gateWay" class="form-control" th:value="${pageData.gateWay}">
               </div>
               <div class="form-group">
-                <label for="name">SubnetMask</label>
-                <input type="numbers" name="subnetmask" class="form-control" th:value="${pageData.subNetMask}">
+                <label for="name">SubNetMask</label>
+                <input type="text" name="subNetMask" class="form-control" th:value="${pageData.subNetMask}">
               </div>
               <div class="form-group">
                 <label for="name">MacAddress</label>
-                <input type="numbers" name="mac" class="form-control" th:value="${pageData.mac}">
+                <input type="text" name="mac" class="form-control" th:value="${pageData.mac}">
               </div>
               <div class="form-group">
                 <label for="name">중계서버</label>

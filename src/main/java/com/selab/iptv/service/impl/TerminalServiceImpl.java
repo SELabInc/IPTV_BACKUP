@@ -62,7 +62,7 @@ public class TerminalServiceImpl implements TerminalService {
         Terminal terminal = new Terminal().builder()
                 .name(pram.getName())
                 .ip(pram.getIp())
-                .gateway(pram.getGateway())
+                .gateWay(pram.getGateWay())
                 .subNetMask(pram.getSubNetMask())
                 .mac(pram.getMac())
                 .mainServerId(pram.getMainServerId())
@@ -84,7 +84,7 @@ public class TerminalServiceImpl implements TerminalService {
             Terminal terminal = terminalOptional.get();
             terminal.setName(dto.getName());
             terminal.setIp(dto.getIp());
-            terminal.setGateway(dto.getGateway());
+            terminal.setGateWay(dto.getGateWay());
             terminal.setDescription(dto.getDescription());
             terminal.setSubNetMask(dto.getSubNetMask());
             terminal.setMac(dto.getMac());

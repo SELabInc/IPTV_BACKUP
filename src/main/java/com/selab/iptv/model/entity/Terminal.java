@@ -25,7 +25,7 @@ public class Terminal {
     private String ip;
 
     @Column(name = "Gateway")
-    private String gateway;
+    private String gateWay;
 
     @Column(name = "SubNetMask")
     private String subNetMask;
