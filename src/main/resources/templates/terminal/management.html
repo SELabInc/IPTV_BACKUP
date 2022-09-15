@@ -32,28 +32,28 @@
             <form id="terminalForm" th:action="@{/terminal/add}" method="post" name="terminalForm">
               <div class="form-group">
                 <label for="name">단말기 명</label>
-                <p th:text="${pageData.get().name}">test@selab.com </p>
+                <p th:text="${pageData.name}">test@selab.com </p>
               </div>
               <div class="form-group mt">
                 <label for="name">단말기 설명</label>
-                <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
+                <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.description}"/>
               </div>
               <div class="form-group">
                 <label for="name">IP Address </label>
                 <input type="numbers" id="ip" name="ip" class="form-control"
-                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().ip}">
+                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.ip}">
               </div>
               <div class="form-group">
                 <label for="name">Gateway</label>
-                <input type="numbers" name="gateway" class="form-control" th:value="${pageData.get().gateway}">
+                <input type="numbers" name="gateway" class="form-control" th:value="${pageData.gateway}">
               </div>
               <div class="form-group">
                 <label for="name">SubnetMask</label>
-                <input type="numbers" name="subnetmask" class="form-control" th:value="${pageData.get().subNetMask}">
+                <input type="numbers" name="subnetmask" class="form-control" th:value="${pageData.subNetMask}">
               </div>
               <div class="form-group">
                 <label for="name">MacAddress</label>
-                <input type="numbers" name="mac" class="form-control" th:value="${pageData.get().mac}">
+                <input type="numbers" name="mac" class="form-control" th:value="${pageData.mac}">
               </div>
               <div class="form-group">
                 <label for="name">중계서버</label>
@@ -65,6 +65,36 @@
                 <label for="name">배포서버</label>
                 <select id="inputStatus2" class="form-control custom-select" name="userGroup.name">
                   <option value="">배포서버</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">TCU 그룹</label>
+                <select id="tcuGroup" class="form-control custom-select" name="tcuList.name">
+                  <option th:each="tcuList : ${tcuList}"
+                          th:value="${tcuList.id}"
+                          th:selected="${pageData.getTcuId() == tcuList.id}"
+                          th:text="${tcuList.name}">NONE
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">ACU</label>
+                <select id="acu" class="form-control custom-select" name="acu.name">
+                  <option th:each="acuList : ${acuList}"
+                          th:value="${acuList.id}"
+                          th:selected="${pageData.getAcuId() == acuList.id}"
+                          th:text="${acuList.name}">NONE
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="name">터미널 그룹</label>
+                <select id="terminalGroup" class="form-control custom-select" name="terminalGroupList.name">
+                  <option th:each="terminalGroupList : ${terminalGroupList}"
+                          th:value="${terminalGroupList.id}"
+                          th:selected="${pageData.getTerminalGroupId() == terminalGroupList.id}"
+                          th:text="${terminalGroupList.name}">NONE
+                  </option>
                 </select>
               </div>
             </form>

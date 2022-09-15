@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 import static java.time.LocalDateTime.now;
@@ -60,5 +61,10 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
     @Override
     public void removeAcuData(Long id) {
         audioControlUnitRepository.deleteById(id);
+    }
+
+    @Override
+    public List<AudioControlUnit> getAllAudioControlUnitList() {
+        return audioControlUnitRepository.findAll();
     }
 }
