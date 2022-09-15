@@ -29,9 +29,9 @@
             <section class="content">
                 <div class="card">
                     <div class="card-body">
-                        <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
+                        <form id="groupForm"  name="groupForm">
                             <div class="form-group">
-                                <label for="name">단말기 명</label>
+                                <label for="name">tcu 명</label>
                             </div>
                             <div class="input-group mb-3">
                                 <input type="text" id="groupName" name="name" class="form-control" required>
@@ -42,8 +42,70 @@
                                 </div>
                             </div>
                             <div class="form-group mt">
-                                <label for="name">단말기 설명</label>
+                                <label for="name">tcu 설명</label>
                                 <input type="text" id="description" name="description" class="form-control"/>
+                            </div>
+                            <hr>
+                            <div class="form-group row">
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>소속되지 않은 tcu 목록</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="table1">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>이름</th>
+                                                    <th>설명</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="none : ${none}">
+                                                    <td><input type="checkbox" name="check-tab1" th:value="${none.id}">
+                                                    </td>
+                                                    <td th:text="${none.name}"></td>
+                                                    <td th:text="${none.description}"></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2 align-self-center">
+                                    <div>
+                                        <button type="button" id="plus"
+                                                class="btn btn-block btn-outline-dark btn-sm mb-2">그룹추가&nbsp;>
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button type="button" id="minus"
+                                                class="btn btn-block btn-outline-dark btn-sm"><&nbsp;그룹제외
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>그룹에 소속된 tcu 목록</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="table2">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>이름</th>
+                                                    <th>설명</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                            <input type="hidden" id="televisionControlUnitList" name="televisionControlUnitList">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
@@ -54,6 +116,63 @@
         </div>
     </div>
     <script type="text/javascript">
+        let plus = document.getElementById('plus');
+        plus.addEventListener('click', tab1_To_tab2);
+
+        let minus = document.getElementById('minus');
+        minus.addEventListener('click', tab2_To_tab1);
+
+        function tab1_To_tab2() {
+            let table1 = document.getElementById("table1"),
+                table2 = document.getElementById("table2"),
+                checkboxes = document.getElementsByName("check-tab1");
+            console.log("Val1 = " + checkboxes.length);
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+
+                    let newRow = table2.insertRow(table2.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2);
+
+                    cell1.innerHTML = table1.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab1', 'check-tab2');
+                    cell2.innerHTML = table1.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = table1.rows[i + 1].cells[2].innerHTML;
+
+                    let index = table1.rows[i + 1].rowIndex;
+                    table1.deleteRow(index);
+
+                    i--;
+                    console.log(checkboxes.length);
+                }
+            }
+        }
+
+        function tab2_To_tab1() {
+            let table1 = document.getElementById("table1"),
+                table2 = document.getElementById("table2"),
+                checkboxes = document.getElementsByName("check-tab2");
+            console.log("Val2 = " + checkboxes.length);
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+
+                    let newRow = table1.insertRow(table1.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2);
+
+                    cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
+                    cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
+
+                    let index = table2.rows[i + 1].rowIndex;
+                    table2.deleteRow(index);
+
+                    i--;
+                    console.log(checkboxes.length);
+                }
+            }
+        }
 
         function check(){
             const name = $('#groupName').val().trim();
@@ -76,6 +195,15 @@
                 }
             });
         }
+        function tab2read() {
+            let checkboxes = document.getElementsByName("check-tab2");
+            let televisionControlUnitList = [];
+            for (let checkbox of checkboxes) {
+                televisionControlUnitList.push(checkbox.value);
+            }
+            console.log(televisionControlUnitList);
+            document.getElementById('televisionControlUnitList').value = televisionControlUnitList;
+        }
         function register(){
             if ($("#groupName").val().trim() =="") {
                 alert("그룹을 입력하세요 ")
@@ -85,6 +213,7 @@
                 swal("아이디 중복 체크가 필요합니다.","중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
+            tab2read();
             const formValues = $("form[name=groupForm]").serialize();
             console.log(formValues);
             $.ajax({
@@ -94,7 +223,7 @@
                 data : formValues,
                 success: function (result) {
                     swal({
-                        title : "단말기 등록을 완료했습니다.",
+                        title : "그룹 등록을 완료했습니다.",
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
                         closeOnClickOutside : true

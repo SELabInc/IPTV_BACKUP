@@ -113,10 +113,18 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
-    public void addTelevisionControlUnitDataGroup(String name, String description) {
+    public long addTelevisionControlUnitDataGroup(TelevisionControlUnitGroupDTO dto) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
-                .name(name).description(description).registerDate(now()).build();
-        televisionControlUnitGroupRepository.save(group);
+                .name(dto.getName()).description(dto.getDescription()).registerDate(now()).build();
+        Long newGroupId = televisionControlUnitGroupRepository.save(group).getId();
+        return newGroupId;
+    }
+
+    @Override
+    public void setGroup(List<Long> terminalList, Long groupId) {
+        if(!terminalList.isEmpty()){
+            terminalList.stream().forEach(tcuId-> televisionControlUnitRepository.updateTcuGroup(groupId,tcuId));
+        }
     }
 
     @Override

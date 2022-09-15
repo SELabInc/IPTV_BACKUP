@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Data
@@ -20,6 +21,7 @@ public class TelevisionControlUnitGroupDTO {
     private LocalDateTime registerDate;
 
     private int groupCount;
+    private List<Long> televisionControlUnitList;
 
     public TelevisionControlUnitGroupDTO(TelevisionControlUnitGroup group) {
         this.id = group.getId();

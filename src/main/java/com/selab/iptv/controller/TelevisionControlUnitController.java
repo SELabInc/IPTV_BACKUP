@@ -123,6 +123,7 @@ public class TelevisionControlUnitController {
     }
 
 
+    /*television group */
 
     @GetMapping("/managementGroup/{id}")
     public ModelAndView getModifyGroup(@PathVariable long id) {
@@ -162,10 +163,11 @@ public class TelevisionControlUnitController {
 
     @PostMapping("/registerGroup")
     @ResponseBody
-    public ResponseEntity<PostResponseStatus> tcuGroupData(@RequestParam("name") String name, String description) {
+    public ResponseEntity<PostResponseStatus> tcuGroupData(TelevisionControlUnitGroupDTO tcuDto) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
-            televisionControlUnitService.addTelevisionControlUnitDataGroup(name, description);
+            long newGroupId = televisionControlUnitService.addTelevisionControlUnitDataGroup(tcuDto);
+            televisionControlUnitService.setGroup(tcuDto.getTelevisionControlUnitList(),newGroupId);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
         }
@@ -198,7 +200,10 @@ public class TelevisionControlUnitController {
     }
 
     @GetMapping("/addGroup")
-    public void terminalGroupDataFormAdd() {
-
+    public ModelAndView groupDataFormAdd() {
+        ModelAndView modelAndView = new ModelAndView("televisionControlUnit/addGroup");
+        List<TelevisionControlUnitDTO> none = televisionControlUnitService.getAllTcuList(1L);
+        modelAndView.addObject("none", none);
+        return  modelAndView;
     }
 }

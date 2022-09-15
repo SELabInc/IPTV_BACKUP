@@ -17,7 +17,7 @@ public interface TelevisionControlUnitService {
     Optional<TelevisionControlUnitGroup> getTelevisionControlUnitGroup(long id);
     void addTelevisionControlUnitData(TelevisionControlUnitDTO pram);
     boolean isExist(String name);
-    void addTelevisionControlUnitDataGroup(String name, String description);
+    long addTelevisionControlUnitDataGroup(TelevisionControlUnitGroupDTO dto);
     boolean isExistGroup(String name);
     List<TelevisionControlUnitGroup> getAllTelevisionControlUnitGroupList();
     List<Tv> getAllTvList();
@@ -33,6 +33,7 @@ public interface TelevisionControlUnitService {
     void updateGroupInfo(UpdateTelevisionControlUnitGroupDTO updateTcuDto);
     void deleteGroupById(Long id);
     List<TelevisionControlUnit> getAllTelevisionControlUnitList();
+    void setGroup(List<Long> terminalList, Long groupId);
 
 }
 
