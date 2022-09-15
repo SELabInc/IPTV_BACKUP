@@ -199,7 +199,6 @@ public class TerminalController {
     @PostMapping("/registerGroup")
     @ResponseBody
     public ResponseEntity<PostResponseStatus> terminalGroupData(TerminalGroupDTO terminalGroupDTO) {
-        //todo group 등록시 dto 추가
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             long newGroupId = terminalService.addTerminalGroupData(terminalGroupDTO);
