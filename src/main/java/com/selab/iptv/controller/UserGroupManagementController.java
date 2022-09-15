@@ -1,9 +1,6 @@
 package com.selab.iptv.controller;
 
-import com.selab.iptv.model.bean.UserForGroupDTO;
-import com.selab.iptv.model.bean.UserGroupAddDTO;
-import com.selab.iptv.model.bean.UserGroupListDTO;
-import com.selab.iptv.model.bean.UserGroupUpdateDTO;
+import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.UserGroup;
 import com.selab.iptv.service.UserGroupService;
 import com.selab.iptv.service.UserService;
@@ -96,15 +93,18 @@ public class UserGroupManagementController {
         return "redirect:/userGroup/update/"+userGroupUpdateDTO.getId();
     }
 
-    @GetMapping("/delete/{id}")
-    public ResponseEntity<String> deleteGroup(@PathVariable("id") Long id) {
-
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<PostResponseStatus> deleteGroup(@PathVariable("id") Long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(!userGroupService.checkUserGroup(id)) {
+            resultValue = PostResponseStatus.FAILED;
+        }
         List<Long> userIds = userService.getAllUserList(id).stream()
                 .map(UserForGroupDTO::getId)
                 .collect(Collectors.toList());
         userService.updateDeletedGroup(userIds);
         userGroupService.deleteGroupById(id);
 
-        return new ResponseEntity<>(id.toString(), HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 }

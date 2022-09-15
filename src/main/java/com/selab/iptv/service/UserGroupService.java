@@ -17,4 +17,5 @@ public interface UserGroupService {
     List<Long> getAddedUsers(UserGroupUpdateDTO userGroupUpdateDTO);
     List<Long> getExcludedUsers(UserGroupUpdateDTO userGroupUpdateDTO);
     void updateGroupInfo(UserGroupUpdateDTO userGroupUpdateDTO);
+    boolean checkUserGroup(Long id);
 }

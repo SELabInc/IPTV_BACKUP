@@ -116,4 +116,9 @@ public class UserGroupServiceImpl implements UserGroupService {
         }
     }
 
+    @Override
+    public boolean checkUserGroup(Long id) {
+        return userGroupRepository.findById(id).isPresent() ? true : false;
+    }
+
 }
