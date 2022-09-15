@@ -47,20 +47,19 @@
                             </div>
                             <div class="form-group">
                                 <label for="name">IP Address </label>
-                                <input type="numbers" id="ip" name="ip" class="form-control"
-                                       placeholder="- 없이 숫자만 입력해 주세요 " required>
+                                <input type="text" id="ip" name="ip" class="form-control" th:maxlength="15" required>
                             </div>
                             <div class="form-group">
                                 <label for="name">Gateway</label>
-                                <input type="numbers" name="gateway" class="form-control">
+                                <input type="text" id="gateway" name="gateway" class="form-control" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">SubNetMask</label>
-                                <input type="numbers" name="subNetMask" class="form-control">
+                                <input type="text" id="subNetMask" name="subNetMask" class="form-control" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">MacAddress</label>
-                                <input type="numbers" name="mac" class="form-control">
+                                <input type="text" id="mac" name="mac" class="form-control" th:maxlength="12">
                             </div>
                             <div class="form-group">
                                 <label for="name">방송서버</label>
@@ -81,7 +80,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="name">TCU 그룹</label>
+                                <label for="name">TCU </label>
                                 <select id="tcuGroup" class="form-control custom-select" name="tcuList.name">
                                     <option th:each="tcuList : ${tcuList}"
                                             th:value="${tcuList.id}"
@@ -143,18 +142,18 @@
             let $tcuGroup = $("option", "select[name='tcuList.name']");
             let $acuList = $("option", "select[name='acu.name']");
             let $terminalGroupList = $("option", "select[name='terminalGroupList.name']");
-            let acu = {};
-            acu.name = $('#terminalName').val();
-            acu.description = $('#description').val();
-            acu.ip = $('#ip').val();
-            acu.gateway = $('#gateway').val();
-            acu.subNetMask = $('#subNetMask').val();
-            acu.mac = $('#mac').val();
+            let terminal = {};
+            terminal.name = $('#terminalName').val();
+            terminal.description = $('#description').val();
+            terminal.ip = $('#ip').val();
+            terminal.gateWay = $('#gateway').val();
+            terminal.subNetMask = $('#subNetMask').val();
+            terminal.mac = $('#mac').val();
             // acu.tcuGroupId = $tcuGroup.filter((idx, item) => item.selected).val(); todo tcu_group_id -> tcu_id 로 수정해서 다시
-            acu.terminalGroupId = $terminalGroupList.filter((idx, item) => item.selected).val();
-            acu.acuId = $acuList.filter((idx, item) => item.selected).val();
-            console.log(acu)
-            return acu;
+            terminal.terminalGroupId = $terminalGroupList.filter((idx, item) => item.selected).val();
+            terminal.acuId = $acuList.filter((idx, item) => item.selected).val();
+            console.log(terminal)
+            return terminal;
         }
         function register(){
             if ($("#terminalName").val().trim() =="") {

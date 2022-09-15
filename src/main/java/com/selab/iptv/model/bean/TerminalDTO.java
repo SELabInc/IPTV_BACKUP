@@ -12,7 +12,7 @@ public class TerminalDTO {
     private Long id;
     private String name;
     private String ip;
-    private String gateway;
+    private String gateWay;
     private String subNetMask;
     private String mac;
     private String description;
@@ -30,7 +30,7 @@ public class TerminalDTO {
         this.id = terminal.getId();
         this.name = terminal.getName();
         this.ip = terminal.getIp();
-        this.gateway = terminal.getGateway();
+        this.gateWay = terminal.getGateWay();
         this.subNetMask = terminal.getSubNetMask();
         this.mac = terminal.getMac();
         this.description = terminal.getDescription();
