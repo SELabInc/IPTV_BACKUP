@@ -166,10 +166,8 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
-        TelevisionControlUnitGroup tcuGroup = new TelevisionControlUnitGroup();
-        tcuGroup.setId(1L);
 
-        Ids.forEach(id -> televisionControlUnitRepository.updateTcuGroup(tcuGroup.getId(),id));
+        Ids.forEach(id -> televisionControlUnitRepository.updateTcuGroup(1L, id));
     }
 
     @Override
