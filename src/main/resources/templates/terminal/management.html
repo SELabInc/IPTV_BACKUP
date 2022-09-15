@@ -40,19 +40,19 @@
               </div>
               <div class="form-group">
                 <label for="name">IP Address </label>
-                <input type="text" id="ip" name="ip" class="form-control" th:value="${pageData.ip}">
+                <input type="text" id="ip" name="ip" class="form-control" th:value="${pageData.ip}" th:maxlength="15">
               </div>
               <div class="form-group">
                 <label for="name">Gateway</label>
-                <input type="text" name="gateWay" class="form-control" th:value="${pageData.gateWay}">
+                <input type="text" id="gateWay" name="gateWay" class="form-control" th:value="${pageData.gateWay}" th:maxlength="15">
               </div>
               <div class="form-group">
                 <label for="name">SubNetMask</label>
-                <input type="text" name="subNetMask" class="form-control" th:value="${pageData.subNetMask}">
+                <input type="text" name="subNetMask" id="subNetMask" class="form-control" th:value="${pageData.subNetMask}" th:maxlength="15">
               </div>
               <div class="form-group">
                 <label for="name">MacAddress</label>
-                <input type="text" name="mac" class="form-control" th:value="${pageData.mac}">
+                <input type="text" name="mac" class="form-control" id="mac" th:value="${pageData.mac}" th:maxlength="12">
               </div>
               <div class="form-group">
                 <label for="name">중계서버</label>
@@ -97,7 +97,8 @@
                 </select>
               </div>
             </form>
-            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
+            <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
+            <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" >수정</button>
             <a th:href="@{~/terminal/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
             </div>
         </div>
@@ -110,14 +111,55 @@
 
 <th:block layout:fragment="pageCustomScript">
   <script>
+    let terminalId = [[${pageData.id}]];
 
-    $(document).ready(function () {
+    $("#deleteBtn").on("click", function () {
+      if (!(confirm(" 삭제하시겠습니까?"))) return;
 
+      $.ajax({
+        url: "/terminal/management/" + terminalId,
+        type: "delete",
+        success: function (result) {
+          console.log(result)
+          window.location.href = '/terminal/list';
+        }
+      })
+    });
+    function getTerminalData() {
+      let $tcu = $("option", "select[name='tcuList.name']");
+      let $acu = $("option", "select[name='acu.name']");
+      let $terminalGroup = $("option", "select[name='terminalGroupList.name']");
 
-
-
-
-    })
+      let terminal = {};
+      terminal.id = terminalId;
+      terminal.description = $('#description').val();
+      terminal.ip = $('#ip').val();
+      terminal.gateWay = $('#gateWay').val();
+      terminal.subNetMask = $('#subNetMask').val();
+      terminal.mac = $('#mac').val();
+      terminal.tcuId = $tcu.filter((idx, item) => item.selected).val();
+      terminal.acuId = $acu.filter((idx, item) => item.selected).val();
+      terminal.terminalGroupId = $terminalGroup.filter((idx, item) => item.selected).val();
+      console.log(terminal)
+      return terminal;
+    }
+    $("#registerBtn").on("click", function (e) {
+      $.ajax({
+        url: "/terminal/management/" + terminalId,
+        type: "put",
+        data: getTerminalData(),
+        success: function (result) {
+          swal({
+            title : "수정 완료 되었습니다.",
+            text: "확인 버튼을 눌러주세요 ",
+            type: "success",
+            closeOnClickOutside : true
+          }, function(){
+            location.href = "/terminal/list";
+          });
+        }
+      })
+    });
 
 
   </script>

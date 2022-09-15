@@ -5,10 +5,7 @@ import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.bean.UpdateTerminalDTO;
 import com.selab.iptv.model.entity.*;
-import com.selab.iptv.repository.AudioControlUnitRepository;
-import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
-import com.selab.iptv.repository.TerminalGroupRepository;
-import com.selab.iptv.repository.TerminalRepository;
+import com.selab.iptv.repository.*;
 import com.selab.iptv.service.TerminalService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,7 +31,8 @@ public class TerminalServiceImpl implements TerminalService {
     private final TerminalRepository terminalRepository;
     private final TerminalGroupRepository terminalGroupRepository;
     private final AudioControlUnitRepository audioControlUnitRepository;
-    private final TelevisionControlUnitGroupRepository televisionControlUnitGroupRepository;
+    private final TelevisionControlUnitRepository televisionControlUnitRepository;
+
 
 
     @Override
@@ -80,14 +78,22 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public void update(long id, TerminalDTO dto) {
         Optional<Terminal> terminalOptional = terminalRepository.findById(id);
+        Optional<TerminalGroup> terminalGroupOptional = terminalGroupRepository.findById(dto.getTerminalGroupId());
+        Optional<TelevisionControlUnit> tcuOptional = televisionControlUnitRepository.findById(dto.getTcuId());
+        Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(dto.getAcuId());
+        //todo optional null 체크 이후 없다면 기본값
+
+        log.info(terminalOptional.get().toString());
         if (terminalOptional.isPresent()) {
             Terminal terminal = terminalOptional.get();
-            terminal.setName(dto.getName());
             terminal.setIp(dto.getIp());
             terminal.setGateWay(dto.getGateWay());
             terminal.setDescription(dto.getDescription());
             terminal.setSubNetMask(dto.getSubNetMask());
             terminal.setMac(dto.getMac());
+            terminal.setAudioControlUnit(acu.get());
+            terminal.setTerminalGroup(terminalGroupOptional.get());
+            terminal.setTcuId(dto.getTcuId());
             terminalRepository.save(terminal);
         } else {
             log.error(String.format(" update fail: terminal(id:%s) not found", id));
@@ -106,12 +112,6 @@ public class TerminalServiceImpl implements TerminalService {
         );
         return entityToDTO(terminal);
     }
-
-
-//    @Override
-//    public Optional<Terminal> getTerminal(long id) {
-//        return terminalRepository.findById(id);
-//    }
 
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
