@@ -169,9 +169,7 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
-        TerminalGroup terminalGroup = new TerminalGroup();
-        terminalGroup.setId(1L);
-        Ids.forEach(id -> terminalRepository.updateTerminalGroup(terminalGroup.getId(), id));
+        Ids.forEach(id -> terminalRepository.updateTerminalGroup(1L, id));
     }
 
     @Override

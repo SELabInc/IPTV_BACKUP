@@ -148,14 +148,18 @@ public class TerminalController {
         return "redirect:/terminal/managementGroup/" + dto.getId();
     }
 
-    @GetMapping("/groupDelete/{id}")
-    public ResponseEntity<String> deleteGroup(@PathVariable long id) {
+    @DeleteMapping("/groupDelete/{id}")
+    public ResponseEntity<PostResponseStatus>  deleteGroup(@PathVariable long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(terminalService.getTerminalGroup(id).isEmpty()) {
+            resultValue = PostResponseStatus.FAILED;
+        }
         List<Long> ids = terminalService.getAllTerminalList(id).stream()
                 .map(TerminalDTO::getId)
                 .collect(Collectors.toList());
         terminalService.updateDeletedGroup(ids);
         terminalService.deleteGroupById(id);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 
