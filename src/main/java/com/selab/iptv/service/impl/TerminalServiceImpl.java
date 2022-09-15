@@ -33,8 +33,6 @@ public class TerminalServiceImpl implements TerminalService {
     private final AudioControlUnitRepository audioControlUnitRepository;
     private final TelevisionControlUnitRepository televisionControlUnitRepository;
 
-
-
     @Override
     public boolean isExist(String name) {
         return terminalRepository.findByName(name).isPresent();
@@ -56,7 +54,7 @@ public class TerminalServiceImpl implements TerminalService {
         Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(pram.getAcuId());
 //        Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getTcuId());
         Optional<TerminalGroup> terminalGroup = terminalGroupRepository.findById(pram.getTerminalGroupId());
-        //todo tcu, acu 로직 추가 예정
+        //todo tcu id 연관관계 추가 이후 로직 추가 예정
         Terminal terminal = new Terminal().builder()
                 .name(pram.getName())
                 .ip(pram.getIp())
@@ -113,16 +111,26 @@ public class TerminalServiceImpl implements TerminalService {
         return entityToDTO(terminal);
     }
 
+    /*terminal group */
+
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
         return terminalGroupRepository.findById(id);
     }
 
     @Override
-    public void addTerminalGroupData(String name, String description) {
+    public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {
         TerminalGroup terminalGroup = new TerminalGroup().builder()
-                .name(name).description(description).registerDate(now()).build();
-        terminalGroupRepository.save(terminalGroup);
+                        .name(terminalGroupDTO.getName()).description(terminalGroupDTO.getDescription()).registerDate(now()).build();
+        Long newGroupId = terminalGroupRepository.save(terminalGroup).getId();
+        return newGroupId;
+    }
+
+    @Override
+    public void setGroup(List<Long> terminalList, Long groupId) {
+        if(!terminalList.isEmpty()){
+            terminalList.stream().forEach(terminalId-> terminalRepository.updateTerminalGroup(groupId,terminalId));
+        }
     }
 
     @Override
@@ -212,7 +220,6 @@ public class TerminalServiceImpl implements TerminalService {
     public List<TerminalGroup> getAllTerminalGroupList() {
         return terminalGroupRepository.findAll();
     }
-
 
     TerminalDTO entityToDTO(Terminal terminal) {
         return new TerminalDTO(terminal);

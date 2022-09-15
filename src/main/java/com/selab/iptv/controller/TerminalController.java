@@ -122,11 +122,17 @@ public class TerminalController {
         return modelAndView;
     }
 
+    /*
+    * terminalGroup
+    *  */
+
     @GetMapping("/addGroup")
-    public void terminalGroupDataFormAdd() {
-
+    public ModelAndView terminalGroupDataFormAdd() {
+        ModelAndView modelAndView = new ModelAndView("terminal/addGroup");
+        List<TerminalDTO> none = terminalService.getAllTerminalList(1L);
+        modelAndView.addObject("none", none);
+        return  modelAndView;
     }
-
     @GetMapping("/managementGroup/{id}")
     public ModelAndView getModifyGroup(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/managementGroup");
@@ -192,10 +198,12 @@ public class TerminalController {
 
     @PostMapping("/registerGroup")
     @ResponseBody
-    public ResponseEntity<PostResponseStatus> terminalGroupData(@RequestParam("name") String name, String description) {
+    public ResponseEntity<PostResponseStatus> terminalGroupData(TerminalGroupDTO terminalGroupDTO) {
+        //todo group 등록시 dto 추가
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
-            terminalService.addTerminalGroupData(name, description);
+            long newGroupId = terminalService.addTerminalGroupData(terminalGroupDTO);
+            terminalService.setGroup(terminalGroupDTO.getTerminalList(),newGroupId);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
         }
