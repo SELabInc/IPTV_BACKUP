@@ -16,7 +16,7 @@ public class TelevisionControlUnitDTO {
 
     private String ip;
 
-    private String gateway;
+    private String gateWay;
 
     private String subNetMask;
 
@@ -31,7 +31,7 @@ public class TelevisionControlUnitDTO {
         this.name = tcu.getName();
         this.description = tcu.getDescription();
         this.ip = tcu.getIp();
-        this.gateway = tcu.getGateway();
+        this.gateWay = tcu.getGateWay();
         this.subNetMask = tcu.getSubNetMask();
         this.groupId = tcu.getGroup().getId();
         this.tvId = tcu.getTv().getId();

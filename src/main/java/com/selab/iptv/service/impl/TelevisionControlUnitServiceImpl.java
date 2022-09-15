@@ -59,12 +59,8 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
         Optional<Tv> tv = tvrepository.findById(pram.getTvId());
         TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder()
-                .tv(tv.get())
-                .group(tcuGroup.get())
-                .name(pram.getName())
-                .group(tcuGroup.get())
-                .description(pram.getDescription())
-                .registerDate(now()).build();
+                .gateWay(pram.getGateWay()).ip(pram.getIp()).subNetMask(pram.getSubNetMask()).tv(tv.get())
+                .group(tcuGroup.get()).name(pram.getName()).group(tcuGroup.get()).description(pram.getDescription()).registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
     }
 
@@ -88,7 +84,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
             Optional<Tv> tv = tvrepository.findById(pram.getTvId());
             tcu.setDescription(pram.getDescription());
             tcu.setIp(pram.getIp());
-            tcu.setGateway(pram.getGateway());
+            tcu.setGateWay(pram.getGateWay());
             tcu.setSubNetMask(pram.getSubNetMask());
             tcu.setGroup(tcuGroup.get());
             tcu.setTv(tv.get());
