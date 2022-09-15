@@ -173,22 +173,14 @@ public class TelevisionControlUnitController {
     }
 
 
-    @GetMapping("/groupDelete/{id}")
+    @DeleteMapping("/groupDelete/{id}")
     public ResponseEntity<PostResponseStatus> deleteTcuGroup(@PathVariable long id) {
         List<Long> tcuIds = televisionControlUnitService.getAllTcuList(id).stream()
                 .map(TelevisionControlUnitDTO::getId)
                 .collect(Collectors.toList());
         televisionControlUnitService.updateDeletedGroup(tcuIds);
         televisionControlUnitService.deleteGroupById(id);
-        return new ResponseEntity<>( HttpStatus.OK);
-    }
-
-    @PostMapping("/groupDelete/{id}")
-    public ResponseEntity<PostResponseStatus> deleteTcuGrouptest(@PathVariable long id) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        // add
-        log.info("id check : {} ",id);
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
     }
 
     @GetMapping("/checkGroup")
