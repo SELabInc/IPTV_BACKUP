@@ -5,10 +5,7 @@ import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.bean.UpdateTerminalDTO;
 import com.selab.iptv.model.entity.*;
-import com.selab.iptv.repository.AudioControlUnitRepository;
-import com.selab.iptv.repository.TelevisionControlUnitGroupRepository;
-import com.selab.iptv.repository.TerminalGroupRepository;
-import com.selab.iptv.repository.TerminalRepository;
+import com.selab.iptv.repository.*;
 import com.selab.iptv.service.TerminalService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,8 +31,7 @@ public class TerminalServiceImpl implements TerminalService {
     private final TerminalRepository terminalRepository;
     private final TerminalGroupRepository terminalGroupRepository;
     private final AudioControlUnitRepository audioControlUnitRepository;
-    private final TelevisionControlUnitGroupRepository televisionControlUnitGroupRepository;
-
+    private final TelevisionControlUnitRepository televisionControlUnitRepository;
 
     @Override
     public boolean isExist(String name) {
@@ -58,7 +54,7 @@ public class TerminalServiceImpl implements TerminalService {
         Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(pram.getAcuId());
 //        Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getTcuId());
         Optional<TerminalGroup> terminalGroup = terminalGroupRepository.findById(pram.getTerminalGroupId());
-        //todo tcu, acu 로직 추가 예정
+        //todo tcu id 연관관계 추가 이후 로직 추가 예정
         Terminal terminal = new Terminal().builder()
                 .name(pram.getName())
                 .ip(pram.getIp())
@@ -80,14 +76,22 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public void update(long id, TerminalDTO dto) {
         Optional<Terminal> terminalOptional = terminalRepository.findById(id);
+        Optional<TerminalGroup> terminalGroupOptional = terminalGroupRepository.findById(dto.getTerminalGroupId());
+        Optional<TelevisionControlUnit> tcuOptional = televisionControlUnitRepository.findById(dto.getTcuId());
+        Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(dto.getAcuId());
+        //todo optional null 체크 이후 없다면 기본값
+
+        log.info(terminalOptional.get().toString());
         if (terminalOptional.isPresent()) {
             Terminal terminal = terminalOptional.get();
-            terminal.setName(dto.getName());
             terminal.setIp(dto.getIp());
             terminal.setGateWay(dto.getGateWay());
             terminal.setDescription(dto.getDescription());
             terminal.setSubNetMask(dto.getSubNetMask());
             terminal.setMac(dto.getMac());
+            terminal.setAudioControlUnit(acu.get());
+            terminal.setTerminalGroup(terminalGroupOptional.get());
+            terminal.setTcuId(dto.getTcuId());
             terminalRepository.save(terminal);
         } else {
             log.error(String.format(" update fail: terminal(id:%s) not found", id));
@@ -107,11 +111,7 @@ public class TerminalServiceImpl implements TerminalService {
         return entityToDTO(terminal);
     }
 
-
-//    @Override
-//    public Optional<Terminal> getTerminal(long id) {
-//        return terminalRepository.findById(id);
-//    }
+    /*terminal group */
 
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
@@ -119,10 +119,18 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
-    public void addTerminalGroupData(String name, String description) {
+    public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {
         TerminalGroup terminalGroup = new TerminalGroup().builder()
-                .name(name).description(description).registerDate(now()).build();
-        terminalGroupRepository.save(terminalGroup);
+                        .name(terminalGroupDTO.getName()).description(terminalGroupDTO.getDescription()).registerDate(now()).build();
+        Long newGroupId = terminalGroupRepository.save(terminalGroup).getId();
+        return newGroupId;
+    }
+
+    @Override
+    public void setGroup(List<Long> terminalList, Long groupId) {
+        if(!terminalList.isEmpty()){
+            terminalList.stream().forEach(terminalId-> terminalRepository.updateTerminalGroup(groupId,terminalId));
+        }
     }
 
     @Override
@@ -169,9 +177,7 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public void updateDeletedGroup(List<Long> Ids) {
-        TerminalGroup terminalGroup = new TerminalGroup();
-        terminalGroup.setId(1L);
-        Ids.forEach(id -> terminalRepository.updateTerminalGroup(terminalGroup.getId(), id));
+        Ids.forEach(id -> terminalRepository.updateTerminalGroup(1L, id));
     }
 
     @Override
@@ -214,7 +220,6 @@ public class TerminalServiceImpl implements TerminalService {
     public List<TerminalGroup> getAllTerminalGroupList() {
         return terminalGroupRepository.findAll();
     }
-
 
     TerminalDTO entityToDTO(Terminal terminal) {
         return new TerminalDTO(terminal);

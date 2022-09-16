@@ -122,11 +122,17 @@ public class TerminalController {
         return modelAndView;
     }
 
+    /*
+    * terminalGroup
+    *  */
+
     @GetMapping("/addGroup")
-    public void terminalGroupDataFormAdd() {
-
+    public ModelAndView terminalGroupDataFormAdd() {
+        ModelAndView modelAndView = new ModelAndView("terminal/addGroup");
+        List<TerminalDTO> none = terminalService.getAllTerminalList(1L);
+        modelAndView.addObject("none", none);
+        return  modelAndView;
     }
-
     @GetMapping("/managementGroup/{id}")
     public ModelAndView getModifyGroup(@PathVariable long id) {
         ModelAndView modelAndView = new ModelAndView("terminal/managementGroup");
@@ -148,14 +154,18 @@ public class TerminalController {
         return "redirect:/terminal/managementGroup/" + dto.getId();
     }
 
-    @GetMapping("/groupDelete/{id}")
-    public ResponseEntity<String> deleteGroup(@PathVariable long id) {
+    @DeleteMapping("/groupDelete/{id}")
+    public ResponseEntity<PostResponseStatus>  deleteGroup(@PathVariable long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if(terminalService.getTerminalGroup(id).isEmpty()) {
+            resultValue = PostResponseStatus.FAILED;
+        }
         List<Long> ids = terminalService.getAllTerminalList(id).stream()
                 .map(TerminalDTO::getId)
                 .collect(Collectors.toList());
         terminalService.updateDeletedGroup(ids);
         terminalService.deleteGroupById(id);
-        return new ResponseEntity<>(HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 
@@ -188,10 +198,11 @@ public class TerminalController {
 
     @PostMapping("/registerGroup")
     @ResponseBody
-    public ResponseEntity<PostResponseStatus> terminalGroupData(@RequestParam("name") String name, String description) {
+    public ResponseEntity<PostResponseStatus> terminalGroupData(TerminalGroupDTO terminalGroupDTO) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
-            terminalService.addTerminalGroupData(name, description);
+            long newGroupId = terminalService.addTerminalGroupData(terminalGroupDTO);
+            terminalService.setGroup(terminalGroupDTO.getTerminalList(),newGroupId);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
         }

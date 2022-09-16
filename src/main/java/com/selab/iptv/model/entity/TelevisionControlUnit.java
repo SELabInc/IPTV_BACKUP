@@ -29,8 +29,8 @@ public class TelevisionControlUnit {
     @Column(name = "Ip", length = 15)
     private String ip;
 
-    @Column(name = "Gateway", length = 15)
-    private String gateway;
+    @Column(name = "GateWay", length = 15)
+    private String gateWay;
 
     @Column(name = "SubNetMask", length = 15)
     private String subNetMask;

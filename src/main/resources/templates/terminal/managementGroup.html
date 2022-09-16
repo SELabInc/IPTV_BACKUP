@@ -105,7 +105,7 @@
                                                     </thead>
                                                     <tbody>
                                                     <tr th:each="terminalList : ${terminalList}">
-                                                        <td><input type="checkbox" name="check-tab1" th:value="${terminalList.id}"></td>
+                                                        <td><input type="checkbox" name="check-tab2" th:value="${terminalList.id}"></td>
                                                         <td th:text="${terminalList.name}"></td>
                                                         <td th:text="${terminalList.description}"></td>
                                                     </tr>
@@ -119,9 +119,9 @@
                             </form>
                         </div>
                         <div class="card-footer text-right">
-                            <button type="button" class="btn btn-outline-dark mr-2" onclick="location.href = '/terminal/groupList'">목록</button>
-                            <button type="button" class="btn btn-outline-dark mr-2" id="deleteBtn">삭제</button>
-                            <button type="button" class="btn btn-dark" id="updateBtn">수정</button>
+                            <button type="button" class="btn btn-info mr-2" onclick="location.href = '/terminal/groupList'">목록</button>
+                            <button type="button" class="btn btn-danger mr-2" id="deleteBtn">삭제</button>
+                            <button type="button" class="btn btn-primary" id="updateBtn">수정</button>
                         </div>
                     </div>
                 </div>
@@ -192,7 +192,17 @@
 
             let deleteBtn = document.getElementById('deleteBtn');
             deleteBtn.addEventListener('click', fetchDelete);
-
+            async function deleteGroup(groupId = '') {
+                let header = document.querySelector('meta[name="_csrf_header"]').content;
+                let token = document.querySelector('meta[name="_csrf"]').content;
+                let response = await fetch('/terminal/groupDelete/' + groupId, {
+                    method: 'DELETE',
+                    headers: {
+                        'header': header,
+                        'X-CSRF-Token': token}
+                }).catch(reason => console.log(reason));
+                return response.json();
+            }
             function fetchDelete() {
                 swal({
                     title: "그룹을 삭제 하시겠습니까?",
@@ -204,20 +214,17 @@
                     .then((willDelete) => {
                         if (willDelete) {
                             let groupId = document.getElementById('groupId').value;
-                            fetch('/terminal/groupDelete/' + groupId)
-                                .then((response) => {
-                                    console.log(response);
-                                    if (response.status == 200) {
-                                        console.log('Request successful', text);
-                                        swal("삭제되었습니다!", {
-                                            icon: "success",
-                                        })
-                                    }
-                                })
-                                .catch(function (err) {
-                                    console.log('Request failed', error);
-                                });
-                            window.location.href = '/terminal/groupList';
+                            deleteGroup(groupId).then((data) => {
+                                console.log(data);
+                                if(data === 'OK') {
+                                    swal("삭제되었습니다!", {
+                                        icon: "success",
+                                    })
+                                        .then(() => {
+                                            window.location.href = '/terminal/groupList';}
+                                        );
+                                }
+                            })
                         } else {
                             swal("삭제를 취소했습니다!");
                         }

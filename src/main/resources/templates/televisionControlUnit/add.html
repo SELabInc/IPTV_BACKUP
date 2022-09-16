@@ -47,16 +47,15 @@
                             </div>
                             <div class="form-group">
                                 <label for="name">IP Address </label>
-                                <input type="text" id="ip" name="ip" class="form-control"
-                                       placeholder="- 없이 숫자만 입력해 주세요 " required>
+                                <input type="text" id="ip" name="ip" class="form-control" th:maxlength="15" required>
                             </div>
                             <div class="form-group">
                                 <label for="name">Gateway</label>
-                                <input type="text" name="gateway" class="form-control">
+                                <input type="text" id="gateWay" name="gateWay" class="form-control" th:maxlength="15" >
                             </div>
                             <div class="form-group">
                                 <label for="name">SubnetMask</label>
-                                <input type="text" name="subNetMask" class="form-control">
+                                <input type="text" id="subNetMask" name="subNetMask" class="form-control" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">TV 브랜드</label>
@@ -85,7 +84,7 @@
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                        <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                        <a th:href="@{~/televisionControlUnit/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
 
                 </div>
@@ -169,8 +168,7 @@
             tcu.description = $('#description').val();
             tcu.ip = $('#ip').val();
             tcu.subNetMask = $('#subNetMask').val();
-            tcu.gateway = $('#gateway').val();
-            tcu.gateway = $('#gateway').val();
+            tcu.gateWay = $('#gateway').val();
             tcu.groupId = $tcuGroup.filter((idx, item) => item.selected).val();
             tcu.tvId = $tvList.filter((idx, item) => item.selected).val();
             console.log(tcu)

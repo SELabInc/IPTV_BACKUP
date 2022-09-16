@@ -29,7 +29,7 @@
             <section class="content">
                 <div class="card">
                     <div class="card-body">
-                        <form id="groupForm" th:action="@{/terminal/add}" method="post" name="groupForm">
+                        <form id="groupForm" th:action="@{/terminal/registerGroup}" method="post" name="groupForm">
                             <div class="form-group">
                                 <label for="name">단말기 그룹 이름</label>
                             </div>
@@ -45,31 +45,152 @@
                                 <label for="name">단말기 설명</label>
                                 <input type="text" id="description" name="description" class="form-control"/>
                             </div>
+                            <hr>
+                            <div class="form-group row">
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>소속되지 않은 단말기 목록</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="table1">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>이름</th>
+                                                    <th>설명</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="none : ${none}">
+                                                    <td><input type="checkbox" name="check-tab1" th:value="${none.id}">
+                                                    </td>
+                                                    <td th:text="${none.name}"></td>
+                                                    <td th:text="${none.description}"></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-2 align-self-center">
+                                    <div>
+                                        <button type="button" id="plus"
+                                                class="btn btn-block btn-outline-dark btn-sm mb-2">그룹추가&nbsp;>
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button type="button" id="minus"
+                                                class="btn btn-block btn-outline-dark btn-sm"><&nbsp;그룹제외
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>그룹에 소속된 단말기 목록</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="table2">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>이름</th>
+                                                    <th>설명</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                            <input type="hidden" id="terminalList" name="terminalList">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </form>
+
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                        <a th:href="@{~/terminal/groupList}" type="button" class="btn btn-danger float-right mr-2">목록</a>
+                        <a th:href="@{~/terminal/groupList}" type="button"
+                           class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
         </div>
     </div>
     <script type="text/javascript">
+        let plus = document.getElementById('plus');
+        plus.addEventListener('click', tab1_To_tab2);
 
-        function check(){
+        let minus = document.getElementById('minus');
+        minus.addEventListener('click', tab2_To_tab1);
+
+        function tab1_To_tab2() {
+            let table1 = document.getElementById("table1"),
+                table2 = document.getElementById("table2"),
+                checkboxes = document.getElementsByName("check-tab1");
+            console.log("Val1 = " + checkboxes.length);
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+
+                    let newRow = table2.insertRow(table2.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2);
+
+                    cell1.innerHTML = table1.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab1', 'check-tab2');
+                    cell2.innerHTML = table1.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = table1.rows[i + 1].cells[2].innerHTML;
+
+                    let index = table1.rows[i + 1].rowIndex;
+                    table1.deleteRow(index);
+
+                    i--;
+                    console.log(checkboxes.length);
+                }
+            }
+        }
+
+        function tab2_To_tab1() {
+            let table1 = document.getElementById("table1"),
+                table2 = document.getElementById("table2"),
+                checkboxes = document.getElementsByName("check-tab2");
+            console.log("Val2 = " + checkboxes.length);
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+
+                    let newRow = table1.insertRow(table1.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2);
+
+                    cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
+                    cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
+
+                    let index = table2.rows[i + 1].rowIndex;
+                    table2.deleteRow(index);
+
+                    i--;
+                    console.log(checkboxes.length);
+                }
+            }
+        }
+
+        function check() {
             const name = $('#groupName').val().trim();
-            if(name.trim()==""){
+            if (name.trim() == "") {
                 alert('그룹 이름을 입력하세요')
                 return;
             }
             $.ajax({
-                type : 'GET',
-                url : '/terminal/checkGroup?name='+name,
+                type: 'GET',
+                url: '/terminal/checkGroup?name=' + name,
                 data: name,
-                success : function(result){
+                success: function (result) {
                     if (result == 'ID_DUPLICATED') {
-                        swal("이미 존재하는 그룹 입니다. ","다른 이름으로 등록해주세요 ", "error")
-                    }else if (result == 'OK') {
-                        swal("사용가능한 그룹 입니다.","확인버튼을 눌러주세요 ", "success")
+                        swal("이미 존재하는 그룹 입니다. ", "다른 이름으로 등록해주세요 ", "error")
+                    } else if (result == 'OK') {
+                        swal("사용가능한 그룹 입니다.", "확인버튼을 눌러주세요 ", "success")
                         $('#groupName').attr("readonly", true);
                         $('#groupBtn').attr("disabled", true);
 
@@ -77,29 +198,42 @@
                 }
             });
         }
-        function register(){
-            if ($("#groupName").val().trim() =="") {
+
+
+        function tab2read() {
+            let checkboxes = document.getElementsByName("check-tab2");
+            let terminalList = [];
+            for (let checkbox of checkboxes) {
+                terminalList.push(checkbox.value);
+            }
+            console.log(terminalList);
+            document.getElementById('terminalList').value = terminalList;
+        }
+
+        function register() {
+            if ($("#groupName").val().trim() == "") {
                 alert("그룹을 입력하세요 ")
                 return;
             }
             if ($("#groupBtn").attr("disabled") != "disabled") {
-                swal("아이디 중복 체크가 필요합니다.","중복체크 버튼을 눌러주세요  ", "error")
+                swal("아이디 중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
+            tab2read();
             const formValues = $("form[name=groupForm]").serialize();
             console.log(formValues);
             $.ajax({
                 type: 'POST',
                 url: '/terminal/registerGroup',
-                dataType : 'json',
-                data : formValues,
+                dataType: 'json',
+                data: formValues,
                 success: function (result) {
                     swal({
-                        title : "단말기 등록을 완료했습니다.",
+                        title: "그룹 등록을 완료했습니다.",
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
-                        closeOnClickOutside : true
-                    }, function(){
+                        closeOnClickOutside: true
+                    }, function () {
                         location.href = "/terminal/groupList";
                     });
                 }
@@ -120,9 +254,7 @@
     <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
     <!-- Sparkline -->
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
-    <!-- JQVMap -->
-    <script th:src="@{/vendor/jqvmap/jquery.vmap.min.js}"></script>
-    <script th:src="@{/vendor/jqvmap/maps/jquery.vmap.usa.js}"></script>
+
     <!-- jQuery Knob Chart -->
     <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
     <!-- daterangepicker -->

@@ -59,12 +59,8 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         Optional<TelevisionControlUnitGroup> tcuGroup = televisionControlUnitGroupRepository.findById(pram.getGroupId());
         Optional<Tv> tv = tvrepository.findById(pram.getTvId());
         TelevisionControlUnit televisionControlUnit = new TelevisionControlUnit().builder()
-                .tv(tv.get())
-                .group(tcuGroup.get())
-                .name(pram.getName())
-                .group(tcuGroup.get())
-                .description(pram.getDescription())
-                .registerDate(now()).build();
+                .gateWay(pram.getGateWay()).ip(pram.getIp()).subNetMask(pram.getSubNetMask()).tv(tv.get())
+                .group(tcuGroup.get()).name(pram.getName()).group(tcuGroup.get()).description(pram.getDescription()).registerDate(now()).build();
         televisionControlUnitRepository.save(televisionControlUnit);
     }
 
@@ -88,7 +84,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
             Optional<Tv> tv = tvrepository.findById(pram.getTvId());
             tcu.setDescription(pram.getDescription());
             tcu.setIp(pram.getIp());
-            tcu.setGateway(pram.getGateway());
+            tcu.setGateWay(pram.getGateWay());
             tcu.setSubNetMask(pram.getSubNetMask());
             tcu.setGroup(tcuGroup.get());
             tcu.setTv(tv.get());
@@ -117,10 +113,18 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     }
 
     @Override
-    public void addTelevisionControlUnitDataGroup(String name, String description) {
+    public long addTelevisionControlUnitDataGroup(TelevisionControlUnitGroupDTO dto) {
         TelevisionControlUnitGroup group = new TelevisionControlUnitGroup().builder()
-                .name(name).description(description).registerDate(now()).build();
-        televisionControlUnitGroupRepository.save(group);
+                .name(dto.getName()).description(dto.getDescription()).registerDate(now()).build();
+        Long newGroupId = televisionControlUnitGroupRepository.save(group).getId();
+        return newGroupId;
+    }
+
+    @Override
+    public void setGroup(List<Long> terminalList, Long groupId) {
+        if(!terminalList.isEmpty()){
+            terminalList.stream().forEach(tcuId-> televisionControlUnitRepository.updateTcuGroup(groupId,tcuId));
+        }
     }
 
     @Override

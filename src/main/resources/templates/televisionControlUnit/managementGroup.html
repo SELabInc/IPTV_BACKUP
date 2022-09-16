@@ -115,9 +115,9 @@
                             </form>
                         </div>
                         <div class="card-footer text-right">
-                            <button type="button" class="btn btn-outline-dark mr-2" onclick="location.href = '/televisionControlUnit/groupList'">목록</button>
-                            <button type="button" class="btn btn-outline-dark mr-2" id="deleteBtn">삭제</button>
-                            <button type="button" class="btn btn-dark" id="updateBtn">수정</button>
+                            <button type="button" class="btn btn-info mr-2" onclick="location.href = '/televisionControlUnit/groupList'">목록</button>
+                            <button type="button" class="btn btn-danger mr-2" id="deleteBtn">삭제</button>
+                            <button type="button" class="btn btn-primary" id="updateBtn">수정</button>
                         </div>
                     </div>
                 </div>
@@ -204,7 +204,7 @@
             function fetchDelete() {
                 swal({
                     title: "그룹을 삭제 하시겠습니까?",
-                    text: "삭제 버튼을 누른 이후엔 복구 할 수 없습니다.",
+                    text: "버튼을 누르면 그룹이 삭제됩니다",
                     icon: "warning",
                     buttons: true,
                     dangerMode: true,

@@ -41,18 +41,15 @@
                             </div>
                             <div class="form-group">
                                 <label for="name">IP Address </label>
-                                <input type="text" id="ip" name="ip" class="form-control"
-                                       placeholder="- 없이 숫자만 입력해 주세요 " th:value="${pageData.get().ip}">
+                                <input type="text" id="ip" name="ip" class="form-control" th:value="${pageData.get().ip}" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">Gateway</label>
-                                <input type="text" id="gateWay" name="gateWay" class="form-control"
-                                       th:value="${pageData.get().gateway}">
+                                <input type="text" id="gateWay" name="gateWay" class="form-control" th:value="${pageData.get().gateWay}" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">SubnetMask</label>
-                                <input type="text" id="subNetMask" name="subNetMask" class="form-control"
-                                       th:value="${pageData.get().subNetMask}">
+                                <input type="text" id="subNetMask" name="subNetMask" class="form-control" th:value="${pageData.get().subNetMask}" th:maxlength="15">
                             </div>
                             <div class="form-group">
                                 <label for="name">TV 브랜드</label>

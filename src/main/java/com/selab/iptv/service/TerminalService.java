@@ -16,20 +16,23 @@ public interface TerminalService {
     Page<Terminal> getAllTerminalList(Pageable pageable);
     Page<TerminalGroupDTO> getAllTerminalGroupList(Pageable pageable);
     void addTerminalData(TerminalDTO pram);
-//    Optional<Terminal> getTerminal(long id);
-    Optional<TerminalGroup> getTerminalGroup(long id);
-    void addTerminalGroupData(String name, String description);
-    boolean isExistGroup(String name);
-    void update(long id, TerminalDTO dto);
+    TerminalDTO getTerminal(long id);
+    List<TerminalDTO> getAllTerminalList(Long id);
     void remove(long id);
+    void update(long id, TerminalDTO dto);
+
+    /*terminal group*/
+
+    Optional<TerminalGroup> getTerminalGroup(long id);
+    long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO);
+    boolean isExistGroup(String name);
     void updateGroup(Long id, List<Long> addedData, List<Long> excludedData);
     void removeGroup(long id);
     void updateDeletedGroup(List<Long> Ids);
-    List<TerminalDTO> getAllTerminalList(Long id);
     List<Long> getAddedData(UpdateTerminalDTO updateTcuDto);
     List<Long> getExcludedData(UpdateTerminalDTO updateTcuDto);
     void updateGroupInfo(UpdateTerminalDTO dto);
     void deleteGroupById(Long id);
     List<TerminalGroup> getAllTerminalGroupList();
-    TerminalDTO getTerminal(long id);
+    void setGroup(List<Long> terminalList, Long groupId);
 }
