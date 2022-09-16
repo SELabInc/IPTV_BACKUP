@@ -50,8 +50,8 @@ public class Content {
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
+    @Column(name = "Text")
+    private String text;
 
     @Column(name = "Temp2", length = 50)
     private String temp2;

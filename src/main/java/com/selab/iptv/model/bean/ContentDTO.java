@@ -23,6 +23,7 @@ public class ContentDTO {
     private String thumbFilePath;
 
     private String url;
+    private String text;
 
     private int sec = 0;
 
@@ -40,6 +41,7 @@ public class ContentDTO {
         this.url = content.getUrl();
         this.sec = content.getSec();
         this.size = content.getSize();
+        this.text = content.getText();
         this.registerDate = content.getRegisterDate();
     }
 }
