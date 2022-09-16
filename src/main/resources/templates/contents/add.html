@@ -31,7 +31,7 @@
                     <div class="card-body">
                         <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
                             <div class="form-group col-12">
-                                <label for="name">제목</label>
+                                <label for="acuName">제목</label>
                             </div>
                             <div class="input-group mb-3 col-12">
                                 <input type="text" id="acuName" name="name" class="form-control" required>
@@ -42,12 +42,12 @@
                                 </div>
                             </div>
                             <div class="form-group mt col-12">
-                                <label for="name"> 설명</label>
+                                <label for="description"> 설명</label>
                                 <input type="text" id="description" name="description" class="form-control"/>
                             </div>
                             <div class="form-group mt col-6">
-                                <label for="name">종류</label>
-                                <select id="portName" class="form-control custom-select" name="portName">
+                                <label for="contentType">종류</label>
+                                <select id="contentType" class="form-control custom-select" name="contentType">
                                     <option  value="video">동영상</option>
                                     <option  value="img">이미지</option>
                                     <option  value="url">WEB URL</option>
@@ -55,30 +55,30 @@
                                 </select>
                             </div>
                             <div class="form-group mt col-6">
-                                <label for="name"> WEB URL 또는 TEXT</label>
-                                <input type="text" id="urlAndText" name="urlAndText" class="form-control"/>
+                                <label for="url"> WEB URL 또는 TEXT</label>
+                                <input type="text" id="url" name="urlAndText" class="form-control"/>
                             </div>
                             <div class="form-group col-6">
-                                <label for="name">파일 등록</label>
+                                <label for="filePath">파일 등록</label>
                                 <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="customFile">
-                                    <label class="custom-file-label" for="customFile">Choose file</label>
+                                    <input type="file" class="custom-file-input" id="filePath">
+                                    <label class="custom-file-label" for="filePath">Choose file</label>
                                 </div>
                             </div>
                             <div class="form-group col-6">
-                                <label for="name">썸네일 이미지 등록</label>
+                                <label for="thumbFilePath">썸네일 이미지 등록</label>
                                 <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="thum">
-                                    <label class="custom-file-label" for="customFile">Choose file</label>
+                                    <input type="file" class="custom-file-input" id="thumbFilePath">
+                                    <label class="custom-file-label" for="thumbFilePath">Choose file</label>
                                 </div>
                             </div>
                             <div class="form-group mt col-3">
-                                <label for="name"> 재생시간</label>
-                                <input type="text" id="time" name="urlAndText" class="form-control" placeholder="초 단위 입니다"/>
+                                <label for="sec"> 재생시간</label>
+                                <input type="text" id="sec" name="sec" class="form-control" placeholder="초 단위 입니다"/>
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                        <a th:href="@{~/audioControlUnit/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                        <a th:href="@{~/contents/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
