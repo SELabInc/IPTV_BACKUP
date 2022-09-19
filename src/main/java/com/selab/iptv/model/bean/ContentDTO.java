@@ -25,9 +25,9 @@ public class ContentDTO {
     private String url;
     private String text;
 
-    private int sec = 0;
+    private Integer sec;
 
-    private int size = 0;
+    private Integer size ;
 
     private LocalDateTime registerDate;
 
