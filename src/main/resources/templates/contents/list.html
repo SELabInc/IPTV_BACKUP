@@ -48,7 +48,7 @@
                                     <td><a th:href="${'/contents/management/' + pageData.id}"
                                            th:text="${pageData.name}">jinnyryu</a></td>
                                     <td th:text="${pageData.description}">brand</td>
-                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd')}">01066665555</td>
+                                    <td class="col-md-2" th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>

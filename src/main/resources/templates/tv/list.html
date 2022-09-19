@@ -50,7 +50,7 @@
                                                th:text="${tv.name}">jinnyryu</a></td>
                                         <td th:text="${tv.brand}">brand</td>
                                         <td th:text="${tv.modelName}">modelName</td>
-                                        <td th:text="${#temporals.format(tv.registerDate, 'yyyy-MM-dd')}">01066665555</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(tv.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                     </tr>
                                 </tbody>
                             </table>

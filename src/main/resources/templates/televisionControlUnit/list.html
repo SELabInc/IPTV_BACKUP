@@ -39,7 +39,7 @@
                                     <th>No</th>
                                     <th>TCU Name</th>
                                     <th>TCU 설명</th>
-                                    <th>Ip</th>
+                                    <th>IP 주소</th>
                                     <th>그룹</th>
                                     <th>등록일</th>
                                 </tr>
@@ -52,7 +52,7 @@
                                     <td th:text="${data.description}">00</td>
                                     <td th:text="${data.ip}">00</td>
                                     <td th:text="${data.group.name}">00</td>
-                                    <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
+                                    <td class="col-md-2" th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>
