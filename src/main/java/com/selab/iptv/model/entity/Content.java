@@ -42,10 +42,10 @@ public class Content {
     private String url;
 
     @Column(name = "Sec")
-    private int sec;
+    private Integer sec;
 
     @Column(name = "size")
-    private int size;
+    private Integer size;
 
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
