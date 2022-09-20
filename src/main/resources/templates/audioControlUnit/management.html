@@ -31,16 +31,16 @@
                     <div class="card-body">
                         <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
                             <div class="form-group">
-                                <label for="name">ACU 명</label>
+                                <label >ACU 명</label>
                                 <p th:text="${pageData.get().name}">test@selab.com </p>
                             </div>
                             <div class="form-group mt">
-                                <label for="name">비고</label>
+                                <label for="description">비고</label>
                                 <input type="text" id="description" name="description" class="form-control"  th:value="${pageData.get().description}"/>
                             </div>
                             <div>
                                 <div class="form-group col-3 float-left pl-0">
-                                    <label for="name">COM Port </label>
+                                    <label for="portName">COM Port </label>
                                     <select id="portName" class="form-control custom-select" name="portName">
                                         <option th:selected="${pageData.get().portName}=='COM1'" value="COM1">COM1</option>
                                         <option th:selected="${pageData.get().portName}=='COM2'" value="COM2">COM2</option>
@@ -55,7 +55,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-3 float-left">
-                                    <label for="name">COM BaudRate </label>
+                                    <label for="baudRate">COM BaudRate </label>
                                     <select id="baudRate" class="form-control custom-select" name="baudRate">
                                         <option th:selected="${pageData.get().baudRate}==1200" value="1200">1200 BPS</option>
                                         <option th:selected="${pageData.get().baudRate}==2400" value="2400">2400 BPS</option>
@@ -71,21 +71,21 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-2 float-left">
-                                    <label for="name">DataBit</label>
+                                    <label for="dataBit">DataBit</label>
                                     <input type="number" id="dataBit" name="dataBit" class="form-control" th:value="${pageData.get().dataBit}">
                                 </div>
                                 <div class="form-group col-2 float-left">
-                                    <label for="name">ParityBit</label>
+                                    <label for="parityBit">ParityBit</label>
                                     <input type="number" id="parityBit" name="parityBit" class="form-control" th:value="${pageData.get().parityBit}">
                                 </div>
                                 <div class="form-group col-2 float-left">
-                                    <label for="name">StopBit</label>
+                                    <label for="stopBit">StopBit</label>
                                     <input type="number" id="stopBit" name="stopBit" class="form-control" th:value="${pageData.get().stopBit}">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="name">등록일</label>
-                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd')}">test@selab.com </p>
+                                <label >등록일</label>
+                                <p th:text="${#temporals.format(pageData.get().registerDate, 'yyyy-MM-dd HH:mm')}">test@selab.com </p>
                             </div>
                         </form>
                         <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>

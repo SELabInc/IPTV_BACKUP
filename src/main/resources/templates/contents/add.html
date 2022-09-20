@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV 콘텐츠 등록</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h6 class="m-0 font-weight-bold text-primary">콘텐츠 등록</h6>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/contents/list">콘텐츠 목록</a></li>
+                        <li class="breadcrumb-item active">콘텐츠 등록</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <section class="content">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="contentForm" th:action="@{/terminal/add}" method="post" name="contentForm">
+                            <div class="form-group col-12">
+                                <label for="contentName">제목</label>
+                            </div>
+                            <div class="input-group mb-3 col-12">
+                                <input type="text" id="contentName" name="name" class="form-control" required>
+                                <div class="input-group-append">
+                                    <button type="button" id="contentBtn" class="btn btn-info" th:onclick="check()">
+                                        중복확인
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group mt col-12">
+                                <label for="description"> 설명</label>
+                                <input type="text" id="description" name="description" class="form-control"/>
+                            </div>
+                            <div class="form-group mt col-6">
+                                <label for="contentType">종류</label>
+                                <select id="contentType" class="form-control custom-select" name="contentType" th:onchange="changeType()">
+                                    <option  value="1">동영상</option>
+                                    <option  value="2">이미지</option>
+                                    <option  value="3">WEB URL</option>
+                                    <option  value="4">Text</option>
+                                </select>
+                            </div>
+                            <div class="form-group mt col-6" id="urlDiv">
+                                <label for="url"> WEB URL</label>
+                                <input type="text" id="url" name="url" class="form-control"/>
+                            </div>
+                            <div class="form-group mt col-6" id="urlText">
+                                <label for="url"> TEXT</label>
+                                <input type="text" id="text" name="text" class="form-control"/>
+                            </div>
+
+                            <div class="form-group col-6">
+                                <div>
+                                    <label for="filePath">파일 등록</label>
+                                </div>
+                                <input type="file" id="filePath" name="video">
+                            </div>
+                            <div class="form-group col-6">
+                                <div>
+                                    <label for="thumbFilePath">썸네일 이미지 등록</label>
+                                </div>
+                                <input type="file" id="thumbFilePath" name="image">
+                            </div>
+                            <div class="form-group mt col-2">
+                                <label for="sec"> 재생시간</label>
+                                <input type="number" id="sec" name="sec" class="form-control" placeholder="초 단위 입니다"/>
+                            </div>
+                        </form>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                        <a th:href="@{~/contents/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script type="text/javascript">
+        function register(){
+            if ($("#contentName").val().trim() =="") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+            if ($("#contentBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+            let payload = new FormData(document.getElementById('contentForm'));
+            fetch('/contents/register', {method:'post', body: payload})
+                .then((response) => {
+                    swal({
+                        title : "TV 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }).then(function() {
+                        location.href = "/contents/list";
+                    });
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+        function check(){
+            const name = $('#contentName').val().trim();
+            if(name.trim()==""){
+                alert('콘텐츠 이름을 입력하세요')
+                return;
+            }
+            fetch('/contents/check?name='+name)
+                .then((response) => {
+                    console.log("status", response.status);
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (data == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#contentName').attr("readonly", true);
+                        $('#contentBtn').attr("disabled", true);
+
+                    }
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+        function changeType() {
+            let data = $("option", "select[name='contentType']");
+            let type = data.filter((idx, item) => item.selected).val()
+            if(type=='1'){
+                $("#urlDiv").show();
+                $("#urlText").show();
+                $("#filePath").attr("disabled",false);
+                $("#thumbFilePath").attr("disabled",false);
+                $("#sec").attr("disabled",false);
+            }
+            if(type=='2'){
+                $("#urlDiv").show();
+                $("#urlText").show();
+                $("#filePath").attr("disabled",false);
+                $("#thumbFilePath").attr("disabled",false);
+                $("#sec").attr("disabled",false);
+            }
+            if(type=='3'){
+                $("#urlDiv").show();
+                $("#urlText").hide();
+
+                $("#filePath").attr("disabled",true);
+                $("#thumbFilePath").attr("disabled",true);
+                $("#sec").attr("disabled",true);
+            }
+            if(type=='4'){
+                $("#urlText").show();
+                $("#urlDiv").hide();
+
+                $("#filePath").attr("disabled",true);
+                $("#thumbFilePath").attr("disabled",true);
+                $("#sec").attr("disabled",true);
+            }
+
+        }
+
+    </script>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+    <!-- daterangepicker -->
+    <script th:src="@{/vendor/moment/moment.min.js}"></script>
+    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

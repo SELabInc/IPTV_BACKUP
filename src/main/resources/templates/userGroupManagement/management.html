@@ -120,7 +120,9 @@
                         </div>
                         <div class="card-footer text-right">
                             <button type="button" class="btn btn-info mr-2" onclick="location.href = '/userGroup/list'">목록</button>
-                            <button type="button" class="btn btn-danger mr-2" id="deleteBtn">삭제</button>
+                            <th:block th:if="${userGroup.getId() != 1}">
+                                <button type="button" class="btn btn-danger mr-2" id="deleteBtn">삭제</button>
+                            </th:block>
                             <button type="button" class="btn btn-primary" id="updateBtn">수정</button>
                         </div>
                     </div>

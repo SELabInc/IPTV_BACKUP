@@ -34,16 +34,16 @@ public class Terminal {
     private String mac;
 
     @Column(name = "MainServerId")
-    private long mainServerId;
+    private Long mainServerId;
 
     @Column(name = "DestServerId")
-    private long destServerId;
+    private Long destServerId;
 
     @Column(name = "RelayServerId")
-    private long relayServerId;
+    private Long relayServerId;
 
     @Column(name = "TcuId")
-    private long tcuId;
+    private Long tcuId;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AcuId")
     private AudioControlUnit audioControlUnit;
@@ -52,7 +52,7 @@ public class Terminal {
     private TerminalGroup terminalGroup;
 
     @Column(name = "Status")
-    private long status;
+    private Long status;
 
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;

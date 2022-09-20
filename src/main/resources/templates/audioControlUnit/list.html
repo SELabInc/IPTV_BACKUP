@@ -33,7 +33,7 @@
                             <h3 class="card-title">ACU 목록</h3>
                         </div>
                         <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
+                            <table id="example2" class="table table-bordered table-hover text-center">
                                 <thead>
                                 <tr>
                                     <th>No</th>
@@ -44,7 +44,7 @@
                                     <th>Data bit</th>
                                     <th>Parity bit</th>
                                     <th>Stop bit</th>
-                                    <th>RegisterDate</th>
+                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -58,7 +58,7 @@
                                     <td th:text="${data.dataBit}">00</td>
                                     <td th:text="${data.parityBit}">00</td>
                                     <td th:text="${data.stopBit}">00</td>
-                                    <td th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd')}">01066665555</td>
+                                    <td  class="col-md-2" th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>

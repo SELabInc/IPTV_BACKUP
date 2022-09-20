@@ -33,14 +33,15 @@
                             <h3 class="card-title">사용자 목록</h3>
                         </div>
                         <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
+                            <table id="example2" class="table table-bordered table-hover text-center">
                                 <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>User ID</th>
-                                    <th>User Name</th>
-                                    <th>User Phone</th>
-                                    <th>User Group</th>
+                                    <th>ID</th>
+                                    <th>이름</th>
+                                    <th>연락처</th>
+                                    <th>그룹</th>
+<!--                                    <th>신청일</th>-->
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -50,6 +51,7 @@
                                     <td th:text="${user.name}">00</td>
                                     <td th:text="${user.contact}">01066665555</td>
                                     <td th:text="${user.groupName}">Dev</td>
+<!--                                    <td class="col-md-2" th:text="${#temporals.format(user.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>-->
                                 </tr>
                                 </tbody>
                             </table>
