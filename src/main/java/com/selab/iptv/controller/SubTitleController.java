@@ -1,0 +1,88 @@
+package com.selab.iptv.controller;
+
+import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.SubTitleDTO;
+import com.selab.iptv.model.entity.SubTitle;
+import com.selab.iptv.service.SubTitleService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import org.springframework.data.domain.Pageable;
+
+import javax.validation.Valid;
+
+@Slf4j
+@Controller
+@RequestMapping("/subtitle")
+@RequiredArgsConstructor
+public class SubTitleController {
+
+    private final SubTitleService subTitleService;
+
+    @GetMapping("/add")
+    public String subTitleAdd(){
+
+        return "subTitle/add";
+    }
+
+    @GetMapping("/list")
+    public String getSubTitleList(@PageableDefault(size = 20, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable, Model model){
+
+        Page<SubTitle> subTitleList = subTitleService.getAllTitleList(pageable);
+        model.addAttribute("subTitlePageList", subTitleList);
+        return "subTitle/list";
+    }
+
+    @PostMapping("/add")
+    public ResponseEntity<PostResponseStatus> subTitleAdd(SubTitleDTO subTitleDTO){
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            subTitleService.register(subTitleDTO);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
+
+    @GetMapping("/management/{id}")
+    public String getSubTitle(@PathVariable long id, Model model){
+        SubTitleDTO subTitleDto = subTitleService.getSubTitle(id);
+        model.addAttribute("subTitle", subTitleDto);
+        return "subTitle/management";
+    }
+
+    @ResponseBody
+    @PatchMapping  ("/management/{id}")
+    public ResponseEntity<PostResponseStatus> patchSubTitle(@PathVariable long id, @Valid SubTitleDTO subTitleDTO){
+        try {
+            subTitleDTO.setId(id);
+            subTitleService.update(subTitleDTO);
+        } catch (Exception e) {
+            log.info("FAILED");
+            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> deleteSubTitle(@PathVariable long id){
+        try {
+            subTitleService.delete(id);
+
+        } catch (Exception e) {
+            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+    }
+
+}

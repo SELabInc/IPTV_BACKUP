@@ -53,6 +53,7 @@ public class Content {
     @Column(name = "Text")
     private String text;
 
+
     @Column(name = "Temp2", length = 50)
     private String temp2;
 
