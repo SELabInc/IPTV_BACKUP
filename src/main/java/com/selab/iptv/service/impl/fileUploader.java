@@ -27,7 +27,7 @@ import java.util.Optional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class ImageUploader {
+public class fileUploader {
 
     @Value("${config.share-drive.auth.id}")
     private String shareDriveLoginId;
@@ -46,7 +46,7 @@ public class ImageUploader {
 
     private final ContentsRepository contentsRepository;
 
-    public void save(MultipartFile image, long returnId) throws IOException {
+    public void saveImage(MultipartFile image, long returnId) throws IOException {
         if (!image.isEmpty()) {
             String[] splitFileName = image.getOriginalFilename().split("\\.");
             String fileExtension = splitFileName[(splitFileName.length) - 1];
@@ -68,6 +68,36 @@ public class ImageUploader {
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
                 content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY + File.separator + saveFileName);
+                contentsRepository.save(content);
+            }
+        } else {
+            throw new IllegalArgumentException("file is Empty");
+        }
+    }
+
+    public void saveVideo(MultipartFile video, long returnId) throws IOException {
+        if (!video.isEmpty()) {
+            String[] splitFileName = video.getOriginalFilename().split("\\.");
+            String fileExtension = splitFileName[(splitFileName.length) - 1];
+
+            boolean isVideo = fileExtension.equals("mp4") ||
+                    fileExtension.equals("mov") ||
+                    fileExtension.equals("wmv") ||
+                    fileExtension.equals("mkv") ||
+                    fileExtension.equals("avi") ||
+                    fileExtension.equals("asf") ||
+                    fileExtension.equals("vob");
+
+            if (!isVideo) {
+                throw new IllegalArgumentException(String.format("file is not video format: %s", fileExtension));
+            }
+            String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
+            sendSaveRequestToShareDrive(video, SHARE_DRIVE_ROOT_DIRECTORY + File.separator + saveFileName);
+
+            Optional<Content> contentOptional = contentsRepository.findById(returnId);
+            if(contentOptional.isPresent()){
+                Content content = contentOptional.get();
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY + File.separator + saveFileName);
                 contentsRepository.save(content);
             }
         } else {

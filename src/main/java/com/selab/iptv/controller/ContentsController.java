@@ -2,9 +2,8 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.service.ContentService;
-import com.selab.iptv.service.impl.ImageUploader;
+import com.selab.iptv.service.impl.fileUploader;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +26,7 @@ import java.io.IOException;
 public class ContentsController {
 
     private final ContentService contentService;
-    private final ImageUploader imageUploader;
+    private final fileUploader fileUploader;
 
     @GetMapping("/list")
     public ModelAndView contentsData(@RequestParam(defaultValue = "0") int page,
@@ -51,11 +50,11 @@ public class ContentsController {
         long returnId = contentService.addContentData(contentDto);
 
         if(!image.isEmpty()){
-            imageUploader.save(image,returnId);
+            fileUploader.saveImage(image,returnId);
         }
 
         if(!video.isEmpty()){
-            log.info("video");
+            fileUploader.saveVideo(video,returnId);
         }
 
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
