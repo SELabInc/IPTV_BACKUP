@@ -49,8 +49,8 @@ public class Content {
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
 
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
+//    @Column(name = "Temp1", length = 50)
+//    private String temp1;
 
     @Column(name = "Temp2", length = 50)
     private String temp2;
