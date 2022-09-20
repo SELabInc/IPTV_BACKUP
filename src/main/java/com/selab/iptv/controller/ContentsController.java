@@ -45,14 +45,13 @@ public class ContentsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<PostResponseStatus> contentData(@RequestParam("video") MultipartFile video,@RequestParam("image") MultipartFile image, ContentDTO contentDto) throws IOException {
+    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value ="video",required = false) MultipartFile video,@RequestParam(value = "image",required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
         PostResponseStatus resultValue = PostResponseStatus.OK;
 
         long returnId = contentService.addContentData(contentDto);
 
         if(!image.isEmpty()){
             imageUploader.save(image,returnId);
-
         }
 
         if(!video.isEmpty()){
