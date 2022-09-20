@@ -39,40 +39,49 @@
                                 <input type="text" id="description" name="description" th:value="${pageData.description}" class="form-control"/>
                             </div>
                             <div class="form-group mt col-12">
-                                <label for="contentType">종류</label>
-                                <select id="contentType" class="form-control custom-select" name="contentType">
-                                    <option  value="1">동영상</option>
-                                    <option  value="2">이미지</option>
-                                    <option  value="3">WEB URL</option>
-                                    <option  value="4">Text</option>
-                                </select>
+                                <label>종류</label>
+                                <th:block th:if="${pageData.contentType == 1}">
+                                    <p>동영상</p>
+                                </th:block>
+                                <th:block th:if="${pageData.contentType == 2}">
+                                    <p>이미지</p>
+                                </th:block>
+                                <th:block th:if="${pageData.contentType == 3}">
+                                    <p>WEB URL</p>
+                                </th:block>
+                                <th:block th:if="${pageData.contentType == 4}">
+                                    <p>Text</p>
+                                </th:block>
                             </div>
-                            <div class="form-group mt col-12">
-                                <label for="url"> WEB URL</label>
-                                <input type="text" id="url" name="url" class="form-control"/>
-                            </div>
-                            <div class="form-group mt col-12">
-                                <label for="url"> TEXT</label>
-                                <input type="text" id="text" name="text" class="form-control"/>
-                            </div>
-                            <div class="form-group col-12">
-                                <label for="filePath">파일 등록</label>
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="filePath">
-                                    <label class="custom-file-label" for="filePath">Choose file</label>
+                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 3}">
+                                <div class="form-group mt col-12">
+                                    <label for="url"> WEB URL</label>
+                                    <input type="text" id="url" name="url" class="form-control"/>
                                 </div>
-                            </div>
-                            <div class="form-group col-12">
-                                <label for="thumbFilePath">썸네일 이미지 등록</label>
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="thumbFilePath">
-                                    <label class="custom-file-label" for="thumbFilePath">Choose file</label>
+                            </th:block>
+                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 4}">
+                                <div class="form-group mt col-12">
+                                    <label for="url"> TEXT</label>
+                                    <input type="text" id="text" name="text" class="form-control"/>
                                 </div>
-                            </div>
-                            <div class="form-group mt col-12">
-                                <label for="sec"> 재생시간</label>
-                                <input type="text" id="sec" name="sec" class="form-control" th:value="${pageData.sec}" placeholder="초 단위 입니다"/>
-                            </div>
+                            </th:block>
+                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2}">
+                                <div class="form-group col-12">
+                                    <label>파일 등록</label>
+                                    <p>pageData.filePath</p>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label for="thumbFilePath">썸네일 이미지 등록</label>
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="thumbFilePath">
+                                        <label class="custom-file-label" for="thumbFilePath">Choose file</label>
+                                    </div>
+                                </div>
+                                <div class="form-group mt col-12">
+                                    <label for="sec"> 재생시간</label>
+                                    <input type="text" id="sec" name="sec" class="form-control" th:value="${pageData.sec}" placeholder="초 단위 입니다"/>
+                                </div>
+                            </th:block>
                         </form>
                         <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
