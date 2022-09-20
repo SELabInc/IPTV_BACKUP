@@ -12,12 +12,19 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static java.time.LocalDateTime.now;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class ContentServiceImpl implements ContentService {
 
     private final ContentsRepository contentsRepository;
+
+    @Override
+    public boolean isExist(String name) {
+        return  contentsRepository.findByName(name).isPresent();
+    }
 
     @Override
     public Page<ContentDTO> getAllContent(Pageable pageable) {
@@ -33,6 +40,14 @@ public class ContentServiceImpl implements ContentService {
         }
         Content content = optionalContent.get();
         return entityToDTO(content);
+    }
+
+    @Override
+    public long addContentData(ContentDTO dto) {
+        Content content = new Content().builder()
+                .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl())
+                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).build();
+        return contentsRepository.save(content).getId();
     }
 
     public ContentDTO entityToDTO(Content content){

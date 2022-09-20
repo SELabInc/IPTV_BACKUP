@@ -141,7 +141,6 @@
         function changeType() {
             let data = $("option", "select[name='contentType']");
             let type = data.filter((idx, item) => item.selected).val()
-            alert(type)
             if(type=='1'){
                 $("#urlDiv").show();
                 $("#urlText").show();
