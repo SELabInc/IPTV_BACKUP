@@ -47,7 +47,7 @@
                                     <td th:text="${streaming.id}"></td>
                                     <td><a th:href="${'/streaming/management/' + streaming.id}" th:text="${streaming.name}"></a></td>
                                     <td th:text="${streaming.description}"></td>
-                                    <td th:text="${streaming.registerDate}"></td>
+                                    <td th:text="${#temporals.format(streaming.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
                                 </tr>
                                 </tbody>
                             </table>

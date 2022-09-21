@@ -47,7 +47,7 @@
                                     <td th:text="${subTitle.id}"></td>
                                     <td><a th:href="${'/subtitle/management/' + subTitle.id}" th:text="${subTitle.name}"></a></td>
                                     <td th:text="${subTitle.description}"></td>
-                                    <td th:text="${subTitle.registerDate}"></td>
+                                    <td th:text="${#temporals.format(subTitle.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
                                 </tr>
                                 </tbody>
                             </table>
