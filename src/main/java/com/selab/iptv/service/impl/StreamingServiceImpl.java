@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Slf4j
@@ -64,7 +65,7 @@ public class StreamingServiceImpl implements StreamingService {
                 .id(streaming.getId())
                 .name(streaming.getName())
                 .description(streaming.getDescription())
-                .registerDate(Instant.now())
+                .registerDate(streaming.getRegisterDate())
                 .build();
     }
     Streaming DTOToEntity(StreamingDTO streamingDTO){
@@ -72,7 +73,7 @@ public class StreamingServiceImpl implements StreamingService {
                 .id(streamingDTO.getId())
                 .name(streamingDTO.getName())
                 .description(streamingDTO.getDescription())
-                .registerDate(Instant.now())
+                .registerDate(LocalDateTime.now())
                 .build();
     }
 }

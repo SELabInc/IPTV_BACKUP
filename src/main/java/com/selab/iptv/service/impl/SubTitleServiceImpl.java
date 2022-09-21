@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static java.time.LocalDateTime.now;
@@ -73,7 +74,7 @@ public class SubTitleServiceImpl implements SubTitleService {
                 .id(subTitleDTO.getId())
                 .name(subTitleDTO.getName())
                 .description(subTitleDTO.getDescription())
-                .registerDate(Instant.now())
+                .registerDate(LocalDateTime.now())
                 .build();
     }
 

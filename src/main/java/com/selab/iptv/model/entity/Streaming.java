@@ -4,6 +4,7 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 
 @Getter
@@ -25,5 +26,5 @@ public class Streaming {
     private String description;
 
     @Column(name = "RegisterDate", nullable = false)
-    private Instant registerDate;
+    private LocalDateTime registerDate;
 }
