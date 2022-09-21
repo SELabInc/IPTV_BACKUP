@@ -62,6 +62,12 @@ public class SubTitleServiceImpl implements SubTitleService {
         subTitleRepository.deleteById(id);
     }
 
+    @Override
+    public boolean isExist(String name) {
+
+        return subTitleRepository.findByName(name).isPresent();
+    }
+
     SubTitle DTOToEntity(SubTitleDTO subTitleDTO) {
         return SubTitle.builder()
                 .id(subTitleDTO.getId())
@@ -71,13 +77,13 @@ public class SubTitleServiceImpl implements SubTitleService {
                 .build();
     }
 
-
+    // TODO song : 시간 포맷 및 업데이트 확인 후 수정
     SubTitleDTO EntityToDTO(SubTitle subTitle) {
         return SubTitleDTO.builder()
                 .id(subTitle.getId())
                 .name(subTitle.getName())
                 .description(subTitle.getDescription())
-                .registerDate(Instant.now())
+                .registerDate(subTitle.getRegisterDate())
                 .build();
     }
 }

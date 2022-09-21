@@ -16,4 +16,6 @@ public interface SubTitleService {
     void update(SubTitleDTO subTitleDTO);
 
     void delete(long id);
+
+    boolean isExist(String name);
 }

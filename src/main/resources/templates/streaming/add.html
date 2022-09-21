@@ -76,18 +76,24 @@
 
         function register(){
             if ($("#name").val().trim() =="") {
-                alert("자막 이름을 입력하세요 ")
+                alert("이름을 입력하세요 ")
                 return;
             }
+
+            if (!$("#checkBtn").prop("disabled")) {
+                alert("이름 중복확인을 하세요 ")
+                return;
+            }
+
             if ($("#description").val().trim() =="") {
-                alert("자막 설명을 입력하세요 ")
+                alert("설명을 입력하세요 ")
                 return;
             }
             let payload = new FormData(document.getElementById('streamingForm'));
             fetch('/streaming/add', {method:'post', body: payload})
                 .then((response) => {
                     swal({
-                        title : "자막 등록을 완료했습니다.",
+                        title : "스트리밍 등록을 완료했습니다.",
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
                         closeOnClickOutside : true
