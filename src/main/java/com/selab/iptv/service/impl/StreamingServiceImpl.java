@@ -1,0 +1,78 @@
+package com.selab.iptv.service.impl;
+
+import com.selab.iptv.model.bean.StreamingDTO;
+import com.selab.iptv.model.entity.Streaming;
+import com.selab.iptv.repository.StreamingRepository;
+import com.selab.iptv.service.StreamingService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+import java.util.Optional;
+
+@Slf4j
+@RequiredArgsConstructor
+@Service
+public class StreamingServiceImpl implements StreamingService {
+
+    private final StreamingRepository streamingRepository;
+
+    @Override
+    public Page<StreamingDTO> getAllStreamingPageList(Pageable pageable) {
+        return streamingRepository.findAll(pageable).map(list -> EntityToDTO(list));
+    }
+
+    @Override
+    public StreamingDTO getStreaming(long id) {
+        Streaming streaming = streamingRepository.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id)));
+        return EntityToDTO(streaming);
+    }
+
+    @Override
+    public void update(StreamingDTO streamingDTO) {
+        Optional<Streaming> streamingOptional = streamingRepository.findById(streamingDTO.getId());
+        if(streamingOptional.isPresent()){
+            Streaming streaming = DTOToEntity(streamingDTO);
+            streamingRepository.save(streaming);
+        }
+    }
+
+    @Override
+    public void delete(long id) {
+        streamingRepository.deleteById(id);
+    }
+
+    @Override
+    public void resister(StreamingDTO stringDTO) {
+        streamingRepository.save(DTOToEntity(stringDTO));
+    }
+
+    @Override
+    public boolean isExist(String name) {
+        return streamingRepository.findByName(name).isPresent();
+    }
+
+
+    StreamingDTO EntityToDTO(Streaming streaming){
+        return StreamingDTO.builder()
+                .id(streaming.getId())
+                .name(streaming.getName())
+                .description(streaming.getDescription())
+                .registerDate(Instant.now())
+                .build();
+    }
+    Streaming DTOToEntity(StreamingDTO streamingDTO){
+        return Streaming.builder()
+                .id(streamingDTO.getId())
+                .name(streamingDTO.getName())
+                .description(streamingDTO.getDescription())
+                .registerDate(Instant.now())
+                .build();
+    }
+}
