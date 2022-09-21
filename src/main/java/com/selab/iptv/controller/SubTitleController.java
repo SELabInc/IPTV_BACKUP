@@ -27,6 +27,14 @@ public class SubTitleController {
 
     private final SubTitleService subTitleService;
 
+    @GetMapping("/check")
+    public ResponseEntity<PostResponseStatus> check(String name){
+        if(subTitleService.isExist(name)){
+            return new ResponseEntity<>(PostResponseStatus.ID_DUPLICATED, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+    }
+
     @GetMapping("/add")
     public String subTitleAdd(){
 
