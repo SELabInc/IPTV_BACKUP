@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV TV 등록</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h6 class="m-0 font-weight-bold text-primary">스트리밍 관리</h6>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/streaming/list">스트리밍</a></li>
+                        <li class="breadcrumb-item active">스트리밍 등록</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <section class="content">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="streamingForm" th:action="@{/streaming/add}" method="post" name="streamingForm">
+                            <div class="form-group">
+                                <label for="name">스트리밍 Name</label>
+                            </div>
+                            <div class="input-group mb-3">
+                                <input type="text" id="name" name="name" class="form-control" required>
+                                <div class="input-group-append">
+                                    <button type="button" id="checkBtn" class="btn btn-info" th:onclick="check()">
+                                        중복확인
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>스트리밍 설명</label>
+                                <input type="text" id="description" name="description" class="form-control" required>
+                            </div>
+                        </form>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                        <a th:href="@{~/streaming/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+        function check(){
+            let name = document.getElementById("name").value;
+            console.log(name);
+            $.ajax("./check?name="+name,{
+                type: "get",
+                success: function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error");
+                    }else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success");
+                        $('#name').attr("readonly", true);
+                        $('#checkBtn').attr("disabled", true);
+
+                    }
+                }
+
+            });
+        }
+
+        function register(){
+            if ($("#name").val().trim() =="") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+
+            if (!$("#checkBtn").prop("disabled")) {
+                alert("이름 중복확인을 하세요 ")
+                return;
+            }
+
+            if ($("#description").val().trim() =="") {
+                alert("설명을 입력하세요 ")
+                return;
+            }
+            let payload = new FormData(document.getElementById('streamingForm'));
+            fetch('/streaming/add', {method:'post', body: payload})
+                .then((response) => {
+                    swal({
+                        title : "스트리밍 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }).then(function() {
+                        location.href = "/streaming/list";
+                    });
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+    </script>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- JQVMap -->
+    <script th:src="@{/vendor/jqvmap/jquery.vmap.min.js}"></script>
+    <script th:src="@{/vendor/jqvmap/maps/jquery.vmap.usa.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+    <!-- daterangepicker -->
+    <script th:src="@{/vendor/moment/moment.min.js}"></script>
+    <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

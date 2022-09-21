@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 
 @Data
@@ -17,6 +18,6 @@ public class SubTitleDTO {
 
     private String description;
 
-    private Instant registerDate;
+    private LocalDateTime registerDate;
 
 }
