@@ -1,5 +1,6 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.service.ContentService;
@@ -92,6 +93,30 @@ public class ContentsController {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
+    }
+
+    @ResponseBody
+    @PostMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> putContentData(@RequestParam(value = "image", required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            contentService.updateContent(image,contentDto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> deleteTcu(@PathVariable long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            contentService.deleteContent(id);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 }

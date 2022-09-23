@@ -1,13 +1,20 @@
 package com.selab.iptv.service;
 
+import com.jcraft.jsch.JSchException;
 import com.selab.iptv.model.bean.ContentDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 public interface ContentService {
     boolean isExist(String name);
     Page<ContentDTO> getAllContent(Pageable pageable);
     ContentDTO getContentData(Long id);
     long addContentData(ContentDTO dto);
-//    void registerTvData(ContentDTO contentDto);
+    void deleteContent(Long id) throws JSchException;
+    void updateContent(@RequestParam(value = "image", required = false) MultipartFile image,ContentDTO dto) throws IOException;
+
 }

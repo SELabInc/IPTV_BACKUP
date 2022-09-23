@@ -29,7 +29,8 @@
             <section class="content">
                 <div class="card">
                     <div class="card-body">
-                        <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
+                        <form id="contentForm" th:action="@{/terminal/add}" method="post" name="contentForm">
+                            <input type="hidden" id="contentId" name="id" th:value="${pageData.id}">
                             <div class="form-group col-12">
                                 <label>제목</label>
                                 <p th:text="${pageData.name}">test@selab.com </p>
@@ -56,26 +57,26 @@
                             <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 3}">
                                 <div class="form-group mt col-12">
                                     <label for="url"> WEB URL</label>
-                                    <input type="text" id="url" name="url" class="form-control"/>
+                                    <p th:text="${pageData.url}" id="url">test@selab.com </p>
                                 </div>
                             </th:block>
                             <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 4}">
                                 <div class="form-group mt col-12">
-                                    <label for="url"> TEXT</label>
-                                    <input type="text" id="text" name="text" class="form-control"/>
+                                    <label for="text"> TEXT</label>
+                                    <p th:text="${pageData.text}" id="text">test@selab.com </p>
                                 </div>
                             </th:block>
                             <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2}">
                                 <div class="form-group col-12">
-                                    <label>파일 등록</label>
-                                    <p>pageData.filePath</p>
+                                    <label>동영상 파일</label>
+                                    <p th:text="${pageData.filePath}" id="filepath">test@selab.com </p>
                                 </div>
-                                <div class="form-group col-12">
-                                    <label for="thumbFilePath">썸네일 이미지 등록</label>
-                                    <div class="custom-file">
-                                        <input type="file" class="custom-file-input" id="thumbFilePath">
-                                        <label class="custom-file-label" for="thumbFilePath">Choose file</label>
+                                <div class="form-group col-6">
+                                    <div>
+                                        <label for="thumbFilePath">썸네일 이미지 등록</label>
+                                        <p th:text="${pageData.thumbFilePath}" >test@selab.com </p>
                                     </div>
+                                    <input type="file" id="thumbFilePath" name="image" th:value="${pageData.thumbFilePath}">
                                 </div>
                                 <div class="form-group mt col-12">
                                     <label for="sec"> 재생시간</label>
@@ -84,20 +85,80 @@
                             </th:block>
                         </form>
                         <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
                         <a th:href="@{~/contents/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
         </div>
     </div>
-    <script type="text/javascript">
 
-    </script>
 </th:block>
 
 <th:block layout:fragment="pageCustomScript">
+    <script>
+        let contentId = [[${pageData.id}]];
+        async function deleteContent(contentId = '') {
+            let header = document.querySelector('meta[name="_csrf_header"]').content;
+            let token = document.querySelector('meta[name="_csrf"]').content;
+            let response = await fetch('/contents/management/' + contentId, {
+                method: 'DELETE',
+                headers: {
+                    'header': header,
+                    'X-CSRF-Token': token}
+            }).catch(reason => console.log(reason));
+            return response.json();
+        }
+        $("#deleteBtn").on("click", function () {
+            swal({
+                title: "컨텐츠를 삭제 하시겠습니까?",
+                text: "컨텐츠 삭제시 스케줄에 영향을 줄 수있습니다.",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        let contentId = document.getElementById('contentId').value;
+                        deleteContent(contentId).then((data) => {
+                            console.log(data);
+                            if(data === 'OK') {
+                                swal("삭제되었습니다!", {
+                                    icon: "success",
+                                })
+                                    .then(() => {
+                                        window.location.href = '/contents/list';}
+                                    );
+                            }
+                        })
+                    } else {
+                        swal("삭제를 취소했습니다.");
+                    }
+                });
+        });
+
+        function register(){
+            let payload = new FormData(document.getElementById('contentForm'));
+            fetch('/contents/management/'+contentId, {method:'post', body: payload})
+                .then((response) => {
+                    console.log(response)
+                    swal({
+                        title : "컨텐츠 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }).then(() => {
+                        window.location.href = '/contents/list';}
+                    );
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
+        }
+
+    </script>
     <!-- jQuery UI 1.11.4 -->
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
     <script>
