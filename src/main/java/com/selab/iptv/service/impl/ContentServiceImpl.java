@@ -72,12 +72,14 @@ public class ContentServiceImpl implements ContentService {
     }
 
     @Override
-    public void deleteContent(Long id) throws JSchException {
+    public void deleteContent(Long id){
         Optional<Content> contentOptional = contentsRepository.findById(id);
         if(contentOptional.isPresent()){
-//            deleteImageFile(id,"images",contentOptional.get().getThumbFilePath());
-//            deleteVideoFile(id,"videos",contentOptional.get().getFilePath());
-//            contentsRepository.deleteById(id);
+            if( contentOptional.get().getFilePath() != null || contentOptional.get().getThumbFilePath() != null){
+                fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
+                fileUploader.deleteFileToShareDrive(contentOptional.get().getFilePath());
+            }
+            contentsRepository.deleteById(id);
         }
     }
 
@@ -85,11 +87,15 @@ public class ContentServiceImpl implements ContentService {
     public void updateContent(MultipartFile image, ContentDTO dto) throws IOException {
         Optional<Content> contentOptional = contentsRepository.findById(dto.getId());
         if (contentOptional.isPresent()) {
+            Content content = contentOptional.get();
+            content.setSec(dto.getSec());
+            content.setDescription(dto.getDescription());
+            contentsRepository.save(content);
             if(!image.isEmpty()){
                 fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
                 fileUploader.saveImage(image,contentOptional.get().getId());
             }
-            log.info("empty");
+            log.info("image is empty");
         }
     }
 

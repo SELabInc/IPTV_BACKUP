@@ -140,9 +140,10 @@ public class fileUploader {
         try (Connection connection = client.connect(shareDriveAddress)) {
             AuthenticationContext authenticationContext = new AuthenticationContext(shareDriveLoginId, shareDriveLoginPassword.toCharArray(), shareDriveDomain);
             Session session = connection.authenticate(authenticationContext);
-
-            try (DiskShare share = (DiskShare) session.connectShare(shareDriveDomain)) {
-                share.rm(path);
+            if(path != null){
+                try (DiskShare share = (DiskShare) session.connectShare(shareDriveDomain)) {
+                    share.rm(path);
+                }
             }
         } catch (Exception e) {
             log.debug(String.format("save fail in share drive {shareDrive:%s | loginId:%s | password:%s | savePath:%s | fileName:%s | exception:%s}",
