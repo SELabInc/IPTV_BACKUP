@@ -1,10 +1,10 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.service.ContentService;
-import com.selab.iptv.service.impl.ImageUploader;
+import com.selab.iptv.service.impl.fileUploader;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +27,7 @@ import java.io.IOException;
 public class ContentsController {
 
     private final ContentService contentService;
-    private final ImageUploader imageUploader;
+    private final fileUploader fileUploader;
 
     @GetMapping("/list")
     public ModelAndView contentsData(@RequestParam(defaultValue = "0") int page,
@@ -45,18 +45,17 @@ public class ContentsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<PostResponseStatus> contentData(@RequestParam("video") MultipartFile video,@RequestParam("image") MultipartFile image, ContentDTO contentDto) throws IOException {
+    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value ="video",required = false) MultipartFile video,@RequestParam(value = "image",required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
         PostResponseStatus resultValue = PostResponseStatus.OK;
 
         long returnId = contentService.addContentData(contentDto);
 
         if(!image.isEmpty()){
-            imageUploader.save(image,returnId);
-
+            fileUploader.saveImage(image,returnId);
         }
 
         if(!video.isEmpty()){
-            log.info("video");
+            fileUploader.saveVideo(video,returnId);
         }
 
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
@@ -94,6 +93,30 @@ public class ContentsController {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
+    }
+
+    @ResponseBody
+    @PostMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> putContentData(@RequestParam(value = "image", required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            contentService.updateContent(image,contentDto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> deleteTcu(@PathVariable long id) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        try {
+            contentService.deleteContent(id);
+        } catch (Exception e) {
+            resultValue = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 }

@@ -1,16 +1,24 @@
 package com.selab.iptv.service.impl;
 
+import com.jcraft.jsch.Channel;
+import com.jcraft.jsch.ChannelExec;
+import com.jcraft.jsch.JSch;
+import com.jcraft.jsch.JSchException;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.repository.ContentsRepository;
 import com.selab.iptv.service.ContentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.Optional;
+import java.util.Properties;
 
 import static java.time.LocalDateTime.now;
 
@@ -20,6 +28,19 @@ import static java.time.LocalDateTime.now;
 public class ContentServiceImpl implements ContentService {
 
     private final ContentsRepository contentsRepository;
+    private final fileUploader fileUploader;
+    @Value("${config.share-drive.auth.id}")
+    private String shareDriveLoginId;
+
+    @Value("${config.share-drive.auth.password}")
+    private String shareDriveLoginPassword;
+
+
+    @Value("${config.share-drive.address}")
+    private String shareDriveAddress;
+
+    @Value("${config.share-drive.domain}")
+    private String shareDriveDomain;
 
     @Override
     public boolean isExist(String name) {
@@ -48,6 +69,34 @@ public class ContentServiceImpl implements ContentService {
                 .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl())
                 .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).build();
         return contentsRepository.save(content).getId();
+    }
+
+    @Override
+    public void deleteContent(Long id){
+        Optional<Content> contentOptional = contentsRepository.findById(id);
+        if(contentOptional.isPresent()){
+            if( contentOptional.get().getFilePath() != null || contentOptional.get().getThumbFilePath() != null){
+                fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
+                fileUploader.deleteFileToShareDrive(contentOptional.get().getFilePath());
+            }
+            contentsRepository.deleteById(id);
+        }
+    }
+
+    @Override
+    public void updateContent(MultipartFile image, ContentDTO dto) throws IOException {
+        Optional<Content> contentOptional = contentsRepository.findById(dto.getId());
+        if (contentOptional.isPresent()) {
+            Content content = contentOptional.get();
+            content.setSec(dto.getSec());
+            content.setDescription(dto.getDescription());
+            contentsRepository.save(content);
+            if(!image.isEmpty()){
+                fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
+                fileUploader.saveImage(image,contentOptional.get().getId());
+            }
+            log.info("image is empty");
+        }
     }
 
     public ContentDTO entityToDTO(Content content){

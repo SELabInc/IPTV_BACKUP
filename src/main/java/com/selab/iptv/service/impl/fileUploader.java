@@ -27,7 +27,7 @@ import java.util.Optional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class ImageUploader {
+public class fileUploader {
 
     @Value("${config.share-drive.auth.id}")
     private String shareDriveLoginId;
@@ -42,11 +42,12 @@ public class ImageUploader {
     @Value("${config.share-drive.domain}")
     private String shareDriveDomain;
 
-    private final String SHARE_DRIVE_ROOT_DIRECTORY = "iptv-contents\\images";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "iptv-contents\\images";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "iptv-contents\\videos";
 
     private final ContentsRepository contentsRepository;
 
-    public void save(MultipartFile image, long returnId) throws IOException {
+    public void saveImage(MultipartFile image, long returnId) throws IOException {
         if (!image.isEmpty()) {
             String[] splitFileName = image.getOriginalFilename().split("\\.");
             String fileExtension = splitFileName[(splitFileName.length) - 1];
@@ -62,12 +63,42 @@ public class ImageUploader {
                 throw new IllegalArgumentException(String.format("file is not image format: %s", fileExtension));
             }
             String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
-            sendSaveRequestToShareDrive(image, SHARE_DRIVE_ROOT_DIRECTORY + File.separator + saveFileName);
+            sendSaveRequestToShareDrive(image, SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
 
             Optional<Content> contentOptional = contentsRepository.findById(returnId);
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
-                content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY + File.separator + saveFileName);
+                content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
+                contentsRepository.save(content);
+            }
+        } else {
+            throw new IllegalArgumentException("file is Empty");
+        }
+    }
+
+    public void saveVideo(MultipartFile video, long returnId) throws IOException {
+        if (!video.isEmpty()) {
+            String[] splitFileName = video.getOriginalFilename().split("\\.");
+            String fileExtension = splitFileName[(splitFileName.length) - 1];
+
+            boolean isVideo = fileExtension.equals("mp4") ||
+                    fileExtension.equals("mov") ||
+                    fileExtension.equals("wmv") ||
+                    fileExtension.equals("mkv") ||
+                    fileExtension.equals("avi") ||
+                    fileExtension.equals("asf") ||
+                    fileExtension.equals("vob");
+
+            if (!isVideo) {
+                throw new IllegalArgumentException(String.format("file is not video format: %s", fileExtension));
+            }
+            String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
+            sendSaveRequestToShareDrive(video, SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
+
+            Optional<Content> contentOptional = contentsRepository.findById(returnId);
+            if(contentOptional.isPresent()){
+                Content content = contentOptional.get();
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
                 contentsRepository.save(content);
             }
         } else {
@@ -98,6 +129,25 @@ public class ImageUploader {
         } catch (Exception e) {
             log.debug(String.format("save fail in share drive {shareDrive:%s | loginId:%s | password:%s | savePath:%s | fileName:%s | exception:%s}",
                     shareDriveAddress, shareDriveLoginId, shareDriveLoginPassword, path, multipartFile.getName(), e.getClass().getName())
+            );
+
+            throw new RuntimeException("save fail in share drive", e);
+        }
+    }
+
+    public void deleteFileToShareDrive(String path) {
+        SMBClient client = new SMBClient();
+        try (Connection connection = client.connect(shareDriveAddress)) {
+            AuthenticationContext authenticationContext = new AuthenticationContext(shareDriveLoginId, shareDriveLoginPassword.toCharArray(), shareDriveDomain);
+            Session session = connection.authenticate(authenticationContext);
+            if(path != null){
+                try (DiskShare share = (DiskShare) session.connectShare(shareDriveDomain)) {
+                    share.rm(path);
+                }
+            }
+        } catch (Exception e) {
+            log.debug(String.format("save fail in share drive {shareDrive:%s | loginId:%s | password:%s | savePath:%s | fileName:%s | exception:%s}",
+                    shareDriveAddress, shareDriveLoginId, shareDriveLoginPassword, path, e.getClass().getName())
             );
 
             throw new RuntimeException("save fail in share drive", e);
