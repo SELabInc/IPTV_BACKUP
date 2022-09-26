@@ -31,7 +31,7 @@
                     <div class="card-body">
                         <form id="contentForm" th:action="@{/terminal/add}" method="post" name="contentForm">
                             <div class="form-group col-12">
-                                <label for="contentName">제목</label>
+                                <label for="contentName"><b style="color:red">*</b> 제목</label>
                             </div>
                             <div class="input-group mb-3 col-12">
                                 <input type="text" id="contentName" name="name" class="form-control" required>
@@ -46,7 +46,7 @@
                                 <input type="text" id="description" name="description" class="form-control"/>
                             </div>
                             <div class="form-group mt col-6">
-                                <label for="contentType">종류</label>
+                                <label for="contentType"><b style="color:red">*</b>종류</label>
                                 <select id="contentType" class="form-control custom-select" name="contentType" th:onchange="changeType()">
                                     <option  value="1">동영상</option>
                                     <option  value="2">이미지</option>
