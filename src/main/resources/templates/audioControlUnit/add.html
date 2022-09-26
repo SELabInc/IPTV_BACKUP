@@ -12,7 +12,7 @@
     <div class="container">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h6 class="m-0 font-weight-bold text-primary">ACU 등록</h6>
+          <h1 class="m-0">ACU 등록</h1>
         </div>
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
@@ -22,6 +22,7 @@
           </ol>
         </div>
       </div>
+      <hr>
     </div>
   </div>
   <div class="content">
@@ -31,7 +32,7 @@
           <div class="card-body">
             <form id="acuForm" th:action="@{/terminal/add}" method="post" name="acuForm">
               <div class="form-group">
-                <label for="name"><b style="color:red">*</b>단말기 명</label>
+                <label for="acuName"><b style="color:red">*</b>단말기 명</label>
               </div>
               <div class="input-group mb-3">
                 <input type="text" id="acuName" name="name" class="form-control" required>
@@ -42,11 +43,11 @@
                 </div>
               </div>
               <div class="form-group mt">
-                <label for="name"><b style="color:red">*</b>단말기 설명</label>
+                <label for="description"><b style="color:red">*</b>단말기 설명</label>
                 <input type="text" id="description" name="description" class="form-control"/>
               </div>
               <div class="form-group col-3 float-left pl-0">
-                <label for="name">COM Port </label>
+                <label for="portName">COM Port </label>
                 <select id="portName" class="form-control custom-select" name="portName">
                   <option  value="COM1">COM1</option>
                   <option  value="COM2">COM2</option>
@@ -61,7 +62,7 @@
                 </select>
               </div>
               <div class="form-group col-3 float-left">
-                <label for="name">COM BaudRate </label>
+                <label for="baudRate">COM BaudRate </label>
                 <select id="baudRate" class="form-control custom-select" name="baudRate">
                     <option value="1200">1200 BPS</option>
                     <option value="2400">2400 BPS</option>
@@ -77,15 +78,15 @@
                 </select>
               </div>
               <div class="form-group col-2 float-left">
-                <label for="name">DataBit</label>
+                <label for="dataBit">DataBit</label>
                 <input type="number" id="dataBit" name="dataBit" class="form-control">
               </div>
               <div class="form-group col-2 float-left">
-                <label for="name">ParityBit</label>
+                <label for="parityBit">ParityBit</label>
                 <input type="number" id="parityBit" name="parityBit" class="form-control">
               </div>
               <div class="form-group col-2 float-left">
-                <label for="name">StopBit</label>
+                <label for="stopBit">StopBit</label>
                 <input type="number" id="stopBit" name="stopBit" class="form-control">
               </div>
             </form>

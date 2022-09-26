@@ -138,3 +138,4 @@ local.properties
 
 # log location
 logs/**
+.idea/inspectionProfiles/Project_Default.xml
