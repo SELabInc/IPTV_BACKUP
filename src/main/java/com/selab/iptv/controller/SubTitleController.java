@@ -4,9 +4,11 @@ import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.SubTitleDTO;
 import com.selab.iptv.model.entity.SubTitle;
 import com.selab.iptv.service.SubTitleService;
+import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -14,8 +16,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import org.springframework.data.domain.Pageable;
 
 import javax.validation.Valid;
 
@@ -42,10 +42,12 @@ public class SubTitleController {
     }
 
     @GetMapping("/list")
-    public String getSubTitleList(@PageableDefault(size = 20, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable, Model model){
+    public String getSubTitleList(@PageableDefault(size = 10, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable, Model model) {
 
         Page<SubTitle> subTitleList = subTitleService.getAllTitleList(pageable);
+        Paginate paginate = new Paginate(subTitleList.getNumber(), subTitleList.getTotalPages());
         model.addAttribute("subTitlePageList", subTitleList);
+        model.addAttribute("paginate", paginate);
         return "subTitle/list";
     }
 

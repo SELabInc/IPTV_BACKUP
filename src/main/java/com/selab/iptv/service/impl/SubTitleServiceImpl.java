@@ -1,9 +1,7 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.SubTitleDTO;
-import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.model.entity.SubTitle;
-import com.selab.iptv.model.entity.Tv;
 import com.selab.iptv.repository.SubTitleRepository;
 import com.selab.iptv.service.SubTitleService;
 import lombok.RequiredArgsConstructor;
@@ -14,11 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Optional;
-
-import static java.time.LocalDateTime.now;
 
 
 @Slf4j
@@ -78,7 +73,6 @@ public class SubTitleServiceImpl implements SubTitleService {
                 .build();
     }
 
-    // TODO song : 시간 포맷 및 업데이트 확인 후 수정
     SubTitleDTO EntityToDTO(SubTitle subTitle) {
         return SubTitleDTO.builder()
                 .id(subTitle.getId())

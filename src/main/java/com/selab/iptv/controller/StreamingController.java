@@ -4,6 +4,7 @@ package com.selab.iptv.controller;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.StreamingDTO;
 import com.selab.iptv.service.StreamingService;
+import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -22,7 +23,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/streaming")
 public class StreamingController {
 
-    // TODO song : 중복 확인 로직 추가
     @GetMapping("/check")
     public ResponseEntity<PostResponseStatus> check(String name){
         if(streamingService.isExist(name)){
@@ -38,7 +38,9 @@ public class StreamingController {
     @GetMapping("/list")
     public String list(@PageableDefault(size = 10, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable, Model model){
         Page<StreamingDTO> StreamingPageList = streamingService.getAllStreamingPageList(pageable);
+        Paginate paginate = new Paginate(StreamingPageList.getNumber(), StreamingPageList.getTotalPages());
         model.addAttribute("streamingList", StreamingPageList);
+        model.addAttribute("paginate", paginate);
         return "streaming/list";
     };
 
