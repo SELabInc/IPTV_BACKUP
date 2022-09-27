@@ -76,14 +76,17 @@
         }
 
         function deleteTv(){
-            $("#deleteBtn").on("click", function () {
-                if (!(confirm(" 삭제하시겠습니까?"))) return;
-            });
 
-            $.ajax('./'+id, {
+            if (!(confirm(" 삭제하시겠습니까?"))) return;
+
+            $.ajax('./' + id, {
                 type: "delete",
                 success: function (result) {
-                    location.href = "/streaming/list";
+                    swal("삭제되었습니다!", {
+                        icon: "success"
+                    }).then(function () {
+                        location.href = "/streaming/list";
+                    });
                 }
             });
         }
