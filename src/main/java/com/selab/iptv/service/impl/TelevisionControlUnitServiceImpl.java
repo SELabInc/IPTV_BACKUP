@@ -88,6 +88,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
             tcu.setSubNetMask(pram.getSubNetMask());
             tcu.setGroup(tcuGroup.get());
             tcu.setTv(tv.get());
+            tcu.setRegisterDate(now());
             televisionControlUnitRepository.save(tcu);
         }
     }

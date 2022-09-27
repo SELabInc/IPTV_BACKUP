@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import static java.time.LocalDateTime.now;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -76,6 +78,7 @@ public class UserServiceImpl implements UserService {
                 user.setContact(dto.getContact());
                 user.setDescription(dto.getDescription());
                 user.setName(dto.getName());
+                user.setRegisterDate(now());
             } else {
                 log.error(String.format("user group field update fail: userGroup(name:%s) not found", dto.getGroupName()));
             }
