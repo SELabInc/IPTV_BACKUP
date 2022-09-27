@@ -57,10 +57,16 @@
         let id = document.getElementById('id').value;
 
         function update(){
+
+            if ($("#description").val().trim() === "") {
+                alert("설명을 입력하세요 ")
+                return;
+            }
+
             document.querySelector('[name=name]').disabled = false;
-            
+
             let payload = new FormData(document.getElementById('subTitleForm'));
-            $.ajax('./'+id, {
+            $.ajax('./' + id, {
                 type: "patch",
                 data: serialize(payload),
                 success: function (result) {

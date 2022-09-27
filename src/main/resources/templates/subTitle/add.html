@@ -61,10 +61,10 @@
             $.ajax("./check?name="+name,{
                 type : "get",
                 success: function(result){
-                    if(result == 'ID_DUPLICATED'){
-                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error");
-                    }else if (result == 'OK') {
-                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success");
+                    if (result === 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error");
+                    } else if (result === 'OK') {
+                        swal("사용가능한 이름 입니다.", "확인버튼을 눌러주세요 ", "success");
                         $('#name').attr("readonly", true);
                         $('#checkBtn').attr("disabled", true);
 
@@ -73,9 +73,9 @@
             });
         }
 
-        function register(){
-            console.log($("#checkBtn").prop("disabled"));
-            if ($("#name").val().trim() =="") {
+        function register() {
+
+            if ($("#name").val().trim() === "") {
                 alert("이름을 입력하세요 ")
                 return;
             }
@@ -85,7 +85,7 @@
                 return;
             }
 
-            if ($("#description").val().trim() =="") {
+            if ($("#description").val().trim() === "") {
                 alert("설명을 입력하세요 ")
                 return;
             }
