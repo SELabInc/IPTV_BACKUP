@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -56,7 +57,7 @@ public class TelevisionControlUnitController {
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
                                 @RequestParam(defaultValue = "10") int size) {
 
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/list");
 
         Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable); //엔티티 확인하기
@@ -150,7 +151,7 @@ public class TelevisionControlUnitController {
     @GetMapping("/groupList")
     public ModelAndView getGroupList(@RequestParam(defaultValue = "0") int page,
                                      @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/groupList");
 
         Page<TelevisionControlUnitGroupDTO> pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);

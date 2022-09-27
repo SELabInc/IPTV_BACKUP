@@ -54,6 +54,7 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
             acu.setDataBit(dto.getDataBit());
             acu.setParityBit(dto.getParityBit());
             acu.setStopBit(dto.getStopBit());
+            acu.setRegisterDate(now());
             audioControlUnitRepository.save(acu);
         }
     }
