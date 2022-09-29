@@ -69,6 +69,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void update(long id, UserUpdateDTO dto) {
+        //todo approval 로직 추가
         Optional<User> userOptional = userRepository.findById(id);
         if (userOptional.isPresent()) {
             User user = userOptional.get();
@@ -79,6 +80,11 @@ public class UserServiceImpl implements UserService {
                 user.setDescription(dto.getDescription());
                 user.setName(dto.getName());
                 user.setRegisterDate(now());
+                if(userGroupOptional.get().getId() != 1){
+                    user.setApproval(1);
+                }else{
+                    user.setApproval(0);
+                }
             } else {
                 log.error(String.format("user group field update fail: userGroup(name:%s) not found", dto.getGroupName()));
             }
