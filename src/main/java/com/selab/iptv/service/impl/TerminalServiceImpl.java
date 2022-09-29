@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -151,8 +152,9 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public void updateGroupInfo(UpdateTerminalDTO dto) {
+        LocalDateTime now = now();
         if (dto.getDescription() != terminalGroupRepository.findById(dto.getId()).orElseThrow().getDescription()) {
-            terminalGroupRepository.updateDescription(dto.getDescription(), dto.getId());
+            terminalGroupRepository.updateDescription(dto.getDescription(), dto.getId(),now);
         }
     }
 

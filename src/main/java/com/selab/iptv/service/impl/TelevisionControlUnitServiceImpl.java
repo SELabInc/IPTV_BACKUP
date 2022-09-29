@@ -17,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -154,6 +155,7 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
 
     @Override
     public void updateGroup(Long id, List<Long> addedData, List<Long> excludedData) {
+        LocalDateTime now = now();
         TelevisionControlUnitGroup newTCUGroup = new TelevisionControlUnitGroup();
         newTCUGroup.setId(id);
 
@@ -209,8 +211,9 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
     @Override
     @Transactional
     public void updateGroupInfo(UpdateTelevisionControlUnitGroupDTO updateTcuDto) {
+        LocalDateTime now = now();
         if(updateTcuDto.getDescription() != televisionControlUnitGroupRepository.findById(updateTcuDto.getId()).orElseThrow().getDescription()){
-            televisionControlUnitGroupRepository.updateDescription(updateTcuDto.getDescription(),updateTcuDto.getId());
+            televisionControlUnitGroupRepository.updateDescription(updateTcuDto.getDescription(),updateTcuDto.getId(),now);
         }
     }
 

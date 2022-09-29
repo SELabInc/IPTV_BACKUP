@@ -174,7 +174,7 @@ public class TerminalController {
     public ModelAndView getTerminalGroupList(@RequestParam(defaultValue = "0") int page,
                                              @RequestParam(defaultValue = "10") int size) {
 
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC ,"registerDate");
         ModelAndView modelAndView = new ModelAndView("terminal/groupList");
 
         Page<TerminalGroupDTO> pageData = terminalService.getAllTerminalGroupList(pageable);
