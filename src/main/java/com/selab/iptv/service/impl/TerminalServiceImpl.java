@@ -81,9 +81,6 @@ public class TerminalServiceImpl implements TerminalService {
         Optional<TerminalGroup> terminalGroupOptional = terminalGroupRepository.findById(dto.getTerminalGroupId());
         Optional<TelevisionControlUnit> tcuOptional = televisionControlUnitRepository.findById(dto.getTcuId());
         Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(dto.getAcuId());
-        //todo optional null 체크 이후 없다면 기본값
-
-        log.info(terminalOptional.get().toString());
         if (terminalOptional.isPresent()) {
             Terminal terminal = terminalOptional.get();
             terminal.setIp(dto.getIp());
