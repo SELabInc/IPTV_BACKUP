@@ -9,6 +9,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -31,11 +34,12 @@ public class UserGroupManagementController {
     private Long defaultUserGroup;
 
     @GetMapping("/list")
-    public ModelAndView getList( @RequestParam(defaultValue = "0") Integer page,
-                                 @RequestParam(defaultValue = "10") Integer pageSize,
-                                 @RequestParam(defaultValue = "id") String sortBy) {
+    public ModelAndView getList( @RequestParam(defaultValue = "0") int page,
+                                 @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         ModelAndView modelAndView = new ModelAndView("userGroupManagement/list");
-        Page<UserGroupListDTO> userGroupList = userGroupService.findALL(page, pageSize, sortBy);
+        Page<UserGroupListDTO> userGroupList = userGroupService.findALL(pageable);
+
         Paginate paginate = new Paginate(userGroupList.getNumber(), userGroupList.getTotalPages());
         modelAndView.addObject("list",userGroupList);
         modelAndView.addObject("paginate", paginate);

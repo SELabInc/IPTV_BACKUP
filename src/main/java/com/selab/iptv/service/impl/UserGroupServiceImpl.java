@@ -51,10 +51,8 @@ public class UserGroupServiceImpl implements UserGroupService {
     }
 
     @Override
-    public Page<UserGroupListDTO> findALL(Integer pageNo, Integer pageSize, String sortBy) {
-
-        Pageable paging = PageRequest.of(pageNo, pageSize, Sort.by(sortBy));
-        Page<UserGroup> userGroupList = userGroupRepository.findAll(paging);
+    public Page<UserGroupListDTO> findALL(Pageable pageable) {
+        Page<UserGroup> userGroupList = userGroupRepository.findAll(pageable);
 
         return userGroupList.map(userGroup -> new UserGroupListDTO(userGroup));
     }
