@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -74,6 +75,7 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
+    @Transactional
     public void update(long id, TerminalDTO dto) {
         Optional<Terminal> terminalOptional = terminalRepository.findById(id);
         Optional<TerminalGroup> terminalGroupOptional = terminalGroupRepository.findById(dto.getTerminalGroupId());
@@ -92,7 +94,7 @@ public class TerminalServiceImpl implements TerminalService {
             terminal.setAudioControlUnit(acu.get());
             terminal.setTerminalGroup(terminalGroupOptional.get());
             terminal.setTcuId(dto.getTcuId());
-            terminalRepository.save(terminal);
+            terminal.setRegisterDate(now());
         } else {
             log.error(String.format(" update fail: terminal(id:%s) not found", id));
         }
