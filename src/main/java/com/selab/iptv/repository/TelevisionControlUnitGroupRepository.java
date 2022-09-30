@@ -9,14 +9,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
 public interface TelevisionControlUnitGroupRepository extends JpaRepository<TelevisionControlUnitGroup, Long> {
     Page<TelevisionControlUnitGroup> findAllBy(Pageable pageable);
+
     Optional<TelevisionControlUnitGroup> findByName(String name);
+
     @Modifying
-    @Query("UPDATE TelevisionControlUnitGroup tcu SET tcu.description = :description where tcu.id = :id")
+    @Query("UPDATE TelevisionControlUnitGroup tcu SET tcu.description = :description, tcu.registerDate = :now where tcu.id = :id")
     @Transactional
-    void updateDescription(String description, Long id);
+    void updateDescription(String description, Long id, LocalDateTime now);
 }

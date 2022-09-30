@@ -89,6 +89,7 @@ public class TvServiceImpl implements TvService {
                 .volumeData(tv.getVolumeData())
                 .volumeReData(tv.getVolumeReData())
                 .registerDate(tv.getRegisterDate())
+                .level(tv.getLevel())
                 .build();
     }
 
@@ -107,6 +108,7 @@ public class TvServiceImpl implements TvService {
                 .volumeData(tvDTO.getVolumeData())
                 .volumeReData(tvDTO.getVolumeReData())
                 .registerDate(tvDTO.getRegisterDate())
+                .level(tvDTO.getLevel())
                 .build();
     }
 }

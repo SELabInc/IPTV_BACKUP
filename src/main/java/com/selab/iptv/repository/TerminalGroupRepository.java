@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
@@ -17,7 +18,7 @@ public interface TerminalGroupRepository extends JpaRepository<TerminalGroup, Lo
     Page<TerminalGroup> findAllBy(Pageable pageable);
     Optional<TerminalGroup> findByName(String name);
     @Modifying
-    @Query("UPDATE TerminalGroup terminalGroup SET terminalGroup.description = :description where terminalGroup.id = :id")
+    @Query("UPDATE TerminalGroup terminalGroup SET terminalGroup.description = :description , terminalGroup.registerDate = :now  where terminalGroup.id = :id")
     @Transactional
-    void updateDescription(String description, Long id);
+    void updateDescription(String description, Long id, LocalDateTime now);
 }

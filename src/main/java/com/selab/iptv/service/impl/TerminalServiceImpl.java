@@ -13,8 +13,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -74,14 +76,12 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
+    @Transactional
     public void update(long id, TerminalDTO dto) {
         Optional<Terminal> terminalOptional = terminalRepository.findById(id);
         Optional<TerminalGroup> terminalGroupOptional = terminalGroupRepository.findById(dto.getTerminalGroupId());
         Optional<TelevisionControlUnit> tcuOptional = televisionControlUnitRepository.findById(dto.getTcuId());
         Optional<AudioControlUnit> acu = audioControlUnitRepository.findById(dto.getAcuId());
-        //todo optional null 체크 이후 없다면 기본값
-
-        log.info(terminalOptional.get().toString());
         if (terminalOptional.isPresent()) {
             Terminal terminal = terminalOptional.get();
             terminal.setIp(dto.getIp());
@@ -92,7 +92,7 @@ public class TerminalServiceImpl implements TerminalService {
             terminal.setAudioControlUnit(acu.get());
             terminal.setTerminalGroup(terminalGroupOptional.get());
             terminal.setTcuId(dto.getTcuId());
-            terminalRepository.save(terminal);
+            terminal.setRegisterDate(now());
         } else {
             log.error(String.format(" update fail: terminal(id:%s) not found", id));
         }
@@ -152,8 +152,9 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public void updateGroupInfo(UpdateTerminalDTO dto) {
+        LocalDateTime now = now();
         if (dto.getDescription() != terminalGroupRepository.findById(dto.getId()).orElseThrow().getDescription()) {
-            terminalGroupRepository.updateDescription(dto.getDescription(), dto.getId());
+            terminalGroupRepository.updateDescription(dto.getDescription(), dto.getId(),now);
         }
     }
 

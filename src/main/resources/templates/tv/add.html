@@ -36,7 +36,7 @@
                                 <div class="input-group">
                                     <input type="text" id="tvName" name="name"  class="form-control" required>
                                     <span class="input-group-append">
-                                        <button type="button" class="btn btn-info" th:onclick="check()">중복확인</button>
+                                        <button type="button"  id="tvNameBtn" class="btn btn-info" th:onclick="check()">중복확인</button>
                                     </span>
                                 </div>
                             </div>
@@ -49,41 +49,48 @@
                             </div>
                             <div class="form-group">
                                 <label><b style="color:red">*</b> TV 모델명</label>
-                                <input type="text" name="modelName" class="form-control" required>
+                                <input type="text" name="modelName" id="modelName" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>전원 끄기 데이터</label>
                                 <input type="number" min="0" max="100" name="powerOffData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>전원 켜기 데이터</label>
                                 <input type="number" min="0" max="100" name="powerOnData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>전원 초기 데이터</label>
                                 <input type="number" min="0" max="100" name="powerReData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>채널 데이터</label>
                                 <input type="number" min="0" max="100" name="channelData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>채널 초기 데이터</label>
                                 <input type="number" min="0" max="100" name="channelReData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>입력 데이터</label>
                                 <input type="number" min="0" max="100" name="inputData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>입력 초기 데이터</label>
                                 <input type="number" min="0" max="100" name="inputReData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
                                 <label>볼륨 데이터</label>
                                 <input type="number" min="0" max="100" name="volumeData" class="form-control" required>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-6 float-left">
+                                <label>Level</label>
+                                <select id="level" class="form-control custom-select" name="level">
+                                    <option value="0.5V" selected>0.5V</option>
+                                    <option value="1.0V">1.0V</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-6 float-left">
                                 <label>볼륨 초기 데이터</label>
                                 <input type="number" min="0" max="100" name="volumeReData" class="form-control" required>
                             </div>
@@ -122,10 +129,13 @@
                     console.log('Request failed', err);
                 });
         }
-
         function register(){
             if ($("#tvName").val().trim() =="") {
                 alert("이름을 입력하세요 ")
+                return;
+            }
+            if ($("#tvNameBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
             let payload = new FormData(document.getElementById('tvForm'));
