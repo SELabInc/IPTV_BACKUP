@@ -55,8 +55,8 @@
                             <div class="form-group">
                                 <label for="tvBrand">TV 브랜드</label>
                                 <select id="tvBrand" class="form-control custom-select" name="tvList.brand">
-                                    <option value="Samsung" selected>Samsung</option>
-                                    <option value="LG">LG</option>
+                                    <option th:value="Samsung" th:selected="${pageData.get().tv.getBrand()=='Samsung'}">Samsung</option>
+                                    <option th:value="LG" th:selected="${pageData.get().tv.getBrand()=='LG'}">LG</option>
                                 </select>
                             </div>
                             <div class="form-group">
