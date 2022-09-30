@@ -64,8 +64,8 @@ public class Tv {
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
+    @Column(name = "Level", length = 50)
+    private String level;
 
     @Column(name = "Temp2", length = 50)
     private String temp2;

@@ -17,6 +17,8 @@ public class TvDTO {
 
     private String modelName;
 
+    private String level;
+
     private Integer powerOffData;
 
     private Integer powerOnData;
