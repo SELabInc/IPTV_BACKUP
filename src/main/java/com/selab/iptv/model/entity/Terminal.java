@@ -43,7 +43,7 @@ public class Terminal {
     private Long relayServerId;
 
     @Column(name = "TcuId")
-    private Long tcuId;
+    private Long tcuId;  //todo televisionControlUnit 으로 변경
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AcuId")
     private AudioControlUnit audioControlUnit;
