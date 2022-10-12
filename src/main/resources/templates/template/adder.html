@@ -36,14 +36,14 @@
                         <div class="card-body">
                             <div>
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                    <label class="btn btn-primary">
-                                        <input type="radio" name="options" id="option1" autocomplete="off" > 영역 1 컨텐츠 선택
+                                    <label class="btn btn-primary" id="option1">
+                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 1 컨텐츠 선택
                                     </label>
-                                    <label class="btn btn-primary">
-                                        <input type="radio" name="options" id="option2" autocomplete="off"> 영역 2 컨텐츠 선택
+                                    <label class="btn btn-primary" id="option2">
+                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 2 컨텐츠 선택
                                     </label>
-                                    <label class="btn btn-primary">
-                                        <input type="radio" name="options" id="option3" autocomplete="off"> 영역 3 컨텐츠 선택
+                                    <label class="btn btn-primary" id="option3">
+                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 3 컨텐츠 선택
                                     </label>
                                 </div>
                             </div>
@@ -53,16 +53,18 @@
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template1"> 전체 화면</p>
-                                                <img th:src="@{/img/templateSample1.png}" class="w-100" >
+                                                <p><input type="radio" name="templateSample" id="template1" value="1">
+                                                    전체 화면</p>
+                                                <img th:src="@{/img/templateSample1.png}" class="w-100">
                                             </div>
                                         </label>
                                     </div>
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template2"> 세로 2분할</p>
-                                                <img th:src="@{/img/templateSample2.png}" class="w-100" >
+                                                <p><input type="radio" name="templateSample" id="template2" value="2">
+                                                    세로 2분할</p>
+                                                <img th:src="@{/img/templateSample2.png}" class="w-100">
                                             </div>
                                         </label>
                                     </div>
@@ -71,16 +73,18 @@
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template2-1"> 가로 2분할</p>
-                                                <img th:src="@{/img/templateSample3.png}" class="w-100" >
+                                                <p><input type="radio" name="templateSample" id="template2-1" value="3">
+                                                    가로 2분할</p>
+                                                <img th:src="@{/img/templateSample3.png}" class="w-100">
                                             </div>
                                         </label>
                                     </div>
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template3"> 3분할</p>
-                                                <img th:src="@{/img/templateSample4.png}" class="w-100" >
+                                                <p><input type="radio" name="templateSample" id="template3" value="4">
+                                                    3분할</p>
+                                                <img th:src="@{/img/templateSample4.png}" class="w-100">
                                             </div>
                                         </label>
                                     </div>
@@ -92,11 +96,48 @@
             </div>
         </div>
     </div>
-
-
+</th:block>
 </th:block>
 
 <th:block layout:fragment="pageCustomScript">
+    <script th:inline="javascript">
+        $('input[type=radio][name=templateSample]').click(function () {
+            if (this.value == "1") {
+                clear()
+                $("#option1value").attr("value", "1");
+                $("#option2").addClass( 'disabled' )
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "2") {
+                clear()
+                $("#option1value").attr("value", "2");
+                $("#option2value").attr("value", "2");
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "3") {
+                clear()
+                $("#option1value").attr("value", "3");
+                $("#option2value").attr("value", "3");
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "4") {
+                $("#option1value").attr("value", "4");
+                $("#option2value").attr("value", "4");
+                $("#option3value").attr("value", "4");
+                clear()
+            }
+        });
+        function clear(){
+            $("#option1").removeClass( 'disabled' );
+            $("#option2").removeClass( 'disabled' );
+            $("#option3").removeClass( 'disabled' );
+        }
+        function check(value){
+            if(value==null){
+                alert("템플릿을 선택하셔야 합니다.")
+            }else{
+                alert(value)
+                //로직
+            }
+        }
+    </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
