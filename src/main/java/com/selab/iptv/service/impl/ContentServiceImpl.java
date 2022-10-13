@@ -1,9 +1,5 @@
 package com.selab.iptv.service.impl;
 
-import com.jcraft.jsch.Channel;
-import com.jcraft.jsch.ChannelExec;
-import com.jcraft.jsch.JSch;
-import com.jcraft.jsch.JSchException;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.repository.ContentsRepository;
@@ -18,7 +14,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.Optional;
-import java.util.Properties;
 
 import static java.time.LocalDateTime.now;
 
@@ -52,7 +47,6 @@ public class ContentServiceImpl implements ContentService {
         Page<Content> contents = contentsRepository.findAllBy(pageable);
         return contents.map(contentData -> new ContentDTO(contentData));
     }
-
     @Override
     public ContentDTO getContentData(Long id) {
         Optional<Content> optionalContent = contentsRepository.findById(id);
@@ -104,5 +98,19 @@ public class ContentServiceImpl implements ContentService {
         return new ContentDTO(content);
     }
 
+    public String setType(String type) {
+
+        String subtitle = "";
+        if (type.equals("1")) {
+            subtitle = "전체화면";
+        } else if (type.equals("2")) {
+            subtitle = "세로2분할";
+        } else if (type.equals("3")) {
+            subtitle = "가로2분할";
+        } else {
+            subtitle = "3분할";
+        }
+        return subtitle;
+    }
 
 }

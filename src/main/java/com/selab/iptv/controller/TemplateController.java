@@ -34,8 +34,9 @@ public class TemplateController {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("template/area");
         Page<ContentDTO> contents = contentService.getAllContent(pageable);
+        String subtitle = contentService.setType(type);
         Paginate paginate = new Paginate(contents.getNumber(), contents.getTotalPages());
-        //todo type은 return 할때 이름 맵핑시켜서 돌려주기
+        modelAndView.addObject("subTitle", subtitle);
         modelAndView.addObject("pageData", contents);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
