@@ -31,20 +31,20 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b></h3>
+                            <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b>   (<b th:text="${partName}">(파라미터값 표출하기)</b>)</h3>
                         </div>
                         <div class="card-body">
                             <div>
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                     <label class="btn btn-primary" id="option1">
-                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 1 컨텐츠 선택
+                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 1 컨텐츠 선택
                                     </label>
                                     <label class="btn btn-primary" id="option2">
-                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 2 컨텐츠 선택
+                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 2 컨텐츠 선택
                                     </label>
                                     <label class="btn btn-primary" id="option3">
-                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 3 컨텐츠 선택
-                                    </label>
+                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 3 컨텐츠 선택
+                                    </label> <!-- 영역별로 조회 쿼리 조회된 데이터 테이블에 뿌리기 저장 버튼을 눌렀을시 해당 영역 update, 콘텐츠 id 리스트를 저장 -->
                                 </div>
                             </div>
                             <div class="card">
@@ -68,18 +68,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr th:each="pageData : ${pageData}">
-<!--                                            <td><input type="checkbox" name="check-tab2" th:value="${pageData.id}"></td>-->
-<!--                                            <td th:text="${pageData.id}">00</td>-->
-<!--                                            <td>썸네일</td>-->
-<!--                                            <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>-->
-<!--                                            <td>콘텐츠 구분</td>-->
-<!--                                            <td>해상도</td>-->
-<!--                                            <td>파일크기</td>-->
-<!--                                            <td>확장자</td>-->
-<!--                                            <td>등록일자</td>-->
-<!--                                            <td>시간설정(초)</td>-->
-                                        </tr>
+                                            <tr></tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -93,16 +82,16 @@
                             </div>
                             <div>
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                    <label class="btn btn-primary" id="test1">
-                                        <input type="radio" name="options"> 스트리밍
+                                    <label class="btn btn-primary" id="video">
+                                        <input type="radio" name="options"> 동영상
                                     </label>
-                                    <label class="btn btn-primary" id="test2">
+                                    <label class="btn btn-primary" id="image">
                                         <input type="radio" name="options"> 이미지
                                     </label>
-                                    <label class="btn btn-primary" id="test3">
-                                        <input type="radio" name="options">WEB
+                                    <label class="btn btn-primary" id="url">
+                                        <input type="radio" name="options">WEB URL
                                     </label>
-                                    <label class="btn btn-primary" id="test4">
+                                    <label class="btn btn-primary" id="text">
                                         <input type="radio" name="options">TEXT
                                     </label>
                                 </div>
@@ -176,7 +165,7 @@
                             </div>
                             <div class="mt-4">
                                 <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
-                                <a  type="button" class="btn btn-info float-right mr-2">선택</a>
+                                <a  type="button" class="btn btn-info float-right mr-2" id="plus">선택</a>
                             </div>
                         </div>
                     </div>
@@ -191,10 +180,10 @@
     <script th:inline="javascript">
 
         $(document).ready(function() {
-            $("#table1").tableDnD();
             let query = location.search;
             let param = new URLSearchParams(query);
             let type = param.get('type');
+            let part = param.get('part');
             if (type == "1") {
                 clear()
                 $("#option1value").attr("value", "1");
@@ -216,13 +205,84 @@
                 $("#option3value").attr("value", "4");
                 clear()
             }
+
+            if(part == "option1value"){
+                $("#text").addClass( 'disabled' )
+            }
+
+            if(part == "option2value" && type =="2"){
+                $("#video").addClass( 'disabled' )
+                $("#image").addClass( 'disabled' )
+                $("#url").addClass( 'disabled' )
+            }else if (part == "option2value"){
+                $("#video").addClass( 'disabled' )
+                $("#text").addClass( 'disabled' )
+                $("#url").addClass( 'disabled' )
+            }
+
+            let plus = document.getElementById('plus');
+            plus.addEventListener('click', tab2_To_tab1);
         });
+        function tab2_To_tab1() {
+            let table1 = document.getElementById("table1"),//암것도없음
+                table2 = document.getElementById("table2"),
+                checkboxes = document.getElementsByName("check-tab2");
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    // create new row and cells
+                    let newRow = table1.insertRow(table1.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2),
+                        cell4 = newRow.insertCell(3),
+                        cell5 = newRow.insertCell(4),
+                        cell6 = newRow.insertCell(5),
+                        cell7 = newRow.insertCell(6),
+                        cell8 = newRow.insertCell(7),
+                        cell9 = newRow.insertCell(8),
+                        cell10 = newRow.insertCell(9);
+                        // newRow.setAttribute("style", "cursor:move;");
+                    console.log("newRow" + newRow)
+                    console.log("cell1" + cell1)
+                    // add values to the cells
+                    cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
+                    cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
+                    cell4.innerHTML = table2.rows[i + 1].cells[3].innerHTML;
+                    cell5.innerHTML = table2.rows[i + 1].cells[4].innerHTML;
+                    cell6.innerHTML = table2.rows[i + 1].cells[5].innerHTML;
+                    cell7.innerHTML = table2.rows[i + 1].cells[6].innerHTML;
+                    cell8.innerHTML = table2.rows[i + 1].cells[7].innerHTML;
+                    cell9.innerHTML = table2.rows[i + 1].cells[8].innerHTML;
+                    cell10.innerHTML = table2.rows[i + 1].cells[9].innerHTML;
+
+                    // // remove the transfered rows from the second table [table2]
+                    // let index = table2.rows[i + 1].rowIndex;
+                    // table2.deleteRow(index);
+                    // // we have deleted some rows so the checkboxes.length have changed
+                    // // so we have to decrement the value of i
+                    // i--;
+                    //style="cursor: move;"
+                    console.log(checkboxes.length);
+                    $("#table1").tableDnD();
+                }
+            }
+        }
         function clear(){
             $("#option1").removeClass( 'disabled' );
             $("#option2").removeClass( 'disabled' );
             $("#option3").removeClass( 'disabled' );
         }
-        //컨텐츠 클릭시 데이터 복사,
+        function check(value,id){
+            if(value==null){
+                alert("템플릿을 선택하셔야 합니다.")
+            }else{
+                window.location.href = '/template/area?type='+value+'&part='+id;
+            }
+        }
+        //데이터 복사 row움직이기
+        //검색 기능
+        //메뉴 탭 별로 데이터 분리
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
