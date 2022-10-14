@@ -57,10 +57,16 @@
 
 
         function check(){
+
+            if ($("#name").val().trim() === "") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+
             let name = document.getElementById("name").value;
-            $.ajax("./check?name="+name,{
-                type : "get",
-                success: function(result){
+            $.ajax("./check?name=" + name, {
+                type: "get",
+                success: function (result) {
                     if (result === 'ID_DUPLICATED') {
                         swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error");
                     } else if (result === 'OK') {
@@ -92,14 +98,19 @@
             let payload = new FormData(document.getElementById('subTitleForm'));
             fetch('/subtitle/add', {method:'post', body: payload})
                 .then((response) => {
-                    swal({
-                        title : "자막 등록을 완료했습니다.",
-                        text: "확인 버튼을 눌러주세요 ",
-                        type: "success",
-                        closeOnClickOutside : true
-                    }).then(function() {
-                        location.href = "/subtitle/list";
-                    });
+
+                    if (response.status === 200) {
+                        swal({
+                            title: "TTS 등록을 완료했습니다.",
+                            text: "확인 버튼을 눌러주세요 ",
+                            type: "success",
+                            closeOnClickOutside: true
+                        }).then(function () {
+                            location.href = "/subtitle/list";
+                        });
+                    } else {
+                        alert("등록실패")
+                    }
                 })
                 .catch(function (err) {
                     console.log('Request failed', err);

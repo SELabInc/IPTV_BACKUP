@@ -16,7 +16,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
 
 @Slf4j
 @RequiredArgsConstructor
@@ -43,9 +47,14 @@ public class TtsController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<PostResponseStatus> add(TtsDTO ttsDTO) {
+    public ResponseEntity<PostResponseStatus> add(@Valid TtsDTO ttsDTO, BindingResult bindingResult) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
+
         try {
+            if (bindingResult.hasErrors()) {
+                resultValue = PostResponseStatus.FAILED;
+                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
+            }
             ttsService.add(ttsDTO);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
@@ -75,7 +84,7 @@ public class TtsController {
     }
 
     @PatchMapping("/management/{id}")
-    public ResponseEntity<PostResponseStatus> update(@PathVariable Long id, TtsDTO ttsDTO) {
+    public ResponseEntity<PostResponseStatus> update(@PathVariable Long id, @Valid TtsDTO ttsDTO, BindingResult bindingResult) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
 
         try {
