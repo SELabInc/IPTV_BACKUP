@@ -77,22 +77,22 @@ public class SubTitleController {
             subTitleDTO.setId(id);
             subTitleService.update(subTitleDTO);
         } catch (Exception e) {
-            log.info("FAILED");
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
     @ResponseBody
     @DeleteMapping("/management/{id}")
     public ResponseEntity<PostResponseStatus> deleteSubTitle(@PathVariable long id){
+        PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             subTitleService.delete(id);
 
         } catch (Exception e) {
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 }

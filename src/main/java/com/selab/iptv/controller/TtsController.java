@@ -3,7 +3,6 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TtsDTO;
-import com.selab.iptv.service.StreamingService;
 import com.selab.iptv.service.TtsService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -35,12 +34,9 @@ public class TtsController {
         if (ttsService.isExist(name)) {
             return new ResponseEntity<>(PostResponseStatus.ID_DUPLICATED, HttpStatus.OK);
         }
-        ;
 
         return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
     }
-
-    private final StreamingService streamingService;
 
     @GetMapping("/add")
     public void add() {
@@ -88,6 +84,10 @@ public class TtsController {
         PostResponseStatus resultValue = PostResponseStatus.OK;
 
         try {
+            if (bindingResult.hasErrors()) {
+                resultValue = PostResponseStatus.FAILED;
+                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
+            }
             ttsDTO.setId(id);
             ttsService.update(ttsDTO);
         } catch (Exception e) {
