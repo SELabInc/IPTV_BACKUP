@@ -3,12 +3,9 @@ package com.selab.iptv.model.entity;
 import lombok.*;
 
 import javax.persistence.*;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Builder
 @AllArgsConstructor
@@ -61,5 +58,5 @@ public class Content {
     private String temp3;
 
     @OneToMany(mappedBy = "content")
-    private List<ContentsListItem> contentsListItems = new ArrayList<>();
+    private List<Template> templates = new ArrayList<>();
 }
