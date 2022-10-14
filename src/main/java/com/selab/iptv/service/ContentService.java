@@ -11,6 +11,7 @@ import java.io.IOException;
 
 public interface ContentService {
     String setType (String type);
+    String setPart (String value);
     boolean isExist(String name);
     Page<ContentDTO> getAllContent(Pageable pageable);
     ContentDTO getContentData(Long id);

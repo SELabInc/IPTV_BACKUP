@@ -37,13 +37,13 @@
                             <div>
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
                                     <label class="btn btn-primary" id="option1">
-                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 1 컨텐츠 선택
+                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 1 컨텐츠 선택
                                     </label>
                                     <label class="btn btn-primary" id="option2">
-                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 2 컨텐츠 선택
+                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 2 컨텐츠 선택
                                     </label>
                                     <label class="btn btn-primary" id="option3">
-                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 3 컨텐츠 선택
+                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 3 컨텐츠 선택
                                     </label>
                                 </div>
                             </div>
@@ -129,11 +129,11 @@
             $("#option2").removeClass( 'disabled' );
             $("#option3").removeClass( 'disabled' );
         }
-        function check(value){
+        function check(value,id){
             if(value==null){
                 alert("템플릿을 선택하셔야 합니다.")
             }else{
-                window.location.href = '/template/area?type='+value;
+                window.location.href = '/template/area?type='+value+'&part='+id;
             }
         }
     </script>

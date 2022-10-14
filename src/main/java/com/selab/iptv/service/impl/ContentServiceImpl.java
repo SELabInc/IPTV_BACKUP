@@ -113,4 +113,19 @@ public class ContentServiceImpl implements ContentService {
         return subtitle;
     }
 
+
+    public String setPart(String value) {
+
+        String part = "";
+        if (value.equals("option1value")) {
+            part = "영역1 컨텐츠 ";
+        } else if (value.equals("option2value")) {
+            part = "영역2 컨텐츠 ";
+        } else if (value.equals("option3value")) {
+            part = "영역3 컨텐츠 ";
+        }
+
+        return part;
+    }
+
 }
