@@ -54,8 +54,8 @@ public class Content {
     private String text;
 
 
-    @Column(name = "Temp2", length = 50)
-    private String temp2;
+    @Column(name = "FileExtension", length = 50)
+    private String fileExtension;
 
     @Column(name = "Temp3", length = 50)
     private String temp3;
