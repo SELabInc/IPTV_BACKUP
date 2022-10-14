@@ -1,0 +1,76 @@
+package com.selab.iptv.service.impl;
+
+import com.selab.iptv.model.bean.TtsDTO;
+import com.selab.iptv.model.entity.Tts;
+import com.selab.iptv.repository.TtsRepository;
+import com.selab.iptv.service.TtsService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Service
+public class TtsServiceImpl implements TtsService {
+
+    private final TtsRepository ttsRepository;
+
+    @Override
+    public void add(TtsDTO ttsDTO) {
+        ttsRepository.save(DTOToEntity(ttsDTO));
+    }
+
+    @Override
+    public Page<TtsDTO> list(Pageable pageable) {
+        return ttsRepository.findAll(pageable).map(this::EntityToDTO);
+    }
+
+    @Override
+    public TtsDTO getTts(Long id) {
+        Tts tts = ttsRepository.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id)));
+        return EntityToDTO(tts);
+    }
+
+    @Override
+    public void delete(Long id) {
+        ttsRepository.deleteById(id);
+    }
+
+    @Override
+    public void update(TtsDTO ttsDTO) {
+        Optional<Tts> optionalTts = ttsRepository.findById(ttsDTO.getId());
+        if (optionalTts.isPresent()) {
+            ttsRepository.save(DTOToEntity(ttsDTO));
+        }
+    }
+
+    @Override
+    public Boolean isExist(String name) {
+        return ttsRepository.existsByName(name);
+    }
+
+
+    Tts DTOToEntity(TtsDTO ttsDTO) {
+        return Tts.builder()
+                .id(ttsDTO.getId())
+                .name(ttsDTO.getName())
+                .description(ttsDTO.getDescription())
+                .registerDate(LocalDateTime.now())
+                .build();
+    }
+
+    TtsDTO EntityToDTO(Tts tts) {
+        return TtsDTO.builder()
+                .id(tts.getId())
+                .name(tts.getName())
+                .description(tts.getDescription())
+                .registerDate(tts.getRegisterDate())
+                .build();
+    }
+}
