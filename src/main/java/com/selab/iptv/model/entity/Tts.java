@@ -1,30 +1,29 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
-import java.time.Instant;
 import java.time.LocalDateTime;
 
-@Builder
-@AllArgsConstructor
 @NoArgsConstructor
 @Getter
-@Setter
-@Entity
-public class ContentsListItem {
+@Builder
+@AllArgsConstructor
+@Entity(name = "TTS")
+public class Tts {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id", nullable = false)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ContentListId", nullable = false)
-    private ContentsList contentList;
+    @Column(name = "Name", nullable = false, length = 45)
+    private String name;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "ContentId", nullable = false)
-    private Content content;
+    @Column(name = "Description", length = 300)
+    private String description;
 
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
@@ -37,4 +36,6 @@ public class ContentsListItem {
 
     @Column(name = "Temp3", length = 50)
     private String temp3;
+
+
 }

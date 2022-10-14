@@ -106,7 +106,17 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li><a href="#" class="dropdown-item">TTS 관리</a></li>
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="dropdownSubMenuTts" href="#" role="button" data-toggle="dropdown"
+                                   aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">TTS
+                                    관리</a>
+                                <ul aria-labelledby="terminal" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/tts/list}">TTS
+                                            등록/수정/삭제</a>
+                                    </li>
+                                </ul>
+                            </li>
                             <li class="dropdown-submenu dropdown-hover">
                                 <a id="dropdownSubMenuSubTitle" href="#" role="button" data-toggle="dropdown"
                                    aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">자막

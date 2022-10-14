@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -52,9 +53,13 @@ public class SubTitleController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<PostResponseStatus> subTitleAdd(SubTitleDTO subTitleDTO){
+    public ResponseEntity<PostResponseStatus> subTitleAdd(@Valid SubTitleDTO subTitleDTO, BindingResult bindingResult) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
+            if (bindingResult.hasErrors()) {
+                resultValue = PostResponseStatus.FAILED;
+                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
+            }
             subTitleService.register(subTitleDTO);
         } catch (Exception e) {
             resultValue = PostResponseStatus.FAILED;
@@ -71,28 +76,34 @@ public class SubTitleController {
     }
 
     @ResponseBody
-    @PatchMapping  ("/management/{id}")
-    public ResponseEntity<PostResponseStatus> patchSubTitle(@PathVariable long id, @Valid SubTitleDTO subTitleDTO){
+    @PatchMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> patchSubTitle(@PathVariable long id, @Valid SubTitleDTO subTitleDTO, BindingResult bindingResult) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+
         try {
+
+            if (bindingResult.hasErrors()) {
+                return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.BAD_REQUEST);
+            }
             subTitleDTO.setId(id);
             subTitleService.update(subTitleDTO);
         } catch (Exception e) {
-            log.info("FAILED");
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
     @ResponseBody
     @DeleteMapping("/management/{id}")
     public ResponseEntity<PostResponseStatus> deleteSubTitle(@PathVariable long id){
+        PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
             subTitleService.delete(id);
 
         } catch (Exception e) {
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 }
