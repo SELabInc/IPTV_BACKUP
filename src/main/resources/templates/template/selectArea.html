@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV 템플릿</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">템플릿 등록</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/tv/list">템플릿 관리</a></li>
+                        <li class="breadcrumb-item active">템플릿 등록</li>
+                    </ol>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><b>템플릿 선택</b></h3>
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                    <label class="btn btn-primary" id="option1">
+                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 1 컨텐츠 선택
+                                    </label>
+                                    <label class="btn btn-primary" id="option2">
+                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 2 컨텐츠 선택
+                                    </label>
+                                    <label class="btn btn-primary" id="option3">
+                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 3 컨텐츠 선택
+                                    </label>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row btn-group btn-group-toggle">
+                                <div class="col-lg-6">
+                                    <div class="card card-primary card-outline text-center">
+                                        <label>
+                                            <div class="card-body ">
+                                                <p><input type="radio" name="templateSample" id="template1" value="1">
+                                                    전체 화면</p>
+                                                <img th:src="@{/img/templateSample1.png}" class="w-100">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="card card-primary card-outline text-center">
+                                        <label>
+                                            <div class="card-body ">
+                                                <p><input type="radio" name="templateSample" id="template2" value="2">
+                                                    세로 2분할</p>
+                                                <img th:src="@{/img/templateSample2.png}" class="w-100">
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card card-primary card-outline text-center">
+                                        <label>
+                                            <div class="card-body ">
+                                                <p><input type="radio" name="templateSample" id="template2-1" value="3">
+                                                    가로 2분할</p>
+                                                <img th:src="@{/img/templateSample3.png}" class="w-100">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="card card-primary card-outline text-center">
+                                        <label>
+                                            <div class="card-body ">
+                                                <p><input type="radio" name="templateSample" id="template3" value="4">
+                                                    3분할</p>
+                                                <img th:src="@{/img/templateSample4.png}" class="w-100">
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <script th:inline="javascript">
+        $('input[type=radio][name=templateSample]').click(function () {
+            if (this.value == "1") {
+                clear()
+                $("#option1value").attr("value", "1");
+                $("#option2").addClass( 'disabled' )
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "2") {
+                clear()
+                $("#option1value").attr("value", "2");
+                $("#option2value").attr("value", "2");
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "3") {
+                clear()
+                $("#option1value").attr("value", "3");
+                $("#option2value").attr("value", "3");
+                $("#option3").addClass( 'disabled' )
+            } else if (this.value == "4") {
+                $("#option1value").attr("value", "4");
+                $("#option2value").attr("value", "4");
+                $("#option3value").attr("value", "4");
+                clear()
+            }
+        });
+        function clear(){
+            $("#option1").removeClass( 'disabled' );
+            $("#option2").removeClass( 'disabled' );
+            $("#option3").removeClass( 'disabled' );
+        }
+        function check(value){
+            if(value==null){
+                alert("템플릿을 선택하셔야 합니다.")
+            }else{
+                window.location.href = '/template/area?type='+value;
+            }
+        }
+    </script>
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

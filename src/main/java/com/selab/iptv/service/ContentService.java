@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface ContentService {
+    String setType (String type);
     boolean isExist(String name);
     Page<ContentDTO> getAllContent(Pageable pageable);
     ContentDTO getContentData(Long id);

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV 템플릿</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">템플릿 등록</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a href="/tv/list">템플릿 관리</a></li>
+                        <li class="breadcrumb-item active">템플릿 등록</li>
+                    </ol>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b></h3>
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                    <label class="btn btn-primary" id="option1">
+                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 1 컨텐츠 선택
+                                    </label>
+                                    <label class="btn btn-primary" id="option2">
+                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 2 컨텐츠 선택
+                                    </label>
+                                    <label class="btn btn-primary" id="option3">
+                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 영역 3 컨텐츠 선택
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header text-center">
+                                    <span>선택된 컨텐츠</span>
+                                </div>
+                                <div class="card-body table-responsive p-0" style="height: 300px;">
+                                    <table class="table table-head-fixed text-center " id="table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>No</th>
+                                            <th>썸네일</th>
+                                            <th>제목</th>
+                                            <th>콘텐츠 구분</th>
+                                            <th>해상도</th>
+                                            <th>파일크기</th>
+                                            <th>확장자</th>
+                                            <th>등록일자</th>
+                                            <th>시간설정(초)</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:each="pageData : ${pageData}">
+<!--                                            <td><input type="checkbox" name="check-tab2" th:value="${pageData.id}"></td>-->
+<!--                                            <td th:text="${pageData.id}">00</td>-->
+<!--                                            <td>썸네일</td>-->
+<!--                                            <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>-->
+<!--                                            <td>콘텐츠 구분</td>-->
+<!--                                            <td>해상도</td>-->
+<!--                                            <td>파일크기</td>-->
+<!--                                            <td>확장자</td>-->
+<!--                                            <td>등록일자</td>-->
+<!--                                            <td>시간설정(초)</td>-->
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="card-footer">
+                                    <div >
+                                        <a  type="button" class="btn btn-info float-right mr-2">위로</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2">아래로</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2">삭제</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                    <label class="btn btn-primary" id="test1">
+                                        <input type="radio" name="options"> 스트리밍
+                                    </label>
+                                    <label class="btn btn-primary" id="test2">
+                                        <input type="radio" name="options"> 이미지
+                                    </label>
+                                    <label class="btn btn-primary" id="test3">
+                                        <input type="radio" name="options">WEB
+                                    </label>
+                                    <label class="btn btn-primary" id="test4">
+                                        <input type="radio" name="options">TEXT
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                   컨텐츠명 &nbsp &nbsp <input type="text">
+                                    <button>검색 </button>
+                                </div>
+                                <div class="card-body table-responsive p-0" style="height: 300px;">
+                                    <table class="table table-head-fixed text-center" id="table2">
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>No</th>
+                                            <th>썸네일</th>
+                                            <th>제목</th>
+                                            <th>콘텐츠 구분</th>
+                                            <th>해상도</th>
+                                            <th>파일크기</th>
+                                            <th>확장자</th>
+                                            <th>등록일자</th>
+                                            <th>시간설정(초)</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:each="pageData : ${pageData}">
+                                            <td><input type="checkbox" name="check-tab2" th:value="${pageData.id}"></td>
+                                            <td th:text="${pageData.id}">00</td>
+                                            <td>썸네일</td>
+                                            <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
+                                            <td>콘텐츠 구분</td>
+                                            <td>해상도</td>
+                                            <td>파일크기</td>
+                                            <td>확장자</td>
+                                            <td>등록일자</td>
+                                            <td>시간설정(초)</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="row" th:with="pageable = ${pageData.getPageable()}">
+                                        <div class="col-sm-12 col-md-5">
+                                            <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
+                                                Showing 1 to 10 of 100 entries
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 col-md-7">
+                                            <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                                <ul class="pagination justify-content-end">
+                                                    <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                        <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                           class="page-link">Previous</a>
+                                                    </li>
+                                                    <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                        th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                        class="paginate_button page-item">
+                                                        <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                           class="page-link"
+                                                           th:text="${paginateNum + 1}">1</a></li>
+                                                    <li th:if="${!pageData.isLast()}" class="paginate_button">
+                                                        <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                           class="page-link">Next</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
+                                <a  type="button" class="btn btn-info float-right mr-2">선택</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <script th:inline="javascript">
+
+        $(document).ready(function() {
+            $("#table1").tableDnD();
+            let query = location.search;
+            let param = new URLSearchParams(query);
+            let type = param.get('type');
+            if (type == "1") {
+                clear()
+                $("#option1value").attr("value", "1");
+                $("#option2").addClass( 'disabled' )
+                $("#option3").addClass( 'disabled' )
+            } else if (type == "2") {
+                clear()
+                $("#option1value").attr("value", "2");
+                $("#option2value").attr("value", "2");
+                $("#option3").addClass( 'disabled' )
+            } else if (type == "3") {
+                clear()
+                $("#option1value").attr("value", "3");
+                $("#option2value").attr("value", "3");
+                $("#option3").addClass( 'disabled' )
+            } else if (type == "4") {
+                $("#option1value").attr("value", "4");
+                $("#option2value").attr("value", "4");
+                $("#option3value").attr("value", "4");
+                clear()
+            }
+        });
+        function clear(){
+            $("#option1").removeClass( 'disabled' );
+            $("#option2").removeClass( 'disabled' );
+            $("#option3").removeClass( 'disabled' );
+        }
+        //컨텐츠 클릭시 데이터 복사,
+    </script>
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

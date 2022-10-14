@@ -135,11 +135,19 @@
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a id="dropdownSubMenu4" href="#" data-toggle="dropdown" aria-haspopup="true"
-                           aria-expanded="false" class="nav-link dropdown-toggle">TEMPLATE</a>
-                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                            <li><a href="#" class="dropdown-item">TEMPLATE 관리</a></li>
+                        <a id="dropdownTemplate" href="#" data-toggle="dropdown" aria-haspopup="true"
+                           aria-expanded="false" class="nav-link dropdown-toggle">템플릿</a>
+                        <ul aria-labelledby="dropdownTemplate" class="dropdown-menu border-0 shadow">
+                            <li class="dropdown-submenu dropdown-hover">
+                                <a id="template" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-item dropdown-toggle">템플릿 관리</a>
+                                <ul aria-labelledby="template" class="dropdown-menu border-0 shadow">
+                                    <li>
+                                        <a tabindex="-1" href="#" class="dropdown-item" th:href="@{~/template/selectArea}">템플릿 등록</a>
+                                    </li>
+                                </ul>
+                            </li>
                         </ul>
+
                     </li>
                 </ul>
                 <ul class="navbar-nav">
