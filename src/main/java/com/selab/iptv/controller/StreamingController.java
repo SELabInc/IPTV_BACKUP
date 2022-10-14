@@ -15,7 +15,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -24,10 +27,11 @@ import org.springframework.web.bind.annotation.*;
 public class StreamingController {
 
     @GetMapping("/check")
-    public ResponseEntity<PostResponseStatus> check(String name){
-        if(streamingService.isExist(name)){
+    public ResponseEntity<PostResponseStatus> check(String name) {
+        if (streamingService.isExist(name)) {
             return new ResponseEntity<>(PostResponseStatus.ID_DUPLICATED, HttpStatus.OK);
-        };
+        }
+        ;
 
         return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
     }
@@ -50,13 +54,18 @@ public class StreamingController {
     };
 
     @PostMapping("/add")
-    public ResponseEntity<PostResponseStatus> resister(StreamingDTO stringDTO){
+    public ResponseEntity<PostResponseStatus> resister(@Valid StreamingDTO stringDTO, BindingResult bindingResult) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
         try {
+            if (bindingResult.hasErrors()) {
+                resultValue = PostResponseStatus.FAILED;
+                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
+            }
             streamingService.resister(stringDTO);
         } catch (Exception e) {
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     };
 
     @GetMapping("/management/{id}")
@@ -68,20 +77,28 @@ public class StreamingController {
 
     @ResponseBody
     @PatchMapping("/management/{id}")
-    public ResponseEntity<PostResponseStatus> resister(@PathVariable long id , StreamingDTO streamingDTO){
-        streamingDTO.setId(id);
+    public ResponseEntity<PostResponseStatus> resister(@PathVariable long id, @Valid StreamingDTO streamingDTO, BindingResult bindingResult) {
+
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+
         try {
+            if (bindingResult.hasErrors()) {
+                resultValue = PostResponseStatus.FAILED;
+                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
+            }
+            streamingDTO.setId(id);
             streamingService.update(streamingDTO);
         } catch (Exception e) {
-            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.OK);
+            resultValue = PostResponseStatus.FAILED;
         }
 
-        return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     };
 
     @ResponseBody
     @DeleteMapping("/management/{id}")
     public ResponseEntity<PostResponseStatus> resister(@PathVariable long id){
+
         try {
             streamingService.delete(id);
         } catch (Exception e) {
