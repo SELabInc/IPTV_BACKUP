@@ -69,6 +69,8 @@ public class fileUploader {
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
                 content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
+                content.setFileExtension(fileExtension);
+                content.setSize((int) image.getSize());
                 contentsRepository.save(content);
             }
         } else {
@@ -99,6 +101,8 @@ public class fileUploader {
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
                 content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
+                content.setFileExtension(fileExtension);
+                content.setSize((int) video.getSize());
                 contentsRepository.save(content);
             }
         } else {

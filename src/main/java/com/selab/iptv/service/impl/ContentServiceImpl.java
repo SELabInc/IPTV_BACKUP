@@ -60,7 +60,7 @@ public class ContentServiceImpl implements ContentService {
     @Override
     public long addContentData(ContentDTO dto) {
         Content content = new Content().builder()
-                .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl())
+                .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl()).text(dto.getText())
                 .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).build();
         return contentsRepository.save(content).getId();
     }
