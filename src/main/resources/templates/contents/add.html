@@ -64,23 +64,23 @@
                                 <input type="text" id="text" name="text" class="form-control"/>
                             </div>
 
-                            <div class="form-group col-6">
+                            <div class="form-group col-6" id="fileDiv">
                                 <div>
                                     <label for="filePath">영상 파일 등록</label>
                                 </div>
                                 <input type="file" id="filePath" name="video" accept="video/mkv, video/x-m4v,video/*">
                             </div>
 
-                            <div class="form-group col-6">
+                            <div class="form-group col-6" id="imageDiv">
                                 <div>
                                     <label for="thumbFilePath">썸네일 이미지 등록</label>
                                 </div>
                                 <input type="file" id="thumbFilePath" name="image" accept="image/*">
                             </div>
-                            <div class="form-group mt col-2">
-                                <label for="sec"> 재생시간</label>
-                                <input type="number" id="sec" name="sec" class="form-control" placeholder="초 단위 입니다"/>
-                            </div>
+<!--                            <div class="form-group mt col-2">-->
+<!--                                <label for="sec"> 재생시간</label>-->
+<!--                                <input type="number" id="sec" name="sec" class="form-control" placeholder="초 단위 입니다"/>-->
+<!--                            </div>-->
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
                         <button id="loadingBtn" class="btn btn-primary float-right  mr-2" type="button" disabled>
@@ -96,6 +96,7 @@
     <script type="text/javascript">
         window.onload =function (){
             buttonHide()
+            changeType()
         }
         function buttonHide() {
             $("#loadingBtn").hide();
@@ -153,33 +154,35 @@
             let data = $("option", "select[name='contentType']");
             let type = data.filter((idx, item) => item.selected).val()
             if(type=='1'){
-                $("#urlDiv").show();
-                $("#urlText").show();
+                $("#urlDiv").hide();
+                $("#urlText").hide();
                 $("#filePath").attr("disabled",false);
-                $("#thumbFilePath").attr("disabled",false);
-                $("#sec").attr("disabled",false);
+                $("#fileDiv").show();
+                $("#imageDiv").hide();
+                // $("#sec").attr("disabled",false);
             }
             if(type=='2'){
-                $("#urlDiv").show();
-                $("#urlText").show();
-                $("#filePath").attr("disabled",false);
+                $("#urlDiv").hide();
+                $("#urlText").hide();
+                $("#fileDiv").hide();
                 $("#thumbFilePath").attr("disabled",false);
-                $("#sec").attr("disabled",false);
+                $("#imageDiv").show();
+                // $("#sec").attr("disabled",false);
             }
             if(type=='3'){
                 $("#urlDiv").show();
                 $("#urlText").hide();
 
-                $("#filePath").attr("disabled",true);
-                $("#thumbFilePath").attr("disabled",true);
+                $("#fileDiv").hide();
+                $("#imageDiv").hide();
                 $("#sec").attr("disabled",true);
             }
             if(type=='4'){
                 $("#urlText").show();
                 $("#urlDiv").hide();
 
-                $("#filePath").attr("disabled",true);
-                $("#thumbFilePath").attr("disabled",true);
+                $("#fileDiv").hide();
+                $("#imageDiv").hide();
                 $("#sec").attr("disabled",true);
             }
 
