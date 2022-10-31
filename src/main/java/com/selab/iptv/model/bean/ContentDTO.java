@@ -31,6 +31,10 @@ public class ContentDTO {
 
     private LocalDateTime registerDate;
 
+    private String fileExtension;
+
+    private String fileName;
+
     public ContentDTO(Content content) {
         this.id = content.getId();
         this.name = content.getName();
@@ -43,5 +47,7 @@ public class ContentDTO {
         this.size = content.getSize();
         this.text = content.getText();
         this.registerDate = content.getRegisterDate();
+        this.fileExtension=content.getFileExtension();
+        this.fileName=content.getFileName();
     }
 }
