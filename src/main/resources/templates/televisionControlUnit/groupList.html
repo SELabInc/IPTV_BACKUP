@@ -44,12 +44,12 @@
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="listBody">
+                                <tbody id="listBody" >
                                 <tr th:each="data: ${pageData.getContent()}">
                                     <td th:text="${data.id}">00</td>
-                                    <td ><a th:href="${'/televisionControlUnit/managementGroup/' + data.id}"
+                                    <td class="text-left" ><a th:href="${'/televisionControlUnit/managementGroup/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
-                                    <td th:text="${data.description}">00</td>
+                                    <td class="text-left" th:text="${data.description}">00</td>
                                     <td class="col-md-2" th:text="${data.groupCount}">00</td>
                                     <td class="col-md-2" th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
