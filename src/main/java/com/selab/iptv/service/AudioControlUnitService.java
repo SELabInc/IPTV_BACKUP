@@ -1,6 +1,7 @@
 package com.selab.iptv.service;
 
 import com.selab.iptv.model.bean.AudioControlUnitDTO;
+import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,4 +18,6 @@ public interface AudioControlUnitService {
     void updateAcuData(Long id, AudioControlUnitDTO dto);
     void removeAcuData(Long id);
     List<AudioControlUnit> getAllAudioControlUnitList();
+    List<TerminalDTO> getAllTerminalList(Long id);
+    void updateDeletedTerminalAcuId(List<Long> ids);
 }

@@ -4,6 +4,7 @@ import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
+import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
 import com.selab.iptv.service.AudioControlUnitService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -21,7 +22,9 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -81,7 +84,9 @@ public class AudioControlUnitController {
 
     @ResponseBody
     @DeleteMapping("/management/{id}")
-    public ResponseEntity<String> deleteTcu(@PathVariable long id) {
+    public ResponseEntity<String> deleteAcu(@PathVariable long id) {
+        List<Long> usingAcuIds = audioControlUnitService.getAllTerminalList(id).stream().map(TerminalDTO::getId).collect(Collectors.toList());
+        audioControlUnitService.updateDeletedTerminalAcuId(usingAcuIds);
         audioControlUnitService.removeAcuData(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
