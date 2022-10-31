@@ -54,7 +54,7 @@ public class Content {
     @Column(name = "FileExtension", length = 50)
     private String fileExtension;
 
-    @Column(name = "Temp3", length = 50)
-    private String temp3;
+    @Column(name = "FileName", length = 50)
+    private String fileName;
 
 }

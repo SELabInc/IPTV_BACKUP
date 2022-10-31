@@ -71,6 +71,7 @@ public class fileUploader {
                 content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) image.getSize());
+                content.setFileName(splitFileName[0]);
                 contentsRepository.save(content);
             }
         } else {
@@ -103,6 +104,7 @@ public class fileUploader {
                 content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) video.getSize());
+                content.setFileName(splitFileName[0]);
                 contentsRepository.save(content);
             }
         } else {
