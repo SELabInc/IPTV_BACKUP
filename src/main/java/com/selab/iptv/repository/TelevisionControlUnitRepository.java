@@ -31,4 +31,10 @@ public interface TelevisionControlUnitRepository extends JpaRepository<Televisio
     @Query("UPDATE TelevisionControlUnit tcu SET tcu.group.id = :id where tcu.id = :tcuId")
     @Transactional
     void updateTcuGroup(long id, Long tcuId);
+
+    List<TelevisionControlUnit> findByTvId(Long id);
+    @Modifying
+    @Query("UPDATE TelevisionControlUnit t SET t.tv.id = :tvId where t.id = :tcuId")
+    @Transactional
+    void updateTcuTvId(Long tvId, Long tcuId);
 }

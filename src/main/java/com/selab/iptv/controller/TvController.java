@@ -1,6 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.service.TvService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -15,6 +16,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Slf4j
@@ -89,8 +93,9 @@ public class TvController {
     @GetMapping("/delete/{id}")
     public ResponseEntity<String> deleteGroup(@PathVariable("id") Long id) {
 
+        List<Long> usingTvIds = tvService.getAllTcuList(id).stream().map(TelevisionControlUnitDTO::getId).collect(Collectors.toList());
+        tvService.updateDeletedTcuTvId(usingTvIds);
         tvService.delete(id);
-
         return new ResponseEntity<>(id.toString(), HttpStatus.OK);
     }
 }
