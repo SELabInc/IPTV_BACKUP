@@ -1,5 +1,6 @@
 package com.selab.iptv.service;
 
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.model.entity.Tv;
 import org.springframework.data.domain.Page;
@@ -17,4 +18,6 @@ public interface TvService {
     TvDTO getTv(long id);
     void updateTvData(TvDTO tvDTO);
     void delete(Long id);
+    List<TelevisionControlUnitDTO> getAllTcuList(Long id);
+    void updateDeletedTcuTvId(List<Long> id);
 }

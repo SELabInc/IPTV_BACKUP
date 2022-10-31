@@ -1,7 +1,10 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
 import com.selab.iptv.model.bean.TvDTO;
+import com.selab.iptv.model.entity.TelevisionControlUnit;
 import com.selab.iptv.model.entity.Tv;
+import com.selab.iptv.repository.TelevisionControlUnitRepository;
 import com.selab.iptv.repository.TvRepository;
 import com.selab.iptv.service.TvService;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -21,6 +25,7 @@ import java.util.List;
 public class TvServiceImpl implements TvService {
 
     private final TvRepository tvRepository;
+    private final TelevisionControlUnitRepository televisionControlUnitRepository;
 
     @Override
     public List<Tv> getTvList() {
@@ -71,6 +76,17 @@ public class TvServiceImpl implements TvService {
     public void delete(Long id) {
 
         tvRepository.deleteById(id);
+    }
+
+    @Override
+    public List<TelevisionControlUnitDTO> getAllTcuList(Long id) {
+        List<TelevisionControlUnit> tcuList = televisionControlUnitRepository.findByTvId(id);
+        return tcuList.stream().map(tcu -> new TelevisionControlUnitDTO(tcu)).collect(Collectors.toList());
+    }
+
+    @Override
+    public void updateDeletedTcuTvId(List<Long> ids) {
+        ids.forEach(id -> televisionControlUnitRepository.updateTcuTvId(1L,id));
     }
 
     TvDTO entityToDTO(Tv tv) {

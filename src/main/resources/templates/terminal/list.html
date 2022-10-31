@@ -48,12 +48,12 @@
                                 <tbody id="listBody">
                                     <tr th:each="terminal : ${terminalPage.getContent()}">
                                         <td th:text="${terminal.id}">00</td>
-                                        <td><a th:href="${'/terminal/management/' + terminal.id}"
+                                        <td class="text-left" ><a th:href="${'/terminal/management/' + terminal.id}"
                                                th:text="${terminal.name}">jinnyryu</a></td>
-                                        <td th:text="${terminal.ip}">00</td>
-                                        <td th:text="${terminal.gateWay}">01066665555</td>
-                                        <td th:text="${terminal.subNetMask}">Dev</td>
-                                        <td th:text="${terminal.mac}">Dev</td>
+                                        <td class="text-left" th:text="${terminal.ip}">00</td>
+                                        <td class="text-left" th:text="${terminal.gateWay}">01066665555</td>
+                                        <td class="text-left" th:text="${terminal.subNetMask}">Dev</td>
+                                        <td class="text-left" th:text="${terminal.mac}">Dev</td>
                                     </tr>
                                 </tbody>
                             </table>

@@ -1,43 +1,45 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import javax.persistence.*;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import java.time.Instant;
 
-@Builder
-@AllArgsConstructor
-@NoArgsConstructor
+@Entity
 @Getter
 @Setter
-@Entity
 public class ContentsList {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id", nullable = false)
     private Long id;
 
+    @Size(max = 45)
+    @NotNull
     @Column(name = "Name", nullable = false, length = 45)
     private String name;
 
+    @Size(max = 300)
     @Column(name = "Description", length = 300)
     private String description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ContentId")
+    private Content content;
+
+    @Column(name = "ContentSort")
+    private Long contentSort;
+
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "TemplateId", nullable = false)
+    private Template template;
+
+    @NotNull
     @Column(name = "RegisterDate", nullable = false)
-    private LocalDateTime registerDate;
-
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
-
-    @Column(name = "Temp2", length = 50)
-    private String temp2;
-
-    @Column(name = "Temp3", length = 50)
-    private String temp3;
-
-    @OneToMany(mappedBy = "contentList")
-    private List<Template> templates = new ArrayList<>();
+    private Instant registerDate;
 
 }

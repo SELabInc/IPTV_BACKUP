@@ -1,5 +1,6 @@
 package com.selab.iptv.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import javax.persistence.*;
@@ -14,12 +15,11 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Table(name = "AudioControlUnit", schema = "IptvDB")
 public class AudioControlUnit {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(name = "Id")
-    private long id;
+    private Long id;
     @Basic
     @Column(name = "Name")
     private String name;
@@ -55,5 +55,6 @@ public class AudioControlUnit {
     private String temp3;
 
     @OneToMany(mappedBy = "audioControlUnit")
+    @JsonIgnore
     private List<Terminal> acuList = new ArrayList<>();
 }

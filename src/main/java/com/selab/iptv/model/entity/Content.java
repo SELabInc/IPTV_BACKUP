@@ -57,6 +57,4 @@ public class Content {
     @Column(name = "Temp3", length = 50)
     private String temp3;
 
-    @OneToMany(mappedBy = "content")
-    private List<Template> templates = new ArrayList<>();
 }

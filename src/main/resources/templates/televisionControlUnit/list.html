@@ -48,11 +48,11 @@
                                 <tbody id="listBody">
                                 <tr th:each="data: ${pageData.getContent()}">
                                     <td th:text="${data.id}">00</td>
-                                    <td><a th:href="${'/televisionControlUnit/management/' + data.id}"
+                                    <td class="text-left"><a th:href="${'/televisionControlUnit/management/' + data.id}"
                                            th:text="${data.name}">jinnyryu</a></td>
-                                    <td th:text="${data.description}">00</td>
-                                    <td th:text="${data.ip}">00</td>
-                                    <td th:text="${data.group.name}">00</td>
+                                    <td class="text-left" th:text="${data.description}">00</td>
+                                    <td class="text-left" th:text="${data.ip}">00</td>
+                                    <td class="text-left" th:text="${data.group.name}">00</td>
                                     <td class="col-md-2" th:text="${#temporals.format(data.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>

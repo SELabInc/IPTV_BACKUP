@@ -47,10 +47,10 @@
                                 <tbody id="listBody">
                                     <tr th:each="tv : ${tvPage.getContent()}">
                                         <td th:text="${tv.id}">00</td>
-                                        <td><a th:href="${'/tv/management/' + tv.id}"
+                                        <td class="text-left"><a th:href="${'/tv/management/' + tv.id}"
                                                th:text="${tv.name}">jinnyryu</a></td>
-                                        <td th:text="${tv.brand}">brand</td>
-                                        <td th:text="${tv.modelName}">modelName</td>
+                                        <td class="text-left" th:text="${tv.brand}">brand</td>
+                                        <td class="text-left" th:text="${tv.modelName}">modelName</td>
                                         <td class="col-md-2" th:text="${#temporals.format(tv.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                     </tr>
                                 </tbody>

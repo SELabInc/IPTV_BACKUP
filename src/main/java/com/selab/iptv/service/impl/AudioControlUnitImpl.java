@@ -1,8 +1,12 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.AudioControlUnitDTO;
+import com.selab.iptv.model.bean.TelevisionControlUnitDTO;
+import com.selab.iptv.model.bean.TerminalDTO;
 import com.selab.iptv.model.entity.AudioControlUnit;
+import com.selab.iptv.model.entity.Terminal;
 import com.selab.iptv.repository.AudioControlUnitRepository;
+import com.selab.iptv.repository.TerminalRepository;
 import com.selab.iptv.service.AudioControlUnitService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -12,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.time.LocalDateTime.now;
 
@@ -21,6 +26,7 @@ import static java.time.LocalDateTime.now;
 public class AudioControlUnitImpl implements AudioControlUnitService {
 
     private final AudioControlUnitRepository audioControlUnitRepository;
+    private final TerminalRepository terminalRepository;
     @Override
     public Page<AudioControlUnit> geAudioControlUnitList(Pageable pageable) {
         return audioControlUnitRepository.findAllBy(pageable);
@@ -67,5 +73,16 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
     @Override
     public List<AudioControlUnit> getAllAudioControlUnitList() {
         return audioControlUnitRepository.findAll();
+    }
+
+    @Override
+    public List<TerminalDTO> getAllTerminalList(Long id) {
+        List<Terminal> terminalList = terminalRepository.findByAudioControlUnitId(id);
+        return terminalList.stream().map(terminal -> new TerminalDTO(terminal)).collect(Collectors.toList());
+    }
+
+    @Override
+    public void updateDeletedTerminalAcuId(List<Long> ids) {
+        ids.forEach(id -> terminalRepository.updateTerminalAcuId(1L,id));
     }
 }

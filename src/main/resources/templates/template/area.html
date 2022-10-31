@@ -125,9 +125,9 @@
                                             <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
                                             <td>콘텐츠 구분</td>
                                             <td>해상도</td>
-                                            <td>파일크기</td>
-                                            <td>확장자</td>
-                                            <td>등록일자</td>
+                                            <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
+                                            <td th:text="${pageData.fileExtension}">확장자</td>
+                                            <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
                                             <td>시간설정(초)</td>
                                         </tr>
                                         </tbody>

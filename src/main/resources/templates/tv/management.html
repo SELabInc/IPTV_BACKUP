@@ -129,20 +129,30 @@
 
         function deleteTv(){
             let id = document.getElementById('id').value;
-            fetch('/tv/delete/' + id)
-                .then((response) => {
-                    if(response.status == 200) {
-                        console.log('Request successful');
-                        swal("삭제되었습니다!", {
-                            icon: "success",
-                        }).then(function() {
-                            window.location = '/tv/list';
-                        });
-                    }
-                })
-                .catch(function (err) {
-                    console.log('Request failed', err);
-                });
+            if (!(confirm(" 삭제하시겠습니까?"))) return;
+            $.ajax({
+                url: "/tv/delete/" + id,
+                type: "get",
+                success: function (result) {
+                    console.log(result)
+                    window.location.href = '/tv/list';
+                }
+            })
+
+            // fetch('/tv/delete/' + id)
+            //     .then((response) => {
+            //         if(response.status == 200) {
+            //             console.log('Request successful');
+            //             swal("삭제되었습니다!", {
+            //                 icon: "success",
+            //             }).then(function() {
+            //                 window.location = '/tv/list';
+            //             });
+            //         }
+            //     })
+            //     .catch(function (err) {
+            //         console.log('Request failed', err);
+            //     });
 
         }
     </script>

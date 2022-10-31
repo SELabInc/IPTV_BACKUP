@@ -17,14 +17,14 @@ public class TerminalDTO {
     private String mac;
     private String description;
     private LocalDateTime registerDate;
-    private long mainServerId;
-    private long destServerId;
-    private long relayServerId;
+    private Long mainServerId;
+    private Long destServerId;
+    private Long relayServerId;
 
-    private long tcuId;
-    private long acuId;
-    private long terminalGroupId;
-    private long status;
+    private Long tcuId;
+    private Long acuId;
+    private Long terminalGroupId;
+    private Long status;
 
     public TerminalDTO(Terminal terminal) {
         this.id = terminal.getId();
