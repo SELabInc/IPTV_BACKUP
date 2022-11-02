@@ -14,5 +14,5 @@ public class ServerManagementController {
     @GetMapping("/add")
     public String resister(){
         return "serverManagement/add";
-    };
+    }
 }
