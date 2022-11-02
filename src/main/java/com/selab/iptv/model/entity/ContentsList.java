@@ -37,4 +37,7 @@ public class ContentsList {
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
 
+    @Column(name = "TemplateId")
+    private Long templateId;
+
 }

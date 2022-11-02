@@ -67,7 +67,7 @@
                                             <th>시간설정(초)</th>
                                         </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="table1Body">
                                             <tr></tr>
                                         </tbody>
                                     </table>
@@ -75,7 +75,7 @@
                                 <div class="card-footer">
                                     <div >
                                         <a  type="button" class="btn btn-danger float-right mr-2 " th:onclick="deleteItem()">삭제</a>
-                                        <a  type="button" class="btn btn-info float-right mr-2">저장</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2" th:onclick="register()">저장</a>
                                     </div>
                                 </div>
                             </div>
@@ -283,9 +283,51 @@
             }
 
         }
-        //데이터 복사 row움직이기
-        //검색 기능
-        //메뉴 탭 별로 데이터 분리
+
+        function getTemplateData() {
+            let query = location.search;
+            let param = new URLSearchParams(query);
+            let templateData = {};
+            templateData.contentLists = getTemplateList()
+            templateData.type= param.get('type');
+            templateData.part= param.get('part');
+            console.log(templateData)
+            return templateData;
+        }
+
+        function getTemplateList(){
+            const rows = document.getElementById("table1Body").getElementsByTagName("tr");
+            let itemIdList =[]
+            if(rows.length > 1){
+                for(let i=0; i<rows.length; i++ ){
+                    itemIdList.push(rows[i].getAttribute('id'))
+                }
+            }else {
+                alert("데이터를 선택해 주세요 ")
+                return false
+            }
+            console.log(itemIdList)
+            return itemIdList
+        }
+
+        function register(){
+            $.ajax({
+                type: 'POST',
+                url: '/template/add',
+                dataType : 'json',
+                data : getTemplateData(),
+                success: function (result) {
+                    swal({
+                        title : "단말기 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요 ",
+                        type: "success",
+                        closeOnClickOutside : true
+                    }, function(){
+                        location.href = "/template/selectArea";
+                    });
+                }
+            })
+        }
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
