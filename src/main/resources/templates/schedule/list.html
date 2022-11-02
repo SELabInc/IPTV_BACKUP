@@ -38,18 +38,23 @@
                                 <thead>
                                 <tr class="something">
                                     <th>No</th>
-                                    <th class="col-md-2">Name</th>
-                                    <th class="col-md-6">Description</th>
-                                    <th>RegisterDate</th>
+                                    <th class="col-md-2">스케줄 이름</th>
+                                    <th class="col-md-6">스케줄 설명</th>
+                                    <th>템플릿 형식</th>
+                                    <th>단말기 그룹</th>
+                                    <th>시작시간</th>
+                                    <th>종료시간</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
-                                <tr th:each=" streaming : ${streamingList}">
-                                    <td th:text="${streaming.id}"></td>
-                                    <td><a th:href="${'/streaming/management/' + streaming.id}"
-                                           th:text="${streaming.name}"></a></td>
-                                    <td th:text="${streaming.description}"></td>
-                                    <td th:text="${#temporals.format(streaming.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
+                                <tr >
+                                    <td >1</td>
+                                    <td>깨끗한 전기 공익광고</td>
+                                    <td 템플릿 설명></td>
+                                    <td >전체화면</td>
+                                    <td >그룹1</td>
+                                    <td >2022-05-01 01:00</td>
+                                    <td >2022-05-01 01:00</td>
                                 </tr>
                                 </tbody>
                             </table>
