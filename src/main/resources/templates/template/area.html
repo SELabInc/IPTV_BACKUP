@@ -74,9 +74,8 @@
                                 </div>
                                 <div class="card-footer">
                                     <div >
-                                        <a  type="button" class="btn btn-info float-right mr-2">위로</a>
-                                        <a  type="button" class="btn btn-info float-right mr-2">아래로</a>
-                                        <a  type="button" class="btn btn-info float-right mr-2">삭제</a>
+                                        <a  type="button" class="btn btn-danger float-right mr-2 " th:onclick="deleteItem()">삭제</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2">저장</a>
                                     </div>
                                 </div>
                             </div>
@@ -97,10 +96,10 @@
                                 </div>
                             </div>
                             <div class="card">
-                                <div class="card-header">
-                                   컨텐츠명 &nbsp &nbsp <input type="text">
-                                    <button>검색 </button>
-                                </div>
+<!--                                <div class="card-header">-->
+<!--                                   컨텐츠명 &nbsp &nbsp <input type="text">-->
+<!--                                    <button>검색 </button>-->
+<!--                                </div>-->
                                 <div class="card-body table-responsive p-0" style="height: 300px;">
                                     <table class="table table-head-fixed text-center" id="table2">
                                         <thead>
@@ -118,7 +117,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr th:each="pageData : ${pageData}">
+                                        <tr th:each="pageData : ${pageData}" id="trValue">
                                             <td><input type="checkbox" name="check-tab2" th:value="${pageData.id}"></td>
                                             <td th:text="${pageData.id}">00</td>
                                             <td>썸네일</td>
@@ -255,16 +254,7 @@
                     cell8.innerHTML = table2.rows[i + 1].cells[7].innerHTML;
                     cell9.innerHTML = table2.rows[i + 1].cells[8].innerHTML;
                     cell10.innerHTML = table2.rows[i + 1].cells[9].innerHTML;
-
-                    // // remove the transfered rows from the second table [table2]
-                    // let index = table2.rows[i + 1].rowIndex;
-                    // table2.deleteRow(index);
-                    // // we have deleted some rows so the checkboxes.length have changed
-                    // // so we have to decrement the value of i
-                    // i--;
-                    //style="cursor: move;"
-                    console.log(checkboxes.length);
-                    $("#table1").tableDnD();
+                    newRow.id=table2.rows[i + 1].cells[1].innerHTML;
                 }
             }
         }
@@ -279,6 +269,19 @@
             }else{
                 window.location.href = '/template/area?type='+value+'&part='+id;
             }
+        }
+
+        function deleteItem(){
+            const itemCheckBoxes = document.getElementsByName("check-tab1");
+            console.log(itemCheckBoxes.length);
+            console.log(itemCheckBoxes)
+            for (let i = 0; i < itemCheckBoxes.length; i++) {
+                if (itemCheckBoxes[i].checked) {
+                   const deleteElement = itemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
+
         }
         //데이터 복사 row움직이기
         //검색 기능
