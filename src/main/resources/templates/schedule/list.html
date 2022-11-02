@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>스케줄 관리</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">스케줄 관리</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{~/schedule/list}">스케줄 관리</a></li>
+                        <li class="breadcrumb-item active">스케줄 목록</li>
+                    </ol>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">스케줄 목록</h3>
+                        </div>
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                <tr class="something">
+                                    <th>No</th>
+                                    <th class="col-md-2">스케줄 이름</th>
+                                    <th class="col-md-6">스케줄 설명</th>
+                                    <th>템플릿 형식</th>
+                                    <th>단말기 그룹</th>
+                                    <th>시작시간</th>
+                                    <th>종료시간</th>
+                                </tr>
+                                </thead>
+                                <tbody id="listBody">
+                                <tr >
+                                    <td >1</td>
+                                    <td>깨끗한 전기 공익광고</td>
+                                    <td 템플릿 설명></td>
+                                    <td >전체화면</td>
+                                    <td >그룹1</td>
+                                    <td >2022-05-01 01:00</td>
+                                    <td >2022-05-01 01:00</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-4">
+                                <a th:href="@{~/schedule/add}" type="button" class="btn btn-info float-right">등록</a>
+                            </div>
+                        </div>
+<!--                        <div class="card-footer">-->
+<!--                            <div class="row" th:with="pageable = ${streamingList.getPageable()}">-->
+<!--                                <div class="col-sm-12 col-md-5">-->
+<!--                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + streamingList.getNumberOfElements()) + ' of ' + streamingList.getTotalElements() + ' entries'}">-->
+<!--                                        Showing 1 to 10 of 100 entries-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="col-sm-12 col-md-7">-->
+<!--                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"-->
+<!--                                         id="dataTable_paginate">-->
+<!--                                        <ul class="pagination justify-content-end">-->
+<!--                                            <li th:if="${!streamingList.isFirst()}" class="paginate_button"-->
+<!--                                                id="dataTable_previous">-->
+<!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                   class="page-link">Previous</a>-->
+<!--                                            </li>-->
+<!--                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
+<!--                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
+<!--                                                class="paginate_button page-item">-->
+<!--                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
+<!--                                                   class="page-link"-->
+<!--                                                   th:text="${paginateNum + 1}">1</a></li>-->
+<!--                                            <li th:if="${!streamingList.isLast()}" class="paginate_button">-->
+<!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                   class="page-link">Next</a>-->
+<!--                                            </li>-->
+<!--                                        </ul>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>
