@@ -55,27 +55,29 @@
                                     <p>Text</p>
                                 </th:block>
                             </div>
-                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 3}">
+                            <th:block th:if="${pageData.contentType == 3}">
                                 <div class="form-group mt col-12">
                                     <label for="url"> WEB URL</label>
                                     <p th:text="${pageData.url}" id="url">test@selab.com </p>
                                 </div>
                             </th:block>
-                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2 || pageData.contentType == 4}">
+                            <th:block th:if="${pageData.contentType == 4}">
                                 <div class="form-group mt col-12">
                                     <label for="text"> TEXT</label>
                                     <p th:text="${pageData.text}" id="text">test@selab.com </p>
                                 </div>
                             </th:block>
-                            <th:block th:if="${pageData.contentType == 1 || pageData.contentType == 2}">
+                            <th:block th:if="${pageData.contentType == 1}">
                                 <div class="form-group col-12">
                                     <label>동영상 파일</label>
-                                    <p th:text="${pageData.filePath}" id="filepath">test@selab.com </p>
+                                    <p th:text="${pageData.fileName}" id="filepath">test@selab.com </p>
                                 </div>
+                            </th:block>
+                            <th:block th:if="${pageData.contentType == 2}">
                                 <div class="form-group col-6">
                                     <div>
                                         <label for="thumbFilePath">썸네일 이미지 등록</label>
-                                        <p th:text="${pageData.thumbFilePath}" >test@selab.com </p>
+                                        <p th:text="${pageData.fileName}" >test@selab.com </p>
                                     </div>
                                     <input type="file" id="thumbFilePath" name="image" th:value="${pageData.thumbFilePath}">
                                 </div>
