@@ -34,11 +34,6 @@ public class ContentsList {
     private Long contentSort;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "TemplateId", nullable = false)
-    private Template template;
-
-    @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
 
