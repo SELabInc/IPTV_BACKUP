@@ -31,23 +31,18 @@ public class Template {
     private Type type;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "PartId", nullable = false)
-    private Part part;
-
-    @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
 
     @Size(max = 50)
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
+    @Column(name = "Part1")
+    private Long part1;
 
     @Size(max = 50)
-    @Column(name = "Temp2", length = 50)
-    private String temp2;
+    @Column(name = "Part2")
+    private Long part2;
 
     @Size(max = 50)
-    @Column(name = "Temp3", length = 50)
-    private String temp3;
+    @Column(name = "Part3")
+    private Long part3;
 }
