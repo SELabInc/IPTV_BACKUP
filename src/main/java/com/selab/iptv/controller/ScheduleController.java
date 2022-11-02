@@ -12,6 +12,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/schedule")
 public class ScheduleController {
 
+    @GetMapping("/list")
+    public String getList(){
+        return "schedule/list";
+    }
+
     @GetMapping("/add")
     public String resister(){
         return "schedule/add";
