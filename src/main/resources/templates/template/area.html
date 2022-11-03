@@ -179,6 +179,9 @@
     <script th:inline="javascript">
 
         $(document).ready(function() {
+            //url에 파라미터가 있는지 없는지 확인
+            //input hidden에 아무것도 없으면 1번부터,1번이들어가면 2번수행, 2번이 들어가있으면 3번 수행, 이전 table은 막혀있게?
+            // 아무것도 없으면 1부터 해야한다는 알림
             let query = location.search;
             let param = new URLSearchParams(query);
             let type = param.get('type');
@@ -298,32 +301,34 @@
         function getTemplateList(){
             const rows = document.getElementById("table1Body").getElementsByTagName("tr");
             let itemIdList =[]
-            if(rows.length > 1){
-                for(let i=0; i<rows.length; i++ ){
-                    itemIdList.push(rows[i].getAttribute('id'))
-                }
-            }else {
-                alert("데이터를 선택해 주세요 ")
-                return false
+            for(let i=0; i<rows.length; i++ ){
+                itemIdList.push(rows[i].getAttribute('id'))
             }
             console.log(itemIdList)
             return itemIdList
         }
 
         function register(){
+            const rows = document.getElementById("table1Body").getElementsByTagName("tr");
+            if(rows.length ==1){
+                alert("컨텐츠를 선택해 주세요 ")
+                return;
+            }
             $.ajax({
                 type: 'POST',
-                url: '/template/add',
+                url: '/template/addType1',
                 dataType : 'json',
                 data : getTemplateData(),
                 success: function (result) {
                     swal({
-                        title : "단말기 등록을 완료했습니다.",
-                        text: "확인 버튼을 눌러주세요 ",
+                        title : "등록되었습니다.",
+                        text: "템플릿 저장 페이지에서 등록을 완료 해주세요  ",
                         type: "success",
-                        closeOnClickOutside : true
+                        closeOnClickOutside : false
                     }, function(){
-                        location.href = "/template/selectArea";
+                        // 확인 버튼을 눌렀을때
+                        //응답받은 result 의 특정 값을 location.href의 파라미터로 넣고싶은데 그 값만 못 빼나요?
+                        // {templateId: 6, type: '1'} 이렇게 넘어와요
                     });
                 }
             })

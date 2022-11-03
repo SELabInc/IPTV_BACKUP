@@ -9,8 +9,8 @@ import java.util.List;
 @NoArgsConstructor
 public class TemplateDataDTO {
 
-    private List<Integer> contentLists;
-    private List<Integer> contentSortNumber;
+    private List<String> contentLists;
+    private List<String> contentSortNumber;
     private String type;
     private String part;
     

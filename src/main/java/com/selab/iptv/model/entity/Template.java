@@ -1,9 +1,6 @@
 package com.selab.iptv.model.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -14,6 +11,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @Entity
 @Getter
+@Builder
 @Setter
 public class Template {
     @Id
@@ -34,15 +32,15 @@ public class Template {
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
 
-    @Size(max = 50)
     @Column(name = "Part1")
     private Long part1;
 
-    @Size(max = 50)
     @Column(name = "Part2")
     private Long part2;
 
-    @Size(max = 50)
     @Column(name = "Part3")
     private Long part3;
+
+    @Column(name = "Name")
+    private String name;
 }

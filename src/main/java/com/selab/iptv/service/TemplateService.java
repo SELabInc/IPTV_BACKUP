@@ -1,7 +1,8 @@
 package com.selab.iptv.service;
 
 import com.selab.iptv.model.bean.TemplateDataDTO;
+import com.selab.iptv.model.bean.TemplateProcessData;
 
 public interface TemplateService {
-    void addTemplateData(TemplateDataDTO templateDataDTO);
+    TemplateProcessData addTemplateDataType1(TemplateDataDTO templateDataDTO);
 }
