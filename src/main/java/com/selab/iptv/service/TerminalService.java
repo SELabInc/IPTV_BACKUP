@@ -24,6 +24,7 @@ public interface TerminalService {
     /*terminal group*/
 
     Optional<TerminalGroup> getTerminalGroup(long id);
+    List<TerminalGroupDTO> getAllTerminalGroupDto();
     long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO);
     boolean isExistGroup(String name);
     void updateGroup(Long id, List<Long> addedData, List<Long> excludedData);

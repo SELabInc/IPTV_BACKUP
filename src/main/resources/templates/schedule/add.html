@@ -56,37 +56,6 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="card-footer">
-                            <!--                            <div class="row" th:with="pageable = ${subTitlePageList.getPageable()}">-->
-                            <!--                                <div class="col-sm-12 col-md-5">-->
-                            <!--                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + subTitlePageList.getNumberOfElements()) + ' of ' + subTitlePageList.getTotalElements() + ' entries'}">-->
-                            <!--                                        Showing 1 to 10 of 100 entries-->
-                            <!--                                    </div>-->
-                            <!--                                </div>-->
-                            <!--                                <div class="col-sm-12 col-md-7">-->
-                            <!--                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"-->
-                            <!--                                         id="dataTable_paginate">-->
-                            <!--                                        <ul class="pagination justify-content-end">-->
-                            <!--                                            <li th:if="${!subTitlePageList.isFirst()}" class="paginate_button"-->
-                            <!--                                                id="dataTable_previous">-->
-                            <!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link">Previous</a>-->
-                            <!--                                            </li>-->
-                            <!--                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
-                            <!--                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
-                            <!--                                                class="paginate_button page-item">-->
-                            <!--                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link"-->
-                            <!--                                                   th:text="${paginateNum + 1}">1</a></li>-->
-                            <!--                                            <li th:if="${!subTitlePageList.isLast()}" class="paginate_button">-->
-                            <!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link">Next</a>-->
-                            <!--                                            </li>-->
-                            <!--                                        </ul>-->
-                            <!--                                    </div>-->
-                            <!--                                </div>-->
-                            <!--                            </div>-->
-                        </div>
                     </div>
                 </div>
             </div>
@@ -102,54 +71,23 @@
                                 <tr>
                                     <th></th>
                                     <th>No</th>
-                                    <th class="col-md-2">그룹 ID</th>
-                                    <th class="col-md-6">비고</th>
-                                    <th>소속 단말기수</th>
+                                    <th>단말기 그룹 이름</th>
+                                    <th>비고</th>
+<!--                                    <th>소속 단말기 수</th>-->
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="listBody">
-                                <tr>
-                                    <td><input type="checkbox"></td>
-                                    <td>1</td>
-                                    <td>그룹 ID</td>
-                                    <td>비고</td>
-                                    <td>2</td>
-                                    <td>yyyy-MM-dd HH:mm</td>
-                                </tr>
+                                <tbody id="terminalGroupList">
+                                    <tr th:each="group: ${terminalGroupList}">
+                                        <td th:value="${group.id}"><input type="checkbox"></td>
+                                        <td th:text="${group.id}">00</td>
+                                        <td class="col-md-2" th:text="${group.name}">group name</td>
+                                        <td th:text="${group.description}">00</td>
+                                        <td class="col-md-2" th:text="${group.groupCount}">00</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                    </tr>
                                 </tbody>
                             </table>
-                        </div>
-                        <div class="card-footer">
-                            <!--                            <div class="row" th:with="pageable = ${subTitlePageList.getPageable()}">-->
-                            <!--                                <div class="col-sm-12 col-md-5">-->
-                            <!--                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + subTitlePageList.getNumberOfElements()) + ' of ' + subTitlePageList.getTotalElements() + ' entries'}">-->
-                            <!--                                        Showing 1 to 10 of 100 entries-->
-                            <!--                                    </div>-->
-                            <!--                                </div>-->
-                            <!--                                <div class="col-sm-12 col-md-7">-->
-                            <!--                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"-->
-                            <!--                                         id="dataTable_paginate">-->
-                            <!--                                        <ul class="pagination justify-content-end">-->
-                            <!--                                            <li th:if="${!subTitlePageList.isFirst()}" class="paginate_button"-->
-                            <!--                                                id="dataTable_previous">-->
-                            <!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link">Previous</a>-->
-                            <!--                                            </li>-->
-                            <!--                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
-                            <!--                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
-                            <!--                                                class="paginate_button page-item">-->
-                            <!--                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link"-->
-                            <!--                                                   th:text="${paginateNum + 1}">1</a></li>-->
-                            <!--                                            <li th:if="${!subTitlePageList.isLast()}" class="paginate_button">-->
-                            <!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
-                            <!--                                                   class="page-link">Next</a>-->
-                            <!--                                            </li>-->
-                            <!--                                        </ul>-->
-                            <!--                                    </div>-->
-                            <!--                                </div>-->
-                            <!--                            </div>-->
                         </div>
                     </div>
                 </div>
@@ -163,11 +101,11 @@
                         <div class="card-body">
                             <div class="form-group">
                                 <label>시작시간 </label>
-                                <input type="text" id="description" name="description" class="form-control" required>
+                                <input type="datetime-local" id="startDate" name="startDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00" required>
                             </div>
                             <div class="form-group">
                                 <label>종료 시간</label>
-                                <input type="text" id="description" name="description" class="form-control" required>
+                                <input type="datetime-local" id="endDate" name="endDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00" required>
                             </div>
                             <div class="form-group">
                                 <label>스케줄 설명 </label>
