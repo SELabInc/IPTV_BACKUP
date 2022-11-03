@@ -66,20 +66,20 @@
                             <h3 class="card-title">단말기 그룹 목록</h3>
                         </div>
                         <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
+                            <table id="terminalGroup" class="table table-bordered table-hover">
                                 <thead>
                                 <tr>
                                     <th></th>
                                     <th>No</th>
                                     <th>단말기 그룹 이름</th>
                                     <th>비고</th>
-<!--                                    <th>소속 단말기 수</th>-->
+                                    <th>소속 단말기 수</th>
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="terminalGroupList">
                                     <tr th:each="group: ${terminalGroupList}">
-                                        <td th:value="${group.id}"><input type="checkbox"></td>
+                                        <td ><input type="checkbox" name="groupCheckBox" th:value="${group.id}"></td>
                                         <td th:text="${group.id}">00</td>
                                         <td class="col-md-2" th:text="${group.name}">group name</td>
                                         <td th:text="${group.description}">00</td>
@@ -114,7 +114,7 @@
                         </div>
                     </div>
                     <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                    <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">취소</button>
+                    <button type="submit" id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="register()">취소</button>
                     <a th:href="@{~/streaming/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                 </div>
             </div>
@@ -122,7 +122,21 @@
         </div>
     </div>
     <script type="text/javascript">
+        function register(){
+            let startDate = document.getElementById('startDate').value;
+            let endDate = document.getElementById('endDate').value;
+            let groupValue = []
+            groupValue.push($("input:checkbox[name='groupCheckBox']:checked").val());
 
+            if(startDate.trim()==""){
+                alert("시작 시간을 입력하세요")
+                return;
+            }
+            if(endDate.trim()==""){
+                alert("종료 시간을 입력하세요")
+                return;
+            }
+        }
     </script>
 </th:block>
 

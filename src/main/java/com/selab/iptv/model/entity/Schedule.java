@@ -1,5 +1,6 @@
 package com.selab.iptv.model.entity;
 
+import com.selab.iptv.model.bean.ScheduleDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
