@@ -30,6 +30,16 @@ public class TemplateController {
 
     }
 
+    @GetMapping("/check")
+    @ResponseBody
+    public PostResponseStatus templateNameCheck(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if (templateService.isExist(name)) {
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
+    }
+
     @GetMapping("/area")
     public ModelAndView templateArea(@RequestParam(defaultValue = "0") int page,
                                      @RequestParam(defaultValue = "10") int size, String type) {
@@ -37,45 +47,18 @@ public class TemplateController {
         ModelAndView modelAndView = new ModelAndView("template/area");
         Page<ContentDTO> contents = contentService.getAllContent(pageable);
         String subtitle = contentService.setType(type);
-//        String partName = contentService.setPart(part);
         Paginate paginate = new Paginate(contents.getNumber(), contents.getTotalPages());
         modelAndView.addObject("subTitle", subtitle);
-//        modelAndView.addObject("partName", partName);
         modelAndView.addObject("pageData", contents);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
     }
 
-    @PostMapping("/addType1")
-    public ResponseEntity<TemplateProcessData> templateData(TemplateDataDTO templateDataDTO) {
-        TemplateProcessData data = templateService.addTemplateDataType1(templateDataDTO);
-        return new ResponseEntity<>(data, HttpStatus.OK);
-    }
-
-    @GetMapping("/addTemplateType1/{templateId}/{contentId}")
-    public ResponseEntity<PostResponseStatus> templateDataType1(@PathVariable String contentId, @PathVariable String templateId) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        log.info(contentId);
-        log.info(templateId);
-
-        //어떤 타입의 어느 영역인지랑, 컨텐츠 리스트
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
-    }
-
-    @GetMapping("/templateRegister")
-    public ModelAndView templateRegister() {
-
-        ModelAndView modelAndView = new ModelAndView("template/templateRegister");
-
-        return modelAndView;
-    }
-
-    @GetMapping("/areaTest")
-    public ModelAndView templateAreaTest() {
-
-        ModelAndView modelAndView = new ModelAndView("template/areaTest");
-
-        return modelAndView;
+    @PostMapping("/add")
+    public ResponseEntity<PostResponseStatus> templateData(TemplateDataDTO templateDataDTO) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        templateService.addTemplateData(templateDataDTO);
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
 }

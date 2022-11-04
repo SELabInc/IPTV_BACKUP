@@ -408,13 +408,13 @@
                                 <!-- 등록-->
                                 <div class="tab-pane fade" id="part4" role="tabpanel" aria-labelledby="part4-tab">
                                     <div id="savePart1">
-                                        1 영역
+                                        <span><b>1 영역</b></span>
                                         <div class="card">
                                             <div class="card-header text-center">
                                                 <span>선택된 컨텐츠</span>
                                             </div>
                                             <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                <table class="table table-head-fixed text-center " id="part1Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <table class="table table-head-fixed text-center " id="savePart1Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
                                                     <thead>
                                                     <tr>
                                                         <th></th>
@@ -429,7 +429,7 @@
                                                         <th>시간설정(초)</th>
                                                     </tr>
                                                     </thead>
-                                                    <tbody id="part1Table1Body">
+                                                    <tbody id="savePart1Table1Body">
                                                     <tr></tr>
                                                     </tbody>
                                                 </table>
@@ -443,7 +443,7 @@
                                                 <span>선택된 컨텐츠</span>
                                             </div>
                                             <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                <table class="table table-head-fixed text-center " id="part2Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <table class="table table-head-fixed text-center " id="savePart2Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
                                                     <thead>
                                                     <tr>
                                                         <th></th>
@@ -458,7 +458,7 @@
                                                         <th>시간설정(초)</th>
                                                     </tr>
                                                     </thead>
-                                                    <tbody id="part2Table1Body">
+                                                    <tbody id="savePart2Table1Body">
                                                     <tr></tr>
                                                     </tbody>
                                                 </table>
@@ -472,7 +472,7 @@
                                                 <span>선택된 컨텐츠</span>
                                             </div>
                                             <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                <table class="table table-head-fixed text-center " id="part3Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <table class="table table-head-fixed text-center " id="savePart3Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
                                                     <thead>
                                                     <tr>
                                                         <th></th>
@@ -487,7 +487,7 @@
                                                         <th>시간설정(초)</th>
                                                     </tr>
                                                     </thead>
-                                                    <tbody id="part3Table1Body">
+                                                    <tbody id="savePart3Table1Body">
                                                     <tr></tr>
                                                     </tbody>
                                                 </table>
@@ -497,14 +497,14 @@
                                     <!--  어떤 영역인지 먼저 알아야한다 type 1,2,3-->
                                     <div class="card">
                                         <div class="card-body">
-                                            <form id="terminalForm"  method="post" name="terminalForm">
+                                            <form id="templateForm"  method="post" name="templateForm">
                                                 <div class="form-group">
-                                                    <label for="terminalName"><b style="color:red">*</b> 탬플릿 이름</label>
+                                                    <label for="templateName"><b style="color:red">*</b> 탬플릿 이름</label>
                                                 </div>
                                                 <div class="input-group">
-                                                    <input type="text" id="terminalName" name="name" class="form-control" required>
+                                                    <input type="text" id="templateName" name="name" class="form-control" required>
                                                     <div class="input-group-append">
-                                                        <button type="button" id="terminalNameBtn" class="btn btn-info" th:onclick="check()">
+                                                        <button type="button" id="templateNameBtn" class="btn btn-info" th:onclick="check()">
                                                             중복확인
                                                         </button>
                                                     </div>
@@ -517,8 +517,8 @@
                                         </div>
                                     </div>
                                     <div class="mt-4">
-                                        <a   type="button" class="btn btn-danger float-right mr-2">취소</a>
-                                        <a  type="button" class="btn btn-primary float-right mr-2" id="plus">저장</a>
+                                        <a  th:href="@{~/template/selectArea}" type="button" class="btn btn-danger float-right mr-2">취소</a>
+                                        <a  type="button" class="btn btn-primary float-right mr-2" id="templateSaveData" th:onclick="register()">등록</a>
                                     </div>
                                 </div>
                             </div>
@@ -540,18 +540,15 @@
             $("#part1-tab").trigger("click");
 
             if(type =="1"){
-                //1영역만
                 $("#part2-tab").hide();
                 $("#part3-tab").hide();
                 $(".optionText").addClass( 'disabled' )
             }
             if(type =="2"){
-                //1영역만
                 $("#part3-tab").hide();
                 $(".optionText").addClass( 'disabled' )
             }
             if(type =="3"){
-                //1영역만
                 $("#part3-tab").hide();
                 $(".optionText").addClass( 'disabled' )
             }
@@ -562,9 +559,96 @@
             let plusPart3 = document.getElementById('plusPart3');
             plusPart3.addEventListener('click', part3Tab2_To_tab1);
         });
+        function register(){
+            if ($("#templateName").val().trim() =="") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+            if ($("#templateNameBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+
+            if(type== "1"){
+                let templateData = getTemplateData();
+                if(templateData.part1Lists.length == 1){
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+            if(type== "2"){
+                let templateData = getTemplateData();
+                if(templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 ){
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+            if(type== "3"){
+                let templateData = getTemplateData();
+                if(templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 || templateData.part3Lists.length == 1){
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+        }
+
+        function insertData(){
+            $.ajax({
+                type: 'POST',
+                url: '/template/add',
+                dataType : 'json',
+                data : getTemplateData(),
+                success: function (result) {
+                    swal({
+                        title : "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        // 확인 버튼을 눌렀을때 이벤트
+                    });
+                }
+            })
+        }
+
+        function getContentList(id){
+            let idName=""
+            if(id =="1"){
+                idName = "savePart1Table1Body"
+            }else if(id =="2"){
+                idName = "savePart2Table1Body"
+            }else if(id == "3"){
+                idName = "savePart3Table1Body"
+            }
+            const rows = document.getElementById(idName).getElementsByTagName("tr");
+            let itemIdList =[]
+            for(let i=0; i<rows.length; i++ ){
+                itemIdList.push(rows[i].getAttribute('id'))
+            }
+            return itemIdList
+        }
+
+        function getTemplateData() {
+            let templateData = {};
+            templateData.part1Lists = getContentList(1)
+            templateData.part2Lists = getContentList(2)
+            templateData.part3Lists = getContentList(3)
+            templateData.type= type
+            templateData.name = $('#templateName').val();
+            templateData.description = $('#description').val();
+            console.log(templateData)
+            return templateData;
+        }
         // 1영역
         function deletePart1Item(){
             const itemCheckBoxes = document.getElementsByName("part1-check-tab1");
+            const saveTabItemCheckBoxes = document.getElementsByName("part1-check-tab1-saveTab");
             console.log(itemCheckBoxes.length);
             console.log(itemCheckBoxes)
             for (let i = 0; i < itemCheckBoxes.length; i++) {
@@ -573,11 +657,18 @@
                     deleteElement.parentElement.remove()
                 }
             }
+            for (let i = 0; i < saveTabItemCheckBoxes.length; i++) {
+                if (saveTabItemCheckBoxes[i].checked) {
+                    const deleteElement = saveTabItemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
         }
 
         function part1Tab2_To_tab1() {
-            let part1Table1 = document.getElementById("part1Table1"),//암것도없음
+            let part1Table1 = document.getElementById("part1Table1"),//빈테이블
                 part1Table2 = document.getElementById("part1Table2"),
+                savePart1Table1 = document.getElementById("savePart1Table1"),
                 part1Checkboxes = document.getElementsByName("part1-check-tab2");
             for (let i = 0; i < part1Checkboxes.length; i++) {
                 if (part1Checkboxes[i].checked) {
@@ -593,7 +684,19 @@
                         cell8 = newRow.insertCell(7),
                         cell9 = newRow.insertCell(8),
                         cell10 = newRow.insertCell(9);
-                    // newRow.setAttribute("style", "cursor:move;");
+
+                    let newRowSave = savePart1Table1.insertRow(savePart1Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
                     console.log("newRow" + newRow)
                     console.log("cell1" + cell1)
                     // add values to the cells
@@ -608,6 +711,18 @@
                     cell9.innerHTML = part1Table2.rows[i + 1].cells[8].innerHTML;
                     cell10.innerHTML = part1Table2.rows[i + 1].cells[9].innerHTML;
                     newRow.id=part1Table2.rows[i + 1].cells[1].innerHTML;
+
+                    cell1Save.innerHTML = part1Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part1-check-tab2', 'part1-check-tab1-saveTab');
+                    cell2Save.innerHTML = part1Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part1Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part1Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part1Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part1Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part1Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part1Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part1Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part1Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part1Table2.rows[i + 1].cells[1].innerHTML;
                 }
             }
         }
@@ -616,6 +731,7 @@
         function part2Tab2_To_tab1() {
             let part2Table1 = document.getElementById("part2Table1"),//암것도없음
                 part2Table2 = document.getElementById("part2Table2"),
+                savePart2Table1 = document.getElementById("savePart2Table1"),
                 part2Checkboxes = document.getElementsByName("part2-check-tab2");
             for (let i = 0; i < part2Checkboxes.length; i++) {
                 if (part2Checkboxes[i].checked) {
@@ -631,7 +747,18 @@
                         cell8 = newRow.insertCell(7),
                         cell9 = newRow.insertCell(8),
                         cell10 = newRow.insertCell(9);
-                    // newRow.setAttribute("style", "cursor:move;");
+                    let newRowSave = savePart2Table1.insertRow(savePart2Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
                     console.log("newRow" + newRow)
                     console.log("cell1" + cell1)
                     // add values to the cells
@@ -646,6 +773,18 @@
                     cell9.innerHTML = part2Table2.rows[i + 1].cells[8].innerHTML;
                     cell10.innerHTML = part2Table2.rows[i + 1].cells[9].innerHTML;
                     newRow.id=part2Table2.rows[i + 1].cells[1].innerHTML;
+
+                    cell1Save.innerHTML = part2Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part2-check-tab2', 'part2-check-tab1-saveTab');
+                    cell2Save.innerHTML = part2Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part2Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part2Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part2Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part2Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part2Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part2Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part2Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part2Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part2Table2.rows[i + 1].cells[1].innerHTML;
                 }
             }
         }
@@ -665,6 +804,7 @@
         function part3Tab2_To_tab1() {
             let part3Table1 = document.getElementById("part3Table1"),//암것도없음
                 part3Table2 = document.getElementById("part3Table2"),
+                savePart3Table1 = document.getElementById("savePart3Table1"),
                 part3Checkboxes = document.getElementsByName("part3-check-tab2");
             for (let i = 0; i < part3Checkboxes.length; i++) {
                 if (part3Checkboxes[i].checked) {
@@ -680,9 +820,19 @@
                         cell8 = newRow.insertCell(7),
                         cell9 = newRow.insertCell(8),
                         cell10 = newRow.insertCell(9);
-                    // newRow.setAttribute("style", "cursor:move;");
-                    console.log("newRow" + newRow)
-                    console.log("cell1" + cell1)
+
+                    let newRowSave = savePart3Table1.insertRow(savePart3Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
                     // add values to the cells
                     cell1.innerHTML = part3Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part3-check-tab2', 'part3-check-tab1');
                     cell2.innerHTML = part3Table2.rows[i + 1].cells[1].innerHTML;
@@ -695,6 +845,18 @@
                     cell9.innerHTML = part3Table2.rows[i + 1].cells[8].innerHTML;
                     cell10.innerHTML = part3Table2.rows[i + 1].cells[9].innerHTML;
                     newRow.id=part3Table2.rows[i + 1].cells[1].innerHTML;
+
+                    cell1Save.innerHTML = part3Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part3-check-tab2', 'part3-check-tab1-saveTab');
+                    cell2Save.innerHTML = part3Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part3Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part3Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part3Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part3Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part3Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part3Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part3Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part3Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part3Table2.rows[i + 1].cells[1].innerHTML;
                 }
             }
         }
@@ -759,7 +921,29 @@
             $(".optionText").removeClass( 'disabled' );
             $(".optionUrl").removeClass( 'disabled' );
         }
-        //todo js 리팩토링 필수
+        function check(){
+            const name = $('#templateName').val().trim();
+            if(name.trim()==""){
+                alert('템플릿 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/template/check?name='+name,
+                data: name,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#templateName').attr("readonly", true);
+                        $('#templateNameBtn').attr("disabled", true);
+
+                    }
+                }
+            });
+        }
+        //todo js 리팩토링
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
