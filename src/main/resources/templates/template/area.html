@@ -34,7 +34,8 @@
                             <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b>   (<b id="partValue" th:text="${partName}">(파라미터값 표출하기)</b>)</h3>
                         </div>
                         <div class="card-body">
-                            <h4>Custom Content Below</h4>
+                            <h4>영역별 콘텐츠 등록 이후 탬플릿 저장 버튼을 눌러주세요 </h4>
+                            <br>
                             <ul class="nav nav-tabs" id="custom-content-below-tab" role="tablist">
                                 <li class="nav-item">
                                     <a class="nav-link active" id="part1-tab" data-toggle="pill" href="#part1" role="tab" aria-controls="custom-content-below-home" aria-selected="true" th:onclick="partOption1(this.getAttribute('id'))"><b>1영역 컨텐츠 선택</b></a>
@@ -46,7 +47,7 @@
                                     <a class="nav-link" id="part3-tab" data-toggle="pill" href="#part3" role="tab" aria-controls="custom-content-below-messages" aria-selected="false" th:onclick="partOption3(this.getAttribute('id'))"><b>3영역 컨텐츠 선택</b></a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" id="part4-tab" data-toggle="pill" href="#part4" role="tab" aria-controls="custom-content-below-settings" aria-selected="false"><b>템플릿 저장</b></a>
+                                    <a class="nav-link" id="part4-tab" data-toggle="pill" href="#part4" role="tab" aria-controls="custom-content-below-settings" aria-selected="false" th:onclick="templateSave()"><b>템플릿 저장</b></a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="custom-content-below-tabContent">
@@ -406,8 +407,119 @@
                                 </div>
                                 <!-- 등록-->
                                 <div class="tab-pane fade" id="part4" role="tabpanel" aria-labelledby="part4-tab">
-                                    part4
+                                    <div id="savePart1">
+                                        1 영역
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="part1Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="part1Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="savePart2">
+                                        2 영역
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="part2Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="part2Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="savePart3">
+                                        3 영역
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="part3Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="part3Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <!--  어떤 영역인지 먼저 알아야한다 type 1,2,3-->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <form id="terminalForm"  method="post" name="terminalForm">
+                                                <div class="form-group">
+                                                    <label for="terminalName"><b style="color:red">*</b> 탬플릿 이름</label>
+                                                </div>
+                                                <div class="input-group">
+                                                    <input type="text" id="terminalName" name="name" class="form-control" required>
+                                                    <div class="input-group-append">
+                                                        <button type="button" id="terminalNameBtn" class="btn btn-info" th:onclick="check()">
+                                                            중복확인
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="description">탬플릿 설명</label>
+                                                    <input type="text" id="description" name="description" class="form-control"/>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <a   type="button" class="btn btn-danger float-right mr-2">취소</a>
+                                        <a  type="button" class="btn btn-primary float-right mr-2" id="plus">저장</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -424,7 +536,6 @@
         let query = location.search;
         let param = new URLSearchParams(query);
         let type = param.get('type');
-        let part = param.get('part');
         $(document).ready(function() {
             $("#part1-tab").trigger("click");
 
@@ -599,14 +710,27 @@
                 }
             }
         }
+        // template 저장 탭
+        function templateSave() {
+            $("#partValue").html("템플릿 저장")
+            if (type == "1") {
+                $("#savePart2").hide();
+                $("#savePart3").hide();
+                // savePart1에 리스트 같이 등록
+            }
+            if (type == "2" || type == "3") {
+                $("#savePart3").hide()
+                // savePart1에 리스트 같이 등록
+                // savePart2에 리스트 같이 등록
+            }
+        }
+
         function partOption1(id){
-            alert('part1')
             $("#partValue").html(id)
             clear()
             $(".optionText").addClass( 'disabled' )
         }
         function partOption2(id){
-            alert('part2')
             $("#partValue").html(id)
             clear()
             if(type == "2"){
@@ -621,7 +745,6 @@
             }
         }
         function partOption3(id){
-            alert('part3')
             $("#partValue").html(id)
             clear()
             if(type == "4"){
@@ -636,10 +759,6 @@
             $(".optionText").removeClass( 'disabled' );
             $(".optionUrl").removeClass( 'disabled' );
         }
-
-
-
-
         //todo js 리팩토링 필수
     </script>
     <!-- jQuery UI 1.11.4 -->
