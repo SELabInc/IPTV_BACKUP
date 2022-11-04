@@ -119,6 +119,12 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
+    public List<TerminalGroupDTO> getAllTerminalGroupDto() {
+        List<TerminalGroup> terminalGroupList = terminalGroupRepository.findAll();
+        return terminalGroupList.stream().map(TerminalGroupDTO::new).collect(Collectors.toList());
+    }
+
+    @Override
     public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {
         TerminalGroup terminalGroup = new TerminalGroup().builder()
                         .name(terminalGroupDTO.getName()).description(terminalGroupDTO.getDescription()).registerDate(now()).build();

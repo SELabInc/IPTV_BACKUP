@@ -36,14 +36,8 @@
                         <div class="card-body">
                             <div>
                                 <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                    <label class="btn btn-primary" id="option1">
-                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 1 컨텐츠 선택
-                                    </label>
-                                    <label class="btn btn-primary" id="option2">
-                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 2 컨텐츠 선택
-                                    </label>
                                     <label class="btn btn-primary" id="option3">
-                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 3 컨텐츠 선택
+                                        <input type="radio" name="options" id="typeValue" autocomplete="off" th:onclick="check(this.getAttribute('value'))"> 컨텐츠 등록
                                     </label>
                                 </div>
                             </div>
@@ -103,25 +97,20 @@
     <script th:inline="javascript">
         $('input[type=radio][name=templateSample]').click(function () {
             if (this.value == "1") {
-                clear()
-                $("#option1value").attr("value", "1");
-                $("#option2").addClass( 'disabled' )
-                $("#option3").addClass( 'disabled' )
+
+                $("#typeValue").attr("value", "1");
+
             } else if (this.value == "2") {
-                clear()
-                $("#option1value").attr("value", "2");
-                $("#option2value").attr("value", "2");
-                $("#option3").addClass( 'disabled' )
+
+                $("#typeValue").attr("value", "2");
+
             } else if (this.value == "3") {
-                clear()
-                $("#option1value").attr("value", "3");
-                $("#option2value").attr("value", "3");
-                $("#option3").addClass( 'disabled' )
+
+                $("#typeValue").attr("value", "3");
+
             } else if (this.value == "4") {
-                $("#option1value").attr("value", "4");
-                $("#option2value").attr("value", "4");
-                $("#option3value").attr("value", "4");
-                clear()
+                $("#typeValue").attr("value", "4");
+
             }
         });
         function clear(){
@@ -129,11 +118,11 @@
             $("#option2").removeClass( 'disabled' );
             $("#option3").removeClass( 'disabled' );
         }
-        function check(value,id){
+        function check(value){
             if(value==null){
                 alert("템플릿을 선택하셔야 합니다.")
             }else{
-                window.location.href = '/template/area?type='+value+'&part='+id;
+                window.location.href = '/template/area?type='+value;
             }
         }
     </script>

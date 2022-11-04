@@ -29,143 +29,498 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <div class="card">
+                    <div class="card card-primary card-outline">
                         <div class="card-header">
-                            <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b>   (<b th:text="${partName}">(파라미터값 표출하기)</b>)</h3>
+                            <h3 class="card-title">템플릿 등록 - <b th:text="${subTitle}">(파라미터값 표출하기)</b>   (<b id="partValue" th:text="${partName}">(파라미터값 표출하기)</b>)</h3>
                         </div>
                         <div class="card-body">
-                            <div>
-                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                    <label class="btn btn-primary" id="option1">
-                                        <input type="radio" name="options" id="option1value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 1 컨텐츠 선택
-                                    </label>
-                                    <label class="btn btn-primary" id="option2">
-                                        <input type="radio" name="options"  id="option2value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 2 컨텐츠 선택
-                                    </label>
-                                    <label class="btn btn-primary" id="option3">
-                                        <input type="radio" name="options" id="option3value" autocomplete="off" th:onclick="check(this.getAttribute('value'), this.getAttribute('id'))"> 영역 3 컨텐츠 선택
-                                    </label> <!-- 영역별로 조회 쿼리 조회된 데이터 테이블에 뿌리기 저장 버튼을 눌렀을시 해당 영역 update, 콘텐츠 id 리스트를 저장 -->
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header text-center">
-                                    <span>선택된 컨텐츠</span>
-                                </div>
-                                <div class="card-body table-responsive p-0" style="height: 300px;">
-                                    <table class="table table-head-fixed text-center " id="table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
-                                        <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th>No</th>
-                                            <th>썸네일</th>
-                                            <th>제목</th>
-                                            <th>콘텐츠 구분</th>
-                                            <th>해상도</th>
-                                            <th>파일크기</th>
-                                            <th>확장자</th>
-                                            <th>등록일자</th>
-                                            <th>시간설정(초)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="card-footer">
-                                    <div >
-                                        <a  type="button" class="btn btn-info float-right mr-2">위로</a>
-                                        <a  type="button" class="btn btn-info float-right mr-2">아래로</a>
-                                        <a  type="button" class="btn btn-info float-right mr-2">삭제</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                    <label class="btn btn-primary" id="video">
-                                        <input type="radio" name="options"> 동영상
-                                    </label>
-                                    <label class="btn btn-primary" id="image">
-                                        <input type="radio" name="options"> 이미지
-                                    </label>
-                                    <label class="btn btn-primary" id="url">
-                                        <input type="radio" name="options">WEB URL
-                                    </label>
-                                    <label class="btn btn-primary" id="text">
-                                        <input type="radio" name="options">TEXT
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                   컨텐츠명 &nbsp &nbsp <input type="text">
-                                    <button>검색 </button>
-                                </div>
-                                <div class="card-body table-responsive p-0" style="height: 300px;">
-                                    <table class="table table-head-fixed text-center" id="table2">
-                                        <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th>No</th>
-                                            <th>썸네일</th>
-                                            <th>제목</th>
-                                            <th>콘텐츠 구분</th>
-                                            <th>해상도</th>
-                                            <th>파일크기</th>
-                                            <th>확장자</th>
-                                            <th>등록일자</th>
-                                            <th>시간설정(초)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr th:each="pageData : ${pageData}">
-                                            <td><input type="checkbox" name="check-tab2" th:value="${pageData.id}"></td>
-                                            <td th:text="${pageData.id}">00</td>
-                                            <td>썸네일</td>
-                                            <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
-                                            <td>콘텐츠 구분</td>
-                                            <td>해상도</td>
-                                            <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
-                                            <td th:text="${pageData.fileExtension}">확장자</td>
-                                            <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
-                                            <td>시간설정(초)</td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row" th:with="pageable = ${pageData.getPageable()}">
-                                        <div class="col-sm-12 col-md-5">
-                                            <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
-                                                Showing 1 to 10 of 100 entries
-                                            </div>
+                            <h4>영역별 콘텐츠 등록 이후 탬플릿 저장 버튼을 눌러주세요 </h4>
+                            <br>
+                            <ul class="nav nav-tabs" id="custom-content-below-tab" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="part1-tab" data-toggle="pill" href="#part1" role="tab" aria-controls="custom-content-below-home" aria-selected="true" th:onclick="partOption1(this.getAttribute('id'))"><b>1영역 컨텐츠 선택</b></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="part2-tab" data-toggle="pill" href="#part2" role="tab" aria-controls="custom-content-below-profile" aria-selected="false" th:onclick="partOption2(this.getAttribute('id'))"><b>2영역 컨텐츠 선택</b></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="part3-tab" data-toggle="pill" href="#part3" role="tab" aria-controls="custom-content-below-messages" aria-selected="false" th:onclick="partOption3(this.getAttribute('id'))"><b>3영역 컨텐츠 선택</b></a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="part4-tab" data-toggle="pill" href="#part4" role="tab" aria-controls="custom-content-below-settings" aria-selected="false" th:onclick="templateSave()"><b>템플릿 저장</b></a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="custom-content-below-tabContent">
+                                <!-- 1영역-->
+                                <div class="tab-pane fade active show" id="part1" role="tabpanel" aria-labelledby="part1-tab">
+                                    part1
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>선택된 컨텐츠</span>
                                         </div>
-                                        <div class="col-sm-12 col-md-7">
-                                            <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                                <ul class="pagination justify-content-end">
-                                                    <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                                        <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                                           class="page-link">Previous</a>
-                                                    </li>
-                                                    <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                                        th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                                        class="paginate_button page-item">
-                                                        <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                                           class="page-link"
-                                                           th:text="${paginateNum + 1}">1</a></li>
-                                                    <li th:if="${!pageData.isLast()}" class="paginate_button">
-                                                        <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                                           class="page-link">Next</a>
-                                                    </li>
-                                                </ul>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center " id="part1Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody id="part1Table1Body">
+                                                <tr></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div >
+                                                <a  type="button" class="btn btn-danger float-right mr-2 " th:onclick="deletePart1Item()">삭제</a>
                                             </div>
                                         </div>
                                     </div>
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="options"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="options"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="options">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="options">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="part1Table2">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="pageData : ${pageData}" id="trValue">
+                                                    <td><input type="checkbox" name="part1-check-tab2" th:value="${pageData.id}"></td>
+                                                    <td th:text="${pageData.id}">00</td>
+                                                    <td>썸네일</td>
+                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
+                                                    <td>콘텐츠 구분</td>
+                                                    <td>해상도</td>
+                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
+                                                    <td th:text="${pageData.fileExtension}">확장자</td>
+                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
+                                                    <td>시간설정(초)</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
+                                                <div class="col-sm-12 col-md-5">
+                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
+                                                        Showing 1 to 10 of 100 entries
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-7">
+                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                                        <ul class="pagination justify-content-end">
+                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Previous</a>
+                                                            </li>
+                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                                class="paginate_button page-item">
+                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link"
+                                                                   th:text="${paginateNum + 1}">1</a></li>
+                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Next</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2" id="plusPart1">선택</a>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="mt-4">
-                                <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
-                                <a  type="button" class="btn btn-info float-right mr-2" id="plus">선택</a>
+                                <!-- 2영역-->
+                                <div class="tab-pane fade" id="part2" role="tabpanel" aria-labelledby="part2-tab">
+                                    part2
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>선택된 컨텐츠</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center " id="part2Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody id="part2Table1Body">
+                                                <tr></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div >
+                                                <a  type="button" class="btn btn-danger float-right mr-2 " th:onclick="deletePart2Item()">삭제</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="options"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="options"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="options">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="options">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="part2Table2">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="pageData : ${pageData}" id="trValue">
+                                                    <td><input type="checkbox" name="part2-check-tab2" th:value="${pageData.id}"></td>
+                                                    <td th:text="${pageData.id}">00</td>
+                                                    <td>썸네일</td>
+                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
+                                                    <td>콘텐츠 구분</td>
+                                                    <td>해상도</td>
+                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
+                                                    <td th:text="${pageData.fileExtension}">확장자</td>
+                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
+                                                    <td>시간설정(초)</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
+                                                <div class="col-sm-12 col-md-5">
+                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
+                                                        Showing 1 to 10 of 100 entries
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-7">
+                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                                        <ul class="pagination justify-content-end">
+                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Previous</a>
+                                                            </li>
+                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                                class="paginate_button page-item">
+                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link"
+                                                                   th:text="${paginateNum + 1}">1</a></li>
+                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Next</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2" id="plusPart2">선택</a>
+                                    </div>
+                                </div>
+                                <!-- 3영역-->
+                                <div class="tab-pane fade" id="part3" role="tabpanel" aria-labelledby="part3-tab">
+                                    part3
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <span>선택된 컨텐츠</span>
+                                        </div>
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center " id="part3Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody id="part3Table1Body">
+                                                <tr></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div >
+                                                <a  type="button" class="btn btn-danger float-right mr-2 " th:onclick="deletePart3Item()">삭제</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="options"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="options"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="options">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="options">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                                            <table class="table table-head-fixed text-center" id="part3Table2">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>No</th>
+                                                    <th>썸네일</th>
+                                                    <th>제목</th>
+                                                    <th>콘텐츠 구분</th>
+                                                    <th>해상도</th>
+                                                    <th>파일크기</th>
+                                                    <th>확장자</th>
+                                                    <th>등록일자</th>
+                                                    <th>시간설정(초)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr th:each="pageData : ${pageData}" id="trValue">
+                                                    <td><input type="checkbox" name="part3-check-tab2" th:value="${pageData.id}"></td>
+                                                    <td th:text="${pageData.id}">00</td>
+                                                    <td>썸네일</td>
+                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
+                                                    <td>콘텐츠 구분</td>
+                                                    <td>해상도</td>
+                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
+                                                    <td th:text="${pageData.fileExtension}">확장자</td>
+                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
+                                                    <td>시간설정(초)</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="card-footer">
+                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
+                                                <div class="col-sm-12 col-md-5">
+                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
+                                                        Showing 1 to 10 of 100 entries
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-7">
+                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
+                                                        <ul class="pagination justify-content-end">
+                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Previous</a>
+                                                            </li>
+                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                                class="paginate_button page-item">
+                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link"
+                                                                   th:text="${paginateNum + 1}">1</a></li>
+                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
+                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                                   class="page-link">Next</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
+                                        <a  type="button" class="btn btn-info float-right mr-2" id="plusPart3">선택</a>
+                                    </div>
+                                </div>
+                                <!-- 등록-->
+                                <div class="tab-pane fade" id="part4" role="tabpanel" aria-labelledby="part4-tab">
+                                    <div id="savePart1">
+                                        <span><b>1 영역</b></span>
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="savePart1Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="savePart1Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="savePart2">
+                                        2 영역
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="savePart2Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="savePart2Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="savePart3">
+                                        3 영역
+                                        <div class="card">
+                                            <div class="card-header text-center">
+                                                <span>선택된 컨텐츠</span>
+                                            </div>
+                                            <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                <table class="table table-head-fixed text-center " id="savePart3Table1"  data-ondragstyle="display: block; z-index: 5; background-color: #7777cc;" data-ondragclass="">
+                                                    <thead>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th>No</th>
+                                                        <th>썸네일</th>
+                                                        <th>제목</th>
+                                                        <th>콘텐츠 구분</th>
+                                                        <th>해상도</th>
+                                                        <th>파일크기</th>
+                                                        <th>확장자</th>
+                                                        <th>등록일자</th>
+                                                        <th>시간설정(초)</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody id="savePart3Table1Body">
+                                                    <tr></tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--  어떤 영역인지 먼저 알아야한다 type 1,2,3-->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <form id="templateForm"  method="post" name="templateForm">
+                                                <div class="form-group">
+                                                    <label for="templateName"><b style="color:red">*</b> 탬플릿 이름</label>
+                                                </div>
+                                                <div class="input-group">
+                                                    <input type="text" id="templateName" name="name" class="form-control" required>
+                                                    <div class="input-group-append">
+                                                        <button type="button" id="templateNameBtn" class="btn btn-info" th:onclick="check()">
+                                                            중복확인
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="description">탬플릿 설명</label>
+                                                    <input type="text" id="description" name="description" class="form-control"/>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <a  th:href="@{~/template/selectArea}" type="button" class="btn btn-danger float-right mr-2">취소</a>
+                                        <a  type="button" class="btn btn-primary float-right mr-2" id="templateSaveData" th:onclick="register()">등록</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -178,59 +533,147 @@
 
 <th:block layout:fragment="pageCustomScript">
     <script th:inline="javascript">
-
+        let query = location.search;
+        let param = new URLSearchParams(query);
+        let type = param.get('type');
         $(document).ready(function() {
-            let query = location.search;
-            let param = new URLSearchParams(query);
-            let type = param.get('type');
-            let part = param.get('part');
-            if (type == "1") {
-                clear()
-                $("#option1value").attr("value", "1");
-                $("#option2").addClass( 'disabled' )
-                $("#option3").addClass( 'disabled' )
-            } else if (type == "2") {
-                clear()
-                $("#option1value").attr("value", "2");
-                $("#option2value").attr("value", "2");
-                $("#option3").addClass( 'disabled' )
-            } else if (type == "3") {
-                clear()
-                $("#option1value").attr("value", "3");
-                $("#option2value").attr("value", "3");
-                $("#option3").addClass( 'disabled' )
-            } else if (type == "4") {
-                $("#option1value").attr("value", "4");
-                $("#option2value").attr("value", "4");
-                $("#option3value").attr("value", "4");
-                clear()
-            }
+            $("#part1-tab").trigger("click");
 
-            if(part == "option1value"){
-                $("#text").addClass( 'disabled' )
+            if(type =="1"){
+                $("#part2-tab").hide();
+                $("#part3-tab").hide();
+                $(".optionText").addClass( 'disabled' )
             }
-
-            if(part == "option2value" && type =="2"){
-                $("#video").addClass( 'disabled' )
-                $("#image").addClass( 'disabled' )
-                $("#url").addClass( 'disabled' )
-            }else if (part == "option2value"){
-                $("#video").addClass( 'disabled' )
-                $("#text").addClass( 'disabled' )
-                $("#url").addClass( 'disabled' )
+            if(type =="2"){
+                $("#part3-tab").hide();
+                $(".optionText").addClass( 'disabled' )
             }
-
-            let plus = document.getElementById('plus');
-            plus.addEventListener('click', tab2_To_tab1);
+            if(type =="3"){
+                $("#part3-tab").hide();
+                $(".optionText").addClass( 'disabled' )
+            }
+            let plusPart1 = document.getElementById('plusPart1');
+            plusPart1.addEventListener('click', part1Tab2_To_tab1);
+            let plusPart2 = document.getElementById('plusPart2');
+            plusPart2.addEventListener('click', part2Tab2_To_tab1);
+            let plusPart3 = document.getElementById('plusPart3');
+            plusPart3.addEventListener('click', part3Tab2_To_tab1);
         });
-        function tab2_To_tab1() {
-            let table1 = document.getElementById("table1"),//암것도없음
-                table2 = document.getElementById("table2"),
-                checkboxes = document.getElementsByName("check-tab2");
-            for (let i = 0; i < checkboxes.length; i++) {
-                if (checkboxes[i].checked) {
+        function register(){
+            if ($("#templateName").val().trim() == "") {
+                alert("이름을 입력하세요 ")
+                return;
+            }
+            if ($("#templateNameBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+
+            if (type == "1") {
+                let templateData = getTemplateData();
+                if (templateData.part1Lists.length == 1) {
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+            if (type == "2" || type == "3") {
+                let templateData = getTemplateData();
+                if (templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1) {
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+            if (type == "4") {
+                let templateData = getTemplateData();
+                if (templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 || templateData.part3Lists.length == 1) {
+                    alert("영역별 컨텐츠를 선택해 주세요 ")
+                    return;
+                    console.log("d")
+                }
+                insertData()
+            }
+        }
+
+        function insertData(){
+            $.ajax({
+                type: 'POST',
+                url: '/template/add',
+                dataType : 'json',
+                data : getTemplateData(),
+                success: function (result) {
+                    swal({
+                        title : "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/template/selectArea";
+                    });
+                }
+            })
+        }
+
+        function getContentList(id){
+            let idName=""
+            if(id =="1"){
+                idName = "savePart1Table1Body"
+            }else if(id =="2"){
+                idName = "savePart2Table1Body"
+            }else if(id == "3"){
+                idName = "savePart3Table1Body"
+            }
+            const rows = document.getElementById(idName).getElementsByTagName("tr");
+            let itemIdList =[]
+            for(let i=0; i<rows.length; i++ ){
+                itemIdList.push(rows[i].getAttribute('id'))
+            }
+            return itemIdList
+        }
+
+        function getTemplateData() {
+            let templateData = {};
+            templateData.part1Lists = getContentList(1)
+            templateData.part2Lists = getContentList(2)
+            templateData.part3Lists = getContentList(3)
+            templateData.type= type
+            templateData.name = $('#templateName').val();
+            templateData.description = $('#description').val();
+            console.log(templateData)
+            return templateData;
+        }
+        // 1영역
+        function deletePart1Item(){
+            const itemCheckBoxes = document.getElementsByName("part1-check-tab1");
+            const saveTabItemCheckBoxes = document.getElementsByName("part1-check-tab1-saveTab");
+            console.log(itemCheckBoxes.length);
+            console.log(itemCheckBoxes)
+            for (let i = 0; i < itemCheckBoxes.length; i++) {
+                if (itemCheckBoxes[i].checked) {
+                    const deleteElement = itemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
+            for (let i = 0; i < saveTabItemCheckBoxes.length; i++) {
+                if (saveTabItemCheckBoxes[i].checked) {
+                    const deleteElement = saveTabItemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
+        }
+
+        function part1Tab2_To_tab1() {
+            let part1Table1 = document.getElementById("part1Table1"),//빈테이블
+                part1Table2 = document.getElementById("part1Table2"),
+                savePart1Table1 = document.getElementById("savePart1Table1"),
+                part1Checkboxes = document.getElementsByName("part1-check-tab2");
+            for (let i = 0; i < part1Checkboxes.length; i++) {
+                if (part1Checkboxes[i].checked) {
                     // create new row and cells
-                    let newRow = table1.insertRow(table1.length),
+                    let newRow = part1Table1.insertRow(part1Table1.length),
                         cell1 = newRow.insertCell(0),
                         cell2 = newRow.insertCell(1),
                         cell3 = newRow.insertCell(2),
@@ -241,48 +684,266 @@
                         cell8 = newRow.insertCell(7),
                         cell9 = newRow.insertCell(8),
                         cell10 = newRow.insertCell(9);
-                        // newRow.setAttribute("style", "cursor:move;");
+
+                    let newRowSave = savePart1Table1.insertRow(savePart1Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
                     console.log("newRow" + newRow)
                     console.log("cell1" + cell1)
                     // add values to the cells
-                    cell1.innerHTML = table2.rows[i + 1].cells[0].innerHTML.toString().replace('check-tab2', 'check-tab1');
-                    cell2.innerHTML = table2.rows[i + 1].cells[1].innerHTML;
-                    cell3.innerHTML = table2.rows[i + 1].cells[2].innerHTML;
-                    cell4.innerHTML = table2.rows[i + 1].cells[3].innerHTML;
-                    cell5.innerHTML = table2.rows[i + 1].cells[4].innerHTML;
-                    cell6.innerHTML = table2.rows[i + 1].cells[5].innerHTML;
-                    cell7.innerHTML = table2.rows[i + 1].cells[6].innerHTML;
-                    cell8.innerHTML = table2.rows[i + 1].cells[7].innerHTML;
-                    cell9.innerHTML = table2.rows[i + 1].cells[8].innerHTML;
-                    cell10.innerHTML = table2.rows[i + 1].cells[9].innerHTML;
+                    cell1.innerHTML = part1Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part1-check-tab2', 'part1-check-tab1');
+                    cell2.innerHTML = part1Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = part1Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4.innerHTML = part1Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5.innerHTML = part1Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6.innerHTML = part1Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7.innerHTML = part1Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8.innerHTML = part1Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9.innerHTML = part1Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10.innerHTML = part1Table2.rows[i + 1].cells[9].innerHTML;
+                    newRow.id=part1Table2.rows[i + 1].cells[1].innerHTML;
 
-                    // // remove the transfered rows from the second table [table2]
-                    // let index = table2.rows[i + 1].rowIndex;
-                    // table2.deleteRow(index);
-                    // // we have deleted some rows so the checkboxes.length have changed
-                    // // so we have to decrement the value of i
-                    // i--;
-                    //style="cursor: move;"
-                    console.log(checkboxes.length);
-                    $("#table1").tableDnD();
+                    cell1Save.innerHTML = part1Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part1-check-tab2', 'part1-check-tab1-saveTab');
+                    cell2Save.innerHTML = part1Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part1Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part1Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part1Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part1Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part1Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part1Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part1Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part1Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part1Table2.rows[i + 1].cells[1].innerHTML;
                 }
             }
         }
-        function clear(){
-            $("#option1").removeClass( 'disabled' );
-            $("#option2").removeClass( 'disabled' );
-            $("#option3").removeClass( 'disabled' );
-        }
-        function check(value,id){
-            if(value==null){
-                alert("템플릿을 선택하셔야 합니다.")
-            }else{
-                window.location.href = '/template/area?type='+value+'&part='+id;
+
+        // 2영역
+        function part2Tab2_To_tab1() {
+            let part2Table1 = document.getElementById("part2Table1"),//암것도없음
+                part2Table2 = document.getElementById("part2Table2"),
+                savePart2Table1 = document.getElementById("savePart2Table1"),
+                part2Checkboxes = document.getElementsByName("part2-check-tab2");
+            for (let i = 0; i < part2Checkboxes.length; i++) {
+                if (part2Checkboxes[i].checked) {
+                    // create new row and cells
+                    let newRow = part2Table1.insertRow(part2Table1.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2),
+                        cell4 = newRow.insertCell(3),
+                        cell5 = newRow.insertCell(4),
+                        cell6 = newRow.insertCell(5),
+                        cell7 = newRow.insertCell(6),
+                        cell8 = newRow.insertCell(7),
+                        cell9 = newRow.insertCell(8),
+                        cell10 = newRow.insertCell(9);
+                    let newRowSave = savePart2Table1.insertRow(savePart2Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
+                    console.log("newRow" + newRow)
+                    console.log("cell1" + cell1)
+                    // add values to the cells
+                    cell1.innerHTML = part2Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part2-check-tab2', 'part2-check-tab1');
+                    cell2.innerHTML = part2Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = part2Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4.innerHTML = part2Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5.innerHTML = part2Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6.innerHTML = part2Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7.innerHTML = part2Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8.innerHTML = part2Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9.innerHTML = part2Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10.innerHTML = part2Table2.rows[i + 1].cells[9].innerHTML;
+                    newRow.id=part2Table2.rows[i + 1].cells[1].innerHTML;
+
+                    cell1Save.innerHTML = part2Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part2-check-tab2', 'part2-check-tab1-saveTab');
+                    cell2Save.innerHTML = part2Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part2Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part2Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part2Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part2Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part2Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part2Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part2Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part2Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part2Table2.rows[i + 1].cells[1].innerHTML;
+                }
             }
         }
-        //데이터 복사 row움직이기
-        //검색 기능
-        //메뉴 탭 별로 데이터 분리
+
+        function deletePart2Item(){
+            const itemCheckBoxes = document.getElementsByName("part2-check-tab1");
+            console.log(itemCheckBoxes.length);
+            console.log(itemCheckBoxes)
+            for (let i = 0; i < itemCheckBoxes.length; i++) {
+                if (itemCheckBoxes[i].checked) {
+                    const deleteElement = itemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
+        }
+        //3영역
+        function part3Tab2_To_tab1() {
+            let part3Table1 = document.getElementById("part3Table1"),//암것도없음
+                part3Table2 = document.getElementById("part3Table2"),
+                savePart3Table1 = document.getElementById("savePart3Table1"),
+                part3Checkboxes = document.getElementsByName("part3-check-tab2");
+            for (let i = 0; i < part3Checkboxes.length; i++) {
+                if (part3Checkboxes[i].checked) {
+                    // create new row and cells
+                    let newRow = part3Table1.insertRow(part3Table1.length),
+                        cell1 = newRow.insertCell(0),
+                        cell2 = newRow.insertCell(1),
+                        cell3 = newRow.insertCell(2),
+                        cell4 = newRow.insertCell(3),
+                        cell5 = newRow.insertCell(4),
+                        cell6 = newRow.insertCell(5),
+                        cell7 = newRow.insertCell(6),
+                        cell8 = newRow.insertCell(7),
+                        cell9 = newRow.insertCell(8),
+                        cell10 = newRow.insertCell(9);
+
+                    let newRowSave = savePart3Table1.insertRow(savePart3Table1.length),
+                        cell1Save = newRowSave.insertCell(0),
+                        cell2Save = newRowSave.insertCell(1),
+                        cell3Save = newRowSave.insertCell(2),
+                        cell4Save = newRowSave.insertCell(3),
+                        cell5Save = newRowSave.insertCell(4),
+                        cell6Save = newRowSave.insertCell(5),
+                        cell7Save = newRowSave.insertCell(6),
+                        cell8Save = newRowSave.insertCell(7),
+                        cell9Save = newRowSave.insertCell(8),
+                        cell10Save = newRowSave.insertCell(9);
+
+                    // add values to the cells
+                    cell1.innerHTML = part3Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part3-check-tab2', 'part3-check-tab1');
+                    cell2.innerHTML = part3Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3.innerHTML = part3Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4.innerHTML = part3Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5.innerHTML = part3Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6.innerHTML = part3Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7.innerHTML = part3Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8.innerHTML = part3Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9.innerHTML = part3Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10.innerHTML = part3Table2.rows[i + 1].cells[9].innerHTML;
+                    newRow.id=part3Table2.rows[i + 1].cells[1].innerHTML;
+
+                    cell1Save.innerHTML = part3Table2.rows[i + 1].cells[0].innerHTML.toString().replace('part3-check-tab2', 'part3-check-tab1-saveTab');
+                    cell2Save.innerHTML = part3Table2.rows[i + 1].cells[1].innerHTML;
+                    cell3Save.innerHTML = part3Table2.rows[i + 1].cells[2].innerHTML;
+                    cell4Save.innerHTML = part3Table2.rows[i + 1].cells[3].innerHTML;
+                    cell5Save.innerHTML = part3Table2.rows[i + 1].cells[4].innerHTML;
+                    cell6Save.innerHTML = part3Table2.rows[i + 1].cells[5].innerHTML;
+                    cell7Save.innerHTML = part3Table2.rows[i + 1].cells[6].innerHTML;
+                    cell8Save.innerHTML = part3Table2.rows[i + 1].cells[7].innerHTML;
+                    cell9Save.innerHTML = part3Table2.rows[i + 1].cells[8].innerHTML;
+                    cell10Save.innerHTML = part3Table2.rows[i + 1].cells[9].innerHTML;
+                    newRowSave.id=part3Table2.rows[i + 1].cells[1].innerHTML;
+                }
+            }
+        }
+
+        function deletePart3Item(){
+            const itemCheckBoxes = document.getElementsByName("part3-check-tab1");
+            console.log(itemCheckBoxes.length);
+            console.log(itemCheckBoxes)
+            for (let i = 0; i < itemCheckBoxes.length; i++) {
+                if (itemCheckBoxes[i].checked) {
+                    const deleteElement = itemCheckBoxes[i].parentElement
+                    deleteElement.parentElement.remove()
+                }
+            }
+        }
+        // template 저장 탭
+        function templateSave() {
+            $("#partValue").html("템플릿 저장")
+            if (type == "1") {
+                $("#savePart2").hide();
+                $("#savePart3").hide();
+                // savePart1에 리스트 같이 등록
+            }
+            if (type == "2" || type == "3") {
+                $("#savePart3").hide()
+                // savePart1에 리스트 같이 등록
+                // savePart2에 리스트 같이 등록
+            }
+        }
+
+        function partOption1(id){
+            $("#partValue").html(id)
+            clear()
+            $(".optionText").addClass( 'disabled' )
+        }
+        function partOption2(id){
+            $("#partValue").html(id)
+            clear()
+            if(type == "2"){
+                $(".optionVideo").addClass( 'disabled' )
+                $(".optionImage").addClass( 'disabled' )
+                $(".optionUrl").addClass( 'disabled' )
+            }
+            if(type == "3" || type == "4"){
+                $(".optionVideo").addClass( 'disabled' )
+                $(".optionText").addClass( 'disabled' )
+                $(".optionUrl").addClass( 'disabled' )
+            }
+        }
+        function partOption3(id){
+            $("#partValue").html(id)
+            clear()
+            if(type == "4"){
+                $(".optionVideo").addClass( 'disabled' )
+                $(".optionImage").addClass( 'disabled' )
+                $(".optionUrl").addClass( 'disabled' )
+            }
+        }
+        function clear(){
+            $(".optionVideo").removeClass( 'disabled' );
+            $(".optionImage").removeClass( 'disabled' );
+            $(".optionText").removeClass( 'disabled' );
+            $(".optionUrl").removeClass( 'disabled' );
+        }
+        function check(){
+            const name = $('#templateName').val().trim();
+            if(name.trim()==""){
+                alert('템플릿 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/template/check?name='+name,
+                data: name,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#templateName').attr("readonly", true);
+                        $('#templateNameBtn').attr("disabled", true);
+
+                    }
+                }
+            });
+        }
+        //todo js 리팩토링
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
