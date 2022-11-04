@@ -560,7 +560,7 @@
             plusPart3.addEventListener('click', part3Tab2_To_tab1);
         });
         function register(){
-            if ($("#templateName").val().trim() =="") {
+            if ($("#templateName").val().trim() == "") {
                 alert("이름을 입력하세요 ")
                 return;
             }
@@ -569,27 +569,27 @@
                 return;
             }
 
-            if(type== "1"){
+            if (type == "1") {
                 let templateData = getTemplateData();
-                if(templateData.part1Lists.length == 1){
+                if (templateData.part1Lists.length == 1) {
                     alert("영역별 컨텐츠를 선택해 주세요 ")
                     return;
                     console.log("d")
                 }
                 insertData()
             }
-            if(type== "2"){
+            if (type == "2" || type == "3") {
                 let templateData = getTemplateData();
-                if(templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 ){
+                if (templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1) {
                     alert("영역별 컨텐츠를 선택해 주세요 ")
                     return;
                     console.log("d")
                 }
                 insertData()
             }
-            if(type== "3"){
+            if (type == "4") {
                 let templateData = getTemplateData();
-                if(templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 || templateData.part3Lists.length == 1){
+                if (templateData.part1Lists.length == 1 || templateData.part2Lists.length == 1 || templateData.part3Lists.length == 1) {
                     alert("영역별 컨텐츠를 선택해 주세요 ")
                     return;
                     console.log("d")
@@ -611,7 +611,7 @@
                         type: "success",
                         closeOnClickOutside : false
                     }, function(){
-                        // 확인 버튼을 눌렀을때 이벤트
+                        location.href = "/template/selectArea";
                     });
                 }
             })

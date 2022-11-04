@@ -67,9 +67,11 @@ public class TemplateServiceImpl implements TemplateService {
         Long groupId;
         if(!templateDataDTO.getPart1Lists().isEmpty()){
             templateDataDTO.getPart1Lists().remove(0);
-        } else if(!templateDataDTO.getPart2Lists().isEmpty()){
+        }
+        if(!templateDataDTO.getPart2Lists().isEmpty()){
             templateDataDTO.getPart2Lists().remove(0);
-        }else if(templateDataDTO.getPart3Lists().isEmpty()){
+        }
+        if(!templateDataDTO.getPart3Lists().isEmpty()){
             templateDataDTO.getPart3Lists().remove(0);
         }
 
@@ -79,9 +81,10 @@ public class TemplateServiceImpl implements TemplateService {
                                             .description(templateDataDTO.getDescription()).build();
         Long templateId = templateRepository.save(template).getId();
 
-        Optional<Integer> lastGroupId = contentGroupRepository.getLastGroupId();
+
         if(templateDataDTO.getType().equals("1")){
-            if(lastGroupId.isEmpty()){
+            Optional<Integer> type1Part1lastGroupId = contentGroupRepository.getLastGroupId();
+            if(type1Part1lastGroupId.isEmpty()){
                 groupId=1L;
                 for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
                     Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
@@ -89,7 +92,7 @@ public class TemplateServiceImpl implements TemplateService {
                     contentGroupRepository.save(contentGroup);
                 }
             }else{
-                groupId = Long.valueOf(lastGroupId.get() + 1);
+                groupId = Long.valueOf(type1Part1lastGroupId.get() + 1);
                 for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
                     Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
                     ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
@@ -97,10 +100,136 @@ public class TemplateServiceImpl implements TemplateService {
                 }
             }
             ContentsList contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
-            Long contentListId = listRepository.save(contentsList).getId();
+            Long type1ContentListId = listRepository.save(contentsList).getId();
             Optional<Template> finalTemplate = templateRepository.findById(templateId);
-            finalTemplate.get().setPart1(contentListId);
+            finalTemplate.get().setPart1(type1ContentListId);
             templateRepository.save(finalTemplate.get());
         }
+
+
+        if(templateDataDTO.getType().equals("2") || templateDataDTO.getType().equals("3")){
+            //type2의 part1 영역
+            Optional<Integer> tyep2part1lastGroupId = contentGroupRepository.getLastGroupId();
+            if(tyep2part1lastGroupId.isEmpty()){
+                groupId=1L;
+                for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
+                    ContentGroup contentGroup = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(contentGroup);
+                }
+            }else{
+                groupId = Long.valueOf(tyep2part1lastGroupId.get() + 1);
+                for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
+                    ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(build);
+                }
+            }
+            ContentsList type2part1contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
+            Long type2part1contentListId = listRepository.save(type2part1contentsList).getId();
+            Optional<Template> type2part1finalTemplate = templateRepository.findById(templateId);
+            type2part1finalTemplate.get().setPart1(type2part1contentListId);
+            templateRepository.save(type2part1finalTemplate.get());
+
+
+
+            //type2의 part2 영역
+            Optional<Integer> type2part2lastGroupId = contentGroupRepository.getLastGroupId();
+            if(tyep2part1lastGroupId.isEmpty()){
+                groupId=1L;
+                for(int i=0; i < templateDataDTO.getPart2Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart2Lists().get(i)));
+                    ContentGroup contentGroup = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(contentGroup);
+                }
+            }else{
+                groupId = Long.valueOf(type2part2lastGroupId.get() + 1);
+                for(int i=0; i < templateDataDTO.getPart2Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart2Lists().get(i)));
+                    ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(build);
+                }
+            }
+            ContentsList type2part2contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
+            Long type2part2contentListId = listRepository.save(type2part2contentsList).getId();
+            Optional<Template> type2part2finalTemplate = templateRepository.findById(templateId);
+            type2part2finalTemplate.get().setPart2(type2part2contentListId);
+            templateRepository.save(type2part2finalTemplate.get());
+        }
+
+        if(templateDataDTO.getType().equals("4")){
+            //type3의 part1 영역
+            Optional<Integer> tyep3part1lastGroupId = contentGroupRepository.getLastGroupId();
+            if(tyep3part1lastGroupId.isEmpty()){
+                groupId=1L;
+                for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
+                    ContentGroup contentGroup = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(contentGroup);
+                }
+            }else{
+                groupId = Long.valueOf(tyep3part1lastGroupId.get() + 1);
+                for(int i=0; i < templateDataDTO.getPart1Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart1Lists().get(i)));
+                    ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(build);
+                }
+            }
+            ContentsList type2part1contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
+            Long type2part1contentListId = listRepository.save(type2part1contentsList).getId();
+            Optional<Template> type2part1finalTemplate = templateRepository.findById(templateId);
+            type2part1finalTemplate.get().setPart1(type2part1contentListId);
+            templateRepository.save(type2part1finalTemplate.get());
+
+
+
+            //type3의 part2 영역
+            Optional<Integer> type3part2lastGroupId = contentGroupRepository.getLastGroupId();
+            if(type3part2lastGroupId.isEmpty()){
+                groupId=1L;
+                for(int i=0; i < templateDataDTO.getPart2Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart2Lists().get(i)));
+                    ContentGroup contentGroup = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(contentGroup);
+                }
+            }else{
+                groupId = Long.valueOf(type3part2lastGroupId.get() + 1);
+                for(int i=0; i < templateDataDTO.getPart2Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart2Lists().get(i)));
+                    ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(build);
+                }
+            }
+            ContentsList type2part2contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
+            Long type2part2contentListId = listRepository.save(type2part2contentsList).getId();
+            Optional<Template> type2part2finalTemplate = templateRepository.findById(templateId);
+            type2part2finalTemplate.get().setPart2(type2part2contentListId);
+            templateRepository.save(type2part2finalTemplate.get());
+
+            //type3의 part2 영역
+            Optional<Integer> type3part3lastGroupId = contentGroupRepository.getLastGroupId();
+            if(type3part3lastGroupId.isEmpty()){
+                groupId=1L;
+                for(int i=0; i < templateDataDTO.getPart3Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart3Lists().get(i)));
+                    ContentGroup contentGroup = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(contentGroup);
+                }
+            }else{
+                groupId = Long.valueOf(type3part3lastGroupId.get() + 1);
+                for(int i=0; i < templateDataDTO.getPart2Lists().size(); i++){
+                    Optional<Content> optContent = contentsRepository.findById(Long.parseLong(templateDataDTO.getPart3Lists().get(i)));
+                    ContentGroup build = new ContentGroup().builder().groupId(groupId).content(optContent.get()).registerDate(Instant.now()).build();
+                    contentGroupRepository.save(build);
+                }
+            }
+            ContentsList type3part3contentsList = new ContentsList().builder().contentGroupId(groupId).templateId(templateId).registerDate(Instant.now()).build();
+            Long type3part3contentListId = listRepository.save(type3part3contentsList).getId();
+            Optional<Template> type3part3finalTemplate = templateRepository.findById(templateId);
+            type3part3finalTemplate.get().setPart3(type3part3contentListId);
+            templateRepository.save(type3part3finalTemplate.get());
+        }// todo ref
+
+
     }
 }
