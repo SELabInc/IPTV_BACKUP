@@ -32,15 +32,15 @@ public class TemplateController {
 
     @GetMapping("/area")
     public ModelAndView templateArea(@RequestParam(defaultValue = "0") int page,
-                                     @RequestParam(defaultValue = "10") int size, String type, String part) {
+                                     @RequestParam(defaultValue = "10") int size, String type) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("template/area");
         Page<ContentDTO> contents = contentService.getAllContent(pageable);
         String subtitle = contentService.setType(type);
-        String partName = contentService.setPart(part);
+//        String partName = contentService.setPart(part);
         Paginate paginate = new Paginate(contents.getNumber(), contents.getTotalPages());
         modelAndView.addObject("subTitle", subtitle);
-        modelAndView.addObject("partName", partName);
+//        modelAndView.addObject("partName", partName);
         modelAndView.addObject("pageData", contents);
         modelAndView.addObject("paginate", paginate);
         return modelAndView;
@@ -52,12 +52,15 @@ public class TemplateController {
         return new ResponseEntity<>(data, HttpStatus.OK);
     }
 
-//    @GetMapping("/addTemplateType1/{templateId}/{contentId}")
-//    public ResponseEntity<PostResponseStatus> templateDataType1(@PathVariable String contentId, @PathVariable String templateId) {
-//        PostResponseStatus resultValue = PostResponseStatus.OK;
-//        //어떤 타입의 어느 영역인지랑, 컨텐츠 리스트
-//        return new ResponseEntity<>(resultValue, HttpStatus.OK);
-//    }
+    @GetMapping("/addTemplateType1/{templateId}/{contentId}")
+    public ResponseEntity<PostResponseStatus> templateDataType1(@PathVariable String contentId, @PathVariable String templateId) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        log.info(contentId);
+        log.info(templateId);
+
+        //어떤 타입의 어느 영역인지랑, 컨텐츠 리스트
+        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+    }
 
     @GetMapping("/templateRegister")
     public ModelAndView templateRegister() {
