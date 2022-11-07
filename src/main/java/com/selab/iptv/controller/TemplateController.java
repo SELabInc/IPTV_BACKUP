@@ -30,6 +30,18 @@ public class TemplateController {
 
     }
 
+    @GetMapping("/list")
+    public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
+                                @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
+        ModelAndView modelAndView = new ModelAndView("template/list");
+        Page<TemplateDataDTO> templateDTOList = templateService.getTemplateDTOList(pageable);
+        Paginate paginate = new Paginate(templateDTOList.getNumber(), templateDTOList.getTotalPages());
+        modelAndView.addObject("templatePage", templateDTOList);
+        modelAndView.addObject("paginate", paginate);
+        return modelAndView;
+    }
+
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus templateNameCheck(String name) {

@@ -1,11 +1,14 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TemplateDataDTO;
+import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.*;
 import com.selab.iptv.service.TemplateService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -27,17 +30,21 @@ public class TemplateServiceImpl implements TemplateService {
     }
 
     @Override
+    public Page<TemplateDataDTO> getTemplateDTOList(Pageable pageable) {
+        return templateRepository.findAll(pageable).map(template -> entityToDTO(template));
+    }
+
+    TemplateDataDTO entityToDTO(Template template) {
+        return TemplateDataDTO.builder().name(template.getName()).description(template.getDescription())
+                                        .type(template.getType().getId().toString()).id(template.getId()).registerDate(template.getRegisterDate()).build();
+    }
+
+    @Override
     public void addTemplateData(TemplateDataDTO templateDataDTO) {
         Long groupId;
-        if(!templateDataDTO.getPart1Lists().isEmpty()){
-            templateDataDTO.getPart1Lists().remove(0);
-        }
-        if(!templateDataDTO.getPart2Lists().isEmpty()){
-            templateDataDTO.getPart2Lists().remove(0);
-        }
-        if(!templateDataDTO.getPart3Lists().isEmpty()){
-            templateDataDTO.getPart3Lists().remove(0);
-        }
+        if(!templateDataDTO.getPart1Lists().isEmpty()) templateDataDTO.getPart1Lists().remove(0);
+        if(!templateDataDTO.getPart2Lists().isEmpty()) templateDataDTO.getPart2Lists().remove(0);
+        if(!templateDataDTO.getPart3Lists().isEmpty()) templateDataDTO.getPart3Lists().remove(0);
 
         Optional<Type> type = typeRepository.findById(Long.parseLong(templateDataDTO.getType()));
         Template template = new Template().builder().type(type.get())
@@ -196,4 +203,6 @@ public class TemplateServiceImpl implements TemplateService {
 
 
     }
+
+
 }
