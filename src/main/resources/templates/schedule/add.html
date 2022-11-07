@@ -32,27 +32,30 @@
                         <div class="card-header">
                             <h3 class="card-title">템플릿 목록</h3>
                         </div>
-                        <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover">
+                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                            <table class="table table-head-fixed text-nowrap">
                                 <thead>
                                 <tr>
                                     <th></th>
                                     <th>No</th>
                                     <th class="col-md-2">템플릿 이름</th>
-                                    <th class="col-md-6">템플릿 설명</th>
+                                    <th class="col-md-5">템플릿 설명</th>
                                     <th>템플릿 형식</th>
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="listBody">
-                                <tr>
-                                    <td><input type="checkbox"></td>
-                                    <td>1</td>
-                                    <td>템플릿이름</td>
-                                    <td>템플릿 설명</td>
-                                    <td>템플릿 형식</td>
-                                    <td>yyyy-MM-dd HH:mm</td>
-                                </tr>
+                                <tbody id="templateList">
+                                    <tr th:each="templateList: ${templateList}" th:id="${templateList.id}">
+                                        <td ><input type="checkbox" name="templateCheckBox" th:value="${templateList.id}"></td>
+                                        <td th:text="${templateList.id}">00</td>
+                                        <td class="col-md-2" th:text="${templateList.name}">group name</td>
+                                        <td th:text="${templateList.description}">00</td>
+                                        <td th:if="${templateList.type == '1'}">전체화면</td>
+                                        <td th:if="${templateList.type == '2'}">가로 2분할</td>
+                                        <td th:if="${templateList.type == '3'}">세로 2분할</td>
+                                        <td th:if="${templateList.type == '4'}">3분할</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(templateList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -65,8 +68,8 @@
                         <div class="card-header">
                             <h3 class="card-title">단말기 그룹 목록</h3>
                         </div>
-                        <div class="card-body">
-                            <table id="terminalGroup" class="table table-bordered table-hover">
+                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                            <table class="table table-head-fixed text-nowrap">
                                 <thead>
                                 <tr>
                                     <th></th>
@@ -77,8 +80,8 @@
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="terminalGroupList">
-                                    <tr th:each="group: ${terminalGroupList}">
+                                <tbody id="terminalList">
+                                    <tr th:each="group: ${terminalGroupList}" th:id="${group.id}">
                                         <td ><input type="checkbox" name="groupCheckBox" th:value="${group.id}"></td>
                                         <td th:text="${group.id}">00</td>
                                         <td class="col-md-2" th:text="${group.name}">group name</td>
@@ -114,7 +117,7 @@
                         </div>
                     </div>
                     <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                    <button type="submit" id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="register()">취소</button>
+                    <button  id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="delete()">취소</button>
                     <a th:href="@{~/streaming/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                 </div>
             </div>
@@ -125,8 +128,13 @@
         function register(){
             let startDate = document.getElementById('startDate').value;
             let endDate = document.getElementById('endDate').value;
-            let groupValue = []
-            groupValue.push($("input:checkbox[name='groupCheckBox']:checked").val());
+            let description = document.getElementById('description').value;
+            let templateList = getCheckedList('templateCheckBox');
+            let terminalGroupList = getCheckedList('groupCheckBox');
+            if(templateList.length==0 || terminalGroupList.length == 0){
+                alert("데이터를 선택하세요")
+                return;
+            }
 
             if(startDate.trim()==""){
                 alert("시작 시간을 입력하세요")
@@ -136,7 +144,42 @@
                 alert("종료 시간을 입력하세요")
                 return;
             }
+
+            $.ajax({
+                type: 'POST',
+                url: '/schedule/add',
+                dataType : 'json',
+                data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
+                success: function (result) {
+                    swal({
+                        title : "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/schedule/list";
+                    });
+                }
+            })
         }
+        function getCheckedList(pram) {
+            let data = [];
+            $(`input:checkbox[name=${pram}]:checked`).each(function() {
+                data.push($(this).val());
+            });
+            return data;
+        }
+
+        function getScheduleData(templateList,groupList,start,end,des) {
+            let data = {};
+            data.templateIdList = templateList
+            data.terminalGroupIdList = groupList
+            data.startDate = start
+            data.endDate = end
+            data.description = des
+            return data;
+        }
+
     </script>
 </th:block>
 

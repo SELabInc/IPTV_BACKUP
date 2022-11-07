@@ -12,7 +12,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -32,6 +34,11 @@ public class TemplateServiceImpl implements TemplateService {
     @Override
     public Page<TemplateDataDTO> getTemplateDTOList(Pageable pageable) {
         return templateRepository.findAll(pageable).map(template -> entityToDTO(template));
+    }
+
+    @Override
+    public List<TemplateDataDTO> getTemplateDTOList() {
+        return templateRepository.findAll().stream().map(template -> entityToDTO(template)).collect(Collectors.toList());
     }
 
     TemplateDataDTO entityToDTO(Template template) {

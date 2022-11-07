@@ -16,14 +16,14 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final ScheduleRepository scheduleRepository;
     @Override
     public void addSchedule(ScheduleDTO dto) {
-        Schedule schedule = DTOToEntity(dto);
-        scheduleRepository.save(schedule);
+//        Schedule schedule = DTOToEntity(dto);
+//        scheduleRepository.save(schedule);
     }
 
     Schedule DTOToEntity(ScheduleDTO dto){
         Schedule schedule = new Schedule().builder()
-                .endDate(dto.getEndDate()).startDate(dto.getStartDate()).name(dto.getName())
-                .description(dto.getDescription()).templateId(dto.getTemplateId()).terminalGroupId(dto.getTerminalGroupId())
+//                .endDate(dto.getEndDate()).startDate(dto.getStartDate()).name(dto.getName())
+//                .description(dto.getDescription())
                 .build();
         return schedule;
     }
