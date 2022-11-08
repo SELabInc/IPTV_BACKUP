@@ -1,15 +1,26 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.ScheduleDTO;
+import com.selab.iptv.model.bean.TemplateDataDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
+import com.selab.iptv.service.ScheduleService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.iptv.service.TerminalService;
+import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
@@ -19,28 +30,39 @@ import java.util.List;
 @Controller
 @RequestMapping("/schedule")
 public class ScheduleController {
-    private final TemplateService templateService;
     private final TerminalService terminalGroupService;
+    private final TemplateService templateService;
+    private final ScheduleService scheduleService;
 
 
     @GetMapping("/list")
-    public String getList(){
-        return "schedule/list";
+    public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
+                          @RequestParam(defaultValue = "10") int size) {
+        ModelAndView modelAndView = new ModelAndView("schedule/list");
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
+        Page<ScheduleDTO> schedulePage = scheduleService.getAllScheduleList(pageable);
+        Paginate paginate = new Paginate(schedulePage.getNumber(), schedulePage.getTotalPages());
+
+        modelAndView.addObject("scheduleList", schedulePage);
+        modelAndView.addObject("paginate", paginate);
+        return modelAndView;
     }
 
     @GetMapping("/add")
     public ModelAndView resister(){
         ModelAndView modelAndView = new ModelAndView("schedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
+        List<TemplateDataDTO> templateList = templateService.getTemplateDTOList();
+
         modelAndView.addObject("terminalGroupList", terminalGroupList);
+        modelAndView.addObject("templateList", templateList);
         return modelAndView;
     }
 
     @PostMapping("/add")
-    public ModelAndView resisterSchedule(ScheduleDTO dto){
-        ModelAndView modelAndView = new ModelAndView("schedule/add");
-        List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
-        modelAndView.addObject("terminalGroupList", terminalGroupList);
-        return modelAndView;
+    public ResponseEntity<PostResponseStatus> resisterSchedule(ScheduleDTO dto){
+        PostResponseStatus result = PostResponseStatus.OK;
+        scheduleService.addSchedule(dto);
+        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }
