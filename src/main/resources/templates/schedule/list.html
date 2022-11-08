@@ -38,23 +38,19 @@
                                 <thead>
                                 <tr class="something">
                                     <th>No</th>
-                                    <th class="col-md-2">스케줄 이름</th>
                                     <th class="col-md-6">스케줄 설명</th>
-                                    <th>템플릿 형식</th>
-                                    <th>단말기 그룹</th>
                                     <th>시작시간</th>
                                     <th>종료시간</th>
+                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
-                                <tr >
-                                    <td >1</td>
-                                    <td>깨끗한 전기 공익광고</td>
-                                    <td 템플릿 설명></td>
-                                    <td >전체화면</td>
-                                    <td >그룹1</td>
-                                    <td >2022-05-01 01:00</td>
-                                    <td >2022-05-01 01:00</td>
+                                <tr th:each="scheduleList : ${scheduleList.getContent()}">
+                                    <td th:text="${scheduleList.id}">00</td>
+                                    <td th:text="${scheduleList.description}">00</td>
+                                    <td class="text-left" th:text="${scheduleList.startDateEntityData}">modelName</td>
+                                    <td class="text-left" th:text="${scheduleList.endDateEntityData}">modelName</td>
+                                    <td class="col-md-2" th:text="${#temporals.format(scheduleList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -62,37 +58,37 @@
                                 <a th:href="@{~/schedule/add}" type="button" class="btn btn-info float-right">등록</a>
                             </div>
                         </div>
-<!--                        <div class="card-footer">-->
-<!--                            <div class="row" th:with="pageable = ${streamingList.getPageable()}">-->
-<!--                                <div class="col-sm-12 col-md-5">-->
-<!--                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + streamingList.getNumberOfElements()) + ' of ' + streamingList.getTotalElements() + ' entries'}">-->
-<!--                                        Showing 1 to 10 of 100 entries-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="col-sm-12 col-md-7">-->
-<!--                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"-->
-<!--                                         id="dataTable_paginate">-->
-<!--                                        <ul class="pagination justify-content-end">-->
-<!--                                            <li th:if="${!streamingList.isFirst()}" class="paginate_button"-->
-<!--                                                id="dataTable_previous">-->
-<!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
-<!--                                                   class="page-link">Previous</a>-->
-<!--                                            </li>-->
-<!--                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
-<!--                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
-<!--                                                class="paginate_button page-item">-->
-<!--                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
-<!--                                                   class="page-link"-->
-<!--                                                   th:text="${paginateNum + 1}">1</a></li>-->
-<!--                                            <li th:if="${!streamingList.isLast()}" class="paginate_button">-->
-<!--                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
-<!--                                                   class="page-link">Next</a>-->
-<!--                                            </li>-->
-<!--                                        </ul>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </div>-->
+                        <div class="card-footer">
+                            <div class="row" th:with="pageable = ${scheduleList.getPageable()}">
+                                <div class="col-sm-12 col-md-5">
+                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + scheduleList.getNumberOfElements()) + ' of ' + scheduleList.getTotalElements() + ' entries'}">
+                                        Showing 1 to 10 of 100 entries
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-7">
+                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"
+                                         id="dataTable_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li th:if="${!scheduleList.isFirst()}" class="paginate_button"
+                                                id="dataTable_previous">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Previous</a>
+                                            </li>
+                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                class="paginate_button page-item">
+                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link"
+                                                   th:text="${paginateNum + 1}">1</a></li>
+                                            <li th:if="${!scheduleList.isLast()}" class="paginate_button">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Next</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
