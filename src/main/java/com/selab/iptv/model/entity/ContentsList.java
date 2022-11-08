@@ -24,10 +24,6 @@ public class ContentsList {
     @Column(name = "Description", length = 300)
     private String description;
 
-
-    @Column(name = "ContentSort")
-    private Long contentSort;
-
     @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private Instant registerDate;
