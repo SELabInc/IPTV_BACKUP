@@ -50,10 +50,10 @@
                                     <td class="text-center" th:text="${scheduleList.id}">00</td>
                                     <td th:text="${scheduleList.name}">00</td>
                                     <td th:text="${scheduleList.description}">00</td>
-                                    <td th:if="${scheduleList.type == '1'}">전체화면</td>
-                                    <td th:if="${scheduleList.type == '2'}">가로 2분할</td>
-                                    <td th:if="${scheduleList.type == '3'}">세로 2분할</td>
-                                    <td th:if="${scheduleList.type == '4'}">3분할</td>
+                                    <td th:if="${scheduleList.type == 1}">전체화면</td>
+                                    <td th:if="${scheduleList.type == 2}">가로 2분할</td>
+                                    <td th:if="${scheduleList.type == 3}">세로 2분할</td>
+                                    <td th:if="${scheduleList.type == 4}">3분할</td>
                                     <td class="text-center" th:text="${#temporals.format(scheduleList.startDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
                                     <td class="text-center" th:text="${#temporals.format(scheduleList.endDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
                                 </tr>

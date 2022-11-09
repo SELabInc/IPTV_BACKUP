@@ -27,14 +27,15 @@ public class ScheduleServiceImpl implements ScheduleService {
         return scheduleRepository.findByName(name).isPresent();
     }
 
-    public ScheduleDTO entityToDto(Schedule schedule){
-        return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId())
+    public ScheduleDTO entityToDto(Schedule schedule, Long templateId){
+        return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId()).name(schedule.getName())
                 .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate())
-                .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate()).build();
+                .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
+                .type(templateId).build();
     }
     @Override
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {
-        return scheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule));
+        return scheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule,schedule.getTemplateId()));
     }
 
     @Override
