@@ -44,4 +44,7 @@ public class Schedule {
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 
+    @Column(name = "IsSucceed")
+    private String isSucceed;
+
 }

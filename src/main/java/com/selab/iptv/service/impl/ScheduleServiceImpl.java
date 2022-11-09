@@ -39,7 +39,8 @@ public class ScheduleServiceImpl implements ScheduleService {
         Long terminalGroupForSchedule_groupId;
         Long templateForSchedule_groupId;
 
-        Schedule schedule = new Schedule().builder().description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
+        Schedule schedule = new Schedule().builder()
+                .isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
 
         //terminalGroupId List save
@@ -69,7 +70,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         Long terminalGroupListId = terminalGroupListRepository.save(terminalGroupList).getId();
 
 
-        //templateId List save
+        //todo templateId List save 다중 선택일지 아닐지 확인 필요함
         Optional<Integer> lastGroupIdTemplateForSchedule = templateForScheduleRepository.getLastGroupId();
         if(lastGroupIdTemplateForSchedule.isEmpty()){
             templateForSchedule_groupId = 1L;
@@ -92,7 +93,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         finalSchedule.get().setTemplateId(templateListId);
         scheduleRepository.save(finalSchedule.get());
 
-        //todo  api 연동
+        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경
     }
 
 
