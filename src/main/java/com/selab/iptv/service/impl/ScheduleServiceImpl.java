@@ -22,8 +22,10 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final ScheduleRepository scheduleRepository;
     private final TerminalGroupListRepository terminalGroupListRepository;
     private final TerminalGroupForScheduleRepository terminalGroupForScheduleRepository;
-    private final TemplateListRepository templateListRepository;
-    private final TemplateForScheduleRepository templateForScheduleRepository;
+    @Override
+    public boolean isExist(String name) {
+        return scheduleRepository.findByName(name).isPresent();
+    }
 
     public ScheduleDTO entityToDto(Schedule schedule){
         return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId())
@@ -34,13 +36,15 @@ public class ScheduleServiceImpl implements ScheduleService {
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {
         return scheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule));
     }
+
     @Override
     public void addSchedule(ScheduleDTO dto) {
         Long terminalGroupForSchedule_groupId;
-        Long templateForSchedule_groupId;
 
         Schedule schedule = new Schedule().builder()
-                .isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
+                .isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
+                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now())
+                .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).name(dto.getName()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
 
         //terminalGroupId List save
@@ -69,33 +73,10 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .terminalGroupForScheduleGroupId(terminalGroupForSchedule_groupId).scheduleId(scheduleId).registerDate(Instant.now()).build();
         Long terminalGroupListId = terminalGroupListRepository.save(terminalGroupList).getId();
 
-
-        //todo templateId List save 다중 선택일지 아닐지 확인 필요함
-        Optional<Integer> lastGroupIdTemplateForSchedule = templateForScheduleRepository.getLastGroupId();
-        if(lastGroupIdTemplateForSchedule.isEmpty()){
-            templateForSchedule_groupId = 1L;
-            dto.getTemplateIdList().stream().map(s -> new TemplateForSchedule().builder()
-                    .groupId(templateForSchedule_groupId).templateId(Long.valueOf(s))
-                    .registerDate(LocalDateTime.now()).build()).forEach(templateForScheduleRepository::save);
-        }else{
-            templateForSchedule_groupId = Long.valueOf(lastGroupIdTemplateForSchedule.get() + 1);
-            dto.getTemplateIdList().stream().map(s -> new TemplateForSchedule().builder()
-                    .groupId(templateForSchedule_groupId).templateId(Long.valueOf(s))
-                    .registerDate(LocalDateTime.now()).build()).forEach(templateForScheduleRepository::save);
-        }
-        TemplateList templateList = new TemplateList().builder()
-                .templateGroupId(templateForSchedule_groupId).scheduleId(scheduleId).registerDate(LocalDateTime.now()).build();
-        Long templateListId = templateListRepository.save(templateList).getId();
-
-
         Optional<Schedule> finalSchedule = scheduleRepository.findById(scheduleId);
         finalSchedule.get().setTerminalGroupId(terminalGroupListId);
-        finalSchedule.get().setTemplateId(templateListId);
         scheduleRepository.save(finalSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경
     }
-
-
-
 }
