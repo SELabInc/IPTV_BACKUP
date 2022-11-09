@@ -47,9 +47,12 @@
                                 <tbody id="listBody">
                                 <tr th:each="template : ${templatePage.getContent()}">
                                     <td th:text="${template.id}">00</td>
-                                    <td class="text-left"><a th:text="${template.name}">jinnyryu</a></td>
+                                    <td class="text-left" th:text="${template.name}"></td>
                                     <td th:text="${template.description}">00</td>
-                                    <td th:text="${template.type}">00</td>
+                                    <td th:if="${template.type == '1'}">전체화면</td>
+                                    <td th:if="${template.type == '2'}">가로 2분할</td>
+                                    <td th:if="${template.type == '3'}">세로 2분할</td>
+                                    <td th:if="${template.type == '4'}">3분할</td>
                                     <td class="col-md-2" th:text="${#temporals.format(template.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                 </tr>
                                 </tbody>

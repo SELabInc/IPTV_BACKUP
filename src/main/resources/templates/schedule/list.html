@@ -38,19 +38,24 @@
                                 <thead>
                                 <tr class="something">
                                     <th>No</th>
-                                    <th class="col-md-6">스케줄 설명</th>
+                                    <th >스케줄 이름</th>
+                                    <th class="col-md-4">스케줄 설명</th>
+                                    <th >템플릿 형식</th>
                                     <th>시작시간</th>
                                     <th>종료시간</th>
-                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
                                 <tr th:each="scheduleList : ${scheduleList.getContent()}">
-                                    <td th:text="${scheduleList.id}">00</td>
+                                    <td class="text-center" th:text="${scheduleList.id}">00</td>
+                                    <td th:text="${scheduleList.name}">00</td>
                                     <td th:text="${scheduleList.description}">00</td>
-                                    <td class="text-left" th:text="${scheduleList.startDateEntityData}">modelName</td>
-                                    <td class="text-left" th:text="${scheduleList.endDateEntityData}">modelName</td>
-                                    <td class="col-md-2" th:text="${#temporals.format(scheduleList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                    <td th:if="${scheduleList.type == 1}">전체화면</td>
+                                    <td th:if="${scheduleList.type == 2}">가로 2분할</td>
+                                    <td th:if="${scheduleList.type == 3}">세로 2분할</td>
+                                    <td th:if="${scheduleList.type == 4}">3분할</td>
+                                    <td class="text-center" th:text="${#temporals.format(scheduleList.startDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
+                                    <td class="text-center" th:text="${#temporals.format(scheduleList.endDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
                                 </tr>
                                 </tbody>
                             </table>

@@ -1,6 +1,5 @@
 package com.selab.iptv.model.bean;
 
-import com.selab.iptv.model.entity.Schedule;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,4 +27,5 @@ public class ScheduleDTO {
     private Long terminalGroupId;
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
+    private Long type;
 }
