@@ -1,7 +1,10 @@
 package com.selab.iptv.model.bean;
 
 import com.selab.iptv.model.entity.BroadcastServer;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 

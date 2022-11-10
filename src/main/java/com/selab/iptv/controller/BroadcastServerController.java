@@ -1,11 +1,8 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.bean.BroadcastServerDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TerminalDTO;
-import com.selab.iptv.model.entity.AudioControlUnit;
 import com.selab.iptv.model.entity.BroadcastServer;
 import com.selab.iptv.service.BroadcastServerService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -23,9 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
