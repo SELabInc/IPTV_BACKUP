@@ -1,9 +1,6 @@
 package com.selab.iptv.model.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -15,6 +12,7 @@ import java.time.LocalDateTime;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
+@Setter
 public class BroadcastServer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,8 +34,8 @@ public class BroadcastServer {
     private String gateway;
 
     @Size(max = 15)
-    @Column(name = "SubNatMask", length = 15)
-    private String subNatMask;
+    @Column(name = "SubNetMask", length = 15)
+    private String subNetMask;
 
     @Size(max = 15)
     @Column(name = "ManagementServerPort", length = 15)
