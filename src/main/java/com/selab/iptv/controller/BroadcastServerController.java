@@ -1,7 +1,12 @@
 package com.selab.iptv.controller;
 
+import com.selab.iptv.exception.UserPasswordValidationException;
+import com.selab.iptv.model.bean.AudioControlUnitDTO;
 import com.selab.iptv.model.bean.BroadcastServerDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TerminalDTO;
+import com.selab.iptv.model.entity.AudioControlUnit;
+import com.selab.iptv.model.entity.BroadcastServer;
 import com.selab.iptv.service.BroadcastServerService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +19,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
+
+import javax.validation.Valid;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -59,4 +70,34 @@ public class BroadcastServerController {
         }
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
+
+    @GetMapping("/management/{id}")
+    public ModelAndView getModify(@PathVariable long id) {
+        ModelAndView modelAndView = new ModelAndView("broadcastServer/management");
+        Optional<BroadcastServer> broadcastServer = Optional.ofNullable(broadcastServerService.getBroadcastServer(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
+        ));
+        modelAndView.addObject("pageData", broadcastServer);
+        return modelAndView;
+    }
+
+    @ResponseBody
+    @PutMapping("/management/{id}")
+    public ResponseEntity<PostResponseStatus> updateData(@PathVariable long id, @Valid BroadcastServerDTO dto) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        try {
+            broadcastServerService.updateBroadcastServerData(id,dto);
+        } catch (UserPasswordValidationException e) {
+            result = PostResponseStatus.FAILED;
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @ResponseBody
+    @DeleteMapping("/management/{id}")
+    public ResponseEntity<String> deleteAcu(@PathVariable long id) {
+        broadcastServerService.delete(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
 }

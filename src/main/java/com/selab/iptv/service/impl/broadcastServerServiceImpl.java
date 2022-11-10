@@ -10,9 +10,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -33,17 +35,22 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
     }
 
     @Override
-    public void updateBroadcastServerData(BroadcastServerDTO dto) {
-        BroadcastServer broadcastServer = broadcastServerRepository.findById(dto.getId()).get();
-        broadcastServer.setName(dto.getName());
-        broadcastServer.setDescription(dto.getDescription());
-        broadcastServer.setIp(dto.getIp());
-        broadcastServer.setGateway(dto.getGateway());
-        broadcastServer.setSubNetMask(dto.getSubNetMask());
-        broadcastServer.setManagementServerPort(dto.getManagementServerPort());
-        broadcastServer.setCommandPort(dto.getCommandPort());
-        broadcastServer.setDataPort(dto.getDataPort());
-        broadcastServer.setRegisterDate(LocalDateTime.now());
+    @Transactional
+    public void updateBroadcastServerData(Long id,BroadcastServerDTO dto) {
+        Optional<BroadcastServer> broadcastServerOptional = broadcastServerRepository.findById(id);
+        if(broadcastServerOptional.isPresent()){
+            BroadcastServer broadcastServer = broadcastServerOptional.get();
+            broadcastServer.setDescription(dto.getDescription());
+            broadcastServer.setIp(dto.getIp());
+            broadcastServer.setGateway(dto.getGateway());
+            broadcastServer.setSubNetMask(dto.getSubNetMask());
+            broadcastServer.setManagementServerPort(dto.getManagementServerPort());
+            broadcastServer.setCommandPort(dto.getCommandPort());
+            broadcastServer.setDataPort(dto.getDataPort());
+            broadcastServer.setRegisterDate(LocalDateTime.now());
+        }else{
+            log.error(String.format(" update fail: broadcastServer(id:%s) not found", id));
+        }
     }
 
     @Override
@@ -61,6 +68,11 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
         BroadcastServer broadcastServer = DTOToEntity(broadcastServerDTO);
         broadcastServer.setRegisterDate(LocalDateTime.now());
         broadcastServerRepository.save(broadcastServer);
+    }
+
+    @Override
+    public Optional<BroadcastServer> getBroadcastServer(long id) {
+        return broadcastServerRepository.findById(id);
     }
 
     BroadcastServer DTOToEntity(BroadcastServerDTO dto) {

@@ -55,7 +55,7 @@ public class ScheduleController {
         return modelAndView;
     }
 
-    @GetMapping("/add")
+    @GetMapping("/addData")
     public ModelAndView resister(){
         ModelAndView modelAndView = new ModelAndView("schedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
@@ -66,7 +66,7 @@ public class ScheduleController {
         return modelAndView;
     }
 
-    @PostMapping("/add")
+    @PostMapping("/addData")
     public ResponseEntity<PostResponseStatus> resisterSchedule(ScheduleDTO dto){
         PostResponseStatus result = PostResponseStatus.OK;
         scheduleService.addSchedule(dto);

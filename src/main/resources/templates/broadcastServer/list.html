@@ -47,7 +47,8 @@
                                 <tbody id="listBody">
                                 <tr th:each="broadcastServer : ${broadcastServerPage.getContent()}">
                                     <td th:text="${broadcastServer.id}">00</td>
-                                    <td class="text-left"><a th:text="${broadcastServer.name}">jinnyryu</a></td>
+                                    <td><a th:href="${'/broadcastServer/management/' + broadcastServer.id}"
+                                           th:text="${broadcastServer.name}">jinnyryu</a></td>
                                     <td th:text="${broadcastServer.description}">00</td>
                                     <td th:text="${broadcastServer.ip}">00</td>
                                     <td class="col-md-2" th:text="${#temporals.format(broadcastServer.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
