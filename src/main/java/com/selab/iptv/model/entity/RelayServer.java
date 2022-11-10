@@ -1,8 +1,6 @@
 package com.selab.iptv.model.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -13,6 +11,7 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Data
 public class RelayServer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,8 +36,8 @@ public class RelayServer {
     private String gateway;
 
     @Size(max = 15)
-    @Column(name = "SubNatMask", length = 15)
-    private String subNatMask;
+    @Column(name = "SubNetMask", length = 15)
+    private String subNetMask;
 
     @Size(max = 15)
     @Column(name = "CommandPort", length = 15)
