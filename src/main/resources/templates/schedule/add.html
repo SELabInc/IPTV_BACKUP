@@ -190,7 +190,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/schedule/add',
+                url: '/schedule/addData',
                 dataType : 'json',
                 data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
                 success: function (result) {
