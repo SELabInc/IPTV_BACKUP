@@ -28,14 +28,18 @@ public class Tts {
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 
-    @Column(name = "Temp1", length = 50)
-    private String temp1;
+    @Column(name = "Contents")
+    private String contents;
 
-    @Column(name = "Temp2", length = 50)
-    private String temp2;
+    @Column(name = "Speed")
+    private Integer speed;
 
-    @Column(name = "Temp3", length = 50)
-    private String temp3;
+    @Column(name = "Conversion")
+    private String conversion;
+
+    @Column(name = "Voice")
+    private String voice;
+
 
 
 }
