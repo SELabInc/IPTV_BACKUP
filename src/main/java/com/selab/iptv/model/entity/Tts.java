@@ -38,7 +38,7 @@ public class Tts {
     private String conversion;
 
     @Column(name = "Voice")
-    private String voice;
+    private Integer voice;
 
 
 
