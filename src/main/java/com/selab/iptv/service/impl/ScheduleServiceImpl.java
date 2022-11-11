@@ -6,9 +6,11 @@ import com.selab.iptv.repository.*;
 import com.selab.iptv.service.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -18,6 +20,9 @@ import java.util.Optional;
 @Slf4j
 @RequiredArgsConstructor
 public class ScheduleServiceImpl implements ScheduleService {
+
+    @Value("${scheduler.addResult.api}")
+    private String schedulerAddResultApi;
 
     private final ScheduleRepository scheduleRepository;
     private final TerminalGroupListRepository terminalGroupListRepository;
@@ -78,6 +83,13 @@ public class ScheduleServiceImpl implements ScheduleService {
         finalSchedule.get().setTerminalGroupId(terminalGroupListId);
         scheduleRepository.save(finalSchedule.get());
 
-        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경
+        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+        WebClient.ResponseSpec response = WebClient.create().get()
+                .uri(uriBuilder ->
+                        uriBuilder.path(schedulerAddResultApi.trim())
+                                .queryParam("id", scheduleId)
+                                .build()
+                ).retrieve();
+        log.info("schedule api response = ", response);
     }
 }
