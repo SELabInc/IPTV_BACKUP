@@ -8,6 +8,7 @@ import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
 
@@ -59,24 +61,26 @@ public class TtsController {
     }
 
     @GetMapping("/list")
-    public String list(@PageableDefault(page = 0, size = 10, direction = Sort.Direction.DESC, sort = "registerDate") Pageable pageable, Model model) {
+    public ModelAndView list(@RequestParam(defaultValue = "0") int page,
+                       @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
+        ModelAndView modelAndView = new ModelAndView("tts/list");
 
         Page<TtsDTO> ttsList = ttsService.list(pageable);
         Paginate paginate = new Paginate(ttsList.getNumber(), ttsList.getTotalPages());
 
-        model.addAttribute("paginate", paginate);
-        model.addAttribute("ttsList", ttsList);
+        modelAndView.addObject("paginate", paginate);
+        modelAndView.addObject("ttsList", ttsList);
 
-        return "/tts/list";
+        return modelAndView;
     }
 
     @GetMapping("/management/{id}")
-    public String getTts(@PathVariable Long id, Model model) {
-
+    public ModelAndView getTts(@PathVariable Long id) {
+        ModelAndView modelAndView = new ModelAndView("tts/management");
         TtsDTO ttsDTO = ttsService.getTts(id);
-
-        model.addAttribute("tts", ttsDTO);
-        return "/tts/management";
+        modelAndView.addObject("tts", ttsDTO);
+        return modelAndView;
     }
 
     @PatchMapping("/management/{id}")
