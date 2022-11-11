@@ -61,12 +61,19 @@ public class TtsServiceImpl implements TtsService {
                 .id(ttsDTO.getId())
                 .name(ttsDTO.getName())
                 .description(ttsDTO.getDescription())
+                .speed(ttsDTO.getSpeed())
+                .conversion("F")
+                .voice(ttsDTO.getVoice())
+                .contents(ttsDTO.getContents())
                 .registerDate(LocalDateTime.now())
                 .build();
     }
 
     TtsDTO EntityToDTO(Tts tts) {
         return TtsDTO.builder()
+                .contents(tts.getContents())
+                .speed(tts.getSpeed())
+                .voice(tts.getVoice())
                 .id(tts.getId())
                 .name(tts.getName())
                 .description(tts.getDescription())

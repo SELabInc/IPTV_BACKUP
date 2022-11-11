@@ -21,4 +21,9 @@ public class TtsDTO {
 
     private LocalDateTime registerDate;
 
+    private String contents;
+    private Integer speed;
+    private Integer voice;
+    private String conversion;
+
 }
