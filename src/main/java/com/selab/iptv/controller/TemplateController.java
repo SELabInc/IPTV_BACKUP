@@ -1,6 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
+import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.service.ContentService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -13,8 +14,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.util.List;
 
 @Slf4j
 @Controller
@@ -71,6 +75,17 @@ public class TemplateController {
         PostResponseStatus result = PostResponseStatus.OK;
         templateService.addTemplateData(templateDataDTO);
         return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @PostMapping("/search")
+    public String searchType(@RequestParam(defaultValue = "0") int page,
+                             @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
+        Page<Content> searchData = templateService.getSearchData(optionType, pageable);
+        Paginate paginate = new Paginate(searchData.getNumber(), searchData.getTotalPages());
+        model.addAttribute("pageData", searchData);
+        model.addAttribute("paginate", paginate);
+        return "template/area";
     }
 
 // todo 이후에 템플릿 수정 삭제 기능 추가될 가능성 있음
