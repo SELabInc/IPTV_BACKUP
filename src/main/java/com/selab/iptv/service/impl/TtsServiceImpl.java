@@ -72,6 +72,7 @@ public class TtsServiceImpl implements TtsService {
     TtsDTO EntityToDTO(Tts tts) {
         return TtsDTO.builder()
                 .contents(tts.getContents())
+                .conversion(tts.getConversion())
                 .speed(tts.getSpeed())
                 .voice(tts.getVoice())
                 .id(tts.getId())

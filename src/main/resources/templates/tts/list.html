@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
       layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
-    <title>사용자 관리</title>
+    <title>TTS 관리</title>
 </head>
 <body>
 
@@ -12,13 +12,13 @@
         <div class="container">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1 class="m-0">tts 목록</h1>
+                    <h1 class="m-0">TTS 목록</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a th:href="@{~/tts/list}">tts 관리</a></li>
-                        <li class="breadcrumb-item active">tts 목록</li>
+                        <li class="breadcrumb-item"><a th:href="@{~/tts/list}">TTS 관리</a></li>
+                        <li class="breadcrumb-item active">TTS 목록</li>
                     </ol>
                 </div>
             </div>
@@ -31,16 +31,17 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">tts 목록</h3>
+                            <h3 class="card-title">TTS 목록</h3>
                         </div>
                         <div class="card-body">
                             <table id="example2" class="table table-bordered table-hover">
                                 <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th class="col-md-2">Name</th>
-                                    <th class="col-md-6">Description</th>
-                                    <th>RegisterDate</th>
+                                    <th class="col-md-2">TTS 명</th>
+                                    <th class="col-md-6">TTS 설명</th>
+                                    <th>변환상태</th>
+                                    <th>등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -49,6 +50,8 @@
                                     <td><a th:href="${'/tts/management/' + tts.id}"
                                            th:text="${tts.name}"></a></td>
                                     <td th:text="${tts.description}"></td>
+                                    <td th:if="${tts.conversion == 'F'}">대기중</td>
+                                    <td th:if="${tts.conversion == 'T'}">완료</td>
                                     <td th:text="${#temporals.format(tts.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
                                 </tr>
                                 </tbody>
