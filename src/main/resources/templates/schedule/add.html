@@ -188,6 +188,11 @@
                 return;
             }
 
+            if(startDate > endDate){
+                alert("시작 시간은 종료시간 이후일 수 없습니다.")
+                return;
+            }
+
             $.ajax({
                 type: 'POST',
                 url: '/schedule/addData',
