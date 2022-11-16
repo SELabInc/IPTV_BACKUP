@@ -27,16 +27,18 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final ScheduleRepository scheduleRepository;
     private final TerminalGroupListRepository terminalGroupListRepository;
     private final TerminalGroupForScheduleRepository terminalGroupForScheduleRepository;
+    private final TemplateRepository templateRepository;
     @Override
     public boolean isExist(String name) {
         return scheduleRepository.findByName(name).isPresent();
     }
 
     public ScheduleDTO entityToDto(Schedule schedule, Long templateId){
+        Type type = templateRepository.findById(templateId).get().getType();
         return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId()).name(schedule.getName())
                 .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate())
                 .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
-                .type(templateId).build();
+                .type(type.getId()).build();
     }
     @Override
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {

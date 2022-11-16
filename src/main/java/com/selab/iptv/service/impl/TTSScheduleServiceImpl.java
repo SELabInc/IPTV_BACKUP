@@ -3,7 +3,6 @@ package com.selab.iptv.service.impl;
 import com.selab.iptv.model.bean.TTSScheduleDTO;
 import com.selab.iptv.model.entity.TTSSchedule;
 import com.selab.iptv.model.entity.TTSTerminalGroupList;
-import com.selab.iptv.model.entity.TerminalGroupForSchedule;
 import com.selab.iptv.model.entity.TerminalGroupForTTSSchedule;
 import com.selab.iptv.repository.TTSScheduleRepository;
 import com.selab.iptv.repository.TTSTerminalGroupListRepository;
@@ -15,7 +14,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -30,7 +28,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule){
         return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId())
-                .startDate(ttsSchedule.getStartDate().toString()).endDate(ttsSchedule.getEndDate().toString()).description(ttsSchedule.getDescription())
+                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
                 .name(ttsSchedule.getName()).registerDate(ttsSchedule.getRegisterDate()).build();
     }
 
