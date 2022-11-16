@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>IPTV MP3 스케줄 등록</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h6 class="m-0 font-weight-bold text-primary">MP3 스케줄 등록</h6>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="/">홈</a></li>
+                        <li class="breadcrumb-item"><a>MP3 스케줄 관리</a></li>
+                        <li class="breadcrumb-item active">MP3 스케줄 등록</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><b style="color:red">*</b>MP3 목록</h3>
+                        </div>
+                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                            <table class="table table-head-fixed text-nowrap">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>No</th>
+                                    <th class="col-md-2">템플릿 이름</th>
+                                    <th class="col-md-5">템플릿 설명</th>
+                                    <th>템플릿 형식</th>
+                                    <th>등록일</th>
+                                </tr>
+                                </thead>
+                                <tbody id="templateList">
+                                    <tr th:each="templateList: ${templateList}" th:id="${templateList.id}">
+                                        <td >
+                                            <input type="radio" name="templateCheckBox" th:value="${templateList.id}" id="templateData">
+                                        </td>
+                                        <td th:text="${templateList.id}">00</td>
+                                        <td class="col-md-2" th:text="${templateList.name}">group name</td>
+                                        <td th:text="${templateList.description}">00</td>
+                                        <td th:if="${templateList.type == '1'}">전체화면</td>
+                                        <td th:if="${templateList.type == '2'}">가로 2분할</td>
+                                        <td th:if="${templateList.type == '3'}">세로 2분할</td>
+                                        <td th:if="${templateList.type == '4'}">3분할</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(templateList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><b style="color:red">*</b>단말기 그룹 목록</h3>
+                        </div>
+                        <div class="card-body table-responsive p-0" style="height: 300px;">
+                            <table class="table table-head-fixed text-nowrap">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>No</th>
+                                    <th>단말기 그룹 이름</th>
+                                    <th>비고</th>
+                                    <th>소속 단말기 수</th>
+                                    <th>등록일</th>
+                                </tr>
+                                </thead>
+                                <tbody id="terminalList">
+                                    <tr th:each="group: ${terminalGroupList}" th:id="${group.id}">
+                                        <td ><input type="checkbox" name="groupCheckBox" th:value="${group.id}"></td>
+                                        <td th:text="${group.id}">00</td>
+                                        <td class="col-md-2" th:text="${group.name}">group name</td>
+                                        <td th:text="${group.description}">00</td>
+                                        <td class="col-md-2" th:text="${group.groupCount}">00</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">일정 등록</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label><b style="color:red">*</b>시작시간 </label>
+                                <input type="datetime-local" id="startDate" name="startDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00" required>
+                            </div>
+                            <div class="form-group">
+                                <label><b style="color:red">*</b>종료 시간</label>
+                                <input type="datetime-local" id="endDate" name="endDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="scheduleName"><b style="color:red">*</b> 스케줄 이름</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="scheduleName" name="name" class="form-control" required>
+                                <div class="input-group-append">
+                                    <button type="button" id="scheduleNameBtn" class="btn btn-info" th:onclick="check()">
+                                        중복확인
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>스케줄 설명 </label>
+                                <input type="text" id="description" name="description" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
+                    <button  id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="delete()">취소</button>
+                    <a th:href="@{~/mp3schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script type="text/javascript">
+        function check(){
+            const name = $('#scheduleName').val().trim();
+            if(name.trim()==""){
+                alert('스케줄 이름을 입력하세요')
+                return;
+            }
+            $.ajax({
+                type : 'GET',
+                url : '/mp3schedule/check?name='+name,
+                data: name,
+                success : function(result){
+                    if (result == 'ID_DUPLICATED') {
+                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
+                    }else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        $('#scheduleName').attr("readonly", true);
+                        $('#scheduleNameBtn').attr("disabled", true);
+                    }
+                }
+            });
+        }
+        function register(){
+            let startDate = document.getElementById('startDate').value;
+            let endDate = document.getElementById('endDate').value;
+            let description = document.getElementById('description').value;
+            let templateList = getCheckedList('templateCheckBox');
+            let terminalGroupList = getCheckedList('groupCheckBox');
+
+            if ($("#scheduleName").val().trim() == "") {
+                alert("스케줄 이름을 입력하세요 ")
+                return;
+            }
+            if ($("#scheduleNameBtn").attr("disabled") != "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+                return;
+            }
+            if(templateList.length==0 || terminalGroupList.length == 0){
+                alert("데이터를 선택하세요")
+                return;
+            }
+
+            if(startDate.trim()==""){
+                alert("시작 시간을 입력하세요")
+                return;
+            }
+            if(endDate.trim()==""){
+                alert("종료 시간을 입력하세요")
+                return;
+            }
+
+            if(startDate > endDate){
+                alert("시작 시간은 종료시간 이후일 수 없습니다.")
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: '/mp3schedule/addData',
+                dataType : 'json',
+                data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
+                success: function (result) {
+                    swal({
+                        title : "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/schedule/list";
+                    });
+                }
+            })
+        }
+        function getCheckedList(pram) {
+            let data = [];
+            $(`input[name=${pram}]:checked`).each(function() {
+                data.push($(this).val());
+            });
+            return data;
+        }
+
+        function getScheduleData(templateList,groupList,start,end,des) {
+            let data = {};
+            data.templateIdList = templateList
+            data.terminalGroupIdList = groupList
+            data.startDate = start
+            data.endDate = end
+            data.description = des
+            data.name = $("#scheduleName").val()
+            return data;
+        }
+    </script>
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>
