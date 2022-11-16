@@ -1,17 +1,18 @@
 package com.selab.iptv.model.entity;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
-@Data
 @Entity
 @Builder
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Setter
 public class TTSSchedule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,36 +20,27 @@ public class TTSSchedule {
     private Long id;
 
     @Column(name = "TTSId")
-    private Long tTSId;
+    private Long ttsId;
 
     @Column(name = "TerminalGroupId")
     private Long terminalGroupId;
 
-    @NotNull
-    @Column(name = "StartDate", nullable = false)
+    @Column(name = "StartDate")
     private LocalDateTime startDate;
 
-    @NotNull
-    @Column(name = "EndDate", nullable = false)
+    @Column(name = "EndDate")
     private LocalDateTime endDate;
 
-    @Size(max = 300)
-    @Column(name = "Description", length = 300)
+    @Column(name = "Description")
     private String description;
 
-    @NotNull
-    @Column(name = "Name", nullable = false, length = 45)
+    @Column(name = "Name")
     private String name;
 
-    @NotNull
-    @Column(name = "IsSucceed", nullable = false, length = 10)
+    @Column(name = "IsSucceed")
     private String isSucceed;
 
-    @NotNull
-    @Column(name = "RegisterDate", nullable = false)
+    @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
 
-    public TTSSchedule() {
-
-    }
 }

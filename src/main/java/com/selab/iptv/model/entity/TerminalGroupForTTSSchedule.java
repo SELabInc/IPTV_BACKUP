@@ -1,15 +1,16 @@
 package com.selab.iptv.model.entity;
 
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Entity
-@Data
 @Builder
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
 public class TerminalGroupForTTSSchedule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,8 +26,4 @@ public class TerminalGroupForTTSSchedule {
     @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
-
-    public TerminalGroupForTTSSchedule() {
-
-    }
 }

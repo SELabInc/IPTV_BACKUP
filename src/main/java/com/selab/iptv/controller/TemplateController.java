@@ -77,15 +77,26 @@ public class TemplateController {
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
-    @PostMapping("/search")
-    public String searchType(@RequestParam(defaultValue = "0") int page,
-                             @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
+//    @PostMapping("/search")
+//    public String searchType(@RequestParam(defaultValue = "0") int page,
+//                             @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
+//        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
+//        Page<Content> searchData = templateService.getSearchData(optionType, pageable);
+//        Paginate paginate = new Paginate(searchData.getNumber(), searchData.getTotalPages());
+//        model.addAttribute("pageData", searchData);
+//        model.addAttribute("paginate", paginate);
+//        return "template/contentList";
+//    }
+
+    @RequestMapping("/search")
+    public ResponseEntity searchType(@RequestParam(defaultValue = "0") int page,
+                                                @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         Page<Content> searchData = templateService.getSearchData(optionType, pageable);
         Paginate paginate = new Paginate(searchData.getNumber(), searchData.getTotalPages());
         model.addAttribute("pageData", searchData);
         model.addAttribute("paginate", paginate);
-        return "template/area";
+        return new ResponseEntity<>(model, HttpStatus.OK);
     }
 
 // todo 이후에 템플릿 수정 삭제 기능 추가될 가능성 있음
