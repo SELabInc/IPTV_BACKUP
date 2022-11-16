@@ -41,6 +41,11 @@ public class TemplateServiceImpl implements TemplateService {
         return templateRepository.findAll().stream().map(template -> entityToDTO(template)).collect(Collectors.toList());
     }
 
+    @Override
+    public Page<Content> getSearchData(String optionType,Pageable paging) {
+        return contentsRepository.findByContentType(Integer.parseInt(optionType), paging);
+    }
+
     TemplateDataDTO entityToDTO(Template template) {
         return TemplateDataDTO.builder().name(template.getName()).description(template.getDescription())
                                         .type(template.getType().getId().toString()).id(template.getId()).registerDate(template.getRegisterDate()).build();

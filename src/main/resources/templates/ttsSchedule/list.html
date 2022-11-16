@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>TTS 스케줄 관리</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">TTS 스케줄 관리</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{~/ttsSchedule/list}">TTS 스케줄 관리</a></li>
+                        <li class="breadcrumb-item active">스케줄 목록</li>
+                    </ol>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"> TTS 스케줄 목록</h3>
+                        </div>
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                <tr class="something">
+                                    <th>No</th>
+                                    <th >스케줄 이름</th>
+                                    <th class="col-md-4">스케줄 설명</th>
+                                    <th>시작시간</th>
+                                    <th>종료시간</th>
+                                </tr>
+                                </thead>
+                                <tbody id="listBody">
+                                <tr th:each="ttsSchedulePage : ${ttsSchedulePage.getContent()}">
+                                    <td class="text-center" th:text="${ttsSchedulePage.id}">00</td>
+                                    <td th:text="${ttsSchedulePage.name}">00</td>
+                                    <td th:text="${ttsSchedulePage.description}">00</td>
+                                    <td class="text-center" th:text="${#temporals.format(ttsSchedulePage.startDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
+                                    <td class="text-center" th:text="${#temporals.format(ttsSchedulePage.endDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-4">
+                                <a th:href="@{~/ttsSchedule/addData}" type="button" class="btn btn-info float-right">등록</a>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="row" th:with="pageable = ${ttsSchedulePage.getPageable()}">
+                                <div class="col-sm-12 col-md-5">
+                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + ttsSchedulePage.getNumberOfElements()) + ' of ' + ttsSchedulePage.getTotalElements() + ' entries'}">
+                                        Showing 1 to 10 of 100 entries
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-7">
+                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"
+                                         id="dataTable_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li th:if="${!ttsSchedulePage.isFirst()}" class="paginate_button"
+                                                id="dataTable_previous">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Previous</a>
+                                            </li>
+                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                class="paginate_button page-item">
+                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link"
+                                                   th:text="${paginateNum + 1}">1</a></li>
+                                            <li th:if="${!ttsSchedulePage.isLast()}" class="paginate_button">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Next</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+
+    <!-- jQuery UI 1.11.4 -->
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button)
+    </script>
+    <!-- ChartJS -->
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <!-- Sparkline -->
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <!-- jQuery Knob Chart -->
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

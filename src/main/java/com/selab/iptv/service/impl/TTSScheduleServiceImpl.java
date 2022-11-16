@@ -1,0 +1,83 @@
+package com.selab.iptv.service.impl;
+
+import com.selab.iptv.model.bean.TTSScheduleDTO;
+import com.selab.iptv.model.entity.TTSSchedule;
+import com.selab.iptv.model.entity.TTSTerminalGroupList;
+import com.selab.iptv.model.entity.TerminalGroupForTTSSchedule;
+import com.selab.iptv.repository.TTSScheduleRepository;
+import com.selab.iptv.repository.TTSTerminalGroupListRepository;
+import com.selab.iptv.repository.TerminalGroupForTTSScheduleRepository;
+import com.selab.iptv.service.TTSScheduleService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class TTSScheduleServiceImpl implements TTSScheduleService {
+
+    private final TTSScheduleRepository ttsScheduleRepository;
+    private final TTSTerminalGroupListRepository ttsTerminalGroupListRepo;
+    private final TerminalGroupForTTSScheduleRepository terminalGroupForTtsScheduleRepo;
+
+    public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule){
+        return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId())
+                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
+                .name(ttsSchedule.getName()).registerDate(ttsSchedule.getRegisterDate()).build();
+    }
+
+    @Override
+    public void addTTSSchedule(TTSScheduleDTO dto) {
+        Long terminalGroupForTtsSchedule_groupId;
+
+        TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0)))
+                .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
+                .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).build();
+        Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
+
+        Optional<Integer> lastGroupIdTerminalGroupForTTSSchedule = terminalGroupForTtsScheduleRepo.getLastGroupId();
+
+        if(lastGroupIdTerminalGroupForTTSSchedule.isEmpty()){
+            terminalGroupForTtsSchedule_groupId =1L;
+            insertTerminalGroupIdLIstForTtsSchedule(terminalGroupForTtsSchedule_groupId, dto);
+        }else{
+            terminalGroupForTtsSchedule_groupId = Long.valueOf(lastGroupIdTerminalGroupForTTSSchedule.get()+1);
+            insertTerminalGroupIdLIstForTtsSchedule(terminalGroupForTtsSchedule_groupId, dto);
+        }
+
+        TTSTerminalGroupList terminalGroupList = new TTSTerminalGroupList().builder()
+                .terminalGroupForScheduleGroupId(terminalGroupForTtsSchedule_groupId)
+                .ttsScheduleId(ttsScheduleId).registerDate(LocalDateTime.now()).build();
+        Long ttsTerminalGroupListId = ttsTerminalGroupListRepo.save(terminalGroupList).getId();
+
+        Optional<TTSSchedule> finalTtsSchedule = ttsScheduleRepository.findById(ttsScheduleId);
+        finalTtsSchedule.get().setTerminalGroupId(ttsTerminalGroupListId);
+        ttsScheduleRepository.save(finalTtsSchedule.get());
+    }
+
+    private void insertTerminalGroupIdLIstForTtsSchedule(Long groupIdForTtsSchedule,TTSScheduleDTO dto) {
+        for(int i = 0; i < dto.getTerminalGroupIdList().size(); i++){
+            TerminalGroupForTTSSchedule forTtsSchedule = new TerminalGroupForTTSSchedule().builder()
+                    .groupId(groupIdForTtsSchedule)
+                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .registerDate(LocalDateTime.now()).build();
+            terminalGroupForTtsScheduleRepo.save(forTtsSchedule);
+        }
+    }
+
+    @Override
+    public Page<TTSScheduleDTO> getAllTTSScheduleList(Pageable pageable) {
+        return ttsScheduleRepository.findAll(pageable).map(ttsSchedule -> entityToDto(ttsSchedule));
+    }
+
+    @Override
+    public boolean isExist(String name) {
+        return ttsScheduleRepository.findByName(name).isPresent();
+    }
+}

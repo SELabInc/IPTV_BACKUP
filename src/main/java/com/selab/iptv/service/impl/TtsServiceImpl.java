@@ -12,7 +12,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -53,6 +55,11 @@ public class TtsServiceImpl implements TtsService {
     @Override
     public Boolean isExist(String name) {
         return ttsRepository.existsByName(name);
+    }
+
+    @Override
+    public List<TtsDTO> getAllTtsDTO() {
+        return ttsRepository.findAll().stream().map(tts -> EntityToDTO(tts)).collect(Collectors.toList());
     }
 
 

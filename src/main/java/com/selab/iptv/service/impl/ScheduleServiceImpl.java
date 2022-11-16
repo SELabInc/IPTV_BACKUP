@@ -27,16 +27,18 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final ScheduleRepository scheduleRepository;
     private final TerminalGroupListRepository terminalGroupListRepository;
     private final TerminalGroupForScheduleRepository terminalGroupForScheduleRepository;
+    private final TemplateRepository templateRepository;
     @Override
     public boolean isExist(String name) {
         return scheduleRepository.findByName(name).isPresent();
     }
 
     public ScheduleDTO entityToDto(Schedule schedule, Long templateId){
+        Type type = templateRepository.findById(templateId).get().getType();
         return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId()).name(schedule.getName())
                 .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate())
                 .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
-                .type(templateId).build();
+                .type(type.getId()).build();
     }
     @Override
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {
@@ -58,22 +60,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         if(lastGroupIdTerminalGroupForSchedule.isEmpty()){
             terminalGroupForSchedule_groupId = 1L;
-            for(int i =0; i < dto.getTerminalGroupIdList().size(); i++){
-                TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
-                        .groupId(terminalGroupForSchedule_groupId)
-                        .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
-                        .registerDate(Instant.now()).build();
-                terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
-            }
+            insertTerminalGroupIdForSchedule(dto, terminalGroupForSchedule_groupId);
         }else{
             terminalGroupForSchedule_groupId = Long.valueOf(lastGroupIdTerminalGroupForSchedule.get() + 1);
-            for(int i =0; i < dto.getTerminalGroupIdList().size(); i++){
-                TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
-                        .groupId(terminalGroupForSchedule_groupId)
-                        .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
-                        .registerDate(Instant.now()).build();
-                terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
-            }
+            insertTerminalGroupIdForSchedule(dto, terminalGroupForSchedule_groupId);
         }
         TerminalGroupList terminalGroupList = new TerminalGroupList().builder()
                 .terminalGroupForScheduleGroupId(terminalGroupForSchedule_groupId).scheduleId(scheduleId).registerDate(Instant.now()).build();
@@ -91,5 +81,15 @@ public class ScheduleServiceImpl implements ScheduleService {
                                 .build()
                 ).retrieve();
         log.info("schedule api response = ", response);
+    }
+
+    private void insertTerminalGroupIdForSchedule(ScheduleDTO dto, Long terminalGroupForSchedule_groupId) {
+        for(int i = 0; i < dto.getTerminalGroupIdList().size(); i++){
+            TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
+                    .groupId(terminalGroupForSchedule_groupId)
+                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .registerDate(Instant.now()).build();
+            terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
+        }
     }
 }
