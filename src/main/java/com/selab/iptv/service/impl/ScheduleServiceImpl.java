@@ -58,22 +58,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         if(lastGroupIdTerminalGroupForSchedule.isEmpty()){
             terminalGroupForSchedule_groupId = 1L;
-            for(int i =0; i < dto.getTerminalGroupIdList().size(); i++){
-                TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
-                        .groupId(terminalGroupForSchedule_groupId)
-                        .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
-                        .registerDate(Instant.now()).build();
-                terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
-            }
+            insertTerminalGroupIdForSchedule(dto, terminalGroupForSchedule_groupId);
         }else{
             terminalGroupForSchedule_groupId = Long.valueOf(lastGroupIdTerminalGroupForSchedule.get() + 1);
-            for(int i =0; i < dto.getTerminalGroupIdList().size(); i++){
-                TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
-                        .groupId(terminalGroupForSchedule_groupId)
-                        .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
-                        .registerDate(Instant.now()).build();
-                terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
-            }
+            insertTerminalGroupIdForSchedule(dto, terminalGroupForSchedule_groupId);
         }
         TerminalGroupList terminalGroupList = new TerminalGroupList().builder()
                 .terminalGroupForScheduleGroupId(terminalGroupForSchedule_groupId).scheduleId(scheduleId).registerDate(Instant.now()).build();
@@ -91,5 +79,15 @@ public class ScheduleServiceImpl implements ScheduleService {
                                 .build()
                 ).retrieve();
         log.info("schedule api response = ", response);
+    }
+
+    private void insertTerminalGroupIdForSchedule(ScheduleDTO dto, Long terminalGroupForSchedule_groupId) {
+        for(int i = 0; i < dto.getTerminalGroupIdList().size(); i++){
+            TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
+                    .groupId(terminalGroupForSchedule_groupId)
+                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .registerDate(Instant.now()).build();
+            terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
+        }
     }
 }
