@@ -2,12 +2,14 @@ package com.selab.iptv.service;
 
 import com.jcraft.jsch.JSchException;
 import com.selab.iptv.model.bean.ContentDTO;
+import com.selab.iptv.model.bean.TerminalGroupDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 public interface ContentService {
     String setType (String type);
@@ -18,5 +20,6 @@ public interface ContentService {
     long addContentData(ContentDTO dto);
     void deleteContent(Long id) throws JSchException;
     void updateContent(@RequestParam(value = "image", required = false) MultipartFile image,ContentDTO dto) throws IOException;
+    List<ContentDTO> getMp3TypeContentDto();
 
 }

@@ -13,7 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.time.LocalDateTime.now;
 
@@ -92,6 +94,11 @@ public class ContentServiceImpl implements ContentService {
             }
             log.info("image is empty");
         }
+    }
+
+    @Override
+    public List<ContentDTO> getMp3TypeContentDto() {
+        return contentsRepository.findByContentType(5).stream().map(content -> new ContentDTO(content)).collect(Collectors.toList());
     }
 
     public ContentDTO entityToDTO(Content content){

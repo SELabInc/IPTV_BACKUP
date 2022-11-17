@@ -46,7 +46,8 @@ public class ContentsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value ="video",required = false) MultipartFile video,@RequestParam(value = "image",required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
+    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value ="video",required = false) MultipartFile video, @RequestParam(value = "image",required = false) MultipartFile image,
+                                                          @RequestParam(value = "mp3",required = false) MultipartFile mp3, ContentDTO contentDto) throws IOException {
         PostResponseStatus resultValue = PostResponseStatus.OK;
 
         long returnId = contentService.addContentData(contentDto);
@@ -58,6 +59,11 @@ public class ContentsController {
         if(!video.isEmpty()){
             fileUploader.saveVideo(video,returnId);
         }
+
+        if(!mp3.isEmpty()){
+            fileUploader.saveMp3(mp3,returnId);
+        }
+
 
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
