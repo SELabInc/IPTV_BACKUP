@@ -10,9 +10,11 @@ import com.selab.iptv.repository.TerminalGroupForMp3ScheduleRepository;
 import com.selab.iptv.service.Mp3SchedulerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -21,6 +23,9 @@ import java.util.Optional;
 @Slf4j
 @RequiredArgsConstructor
 public class Mp3SchedulerServiceImpl implements Mp3SchedulerService {
+
+    @Value("${mp3Scheduler.addResult.api}")
+    private String schedulerAddResultApi;
     private final MP3ScheduleRepository mp3ScheduleRepository;
     private final Mp3TerminalGroupListRepository mp3TerminalGroupListRepository;
     private final TerminalGroupForMp3ScheduleRepository terminalGroupForMp3ScheduleRepository;
@@ -59,6 +64,15 @@ public class Mp3SchedulerServiceImpl implements Mp3SchedulerService {
         Optional<MP3Schedule> finalSchedule = mp3ScheduleRepository.findById(mp3ScheduleId);
         finalSchedule.get().setTerminalGroupId(mp3TerminalGroupListId);
         mp3ScheduleRepository.save(finalSchedule.get());
+
+        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+        WebClient.ResponseSpec response = WebClient.create().get()
+                .uri(uriBuilder ->
+                        uriBuilder.path(schedulerAddResultApi.trim())
+                                .queryParam("id", mp3ScheduleId)
+                                .build()
+                ).retrieve();
+        log.info("mp3 Schedule api response = ", response);
     }
 
     private void insertTerminalGroupIdForMp3Schedule(Mp3ScheduleDTO dto, Long terminalGroupForMp3Schedule_groupId) {
