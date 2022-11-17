@@ -1,24 +1,16 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.BroadcastServerDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.RelayServerDTO;
-import com.selab.iptv.model.entity.BroadcastServer;
 import com.selab.iptv.model.entity.RelayServer;
 import com.selab.iptv.service.RelayServerService;
-import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
@@ -29,19 +21,8 @@ import java.util.Optional;
 @Controller
 @RequestMapping("/relayServer")
 public class RelayServerController {
-
+    // 릴레이 서버는 하나뿐이고 최초등록 이후에는 수정만 할 수 있도록 변경
     private final RelayServerService relayServerService;
-    @GetMapping("/list")
-    public ModelAndView getServerList(@RequestParam(defaultValue = "0") int page,
-                                      @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
-        ModelAndView modelAndView = new ModelAndView("relayServer/list");
-        Page<RelayServerDTO> relayServerPage = relayServerService.getAllRelayServerDTOList(pageable);
-        Paginate paginate = new Paginate(relayServerPage.getNumber(), relayServerPage.getTotalPages());
-        modelAndView.addObject("relayServerPage", relayServerPage);
-        modelAndView.addObject("paginate", paginate);
-        return modelAndView;
-    }
 
     @GetMapping("/check")
     @ResponseBody
@@ -54,7 +35,17 @@ public class RelayServerController {
     }
 
     @GetMapping("/add")
-    public void relayServerPage() {
+    public ModelAndView relayServerPage() {
+        ModelAndView modelAndView;
+        RelayServerDTO serverData = relayServerService.getRelayServerData();
+        if(serverData.getId() == null){
+            modelAndView = new ModelAndView("relayServer/add");
+        }else{
+            modelAndView = new ModelAndView("relayServer/management");
+            Optional<RelayServer> relayServer = relayServerService.getRelayServer(serverData.getId());
+            modelAndView.addObject("pageData", relayServer);
+        }
+        return modelAndView;
     }
     @PostMapping("/register")
     public ResponseEntity<PostResponseStatus> relayServerData(RelayServerDTO dto) {
@@ -65,16 +56,6 @@ public class RelayServerController {
             resultValue = PostResponseStatus.FAILED;
         }
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
-    }
-
-    @GetMapping("/management/{id}")
-    public ModelAndView getData(@PathVariable long id) {
-        ModelAndView modelAndView = new ModelAndView("relayServer/management");
-        Optional<RelayServer> relayServer = Optional.ofNullable(relayServerService.getRelayServer(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
-        ));
-        modelAndView.addObject("pageData", relayServer);
-        return modelAndView;
     }
 
     @ResponseBody

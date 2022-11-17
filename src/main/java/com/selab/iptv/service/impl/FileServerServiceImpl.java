@@ -6,12 +6,8 @@ import com.selab.iptv.repository.FileServerRepository;
 import com.selab.iptv.service.FileServerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -21,18 +17,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class FileServerServiceImpl implements FileServerService {
     private final FileServerRepository fileServerRepository;
-    @Override
-    public Page<FileServerDTO> getAllBroadcastServerDTOList(Pageable pageable) {
-        return fileServerRepository.findAll(pageable).map(fileServer -> new FileServerDTO(fileServer));
-    }
-
-    @Override
-    public FileServerDTO getBroadcastServer(Long id) {
-        FileServer fileServer = fileServerRepository.findById(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("server(id: %s) not exist", id))
-        );
-        return new FileServerDTO(fileServer);
-    }
 
     @Override
     @Transactional
