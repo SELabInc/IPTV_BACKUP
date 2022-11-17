@@ -38,25 +38,20 @@
                                 <tr>
                                     <th></th>
                                     <th>No</th>
-                                    <th class="col-md-2">템플릿 이름</th>
-                                    <th class="col-md-5">템플릿 설명</th>
-                                    <th>템플릿 형식</th>
+                                    <th class="col-md-2">mp3 콘텐츠 이름</th>
+                                    <th class="col-md-5">mp3 콘텐츠 설명</th>
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="templateList">
-                                    <tr th:each="templateList: ${templateList}" th:id="${templateList.id}">
+                                <tbody id="mp3List">
+                                    <tr th:each="mp3ContentList: ${mp3ContentList}" th:id="${mp3ContentList.id}">
                                         <td >
-                                            <input type="radio" name="templateCheckBox" th:value="${templateList.id}" id="templateData">
+                                            <input type="radio" name="mp3CheckBox" th:value="${mp3ContentList.id}" id="mp3Data">
                                         </td>
-                                        <td th:text="${templateList.id}">00</td>
-                                        <td class="col-md-2" th:text="${templateList.name}">group name</td>
-                                        <td th:text="${templateList.description}">00</td>
-                                        <td th:if="${templateList.type == '1'}">전체화면</td>
-                                        <td th:if="${templateList.type == '2'}">가로 2분할</td>
-                                        <td th:if="${templateList.type == '3'}">세로 2분할</td>
-                                        <td th:if="${templateList.type == '4'}">3분할</td>
-                                        <td class="col-md-2" th:text="${#temporals.format(templateList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                        <td th:text="${mp3ContentList.id}">00</td>
+                                        <td class="col-md-2" th:text="${mp3ContentList.name}">group name</td>
+                                        <td th:text="${mp3ContentList.description}">00</td>
+                                        <td class="col-md-2" th:text="${#temporals.format(mp3ContentList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -163,7 +158,7 @@
             let startDate = document.getElementById('startDate').value;
             let endDate = document.getElementById('endDate').value;
             let description = document.getElementById('description').value;
-            let templateList = getCheckedList('templateCheckBox');
+            let mp3List = getCheckedList('mp3CheckBox');
             let terminalGroupList = getCheckedList('groupCheckBox');
 
             if ($("#scheduleName").val().trim() == "") {
@@ -174,7 +169,7 @@
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
-            if(templateList.length==0 || terminalGroupList.length == 0){
+            if(mp3List.length==0 || terminalGroupList.length == 0){
                 alert("데이터를 선택하세요")
                 return;
             }
@@ -197,7 +192,7 @@
                 type: 'POST',
                 url: '/mp3schedule/addData',
                 dataType : 'json',
-                data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
+                data : getScheduleData(mp3List,terminalGroupList,startDate,endDate,description),
                 success: function (result) {
                     swal({
                         title : "등록되었습니다.",
@@ -205,7 +200,7 @@
                         type: "success",
                         closeOnClickOutside : false
                     }, function(){
-                        location.href = "/schedule/list";
+                        location.href = "/mp3schedule/list";
                     });
                 }
             })
@@ -218,9 +213,9 @@
             return data;
         }
 
-        function getScheduleData(templateList,groupList,start,end,des) {
+        function getScheduleData(mp3List,groupList,start,end,des) {
             let data = {};
-            data.templateIdList = templateList
+            data.mp3IdList = mp3List
             data.terminalGroupIdList = groupList
             data.startDate = start
             data.endDate = end

@@ -76,6 +76,12 @@
                                     <p th:text="${pageData.fileName}" id="filepath">test@selab.com </p>
                                 </div>
                             </th:block>
+                            <th:block th:if="${pageData.contentType == 5}">
+                                <div class="form-group col-12">
+                                    <label>MP3 파일</label>
+                                    <p th:text="${pageData.fileName}" id="mp3FilePath">test@selab.com </p>
+                                </div>
+                            </th:block>
                             <th:block th:if="${pageData.contentType == 2}">
                                 <div class="form-group col-6">
                                     <div>

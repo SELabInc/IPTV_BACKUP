@@ -1,10 +1,9 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.Mp3ScheduleDTO;
-import com.selab.iptv.model.bean.ScheduleDTO;
 import com.selab.iptv.model.entity.MP3Schedule;
-import com.selab.iptv.model.entity.Schedule;
-import com.selab.iptv.model.entity.Type;
+import com.selab.iptv.model.entity.Mp3TerminalGroupList;
+import com.selab.iptv.model.entity.TerminalGroupForMp3Schedule;
 import com.selab.iptv.repository.MP3ScheduleRepository;
 import com.selab.iptv.repository.Mp3TerminalGroupListRepository;
 import com.selab.iptv.repository.TerminalGroupForMp3ScheduleRepository;
@@ -14,6 +13,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Service
 @Slf4j
@@ -32,7 +34,41 @@ public class Mp3SchedulerServiceImpl implements Mp3SchedulerService {
 
     @Override
     public void addSchedule(Mp3ScheduleDTO dto) {
+        Long terminalGroupForMp3Schedule_groupId;
 
+        MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription())
+                .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate()))
+                .isSucceed("F").mp3Id(Long.valueOf(dto.getMp3IdList().get(0))).registerDate(LocalDateTime.now()).build();
+
+        Long mp3ScheduleId = mp3ScheduleRepository.save(schedule).getId();
+
+        Optional<Integer> lastGroupIdTerminalGroupForMp3Schedule = terminalGroupForMp3ScheduleRepository.getLastGroupId();
+        if(lastGroupIdTerminalGroupForMp3Schedule.isEmpty()){
+            terminalGroupForMp3Schedule_groupId =1L;
+            insertTerminalGroupIdForMp3Schedule(dto, terminalGroupForMp3Schedule_groupId);
+
+        }else{
+            terminalGroupForMp3Schedule_groupId = Long.valueOf(lastGroupIdTerminalGroupForMp3Schedule.get() + 1);
+            insertTerminalGroupIdForMp3Schedule(dto, terminalGroupForMp3Schedule_groupId);
+        }
+        Mp3TerminalGroupList mp3TerminalGroupList = new Mp3TerminalGroupList().builder()
+                .terminalGroupForMp3ScheduleGroupId(terminalGroupForMp3Schedule_groupId)
+                .mP3ScheduleId(mp3ScheduleId).registerDate(LocalDateTime.now()).build();
+        Long mp3TerminalGroupListId = mp3TerminalGroupListRepository.save(mp3TerminalGroupList).getId();
+
+        Optional<MP3Schedule> finalSchedule = mp3ScheduleRepository.findById(mp3ScheduleId);
+        finalSchedule.get().setTerminalGroupId(mp3TerminalGroupListId);
+        mp3ScheduleRepository.save(finalSchedule.get());
+    }
+
+    private void insertTerminalGroupIdForMp3Schedule(Mp3ScheduleDTO dto, Long terminalGroupForMp3Schedule_groupId) {
+        for(int i = 0; i < dto.getTerminalGroupIdList().size(); i++){
+            TerminalGroupForMp3Schedule mp3Schedule = new TerminalGroupForMp3Schedule().builder()
+                    .groupId(terminalGroupForMp3Schedule_groupId)
+                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .registerDate(LocalDateTime.now()).build();
+            terminalGroupForMp3ScheduleRepository.save(mp3Schedule);
+        }
     }
 
     @Override
