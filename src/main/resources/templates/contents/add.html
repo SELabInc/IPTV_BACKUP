@@ -53,6 +53,7 @@
                                     <option  value="2">이미지</option>
                                     <option  value="3">WEB URL</option>
                                     <option  value="4">Text</option>
+                                    <option  value="5">MP3</option>
                                 </select>
                             </div>
                             <div class="form-group mt col-6" id="urlDiv">
@@ -70,7 +71,12 @@
                                 </div>
                                 <input type="file" id="filePath" name="video" accept="video/mkv, video/x-m4v,video/*">
                             </div>
-
+                            <div class="form-group col-6" id="mp3Div">
+                                <div>
+                                    <label for="filePath">mp3 파일 등록</label>
+                                </div>
+                                <input type="file" id="mp3" name="mp3" accept="audio/mp3">
+                            </div>
                             <div class="form-group col-6" id="imageDiv">
                                 <div>
                                     <label for="thumbFilePath">썸네일 이미지 등록</label>
@@ -160,6 +166,7 @@
                 $("#fileDiv").show();
                 $("#imageDiv").hide();
                 $("#secDiv").hide();
+                $("#mp3Div").hide();
             }
             if(type=='2'){
                 $("#urlDiv").hide();
@@ -169,6 +176,7 @@
                 $("#imageDiv").show();
                 $("#sec").attr("disabled",false);
                 $("#secDiv").show();
+                $("#mp3Div").hide();
             }
             if(type=='3'){
                 $("#urlDiv").show();
@@ -177,6 +185,7 @@
                 $("#fileDiv").hide();
                 $("#imageDiv").hide();
                 $("#secDiv").hide();
+                $("#mp3Div").hide();
             }
             if(type=='4'){
                 $("#urlText").show();
@@ -185,6 +194,16 @@
                 $("#fileDiv").hide();
                 $("#imageDiv").hide();
                 $("#secDiv").hide();
+                $("#mp3Div").hide();
+            }
+            if(type=='5'){
+                $("#mp3Div").show();
+                $("#urlDiv").hide();
+
+                $("#fileDiv").hide();
+                $("#imageDiv").hide();
+                $("#secDiv").hide();
+                $("#urlText").hide();
             }
 
         }
