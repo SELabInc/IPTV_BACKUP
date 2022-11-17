@@ -27,7 +27,7 @@ public class Content {
     private String description;
 
     @Column(name = "ContentType")
-    private int contentType;  //todo 1:동영상, 2:image, 3:url
+    private int contentType;  //1:video, 2:image, 3:url, 4:text, 5: mp3
 
     @Column(name = "FilePath", length = 300)
     private String filePath;

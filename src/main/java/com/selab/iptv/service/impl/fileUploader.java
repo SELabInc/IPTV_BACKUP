@@ -44,6 +44,7 @@ public class fileUploader {
 
     private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "iptv-contents\\images";
     private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "iptv-contents\\videos";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_MP3 = "iptv-contents\\mp3";
 
     private final ContentsRepository contentsRepository;
 
@@ -112,6 +113,32 @@ public class fileUploader {
         }
     }
 
+    public void saveMp3(MultipartFile mp3, long returnId) throws IOException {
+        if (!mp3.isEmpty()) {
+            String[] splitFileName = mp3.getOriginalFilename().split("\\.");
+            String fileExtension = splitFileName[(splitFileName.length) - 1];
+
+            boolean isMp3 = fileExtension.equals("mp3");
+            if (!isMp3) {
+                throw new IllegalArgumentException(String.format("file is not video format: %s", fileExtension));
+            }
+            String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
+            sendSaveRequestToShareDrive(mp3, SHARE_DRIVE_ROOT_DIRECTORY_MP3 + File.separator + saveFileName);
+
+            Optional<Content> contentOptional = contentsRepository.findById(returnId);
+            if(contentOptional.isPresent()){
+                Content content = contentOptional.get();
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_MP3 + File.separator + saveFileName);
+                content.setFileExtension(fileExtension);
+                content.setSize((int) mp3.getSize());
+                content.setFileName(splitFileName[0]);
+                contentsRepository.save(content);
+            }
+        } else {
+            throw new IllegalArgumentException("file is Empty");
+        }
+    }
+
     private void sendSaveRequestToShareDrive(MultipartFile multipartFile, String path) {
         SMBClient client = new SMBClient();
         try (Connection connection = client.connect(shareDriveAddress)) {
@@ -160,3 +187,4 @@ public class fileUploader {
         }
     }
 }
+
