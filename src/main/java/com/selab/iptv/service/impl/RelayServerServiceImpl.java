@@ -21,15 +21,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class RelayServerServiceImpl implements RelayServerService {
     private final RelayServerRepository relayServerRepository;
-    @Override
-    public Page<RelayServerDTO> getAllRelayServerDTOList(Pageable pageable) {
-        return relayServerRepository.findAll(pageable).map(relayServer -> new RelayServerDTO(relayServer));
-    }
-
-    @Override
-    public RelayServerDTO getRelayServer(Long id) {
-        return null;
-    }
 
     @Override
     @Transactional
@@ -70,8 +61,17 @@ public class RelayServerServiceImpl implements RelayServerService {
     }
 
     @Override
-    public Optional<RelayServer> getRelayServer(long id) {
+    public Optional<RelayServer> getRelayServer(Long id) {
         return relayServerRepository.findById(id);
+    }
+
+    @Override
+    public RelayServerDTO getRelayServerData() {
+        if (!relayServerRepository.findAll().isEmpty()) {
+            RelayServer relayServer = relayServerRepository.findAll().get(0);
+            return new RelayServerDTO(relayServer);
+        }
+        return new RelayServerDTO();
     }
 
     RelayServer DTOToEntity(RelayServerDTO dto) {

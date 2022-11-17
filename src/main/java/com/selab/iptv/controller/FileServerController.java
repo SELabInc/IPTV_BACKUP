@@ -1,23 +1,16 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
-import com.selab.iptv.model.bean.BroadcastServerDTO;
 import com.selab.iptv.model.bean.FileServerDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.entity.FileServer;
 import com.selab.iptv.service.FileServerService;
-import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.validation.Valid;
@@ -28,19 +21,8 @@ import java.util.Optional;
 @Controller
 @RequestMapping("/fileServer")
 public class FileServerController {
+    // 파일서버는 하나뿐이고 최초등록 이후에는 수정만 할수있도록 로직 변경
     private final FileServerService fileServerService;
-    @GetMapping("/list")
-    public ModelAndView getServerList(@RequestParam(defaultValue = "0") int page,
-                                      @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
-        ModelAndView modelAndView = new ModelAndView("fileServer/list");
-        Page<FileServerDTO> fileServerPage = fileServerService.getAllBroadcastServerDTOList(pageable);
-        Paginate paginate = new Paginate(fileServerPage.getNumber(), fileServerPage.getTotalPages());
-        modelAndView.addObject("fileServerPage", fileServerPage);
-        modelAndView.addObject("paginate", paginate);
-        return modelAndView;
-    }
-
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
@@ -52,8 +34,17 @@ public class FileServerController {
     }
 
     @GetMapping("/add")
-    public void getDataAdd() {
-
+    public ModelAndView getDataAdd() {
+        ModelAndView modelAndView;
+        FileServerDTO serverData = fileServerService.getServerData();
+        if(serverData.getId() == null){
+            modelAndView = new ModelAndView("fileServer/add");
+        }else{
+            modelAndView = new ModelAndView("fileServer/management");
+            Optional<FileServer> fileServer = fileServerService.getFileServer(serverData.getId());
+            modelAndView.addObject("pageData", fileServer);
+        }
+        return modelAndView;
     }
 
     @PostMapping("/register")
@@ -77,16 +68,6 @@ public class FileServerController {
             result = PostResponseStatus.FAILED;
         }
         return new ResponseEntity<>(result, HttpStatus.OK);
-    }
-
-    @GetMapping("/management/{id}")
-    public ModelAndView getData(@PathVariable long id) {
-        ModelAndView modelAndView = new ModelAndView("fileServer/management");
-        Optional<FileServer> fileServer = Optional.ofNullable(fileServerService.getFileServer(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
-        ));
-        modelAndView.addObject("pageData", fileServer);
-        return modelAndView;
     }
 
     @ResponseBody

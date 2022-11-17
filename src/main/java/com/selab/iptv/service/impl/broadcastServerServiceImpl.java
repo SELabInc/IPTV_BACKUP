@@ -27,11 +27,8 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
     }
 
     @Override
-    public BroadcastServerDTO getBroadcastServer(Long id) {
-        BroadcastServer broadcastServer = broadcastServerRepository.findById(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("server(id: %s) not exist", id))
-        );
-        return new BroadcastServerDTO(broadcastServer);
+    public Optional<BroadcastServer> getBroadcastServer(Long id) {
+        return broadcastServerRepository.findById(id);
     }
 
     @Override
@@ -71,8 +68,12 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
     }
 
     @Override
-    public Optional<BroadcastServer> getBroadcastServer(long id) {
-        return broadcastServerRepository.findById(id);
+    public BroadcastServerDTO getServerData() {
+        if (!broadcastServerRepository.findAll().isEmpty()) {
+            BroadcastServer broadcastServer = broadcastServerRepository.findAll().get(0);
+            return new BroadcastServerDTO(broadcastServer);
+        }
+        return new BroadcastServerDTO();
     }
 
     BroadcastServer DTOToEntity(BroadcastServerDTO dto) {

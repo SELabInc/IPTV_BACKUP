@@ -9,10 +9,10 @@ import java.util.Optional;
 
 public interface BroadcastServerService {
     Page<BroadcastServerDTO> getAllBroadcastServerDTOList(Pageable pageable);
-    BroadcastServerDTO getBroadcastServer(Long id);
     void updateBroadcastServerData(Long id,BroadcastServerDTO broadcastServerDTO);
     void delete(Long id);
     boolean isExist(String name);
     void addData(BroadcastServerDTO broadcastServerDTO);
-    Optional<BroadcastServer> getBroadcastServer(long id);
+    Optional<BroadcastServer> getBroadcastServer(Long id);
+    BroadcastServerDTO getServerData();
 }
