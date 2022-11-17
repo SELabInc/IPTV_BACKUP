@@ -27,20 +27,8 @@ import java.util.Optional;
 @Controller
 @RequestMapping("/broadcastServer")
 public class BroadcastServerController {
-
+    // 방송 서버는 하나뿐이고 최초등록 이후에는 수정만 가능하도록 변경
     private final BroadcastServerService broadcastServerService;
-
-    @GetMapping("/list")
-    public ModelAndView getServerList(@RequestParam(defaultValue = "0") int page,
-                                      @RequestParam(defaultValue = "10") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
-        ModelAndView modelAndView = new ModelAndView("broadcastServer/list");
-        Page<BroadcastServerDTO> broadcastServerPage = broadcastServerService.getAllBroadcastServerDTOList(pageable);
-        Paginate paginate = new Paginate(broadcastServerPage.getNumber(), broadcastServerPage.getTotalPages());
-        modelAndView.addObject("broadcastServerPage", broadcastServerPage);
-        modelAndView.addObject("paginate", paginate);
-        return modelAndView;
-    }
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus idCheck(String name) {
@@ -51,8 +39,17 @@ public class BroadcastServerController {
         return resultValue;
     }
     @GetMapping("/add")
-    public void broadcastDataAdd() {
-
+    public ModelAndView broadcastDataAdd() {
+        ModelAndView modelAndView = null;
+        BroadcastServerDTO serverData = broadcastServerService.getServerData();
+        if(serverData.getId() == null){
+            modelAndView = new ModelAndView("broadcastServer/add");
+        }else{
+            modelAndView = new ModelAndView("broadcastServer/management");
+            Optional<BroadcastServer> broadcastServer = broadcastServerService.getBroadcastServer(serverData.getId());
+            modelAndView.addObject("pageData", broadcastServer);
+        }
+        return modelAndView;
     }
 
     @PostMapping("/register")
@@ -66,16 +63,6 @@ public class BroadcastServerController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
-    @GetMapping("/management/{id}")
-    public ModelAndView getModify(@PathVariable long id) {
-        ModelAndView modelAndView = new ModelAndView("broadcastServer/management");
-        Optional<BroadcastServer> broadcastServer = Optional.ofNullable(broadcastServerService.getBroadcastServer(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("(id: %s) not exist", id))
-        ));
-        modelAndView.addObject("pageData", broadcastServer);
-        return modelAndView;
-    }
-
     @ResponseBody
     @PutMapping("/management/{id}")
     public ResponseEntity<PostResponseStatus> updateData(@PathVariable long id, @Valid BroadcastServerDTO dto) {
@@ -86,13 +73,6 @@ public class BroadcastServerController {
             result = PostResponseStatus.FAILED;
         }
         return new ResponseEntity<>(result, HttpStatus.OK);
-    }
-
-    @ResponseBody
-    @DeleteMapping("/management/{id}")
-    public ResponseEntity<String> deleteAcu(@PathVariable long id) {
-        broadcastServerService.delete(id);
-        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 }
