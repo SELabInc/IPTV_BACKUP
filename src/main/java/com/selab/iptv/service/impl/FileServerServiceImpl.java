@@ -74,6 +74,15 @@ public class FileServerServiceImpl implements FileServerService {
         return fileServerRepository.findById(id);
     }
 
+    @Override
+    public FileServerDTO getServerData() {
+        if (!fileServerRepository.findAll().isEmpty()) {
+            FileServer fileServer = fileServerRepository.findAll().get(0);
+            return new FileServerDTO(fileServer);
+        }
+        return new FileServerDTO();
+    }
+
     FileServer DTOToEntity(FileServerDTO dto) {
         FileServer fileServer = new FileServer().builder()
                 .name(dto.getName()).description(dto.getDescription()).ip(dto.getIp())
