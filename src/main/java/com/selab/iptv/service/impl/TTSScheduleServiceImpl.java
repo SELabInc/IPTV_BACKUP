@@ -10,9 +10,11 @@ import com.selab.iptv.repository.TerminalGroupForTTSScheduleRepository;
 import com.selab.iptv.service.TTSScheduleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -22,6 +24,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class TTSScheduleServiceImpl implements TTSScheduleService {
 
+    @Value("${ttsScheduler.addResult.api}")
+    private String schedulerAddResultApi;
     private final TTSScheduleRepository ttsScheduleRepository;
     private final TTSTerminalGroupListRepository ttsTerminalGroupListRepo;
     private final TerminalGroupForTTSScheduleRepository terminalGroupForTtsScheduleRepo;
@@ -59,6 +63,15 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
         Optional<TTSSchedule> finalTtsSchedule = ttsScheduleRepository.findById(ttsScheduleId);
         finalTtsSchedule.get().setTerminalGroupId(ttsTerminalGroupListId);
         ttsScheduleRepository.save(finalTtsSchedule.get());
+
+        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+        WebClient.ResponseSpec response = WebClient.create().get()
+                .uri(uriBuilder ->
+                        uriBuilder.path(schedulerAddResultApi.trim())
+                                .queryParam("id", ttsScheduleId)
+                                .build()
+                ).retrieve();
+        log.info("tts Schedule api response = ", response);
     }
 
     private void insertTerminalGroupIdLIstForTtsSchedule(Long groupIdForTtsSchedule,TTSScheduleDTO dto) {
