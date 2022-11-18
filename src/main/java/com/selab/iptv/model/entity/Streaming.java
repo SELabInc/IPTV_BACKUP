@@ -27,4 +27,13 @@ public class Streaming {
 
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
+
+    @Column(name = "Port", nullable = false)
+    private Integer port;
+
+    @Column(name = "Protocol", nullable = false)
+    private String protocol;
+
+    @Column(name = "Ip", nullable = false)
+    private String ip;
 }

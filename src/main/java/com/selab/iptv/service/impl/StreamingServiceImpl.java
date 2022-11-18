@@ -66,6 +66,9 @@ public class StreamingServiceImpl implements StreamingService {
                 .name(streaming.getName())
                 .description(streaming.getDescription())
                 .registerDate(streaming.getRegisterDate())
+                .ip(streaming.getIp())
+                .protocol(streaming.getProtocol())
+                .port(streaming.getPort())
                 .build();
     }
     Streaming DTOToEntity(StreamingDTO streamingDTO){
@@ -74,6 +77,9 @@ public class StreamingServiceImpl implements StreamingService {
                 .name(streamingDTO.getName())
                 .description(streamingDTO.getDescription())
                 .registerDate(LocalDateTime.now())
+                .ip(streamingDTO.getIp())
+                .protocol(streamingDTO.getProtocol())
+                .port(streamingDTO.getPort())
                 .build();
     }
 }
