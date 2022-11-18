@@ -101,11 +101,11 @@
             fetch('/tts/update', {method:'post', body: payload})
                 .then((response) => {
                     swal({
-                        title : "TV 등록을 완료했습니다.",
+                        title: "수정 완료 되었습니다.",
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
-                        closeOnClickOutside : true
-                    }).then(function() {
+                        closeOnClickOutside: true
+                    }).then(function () {
                         location.href = "/tts/list";
                     });
                 })
@@ -130,17 +130,6 @@
             });
         }
 
-        function serialize(form) {
-            let formData = {};
-
-            for (let [key, value] of form) {
-                let sel = document.querySelectorAll("input[name=" + key + "]");
-                if (sel.length >= 1)
-                    formData[key] = value;
-            }
-
-            return formData;
-        }
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
