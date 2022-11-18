@@ -33,9 +33,9 @@
                             <h2>방송서버 정보</h2>
                             <br>
                             <input type="hidden" id="broadcastServerId" name="id" th:value="${pageData.get().id}">
-                            <div class="form-group col-12">
-                                <label>제목</label>
-                                <p th:text="${pageData.get().name}" id="name" th:value="${pageData.get().name}">test@selab.com </p>
+                            <div class="form-group mt">
+                                <label>방송서버 이름</label>
+                                <input type="text" id="name" name="name" class="form-control"  th:value="${pageData.get().name}"/>
                             </div>
                             <div class="form-group mt">
                                 <label for="description">설명</label>
@@ -66,11 +66,7 @@
                                 <input type="text" id="dataPort" name="dataPort" th:value="${pageData.get().dataPort}" class="form-control"/>
                             </div>
                         </form>
-<!--                        <th:block th:if="${pageData.get().id != 1}">-->
-<!--                            <button type="submit" th:onclick="deleteData()" class="btn btn-danger float-right  mr-2">삭제</button>-->
-<!--                        </th:block>-->
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                        <a th:href="@{~/}" type="button" class="btn btn-info float-right mr-2">메인으로</a>
                     </div>
                 </div>
             </section>
@@ -78,32 +74,6 @@
     </div>
     <script type="text/javascript">
         let broadcastId = [[${pageData.get().id}]];
-        function check(){
-            const name = $('#broadcastName').val().trim();
-            if(name.trim()==""){
-                alert('이름을 입력하세요')
-                return;
-            }
-            fetch('/broadcastServer/check?name='+name)
-                .then((response) => {
-                    console.log("status", response.status);
-                    return response.json();
-                })
-                .then((data) => {
-                    if (data == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
-                    }else if (data == 'OK') {
-                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
-                        $('#broadcastName').attr("readonly", true);
-                        $('#broadcastNameBtn').attr("disabled", true);
-
-                    }
-                })
-                .catch(function (err) {
-                    console.log('Request failed', err);
-                });
-        }
-
         function register(){
             $.ajax({
                 type: 'PUT',
@@ -135,17 +105,6 @@
             data.dataPort = $("#dataPort").val()
             console.log(data)
             return data;
-        }
-        function deleteData() {
-            if (!(confirm(" 삭제하시겠습니까?"))) return;
-            $.ajax({
-                url: "/broadcastServer/management/" + broadcastId,
-                type: "delete",
-                success: function (result) {
-                    console.log(result)
-                    window.location.href = '/broadcastServer/list';
-                }
-            })
         }
 
     </script>

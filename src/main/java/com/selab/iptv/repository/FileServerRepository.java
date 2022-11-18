@@ -8,5 +8,4 @@ import java.util.Optional;
 
 @Repository
 public interface FileServerRepository extends JpaRepository<FileServer,Long> {
-    Optional<FileServer> findByName(String name);
 }

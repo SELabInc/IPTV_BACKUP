@@ -28,6 +28,7 @@ public class RelayServerServiceImpl implements RelayServerService {
         Optional<RelayServer> relayServerOptional = relayServerRepository.findById(id);
         if(relayServerOptional.isPresent()){
             RelayServer relayServer = relayServerOptional.get();
+            relayServer.setName(dto.getName());
             relayServer.setDataPort(dto.getDataPort());
             relayServer.setGateway(dto.getGateway());
             relayServer.setIp(dto.getIp());
@@ -46,11 +47,6 @@ public class RelayServerServiceImpl implements RelayServerService {
     @Override
     public void delete(Long id) {
         relayServerRepository.deleteById(id);
-    }
-
-    @Override
-    public boolean isExist(String name) {
-        return relayServerRepository.findByName(name).isPresent();
     }
 
     @Override

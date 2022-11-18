@@ -8,5 +8,4 @@ import java.util.Optional;
 
 @Repository
 public interface RelayServerRepository extends JpaRepository<RelayServer,Long> {
-    Optional<RelayServer> findByName(String name);
 }

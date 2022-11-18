@@ -17,7 +17,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a href="/relayServer/list">릴레이서버 관리</a></li>
+                        <li class="breadcrumb-item"><a href="/relayServer/add">릴레이서버 관리</a></li>
                         <li class="breadcrumb-item active">릴레이서버 등록</li>
                     </ol>
                 </div>
@@ -34,12 +34,7 @@
                             <br>
                             <div class="form-group">
                                 <label for="relayServerName"><b style="color:red">*</b> 릴레이서버명</label>
-                                <div class="input-group">
-                                    <input type="text" id="relayServerName" name="name"  class="form-control" required>
-                                    <span class="input-group-append">
-                                        <button type="button"  id="relayServerNameBtn" class="btn btn-info" th:onclick="check()">중복확인</button>
-                                    </span>
-                                </div>
+                                <input type="text" id="relayServerName" name="name"  class="form-control" required>
                             </div>
                             <div class="form-group">
                                 <label>설명</label>
@@ -75,48 +70,13 @@
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
-                        <a th:href="@{~/relayServer/add}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
         </div>
     </div>
     <script type="text/javascript">
-        function check(){
-            const name = $('#relayServerName').val().trim();
-            if(name.trim()==""){
-                alert('이름을 입력하세요')
-                return;
-            }
-            fetch('/relayServer/check?name='+name)
-                .then((response) => {
-                    console.log("status", response.status);
-                    return response.json();
-                })
-                .then((data) => {
-                    if (data == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
-                    }else if (data == 'OK') {
-                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
-                        $('#relayServerName').attr("readonly", true);
-                        $('#relayServerNameBtn').attr("disabled", true);
-
-                    }
-                })
-                .catch(function (err) {
-                    console.log('Request failed', err);
-                });
-        }
-
         function register(){
-            if ($("#relayServerName").val().trim() =="") {
-                alert("이름을 입력하세요 ")
-                return;
-            }
-            if ($("#relayServerNameBtn").attr("disabled") != "disabled") {
-                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
-                return;
-            }
             $.ajax({
                 type: 'POST',
                 url: '/relayServer/register',

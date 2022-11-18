@@ -8,5 +8,4 @@ import java.util.Optional;
 
 @Repository
 public interface BroadcastServerRepository extends JpaRepository<BroadcastServer,Long> {
-    Optional<BroadcastServer> findByName(String name);
 }
