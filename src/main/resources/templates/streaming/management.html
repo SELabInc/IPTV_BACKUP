@@ -39,6 +39,21 @@
                                 <label>스트리밍 설명</label>
                                 <input type="text" id="description" name="description" class="form-control" th:value="${streaming.description}" required>
                             </div>
+                            <div class="form-group">
+                                <label>IP </label>
+                                <input type="text" id="ip" name="ip" class="form-control" th:value="${streaming.ip}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>PORT </label>
+                                <input type="text" id="port" name="port" class="form-control" th:value="${streaming.port}" required>
+                            </div>
+                            <div class="form-group mt">
+                                <label>프로토콜</label>
+                                <select id="protocol" class="form-control custom-select" name="protocol">
+                                    <option value="RTP" th:selected="${streaming.protocol =='RTP'}">RTP</option>
+                                    <option value="UDP" th:selected="${streaming.protocol =='UDP'}">UDP</option>
+                                </select>
+                            </div>
                         </form>
                         <button type="submit" id="updateBtn" class="btn btn-primary float-right  mr-2" th:onclick="update()">수정</button>
                         <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2" th:onclick="deleteTv()">삭제</button>

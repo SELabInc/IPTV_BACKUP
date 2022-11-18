@@ -45,6 +45,21 @@
                                 <label>스트리밍 설명</label>
                                 <input type="text" id="description" name="description" class="form-control" required>
                             </div>
+                            <div class="form-group">
+                                <label>IP </label>
+                                <input type="text" id="ip" name="ip" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>PORT </label>
+                                <input type="text" id="port" name="port" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>프로토콜</label>
+                                <select id="protocol" class="form-control custom-select" name="protocol">
+                                    <option value="RTP" selected>RTP</option>
+                                    <option value="UDP">UDP</option>
+                                </select>
+                            </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
                         <a th:href="@{~/streaming/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
@@ -58,7 +73,7 @@
         function check(){
 
             if ($("#name").val().trim() === "") {
-                alert("이름을 입력하세요 ")
+                alert("제목을 입력하세요 ")
                 return;
             }
 
@@ -68,9 +83,9 @@
                 type: "get",
                 success: function (result) {
                     if (result == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error");
+                        swal("이미 사용중인 제목 입니다. ", "다른 제목으로 등록해주세요 ", "error");
                     } else if (result == 'OK') {
-                        swal("사용가능한 이름 입니다.", "확인버튼을 눌러주세요 ", "success");
+                        swal("사용가능한 제목 입니다.", "확인버튼을 눌러주세요 ", "success");
                         $('#name').attr("readonly", true);
                         $('#checkBtn').attr("disabled", true);
 
@@ -82,12 +97,12 @@
 
         function register(){
             if ($("#name").val().trim() === "") {
-                alert("이름을 입력하세요 ")
+                alert("제목을 입력하세요 ")
                 return;
             }
 
             if (!$("#checkBtn").prop("disabled")) {
-                alert("이름 중복확인을 하세요 ")
+                alert(" 중복확인을 해주세요 ")
                 return;
             }
 
@@ -100,7 +115,7 @@
                 .then((response) => {
                     if (response.status === 200) {
                         swal({
-                            title: "TTS 등록을 완료했습니다.",
+                            title: "스트리밍 등록을 완료했습니다.",
                             text: "확인 버튼을 눌러주세요 ",
                             type: "success",
                             closeOnClickOutside: true

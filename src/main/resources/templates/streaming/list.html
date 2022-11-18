@@ -38,9 +38,11 @@
                                 <thead>
                                 <tr class="something">
                                     <th>No</th>
-                                    <th class="col-md-2">Name</th>
-                                    <th class="col-md-6">Description</th>
-                                    <th>RegisterDate</th>
+                                    <th class="col-md-2">이름</th>
+                                    <th class="col-md-6">설명</th>
+                                    <th>IP</th>
+                                    <th>PORT</th>
+                                    <th class="col-md-2">등록일</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
@@ -49,6 +51,8 @@
                                     <td><a th:href="${'/streaming/management/' + streaming.id}"
                                            th:text="${streaming.name}"></a></td>
                                     <td th:text="${streaming.description}"></td>
+                                    <td th:text="${streaming.ip}"></td>
+                                    <td th:text="${streaming.port}"></td>
                                     <td th:text="${#temporals.format(streaming.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
                                 </tr>
                                 </tbody>
