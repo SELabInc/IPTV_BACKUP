@@ -23,15 +23,6 @@ import java.util.Optional;
 public class FileServerController {
     // 파일서버는 하나뿐이고 최초등록 이후에는 수정만 할수있도록 로직 변경
     private final FileServerService fileServerService;
-    @GetMapping("/check")
-    @ResponseBody
-    public PostResponseStatus idCheck(String name) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(fileServerService.isExist(name)){
-            resultValue = PostResponseStatus.ID_DUPLICATED;
-        }
-        return resultValue;
-    }
 
     @GetMapping("/add")
     public ModelAndView getDataAdd() {

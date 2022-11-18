@@ -8,7 +8,6 @@ import java.util.Optional;
 public interface FileServerService {
     void updateFileServerData(Long id,FileServerDTO dto);
     void delete(Long id);
-    boolean isExist(String name);
     void addData(FileServerDTO dto);
     Optional<FileServer> getFileServer(long id);
     FileServerDTO getServerData();

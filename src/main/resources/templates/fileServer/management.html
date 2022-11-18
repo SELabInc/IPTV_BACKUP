@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
       layout:decorate="~{adminLTE/layout/headOnlyLayout}">
 <head>
-    <title>IPTV 방송서버 등록</title>
+    <title>IPTV 파일서버 등록</title>
 </head>
 <body>
 
@@ -12,13 +12,13 @@
         <div class="container">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h6 class="m-0 font-weight-bold text-primary">방송서버 등록</h6>
+                    <h6 class="m-0 font-weight-bold text-primary">파일서버 등록</h6>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a href="/broadcastServer/list">방송서버 관리</a></li>
-                        <li class="breadcrumb-item active">방송서버 등록</li>
+                        <li class="breadcrumb-item"><a href="/fileServer/add">파일서버 관리</a></li>
+                        <li class="breadcrumb-item active">파일서버 등록</li>
                     </ol>
                 </div>
             </div>
@@ -30,12 +30,12 @@
                 <div class="card">
                     <div class="card-body">
                         <form id="broadcastForm" method="post" name="broadcastForm">
-                            <h2>방송서버 정보</h2>
+                            <h2>파일서버 정보</h2>
                             <br>
                             <input type="hidden" id="broadcastServerId" name="id" th:value="${pageData.get().id}">
-                            <div class="form-group col-12">
-                                <label>제목</label>
-                                <p th:text="${pageData.get().name}" id="name" th:value="${pageData.get().name}">test@selab.com </p>
+                            <div class="form-group mt">
+                                <label>파일서버 이름</label>
+                                <input type="text" id="name" name="name" class="form-control"  th:value="${pageData.get().name}"/>
                             </div>
                             <div class="form-group mt">
                                 <label for="description">설명</label>
@@ -62,11 +62,7 @@
                                 <input type="text" id="dataPort" name="dataPort" th:value="${pageData.get().dataPort}" class="form-control"/>
                             </div>
                         </form>
-                        <th:block th:if="${pageData.get().id != 1}">
-                            <button type="submit" th:onclick="deleteData()" class="btn btn-danger float-right  mr-2">삭제</button>
-                        </th:block>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                        <a th:href="@{~/broadcastServer/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                     </div>
                 </div>
             </section>
@@ -74,31 +70,6 @@
     </div>
     <script type="text/javascript">
         let fileServerId = [[${pageData.get().id}]];
-        function check(){
-            const name = $('#broadcastName').val().trim();
-            if(name.trim()==""){
-                alert('이름을 입력하세요')
-                return;
-            }
-            fetch('/broadcastServer/check?name='+name)
-                .then((response) => {
-                    console.log("status", response.status);
-                    return response.json();
-                })
-                .then((data) => {
-                    if (data == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
-                    }else if (data == 'OK') {
-                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
-                        $('#broadcastName').attr("readonly", true);
-                        $('#broadcastNameBtn').attr("disabled", true);
-
-                    }
-                })
-                .catch(function (err) {
-                    console.log('Request failed', err);
-                });
-        }
 
         function register(){
             $.ajax({
@@ -131,17 +102,6 @@
             data.dataPort = $("#dataPort").val()
             console.log(data)
             return data;
-        }
-        function deleteData() {
-            if (!(confirm(" 삭제하시겠습니까?"))) return;
-            $.ajax({
-                url: "/fileServer/management/" + fileServerId,
-                type: "delete",
-                success: function (result) {
-                    console.log(result)
-                    window.location.href = '/fileServer/add';
-                }
-            })
         }
 
     </script>

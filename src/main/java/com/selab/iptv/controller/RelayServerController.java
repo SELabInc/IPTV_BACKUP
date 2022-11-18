@@ -24,16 +24,6 @@ public class RelayServerController {
     // 릴레이 서버는 하나뿐이고 최초등록 이후에는 수정만 할 수 있도록 변경
     private final RelayServerService relayServerService;
 
-    @GetMapping("/check")
-    @ResponseBody
-    public PostResponseStatus idCheck(String name) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        if(relayServerService.isExist(name)){
-            resultValue = PostResponseStatus.ID_DUPLICATED;
-        }
-        return resultValue;
-    }
-
     @GetMapping("/add")
     public ModelAndView relayServerPage() {
         ModelAndView modelAndView;

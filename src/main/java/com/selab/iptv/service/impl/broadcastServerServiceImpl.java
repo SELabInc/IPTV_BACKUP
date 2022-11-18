@@ -6,12 +6,8 @@ import com.selab.iptv.repository.BroadcastServerRepository;
 import com.selab.iptv.service.BroadcastServerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -21,11 +17,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class broadcastServerServiceImpl implements BroadcastServerService {
     private final BroadcastServerRepository broadcastServerRepository;
-    @Override
-    public Page<BroadcastServerDTO> getAllBroadcastServerDTOList(Pageable pageable) {
-        return broadcastServerRepository.findAll(pageable).map(broadcastServer -> new BroadcastServerDTO(broadcastServer));
-    }
-
     @Override
     public Optional<BroadcastServer> getBroadcastServer(Long id) {
         return broadcastServerRepository.findById(id);
@@ -37,6 +28,7 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
         Optional<BroadcastServer> broadcastServerOptional = broadcastServerRepository.findById(id);
         if(broadcastServerOptional.isPresent()){
             BroadcastServer broadcastServer = broadcastServerOptional.get();
+            broadcastServer.setName(dto.getName());
             broadcastServer.setDescription(dto.getDescription());
             broadcastServer.setIp(dto.getIp());
             broadcastServer.setGateway(dto.getGateway());
@@ -53,11 +45,6 @@ public class broadcastServerServiceImpl implements BroadcastServerService {
     @Override
     public void delete(Long id) {
         broadcastServerRepository.deleteById(id);
-    }
-
-    @Override
-    public boolean isExist(String name) {
-        return broadcastServerRepository.findByName(name).isPresent();
     }
 
     @Override

@@ -30,12 +30,12 @@
                 <div class="card">
                     <div class="card-body">
                         <form id="relayForm" method="post" name="relayForm">
-                            <h2>방송서버 정보</h2>
+                            <h2>릴레이서버 정보</h2>
                             <br>
                             <input type="hidden" id="relayServerId" name="id" th:value="${pageData.get().id}">
-                            <div class="form-group col-12">
+                            <div class="form-group mt">
                                 <label>제목</label>
-                                <p th:text="${pageData.get().name}" id="name" th:value="${pageData.get().name}">test@selab.com </p>
+                                <input type="text" id="relayServerName" name="name" class="form-control"  th:value="${pageData.get().name}"/>
                             </div>
                             <div class="form-group mt">
                                 <label for="description">설명</label>
@@ -70,9 +70,7 @@
                                 <input type="number" id="multicastIP" name="multicastIP" th:value="${pageData.get().multicastIP}" class="form-control"/>
                             </div>
                         </form>
-                            <button type="submit" th:onclick="deleteData()" class="btn btn-danger float-right  mr-2">삭제</button>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
-                        <a th:href="@{~/}" type="button" class="btn btn-info float-right mr-2">메인으로</a>
                     </div>
                 </div>
             </section>
@@ -102,7 +100,7 @@
 
         function getData() {
             let data = {};
-            data.name = $("#name").val()
+            data.name = $("#relayServerName").val()
             data.description = $("#description").val()
             data.ip = $("#ip").val()
             data.gateway = $("#gateway").val()
@@ -113,17 +111,6 @@
             data.multicastIP = $("#multicastIP").val()
             console.log(data)
             return data;
-        }
-        function deleteData() {
-            if (!(confirm(" 삭제하시겠습니까?"))) return;
-            $.ajax({
-                url: "/relayServer/management/" + relayServerId,
-                type: "delete",
-                success: function (result) {
-                    console.log(result)
-                    window.location.href = '/relayServer/add';
-                }
-            })
         }
 
     </script>

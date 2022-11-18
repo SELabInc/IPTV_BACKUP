@@ -24,6 +24,7 @@ public class FileServerServiceImpl implements FileServerService {
         Optional<FileServer> fileServerOptional = fileServerRepository.findById(id);
         if(fileServerOptional.isPresent()){
             FileServer fileServer = fileServerOptional.get();
+            fileServer.setName(dto.getName());
             fileServer.setDescription(dto.getDescription());
             fileServer.setIp(dto.getIp());
             fileServer.setGateway(dto.getGateway());
@@ -39,11 +40,6 @@ public class FileServerServiceImpl implements FileServerService {
     @Override
     public void delete(Long id) {
         fileServerRepository.deleteById(id);
-    }
-
-    @Override
-    public boolean isExist(String name) {
-        return fileServerRepository.findByName(name).isPresent();
     }
 
     @Override
