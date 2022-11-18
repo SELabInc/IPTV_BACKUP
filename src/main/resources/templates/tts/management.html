@@ -98,20 +98,20 @@
             document.querySelector('[name=name]').disabled = false;
 
             let payload = new FormData(document.getElementById('ttsForm'));
-            $.ajax('./' + id, {
-                type: "patch",
-                data: serialize(payload),
-                success: function (result) {
+            fetch('/tts/update', {method:'post', body: payload})
+                .then((response) => {
                     swal({
-                        title: "수정 완료 되었습니다.",
+                        title : "TV 등록을 완료했습니다.",
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
-                        closeOnClickOutside: true
-                    }).then(function () {
+                        closeOnClickOutside : true
+                    }).then(function() {
                         location.href = "/tts/list";
                     });
-                }
-            });
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
         }
 
         function deleteTv() {

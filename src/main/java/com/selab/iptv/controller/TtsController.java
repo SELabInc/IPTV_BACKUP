@@ -83,22 +83,15 @@ public class TtsController {
         return modelAndView;
     }
 
-    @PatchMapping("/management/{id}")
-    public ResponseEntity<PostResponseStatus> update(@PathVariable Long id, @Valid TtsDTO ttsDTO, BindingResult bindingResult) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
+    @PostMapping("/update")
+    public ResponseEntity<String> update(@Valid TtsDTO ttsDTO) {
 
         try {
-            if (bindingResult.hasErrors()) {
-                resultValue = PostResponseStatus.FAILED;
-                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
-            }
-            ttsDTO.setId(id);
             ttsService.update(ttsDTO);
-        } catch (Exception e) {
-            resultValue = PostResponseStatus.FAILED;
+            return new ResponseEntity<>("update 성공", HttpStatus.OK);
+        }catch (Exception e) {
+            return new ResponseEntity<>("update 실패" + e, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
 
