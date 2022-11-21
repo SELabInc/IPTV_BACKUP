@@ -4,7 +4,7 @@ import com.selab.iptv.model.bean.Mp3ScheduleDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-public interface Mp3SchedulerService {
+public interface Mp3ScheduleService {
 
     void addSchedule(Mp3ScheduleDTO dto);
     Page<Mp3ScheduleDTO> getAllScheduleList(Pageable pageable);

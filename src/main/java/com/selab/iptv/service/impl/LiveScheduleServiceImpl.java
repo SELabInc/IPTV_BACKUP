@@ -1,0 +1,102 @@
+package com.selab.iptv.service.impl;
+
+import com.selab.iptv.model.bean.LiveScheduleDTO;
+import com.selab.iptv.model.bean.TTSScheduleDTO;
+import com.selab.iptv.model.entity.LiveSchedule;
+import com.selab.iptv.model.entity.LiveTerminalGroupList;
+import com.selab.iptv.model.entity.TerminalGroupForLiveSchedule;
+import com.selab.iptv.model.entity.TerminalGroupForTTSSchedule;
+import com.selab.iptv.repository.LiveScheduleRepository;
+import com.selab.iptv.repository.LiveTerminalGroupListRepository;
+import com.selab.iptv.repository.StreamingRepository;
+import com.selab.iptv.repository.TerminalGroupForLiveScheduleRepository;
+import com.selab.iptv.service.LiveScheduleService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class LiveScheduleServiceImpl implements LiveScheduleService {
+    @Value("${liveScheduler.addResult.api}")
+    private String schedulerAddResultApi;
+
+    private final LiveScheduleRepository liveScheduleRepository;
+    private final LiveTerminalGroupListRepository liveTerminalGroupListRepository;
+    private final TerminalGroupForLiveScheduleRepository TgForLiveScheduleRepo;
+    private final StreamingRepository streamingRepository;
+
+
+    public LiveScheduleDTO entityToDto(LiveSchedule schedule){
+        return LiveScheduleDTO.builder()
+                .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId())
+                .startDateEntityData(schedule.getStartDate()).endDateEntityData(schedule.getEndDate())
+                .name(schedule.getName()).description(schedule.getDescription()).registerDate(schedule.getRegisterDate()).build();
+    }
+    @Override
+    public Page<LiveScheduleDTO> getAllScheduleList(Pageable pageable) {
+        return liveScheduleRepository.findAll(pageable).map(streaming -> entityToDto(streaming));
+    }
+
+    @Override
+    public boolean isExist(String name) {
+        return liveScheduleRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public void addSchedule(LiveScheduleDTO dto) {
+        Long terminalGroupForLiveSchedule_groupId;
+
+        LiveSchedule liveSchedule = new LiveSchedule().builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingList().get(0)))
+                .isSucceed("F").startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
+        Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
+
+        Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();
+
+        if(lastGroupId.isEmpty()){
+            terminalGroupForLiveSchedule_groupId = 1L;
+            insertTerminalGroupIdForLiveSchedule(terminalGroupForLiveSchedule_groupId, dto);
+        }else{
+            terminalGroupForLiveSchedule_groupId = Long.valueOf(lastGroupId.get() + 1);
+            insertTerminalGroupIdForLiveSchedule(terminalGroupForLiveSchedule_groupId, dto);
+        }
+
+        LiveTerminalGroupList liveTerminalGroupList = new LiveTerminalGroupList().builder()
+                .terminalGroupForLiveScheduleGroupId(terminalGroupForLiveSchedule_groupId)
+                .liveScheduleId(liveScheduleId).registerDate(LocalDateTime.now()).build();
+        Long liveTerminalGroupListID = liveTerminalGroupListRepository.save(liveTerminalGroupList).getId();
+
+        Optional<LiveSchedule> finalLiveSchedule = liveScheduleRepository.findById(liveScheduleId);
+        finalLiveSchedule.get().setTerminalGroupId(liveTerminalGroupListID);
+        liveScheduleRepository.save(finalLiveSchedule.get());
+
+        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (아직 응답값 추가되지않음)
+        WebClient.ResponseSpec response = WebClient.create().get()
+                .uri(uriBuilder ->
+                        uriBuilder.path(schedulerAddResultApi.trim())
+                                .queryParam("id", liveScheduleId)
+                                .build()
+                ).retrieve();
+        log.info("LIVE Schedule api response = ", response);
+    }
+
+    private void insertTerminalGroupIdForLiveSchedule(Long groupIdForLiveSchedule, LiveScheduleDTO dto) {
+        for(int i = 0; i < dto.getTerminalGroupIdList().size(); i++){
+            TerminalGroupForLiveSchedule forLiveSchedule = new TerminalGroupForLiveSchedule().builder()
+                    .groupId(groupIdForLiveSchedule)
+                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .registerDate(LocalDateTime.now()).build();
+            TgForLiveScheduleRepo.save(forLiveSchedule);
+        }
+    }
+
+
+}

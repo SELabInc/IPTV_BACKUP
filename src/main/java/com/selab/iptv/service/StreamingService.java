@@ -4,6 +4,8 @@ import com.selab.iptv.model.bean.StreamingDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface StreamingService {
     Page<StreamingDTO> getAllStreamingPageList(Pageable pageable);
 
@@ -16,4 +18,5 @@ public interface StreamingService {
     void resister(StreamingDTO stringDTO);
 
     boolean isExist(String name);
+    List<StreamingDTO> getAllTtsDTO();
 }
