@@ -75,25 +75,15 @@ public class StreamingController {
         return "streaming/management";
     };
 
-    @ResponseBody
-    @PatchMapping("/management/{id}")
-    public ResponseEntity<PostResponseStatus> resister(@PathVariable long id, @Valid StreamingDTO streamingDTO, BindingResult bindingResult) {
-
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-
+    @PostMapping("/update")
+    public ResponseEntity<String> resister(@Valid StreamingDTO streamingDTO) {
         try {
-            if (bindingResult.hasErrors()) {
-                resultValue = PostResponseStatus.FAILED;
-                return new ResponseEntity<>(resultValue, HttpStatus.BAD_REQUEST);
-            }
-            streamingDTO.setId(id);
             streamingService.update(streamingDTO);
-        } catch (Exception e) {
-            resultValue = PostResponseStatus.FAILED;
+            return new ResponseEntity<>("update 성공", HttpStatus.OK);
+        }catch (Exception e) {
+            return new ResponseEntity<>("update 실패" + e, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
-    };
+    }
 
     @ResponseBody
     @DeleteMapping("/management/{id}")

@@ -98,10 +98,8 @@
             document.querySelector('[name=name]').disabled = false;
 
             let payload = new FormData(document.getElementById('ttsForm'));
-            $.ajax('./' + id, {
-                type: "patch",
-                data: serialize(payload),
-                success: function (result) {
+            fetch('/tts/update', {method:'post', body: payload})
+                .then((response) => {
                     swal({
                         title: "수정 완료 되었습니다.",
                         text: "확인 버튼을 눌러주세요 ",
@@ -110,8 +108,10 @@
                     }).then(function () {
                         location.href = "/tts/list";
                     });
-                }
-            });
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
         }
 
         function deleteTv() {
@@ -130,17 +130,6 @@
             });
         }
 
-        function serialize(form) {
-            let formData = {};
-
-            for (let [key, value] of form) {
-                let sel = document.querySelectorAll("input[name=" + key + "]");
-                if (sel.length >= 1)
-                    formData[key] = value;
-            }
-
-            return formData;
-        }
     </script>
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
