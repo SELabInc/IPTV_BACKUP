@@ -43,10 +43,10 @@
                                     <th>등록일</th>
                                 </tr>
                                 </thead>
-                                <tbody id="mp3List">
+                                <tbody id="streamingList">
                                     <tr th:each="streamingList: ${streamingList}" th:id="${streamingList.id}">
                                         <td >
-                                            <input type="radio" name="mp3CheckBox" th:value="${streamingList.id}" id="mp3Data">
+                                            <input type="radio" name="streamingCheckBox" th:value="${streamingList.id}" id="mp3Data">
                                         </td>
                                         <td th:text="${streamingList.id}">00</td>
                                         <td class="col-md-2" th:text="${streamingList.name}">group name</td>
@@ -158,7 +158,7 @@
             let startDate = document.getElementById('startDate').value;
             let endDate = document.getElementById('endDate').value;
             let description = document.getElementById('description').value;
-            let mp3List = getCheckedList('mp3CheckBox');
+            let streamingList = getCheckedList('streamingCheckBox');
             let terminalGroupList = getCheckedList('groupCheckBox');
 
             if ($("#scheduleName").val().trim() == "") {
@@ -169,7 +169,7 @@
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
-            if(mp3List.length==0 || terminalGroupList.length == 0){
+            if(streamingList.length==0 || terminalGroupList.length == 0){
                 alert("데이터를 선택하세요")
                 return;
             }
@@ -192,7 +192,7 @@
                 type: 'POST',
                 url: '/live/addData',
                 dataType : 'json',
-                data : getScheduleData(mp3List,terminalGroupList,startDate,endDate,description),
+                data : getScheduleData(streamingList,terminalGroupList,startDate,endDate,description),
                 success: function (result) {
                     swal({
                         title : "등록되었습니다.",
@@ -215,7 +215,7 @@
 
         function getScheduleData(mp3List,groupList,start,end,des) {
             let data = {};
-            data.mp3IdList = mp3List
+            data.streamingList = mp3List
             data.terminalGroupIdList = groupList
             data.startDate = start
             data.endDate = end

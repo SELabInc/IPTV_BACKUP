@@ -55,8 +55,8 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
     public void addSchedule(LiveScheduleDTO dto) {
         Long terminalGroupForLiveSchedule_groupId;
 
-        LiveSchedule liveSchedule = new LiveSchedule().builder().description(dto.getDescription()).name(dto.getName())
-                .isSucceed("F").startDate(dto.getStartDate()).endDate(dto.getEndDate()).registerDate(LocalDateTime.now()).build();
+        LiveSchedule liveSchedule = new LiveSchedule().builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingList().get(0)))
+                .isSucceed("F").startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
         Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
 
         Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();

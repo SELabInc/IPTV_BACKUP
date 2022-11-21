@@ -1,5 +1,6 @@
 package com.selab.iptv.model.bean;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,10 +15,10 @@ import java.util.List;
 @NoArgsConstructor
 public class LiveScheduleDTO {
 
-    private List<String> StreamingIdList;
+    private List<String> streamingList;
     private List<String> terminalGroupIdList;
-    private LocalDateTime startDate;
-    private LocalDateTime endDate;
+    private String startDate;
+    private String endDate;
     private String description;
     private String name;
     private LocalDateTime registerDate;
