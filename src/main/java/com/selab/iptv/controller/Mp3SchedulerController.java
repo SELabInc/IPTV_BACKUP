@@ -2,7 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.service.ContentService;
-import com.selab.iptv.service.Mp3SchedulerService;
+import com.selab.iptv.service.Mp3ScheduleService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/mp3schedule")
 @RequiredArgsConstructor
 public class Mp3SchedulerController {
-    private final Mp3SchedulerService mp3SchedulerService;
+    private final Mp3ScheduleService mp3SchedulerService;
     private final TerminalService terminalGroupService;
     private final ContentService contentService;
     @GetMapping("/list")

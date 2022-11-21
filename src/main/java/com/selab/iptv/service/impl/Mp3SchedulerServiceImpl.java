@@ -7,7 +7,7 @@ import com.selab.iptv.model.entity.TerminalGroupForMp3Schedule;
 import com.selab.iptv.repository.MP3ScheduleRepository;
 import com.selab.iptv.repository.Mp3TerminalGroupListRepository;
 import com.selab.iptv.repository.TerminalGroupForMp3ScheduleRepository;
-import com.selab.iptv.service.Mp3SchedulerService;
+import com.selab.iptv.service.Mp3ScheduleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,7 +22,7 @@ import java.util.Optional;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class Mp3SchedulerServiceImpl implements Mp3SchedulerService {
+public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
 
     @Value("${mp3Scheduler.addResult.api}")
     private String schedulerAddResultApi;
