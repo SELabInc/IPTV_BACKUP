@@ -19,7 +19,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -38,8 +43,11 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
     public LiveScheduleDTO entityToDto(LiveSchedule schedule){
         return LiveScheduleDTO.builder()
                 .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId())
-                .startDateEntityData(schedule.getStartDate()).endDateEntityData(schedule.getEndDate())
-                .name(schedule.getName()).description(schedule.getDescription()).registerDate(schedule.getRegisterDate()).build();
+                .startDateEntityData(LocalDateTime.ofInstant(schedule.getStartDate(), ZoneOffset.UTC))
+                .endDateEntityData(LocalDateTime.ofInstant(schedule.getEndDate(), ZoneOffset.UTC))
+                .registerDate(LocalDateTime.ofInstant(schedule.getRegisterDate(), ZoneOffset.UTC))
+                .name(schedule.getName()).description(schedule.getDescription())
+                .build();
     }
     @Override
     public Page<LiveScheduleDTO> getAllScheduleList(Pageable pageable) {
@@ -51,12 +59,17 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
         return liveScheduleRepository.findByName(name).isPresent();
     }
 
+    public Instant stringToInstantDate(String date){
+        LocalDateTime loc = LocalDateTime.parse(date);
+        return loc.toInstant(ZoneOffset.UTC);
+    }
+
     @Override
     public void addSchedule(LiveScheduleDTO dto) {
         Long terminalGroupForLiveSchedule_groupId;
 
         LiveSchedule liveSchedule = new LiveSchedule().builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingList().get(0)))
-                .isSucceed("F").startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
+                .isSucceed("F").startDate(stringToInstantDate(dto.getStartDate())).endDate(stringToInstantDate(dto.getEndDate())).registerDate(Instant.now()).build();
         Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
 
         Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();
