@@ -27,10 +27,10 @@ public class LiveSchedule {
     private Long terminalGroupId;
 
     @Column(name = "StartDate")
-    private LocalDateTime startDate;
+    private Instant startDate;
 
     @Column(name = "EndDate")
-    private LocalDateTime endDate;
+    private Instant endDate;
 
     @Column(name = "Description")
     private String description;
@@ -42,6 +42,6 @@ public class LiveSchedule {
     private String isSucceed;
 
     @Column(name = "RegisterDate")
-    private LocalDateTime registerDate;
+    private Instant registerDate;
 
 }
