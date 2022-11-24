@@ -87,29 +87,6 @@ public class ScheduleServiceImpl implements ScheduleService {
         scheduleRepository.save(finalSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
-//        WebClient.ResponseSpec response = WebClient.create().get()
-//                .uri(uriBuilder ->
-//                        uriBuilder.path(schedulerAddResultApi.trim())
-//                                .queryParam("id", scheduleId)
-//                                .build()
-//                ).retrieve();
-//        log.info("schedule api response = ", response);
-//        String result = WebClient.create(schedulerAddResultApi)
-//                .get()
-//                .uri("/add?id="+ scheduleId)
-//                .retrieve()
-//                .bodyToMono(String.class)
-//                .block();
-//        log.info("schedule api response = ", result);
-
-//        WebClient client = WebClient.create(schedulerAddResultApi+"/add?id="+scheduleId);
-//        Mono<String> result1 = client.get()
-//                .accept(MediaType.APPLICATION_JSON)
-//                .retrieve()
-//                .bodyToMono(String.class);
-//        log.info("schedule api response = ", result1);
-
-
         apiClient = WebClient.builder()
                 .baseUrl(schedulerAddResultApi)
                 .clientConnector(new ReactorClientHttpConnector())
@@ -122,7 +99,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .retrieve()
                 .bodyToMono(String.class);
         String responseString = mono.block();
-        log.info(String.format("API call{response:\n%s}", responseString));
+        log.info("Schedule api response = ", responseString);
     }
 
     private void insertTerminalGroupIdForSchedule(ScheduleDTO dto, Long terminalGroupForSchedule_groupId) {
