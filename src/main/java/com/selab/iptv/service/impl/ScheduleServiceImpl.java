@@ -20,9 +20,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientRequestException;
 import reactor.core.publisher.Mono;
+import reactor.netty.http.client.HttpClient;
 
+import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -87,9 +91,11 @@ public class ScheduleServiceImpl implements ScheduleService {
         scheduleRepository.save(finalSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+        HttpClient client = HttpClient.create()
+                .responseTimeout(Duration.ofSeconds(1));
         apiClient = WebClient.builder()
                 .baseUrl(schedulerAddResultApi)
-                .clientConnector(new ReactorClientHttpConnector())
+                .clientConnector(new ReactorClientHttpConnector(client))
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
 
@@ -97,7 +103,10 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .uri("/add?id="+scheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
-                .bodyToMono(String.class);
+                .bodyToMono(String.class)
+                .doOnError(error -> log.info("schedule api call error : {}, {}",error.getMessage(), error.getClass()))
+                .onErrorReturn(ConnectException.class, "connectionError")
+                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
         String responseString = mono.block();
         log.info("Schedule api response = ", responseString);
     }
