@@ -1,5 +1,6 @@
 package com.selab.iptv.service.impl;
 
+import com.fasterxml.jackson.databind.node.TextNode;
 import com.selab.iptv.model.bean.TTSScheduleDTO;
 import com.selab.iptv.model.entity.TTSSchedule;
 import com.selab.iptv.model.entity.TTSTerminalGroupList;
@@ -18,9 +19,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientRequestException;
 import reactor.core.publisher.Mono;
+import reactor.netty.http.client.HttpClient;
 
+import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -71,19 +76,24 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
         ttsScheduleRepository.save(finalTtsSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+        HttpClient client = HttpClient.create()
+                .responseTimeout(Duration.ofSeconds(1));
+
         apiClient = WebClient.builder()
         .baseUrl(schedulerAddResultApi)
-        .clientConnector(new ReactorClientHttpConnector())
+        .clientConnector(new ReactorClientHttpConnector(client))
         .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
         .build();
-
         Mono<String> mono = apiClient.get()
                 .uri("/add?id="+ttsScheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
-                .bodyToMono(String.class);
+                .bodyToMono(String.class)
+                .doOnError(error -> log.error(" TTS schedule api call error : {}, {}",error.getMessage(), error.getClass()))
+                .onErrorReturn(ConnectException.class, "connectionError")
+                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
         String responseString = mono.block();
-        log.info("TTS Schedule api response = ", responseString);
+        log.info("TTS Schedule api response {} ", responseString);
     }
 
     private void insertTerminalGroupIdLIstForTtsSchedule(Long groupIdForTtsSchedule,TTSScheduleDTO dto) {
