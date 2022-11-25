@@ -61,7 +61,7 @@ public class TemplateController {
                                      @RequestParam(defaultValue = "10") int size, String type) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("template/area");
-        Page<ContentDTO> contents = contentService.getAllContent(pageable);
+        Page<ContentDTO> contents = contentService.getAllContentNotInMp3(pageable);
         String subtitle = contentService.setType(type);
         Paginate paginate = new Paginate(contents.getNumber(), contents.getTotalPages());
         modelAndView.addObject("subTitle", subtitle);
