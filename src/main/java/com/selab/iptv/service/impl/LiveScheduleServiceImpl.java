@@ -35,7 +35,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class LiveScheduleServiceImpl implements LiveScheduleService {
     private WebClient apiClient;
-    @Value("${liveScheduler.addResult.api}")
+    @Value("${addResult.api}")
     private String schedulerAddResultApi;
 
     private final LiveScheduleRepository liveScheduleRepository;
@@ -114,7 +114,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .build();
 
         Mono<String> mono = apiClient.get()
-                .uri("/add?id="+liveScheduleId)
+                .uri("/schedule/live/add?id="+1)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
                 .bodyToMono(String.class)

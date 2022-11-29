@@ -36,7 +36,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ScheduleServiceImpl implements ScheduleService {
 
-    @Value("${scheduler.addResult.api}")
+    @Value("${addResult.api}")
     private String schedulerAddResultApi;
 
     private final ScheduleRepository scheduleRepository;
@@ -100,7 +100,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .build();
 
         Mono<String> mono = apiClient.get()
-                .uri("/add?id="+scheduleId)
+                .uri("/schedule/add?id="+scheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
                 .bodyToMono(String.class)

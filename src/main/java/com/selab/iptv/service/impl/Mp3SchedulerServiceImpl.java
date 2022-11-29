@@ -33,7 +33,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
     private WebClient apiClient;
-    @Value("${mp3Scheduler.addResult.api}")
+    @Value("${addResult.api}")
     private String schedulerAddResultApi;
     private final MP3ScheduleRepository mp3ScheduleRepository;
     private final Mp3TerminalGroupListRepository mp3TerminalGroupListRepository;
@@ -84,7 +84,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
                 .build();
 
         Mono<String> mono = apiClient.get()
-                .uri("/add?id="+mp3ScheduleId)
+                .uri("/schedule/mp3/add?id="+mp3ScheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
                 .bodyToMono(String.class)

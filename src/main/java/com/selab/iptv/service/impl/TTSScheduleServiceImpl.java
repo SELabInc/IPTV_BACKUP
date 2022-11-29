@@ -35,7 +35,7 @@ import java.util.Optional;
 public class TTSScheduleServiceImpl implements TTSScheduleService {
     private WebClient apiClient;
 
-    @Value("${ttsScheduler.addResult.api}")
+    @Value("${addResult.api}")
     private String schedulerAddResultApi;
     private final TTSScheduleRepository ttsScheduleRepository;
     private final TTSTerminalGroupListRepository ttsTerminalGroupListRepo;
@@ -85,7 +85,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
         .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
         .build();
         Mono<String> mono = apiClient.get()
-                .uri("/add?id="+ttsScheduleId)
+                .uri("/schedule/tts/add?id="+ttsScheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
                 .bodyToMono(String.class)
