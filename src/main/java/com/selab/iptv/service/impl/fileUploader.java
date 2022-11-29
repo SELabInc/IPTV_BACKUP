@@ -42,9 +42,9 @@ public class fileUploader {
     @Value("${config.share-drive.domain}")
     private String shareDriveDomain;
 
-    private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "iptv-contents\\images";
-    private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "iptv-contents\\videos";
-    private final String SHARE_DRIVE_ROOT_DIRECTORY_MP3 = "iptv-contents\\mp3";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "iptv-contents/images";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "iptv-contents/videos";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_MP3 = "iptv-contents/mp3";
 
     private final ContentsRepository contentsRepository;
 
@@ -64,12 +64,12 @@ public class fileUploader {
                 throw new IllegalArgumentException(String.format("file is not image format: %s", fileExtension));
             }
             String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
-            sendSaveRequestToShareDrive(image, SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
+            sendSaveRequestToShareDrive(image, SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + "/" + saveFileName);
 
             Optional<Content> contentOptional = contentsRepository.findById(returnId);
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
-                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES +"/"+ saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) image.getSize());
                 content.setFileName(saveFileName);
@@ -97,12 +97,12 @@ public class fileUploader {
                 throw new IllegalArgumentException(String.format("file is not video format: %s", fileExtension));
             }
             String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
-            sendSaveRequestToShareDrive(video, SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
+            sendSaveRequestToShareDrive(video, SHARE_DRIVE_ROOT_DIRECTORY_VIDEO +"/"+ saveFileName);
 
             Optional<Content> contentOptional = contentsRepository.findById(returnId);
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
-                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO + File.separator + saveFileName);
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO +"/" + saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) video.getSize());
                 content.setFileName(saveFileName);
@@ -123,12 +123,12 @@ public class fileUploader {
                 throw new IllegalArgumentException(String.format("file is not video format: %s", fileExtension));
             }
             String saveFileName = splitFileName[0]+"_"+returnId + "." + fileExtension;
-            sendSaveRequestToShareDrive(mp3, SHARE_DRIVE_ROOT_DIRECTORY_MP3 + File.separator + saveFileName);
+            sendSaveRequestToShareDrive(mp3, SHARE_DRIVE_ROOT_DIRECTORY_MP3 + "/" + saveFileName);
 
             Optional<Content> contentOptional = contentsRepository.findById(returnId);
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
-                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_MP3 + File.separator + saveFileName);
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_MP3 + "/" + saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) mp3.getSize());
                 content.setFileName(saveFileName);
