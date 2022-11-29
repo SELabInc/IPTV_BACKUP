@@ -544,14 +544,17 @@
             switch (part){
                 case "optionPart1" :
                     $("#searchData1 td").remove();
+                    $("#part1Body tr").remove();
                     $("#part1Body").append(tableHtml(content,"part1-check-tab2"))
                     break;
                 case "optionPart2" :
                     $("#searchData2 td").remove();
+                    $("#part2Body tr").remove();
                     $("#part2Body").append(tableHtml(content,"part2-check-tab2"))
                     break;
                 case "optionPart3" :
                     $("#searchData3 td").remove();
+                    $("#part3Body tr").remove();
                     $("#part3Body").append(tableHtml(content,"part3-check-tab2"))
                     break;
             }
