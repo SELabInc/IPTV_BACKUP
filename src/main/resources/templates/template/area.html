@@ -85,23 +85,23 @@
                                             </div>
                                         </div>
                                     </div>
-<!--                                    <div>-->
-<!--                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">-->
-<!--                                            <label class="btn btn-primary optionVideo" >-->
-<!--                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="1"> 동영상-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionImage" >-->
-<!--                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="2"> 이미지-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionUrl" >-->
-<!--                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="3">WEB URL-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionText" >-->
-<!--                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="4">TEXT-->
-<!--                                            </label>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-                                    <div class="card" id="searchData">
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="1"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="2"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="3">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="optionPart1" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="4">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card" id="searchData1">
                                         <div class="card-body table-responsive p-0" style="height: 300px;">
                                             <table class="table table-head-fixed text-center" id="part1Table2">
                                                 <thead>
@@ -118,51 +118,40 @@
                                                     <th>시간설정(초)</th>
                                                 </tr>
                                                 </thead>
-                                                <tbody>
-                                                <tr th:each="pageData : ${pageData}" id="trValue">
-                                                    <td><input type="checkbox" name="part1-check-tab2" th:value="${pageData.id}"></td>
-                                                    <td th:text="${pageData.id}">00</td>
-                                                    <td>썸네일</td>
-                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
-                                                    <td>콘텐츠 구분</td>
-                                                    <td>해상도</td>
-                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
-                                                    <td th:text="${pageData.fileExtension}">확장자</td>
-                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
-                                                    <td>시간설정(초)</td>
-                                                </tr>
+                                                <tbody id="part1Body">
+
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="card-footer">
-                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
-                                                <div class="col-sm-12 col-md-5">
-                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
-                                                        Showing 1 to 10 of 100 entries
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-12 col-md-7">
-                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                                        <ul class="pagination justify-content-end">
-                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Previous</a>
-                                                            </li>
-                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                                                class="paginate_button page-item">
-                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link"
-                                                                   th:text="${paginateNum + 1}">1</a></li>
-                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Next</a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+<!--                                        <div class="card-footer">-->
+<!--                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">-->
+<!--                                                <div class="col-sm-12 col-md-5">-->
+<!--                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">-->
+<!--                                                        Showing 1 to 10 of 100 entries-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                                <div class="col-sm-12 col-md-7">-->
+<!--                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">-->
+<!--                                                        <ul class="pagination justify-content-end">-->
+<!--                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Previous</a>-->
+<!--                                                            </li>-->
+<!--                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
+<!--                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
+<!--                                                                class="paginate_button page-item">-->
+<!--                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link"-->
+<!--                                                                   th:text="${paginateNum + 1}">1</a></li>-->
+<!--                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Next</a>-->
+<!--                                                            </li>-->
+<!--                                                        </ul>-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
                                     </div>
                                     <div class="mt-4">
                                         <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
@@ -203,23 +192,23 @@
                                             </div>
                                         </div>
                                     </div>
-<!--                                    <div>-->
-<!--                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">-->
-<!--                                            <label class="btn btn-primary optionVideo" >-->
-<!--                                                <input type="radio" name="options"> 동영상-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionImage" >-->
-<!--                                                <input type="radio" name="options"> 이미지-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionUrl" >-->
-<!--                                                <input type="radio" name="options">WEB URL-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionText" >-->
-<!--                                                <input type="radio" name="options">TEXT-->
-<!--                                            </label>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-                                    <div class="card">
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="optionPart2" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="1"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="optionPart2" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="2"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="optionPart2" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="3">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="optionPart2" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="4">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card" id="searchData2">
                                         <div class="card-body table-responsive p-0" style="height: 300px;">
                                             <table class="table table-head-fixed text-center" id="part2Table2">
                                                 <thead>
@@ -236,51 +225,40 @@
                                                     <th>시간설정(초)</th>
                                                 </tr>
                                                 </thead>
-                                                <tbody>
-                                                <tr th:each="pageData : ${pageData}" id="trValue">
-                                                    <td><input type="checkbox" name="part2-check-tab2" th:value="${pageData.id}"></td>
-                                                    <td th:text="${pageData.id}">00</td>
-                                                    <td>썸네일</td>
-                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
-                                                    <td>콘텐츠 구분</td>
-                                                    <td>해상도</td>
-                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
-                                                    <td th:text="${pageData.fileExtension}">확장자</td>
-                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
-                                                    <td>시간설정(초)</td>
-                                                </tr>
+                                                <tbody id="part2Body">
+
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="card-footer">
-                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
-                                                <div class="col-sm-12 col-md-5">
-                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
-                                                        Showing 1 to 10 of 100 entries
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-12 col-md-7">
-                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                                        <ul class="pagination justify-content-end">
-                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Previous</a>
-                                                            </li>
-                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                                                class="paginate_button page-item">
-                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link"
-                                                                   th:text="${paginateNum + 1}">1</a></li>
-                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Next</a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+<!--                                        <div class="card-footer">-->
+<!--                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">-->
+<!--                                                <div class="col-sm-12 col-md-5">-->
+<!--                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">-->
+<!--                                                        Showing 1 to 10 of 100 entries-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                                <div class="col-sm-12 col-md-7">-->
+<!--                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">-->
+<!--                                                        <ul class="pagination justify-content-end">-->
+<!--                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Previous</a>-->
+<!--                                                            </li>-->
+<!--                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
+<!--                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
+<!--                                                                class="paginate_button page-item">-->
+<!--                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link"-->
+<!--                                                                   th:text="${paginateNum + 1}">1</a></li>-->
+<!--                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Next</a>-->
+<!--                                                            </li>-->
+<!--                                                        </ul>-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
                                     </div>
                                     <div class="mt-4">
                                         <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
@@ -321,23 +299,23 @@
                                             </div>
                                         </div>
                                     </div>
-<!--                                    <div>-->
-<!--                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">-->
-<!--                                            <label class="btn btn-primary optionVideo" >-->
-<!--                                                <input type="radio" name="options" th:onclick="search()" th:value="1"> 동영상-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionImage" >-->
-<!--                                                <input type="radio" name="options" th:onclick="search()" th:value="2"> 이미지-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionUrl" >-->
-<!--                                                <input type="radio" name="options" th:onclick="search()" th:value="3">WEB URL-->
-<!--                                            </label>-->
-<!--                                            <label class="btn btn-primary optionText" >-->
-<!--                                                <input type="radio" name="options" th:onclick="search()" th:value="4">TEXT-->
-<!--                                            </label>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-                                    <div class="card">
+                                    <div>
+                                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                            <label class="btn btn-primary optionVideo" >
+                                                <input type="radio" name="optionPart3" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="1"> 동영상
+                                            </label>
+                                            <label class="btn btn-primary optionImage" >
+                                                <input type="radio" name="optionPart3" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="2"> 이미지
+                                            </label>
+                                            <label class="btn btn-primary optionUrl" >
+                                                <input type="radio" name="optionPart3" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="3">WEB URL
+                                            </label>
+                                            <label class="btn btn-primary optionText" >
+                                                <input type="radio" name="optionPart3" th:onclick="search(this.getAttribute('name'),this.getAttribute('value'))" th:value="4">TEXT
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="card" id="searchData3">
                                         <div class="card-body table-responsive p-0" style="height: 300px;">
                                             <table class="table table-head-fixed text-center" id="part3Table2">
                                                 <thead>
@@ -354,51 +332,40 @@
                                                     <th>시간설정(초)</th>
                                                 </tr>
                                                 </thead>
-                                                <tbody>
-                                                <tr th:each="pageData : ${pageData}" id="trValue">
-                                                    <td><input type="checkbox" name="part3-check-tab2" th:value="${pageData.id}"></td>
-                                                    <td th:text="${pageData.id}">00</td>
-                                                    <td>썸네일</td>
-                                                    <td><a th:href="${'/contents/management/' + pageData.id}" th:text="${pageData.name}">jinnyryu</a></td>
-                                                    <td>콘텐츠 구분</td>
-                                                    <td>해상도</td>
-                                                    <td th:text="${pageData.size}">파일크기</td><!-- todo 파일크기 계산 -->
-                                                    <td th:text="${pageData.fileExtension}">확장자</td>
-                                                    <td th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">등록일자</td>
-                                                    <td>시간설정(초)</td>
-                                                </tr>
+                                                <tbody id="part3Body">
+
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="card-footer">
-                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">
-                                                <div class="col-sm-12 col-md-5">
-                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">
-                                                        Showing 1 to 10 of 100 entries
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-12 col-md-7">
-                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                                        <ul class="pagination justify-content-end">
-                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Previous</a>
-                                                            </li>
-                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                                                class="paginate_button page-item">
-                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link"
-                                                                   th:text="${paginateNum + 1}">1</a></li>
-                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">
-                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                                                   class="page-link">Next</a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+<!--                                        <div class="card-footer">-->
+<!--                                            <div class="row" th:with="pageable = ${pageData.getPageable()}">-->
+<!--                                                <div class="col-sm-12 col-md-5">-->
+<!--                                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + pageData.getNumberOfElements()) + ' of ' + pageData.getTotalElements() + ' entries'}">-->
+<!--                                                        Showing 1 to 10 of 100 entries-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                                <div class="col-sm-12 col-md-7">-->
+<!--                                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">-->
+<!--                                                        <ul class="pagination justify-content-end">-->
+<!--                                                            <li th:if="${!pageData.isFirst()}" class="paginate_button" id="dataTable_previous">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Previous</a>-->
+<!--                                                            </li>-->
+<!--                                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"-->
+<!--                                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"-->
+<!--                                                                class="paginate_button page-item">-->
+<!--                                                                <a th:href="${'./area?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link"-->
+<!--                                                                   th:text="${paginateNum + 1}">1</a></li>-->
+<!--                                                            <li th:if="${!pageData.isLast()}" class="paginate_button">-->
+<!--                                                                <a th:href="${'./area?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"-->
+<!--                                                                   class="page-link">Next</a>-->
+<!--                                                            </li>-->
+<!--                                                        </ul>-->
+<!--                                                    </div>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
                                     </div>
                                     <div class="mt-4">
                                         <a  th:href="${'/template/selectArea'}" type="button" class="btn btn-info float-right mr-2">닫기</a>
@@ -494,7 +461,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!--  어떤 영역인지 먼저 알아야한다 type 1,2,3-->
                                     <div class="card">
                                         <div class="card-body">
                                             <form id="templateForm"  method="post" name="templateForm">
@@ -566,11 +532,51 @@
                 dataType : 'json',
                 data : {"optionType" : value },
                 success: function (result) {
-                    // 테이블에 데이터 뿌리기,
-                    $("#searchData").replaceWith(result);
+                    console.log(result.pageData.content)
+                    createTable(part,result.pageData.content)
+
                 }
             })
         }
+        function createTable(part,content){
+            let insertTr = "";
+            console.log(part)
+            switch (part){
+                case "optionPart1" :
+                    $("#searchData1 td").remove();
+                    $("#part1Body").append(tableHtml(content,"part1-check-tab2"))
+                    break;
+                case "optionPart2" :
+                    $("#searchData2 td").remove();
+                    $("#part2Body").append(tableHtml(content,"part2-check-tab2"))
+                    break;
+                case "optionPart3" :
+                    $("#searchData3 td").remove();
+                    $("#part3Body").append(tableHtml(content,"part3-check-tab2"))
+                    break;
+            }
+
+        }
+        function tableHtml(content,nameText){
+            let insertTr = "";
+            for(const item of content){
+                insertTr += "<tr>";
+                insertTr += "<td><input type='checkbox' name="+nameText+" th:value='"+item.id+"'></td>";
+                insertTr += "<td th:text='"+item.id+"'>"+item.id+"</td>";
+                insertTr += "<td>썸네일</td>";
+                insertTr += "<td>"+item.name+"</td>";
+                insertTr += "<td>콘텐츠 구분</td>";
+                insertTr += "<td>해상도</td>";
+                insertTr += "<td th:text='"+item.size+"'>"+item.size+"</td>";
+                insertTr += "<td th:text='"+item.fileExtension +"'>"+item.fileExtension+"</td>";
+                insertTr += "<td>등록일자</td>";
+                insertTr += "<td>등록일자</td>";
+                insertTr += "</tr>";
+            }
+            return insertTr
+        }
+
+
         function register(){
             if ($("#templateName").val().trim() == "") {
                 alert("이름을 입력하세요 ")

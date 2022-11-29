@@ -1,6 +1,8 @@
 package com.selab.iptv.controller;
 
-import com.selab.iptv.model.bean.*;
+import com.selab.iptv.model.bean.ContentDTO;
+import com.selab.iptv.model.bean.PostResponseStatus;
+import com.selab.iptv.model.bean.TemplateDataDTO;
 import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.service.ContentService;
 import com.selab.iptv.service.TemplateService;
@@ -17,8 +19,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-
-import java.util.List;
 
 @Slf4j
 @Controller
@@ -61,7 +61,7 @@ public class TemplateController {
                                      @RequestParam(defaultValue = "10") int size, String type) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("template/area");
-        Page<ContentDTO> contents = contentService.getAllContent(pageable);
+        Page<ContentDTO> contents = contentService.getAllContentNotInMp3(pageable);
         String subtitle = contentService.setType(type);
         Paginate paginate = new Paginate(contents.getNumber(), contents.getTotalPages());
         modelAndView.addObject("subTitle", subtitle);
@@ -76,17 +76,6 @@ public class TemplateController {
         templateService.addTemplateData(templateDataDTO);
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
-
-//    @PostMapping("/search")
-//    public String searchType(@RequestParam(defaultValue = "0") int page,
-//                             @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
-//        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
-//        Page<Content> searchData = templateService.getSearchData(optionType, pageable);
-//        Paginate paginate = new Paginate(searchData.getNumber(), searchData.getTotalPages());
-//        model.addAttribute("pageData", searchData);
-//        model.addAttribute("paginate", paginate);
-//        return "template/contentList";
-//    }
 
     @RequestMapping("/search")
     public ResponseEntity searchType(@RequestParam(defaultValue = "0") int page,

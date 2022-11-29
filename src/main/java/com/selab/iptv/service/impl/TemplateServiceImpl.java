@@ -1,7 +1,6 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.TemplateDataDTO;
-import com.selab.iptv.model.bean.TvDTO;
 import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.*;
 import com.selab.iptv.service.TemplateService;

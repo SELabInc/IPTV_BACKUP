@@ -8,11 +8,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -45,6 +47,13 @@ public class ContentServiceImpl implements ContentService {
     }
 
     @Override
+    public Page<ContentDTO> getAllContentNotInMp3(Pageable pageable) {
+        List<Content> byContentTypeNotIn = contentsRepository.findByContentTypeNotIn(Arrays.asList(5));
+        Page<Content> notInMp3TypePage = new PageImpl<>(byContentTypeNotIn,pageable,byContentTypeNotIn.size());
+        return notInMp3TypePage.map(contentData -> new ContentDTO(contentData));
+    }
+
+    @Override
     public Page<ContentDTO> getAllContent(Pageable pageable) {
         Page<Content> contents = contentsRepository.findAllBy(pageable);
         return contents.map(contentData -> new ContentDTO(contentData));
@@ -63,7 +72,7 @@ public class ContentServiceImpl implements ContentService {
     public long addContentData(ContentDTO dto) {
         Content content = new Content().builder()
                 .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl()).text(dto.getText())
-                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).build();
+                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).fileExtension("자막").build();
         return contentsRepository.save(content).getId();
     }
 

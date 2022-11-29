@@ -21,5 +21,6 @@ public interface ContentService {
     void deleteContent(Long id) throws JSchException;
     void updateContent(@RequestParam(value = "image", required = false) MultipartFile image,ContentDTO dto) throws IOException;
     List<ContentDTO> getMp3TypeContentDto();
+    Page<ContentDTO> getAllContentNotInMp3(Pageable pageable);
 
 }
