@@ -69,7 +69,7 @@ public class fileUploader {
             Optional<Content> contentOptional = contentsRepository.findById(returnId);
             if(contentOptional.isPresent()){
                 Content content = contentOptional.get();
-                content.setThumbFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
+                content.setFilePath(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES + File.separator + saveFileName);
                 content.setFileExtension(fileExtension);
                 content.setSize((int) image.getSize());
                 content.setFileName(splitFileName[0]);
