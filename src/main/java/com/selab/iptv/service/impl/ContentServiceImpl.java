@@ -72,7 +72,7 @@ public class ContentServiceImpl implements ContentService {
     public long addContentData(ContentDTO dto) {
         Content content = new Content().builder()
                 .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl()).text(dto.getText())
-                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).build();
+                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).fileExtension("자막").build();
         return contentsRepository.save(content).getId();
     }
 
