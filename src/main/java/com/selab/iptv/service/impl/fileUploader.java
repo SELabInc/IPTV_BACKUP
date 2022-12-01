@@ -56,8 +56,12 @@ public class fileUploader {
             boolean isImage = fileExtension.equals("bmp") ||
                     fileExtension.equals("ico") ||
                     fileExtension.equals("jpg") ||
+                    fileExtension.equals("JPG") ||
                     fileExtension.equals("png") ||
+                    fileExtension.equals("PNG") ||
                     fileExtension.equals("jpeg") ||
+                    fileExtension.equals("JPEG") ||
+                    fileExtension.equals("GIF") ||
                     fileExtension.equals("gif");
 
             if (!isImage) {
