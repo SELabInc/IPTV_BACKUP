@@ -111,6 +111,7 @@
                 return;
             }
             let payload = new FormData(document.getElementById('streamingForm'));
+            console.log(payload)
             fetch('/streaming/add', {method:'post', body: payload})
                 .then((response) => {
                     if (response.status === 200) {

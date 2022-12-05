@@ -80,20 +80,24 @@
 
             document.querySelector('[name=name]').disabled = false;
             let payload = new FormData(document.getElementById('streamingForm'));
-            $.ajax('/streaming/update' , {
-                type: "post",
-                data: serialize(payload),
-                success: function (result) {
-                    swal({
-                        title: "수정 완료 되었습니다.",
-                        text: "확인 버튼을 눌러주세요 ",
-                        type: "success",
-                        closeOnClickOutside : true
-                    }).then(function() {
-                        location.href = "/streaming/list";
-                    });
-                }
-            });
+            fetch('/streaming/update', {method:'post', body: payload})
+                .then((response) => {
+                    if (response.status === 200) {
+                        swal({
+                            title: "스트리밍 등록을 완료했습니다.",
+                            text: "확인 버튼을 눌러주세요 ",
+                            type: "success",
+                            closeOnClickOutside: true
+                        }).then(function () {
+                            location.href = "/streaming/list";
+                        });
+                    } else {
+                        alert("등록실패")
+                    }
+                })
+                .catch(function (err) {
+                    console.log('Request failed', err);
+                });
         }
 
         function deleteTv(){
