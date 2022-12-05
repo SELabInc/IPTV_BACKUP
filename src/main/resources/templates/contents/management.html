@@ -147,10 +147,9 @@
                             if(data === 'OK') {
                                 swal("삭제되었습니다!", {
                                     icon: "success",
-                                })
-                                    .then(() => {
-                                        window.location.href = '/contents/list';}
-                                    );
+                                }, function(){
+                                    location.href = "/contents/list";
+                                });
                             }
                         })
                     } else {
@@ -171,9 +170,9 @@
                         text: "확인 버튼을 눌러주세요 ",
                         type: "success",
                         closeOnClickOutside : true
-                    }).then(function() {
-                        window.location.href = '/contents/list';}
-                    );
+                    }, function(){
+                        location.href = "/contents/list";
+                    });
                 })
                 .catch(function (err) {
                     console.log('Request failed', err);

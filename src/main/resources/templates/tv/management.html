@@ -119,8 +119,8 @@
                         console.log('Request successful');
                         swal("수정되었습니다!", {
                             icon: "success",
-                        }).then(function() {
-                            window.location = '/tv/list';
+                        }, function(){
+                            location.href = "/tv/list";
                         });
                     }
                 })
