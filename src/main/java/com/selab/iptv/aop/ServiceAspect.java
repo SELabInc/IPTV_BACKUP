@@ -10,11 +10,11 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 
 @Slf4j
-@Aspect
-@Component
+//@Aspect
+//@Component
 public class ServiceAspect {
 
-    @Around("execution(* com.selab.iptv.service.*.*(..))")
+//    @Around("execution(* com.selab.iptv.service.*.*(..))")
     public Object doAroundService(ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
         Signature proceedingSignature = proceedingJoinPoint.getSignature();
 

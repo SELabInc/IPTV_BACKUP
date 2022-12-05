@@ -16,7 +16,7 @@ import java.util.TimeZone;
 
 @Slf4j
 @EnableScheduling
-@EnableAspectJAutoProxy
+//@EnableAspectJAutoProxy
 @SpringBootApplication
 public class IptvWebApplication {
 
