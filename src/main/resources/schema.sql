@@ -550,40 +550,6 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroup`
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
-
--- IptvDB.Terminal definition
-CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
-(
-    `Id`              bigint(20)                          NOT NULL AUTO_INCREMENT,
-    `Name`            varchar(45) COLLATE utf8_unicode_ci NOT NULL COMMENT '단말기 이름',
-    `Ip`              varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기에 할당된 IP',
-    `Gateway`         varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 gateway address',
-    `SubNetMask`      varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 subnet mask',
-    `Mac`             varchar(12) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 mac address',
-    `MainServerId`    bigint(20)                           DEFAULT NULL COMMENT '방송서버 ID',
-    `DestServerId`    bigint(20)                           DEFAULT NULL COMMENT '배포서버 ID',
-    `RelayServerId`   bigint(20)                           DEFAULT NULL COMMENT '중계서버 ID',
-    `TcuId`           bigint(20)                           DEFAULT NULL COMMENT 'TCU Group ID',
-    `AcuId`           bigint(20)                           DEFAULT NULL COMMENT 'ACU ID',
-    `RegisterDate`    datetime                            NOT NULL COMMENT '단말기 등록일',
-    `Temp1`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
-    `Temp2`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
-    `Temp3`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
-    `Status`          bigint(20)                           DEFAULT NULL,
-    `Description`     varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL,
-    `TerminalGroupId` bigint(20)                           DEFAULT NULL,
-    PRIMARY KEY (`Id`),
-    UNIQUE KEY `Name_UNIQUE` (`Name`),
-    KEY `Terminal_FK` (`AcuId`),
-    KEY `Terminal_FK_1` (`TerminalGroupId`),
-    CONSTRAINT `Terminal_FK` FOREIGN KEY (`AcuId`) REFERENCES `AudioControlUnit` (`Id`),
-    CONSTRAINT `Terminal_FK_1` FOREIGN KEY (`TerminalGroupId`) REFERENCES `TerminalGroup` (`Id`)
-) ENGINE = InnoDB
-  AUTO_INCREMENT = 3
-  DEFAULT CHARSET = utf8
-  COLLATE = utf8_unicode_ci;
-
-
 -- IptvDB.Contents definition
 CREATE TABLE IF NOT EXISTS `IptvDB`.`Contents`
 (
@@ -630,23 +596,37 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`AudioControlUnit`
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentsList`
+-- IptvDB.Terminal definition
+CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
 (
-    `Id`             bigint(20) NOT NULL AUTO_INCREMENT,
-    `Name`           varchar(45) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT 'Content list 이름(중복 불가)',
-    `Description`    varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '설명',
-    `RegisterDate`   datetime   NOT NULL COMMENT ' 등록일',
-    `TemplateId`     bigint(20)                           DEFAULT NULL,
-    `ContentGroupId` bigint(20)                           DEFAULT NULL,
+    `Id`              bigint(20)                          NOT NULL AUTO_INCREMENT,
+    `Name`            varchar(45) COLLATE utf8_unicode_ci NOT NULL COMMENT '단말기 이름',
+    `Ip`              varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기에 할당된 IP',
+    `Gateway`         varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 gateway address',
+    `SubNetMask`      varchar(15) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 subnet mask',
+    `Mac`             varchar(12) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT '단말기의 mac address',
+    `MainServerId`    bigint(20)                           DEFAULT NULL COMMENT '방송서버 ID',
+    `DestServerId`    bigint(20)                           DEFAULT NULL COMMENT '배포서버 ID',
+    `RelayServerId`   bigint(20)                           DEFAULT NULL COMMENT '중계서버 ID',
+    `TcuId`           bigint(20)                           DEFAULT NULL COMMENT 'TCU Group ID',
+    `AcuId`           bigint(20)                           DEFAULT NULL COMMENT 'ACU ID',
+    `RegisterDate`    datetime                            NOT NULL COMMENT '단말기 등록일',
+    `Temp1`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
+    `Temp2`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
+    `Temp3`           varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
+    `Status`          bigint(20)                           DEFAULT NULL,
+    `Description`     varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL,
+    `TerminalGroupId` bigint(20)                           DEFAULT NULL,
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`),
-    KEY `ContentsList_FK` (`ContentGroupId`),
-    CONSTRAINT `ContentsList_FK` FOREIGN KEY (`ContentGroupId`) REFERENCES `ContentGroup` (`Id`)
+    KEY `Terminal_FK` (`AcuId`),
+    KEY `Terminal_FK_1` (`TerminalGroupId`),
+    CONSTRAINT `Terminal_FK` FOREIGN KEY (`AcuId`) REFERENCES `AudioControlUnit` (`Id`),
+    CONSTRAINT `Terminal_FK_1` FOREIGN KEY (`TerminalGroupId`) REFERENCES `TerminalGroup` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 13
+  AUTO_INCREMENT = 3
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
-
 
 -- IptvDB.ContentGroup definition
 CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentGroup`
@@ -660,6 +640,24 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentGroup`
     CONSTRAINT `ContentGroup_FK` FOREIGN KEY (`ContentId`) REFERENCES `Contents` (`Id`)
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 24
+  DEFAULT CHARSET = utf8
+  COLLATE = utf8_unicode_ci;
+  
+  
+  CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentsList`
+(
+    `Id`             bigint(20) NOT NULL AUTO_INCREMENT,
+    `Name`           varchar(45) COLLATE utf8_unicode_ci  DEFAULT NULL COMMENT 'Content list 이름(중복 불가)',
+    `Description`    varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '설명',
+    `RegisterDate`   datetime   NOT NULL COMMENT ' 등록일',
+    `TemplateId`     bigint(20)                           DEFAULT NULL,
+    `ContentGroupId` bigint(20)                           DEFAULT NULL,
+    PRIMARY KEY (`Id`),
+    UNIQUE KEY `Name_UNIQUE` (`Name`),
+    KEY `ContentsList_FK` (`ContentGroupId`),
+    CONSTRAINT `ContentsList_FK` FOREIGN KEY (`ContentGroupId`) REFERENCES `ContentGroup` (`Id`)
+) ENGINE = InnoDB
+  AUTO_INCREMENT = 13
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
