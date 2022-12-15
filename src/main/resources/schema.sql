@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`BroadcastServer`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 2
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`FileServer`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 3
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`LiveTerminalGroupList`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 10
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupForLiveSchedule`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 10
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`RelayServer`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 2
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -123,7 +123,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Mp3TerminalGroupList`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 4
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -140,7 +140,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupForMp3Schedule`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 4
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -159,7 +159,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TTSTerminalGroupList`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 11
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -176,7 +176,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupForTTSSchedule`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 11
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -193,7 +193,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupForSchedule`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 6
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -212,7 +212,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupList`
     PRIMARY KEY (`Id`)
 )
     ENGINE = InnoDB
-    AUTO_INCREMENT = 6
+    AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
@@ -233,6 +233,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroup`
     PRIMARY KEY (`Id`),
     UNIQUE INDEX `Name_UNIQUE` (`Name` ASC)
 )
+    AUTO_INCREMENT = 1
     ENGINE = InnoDB;
 
 
@@ -266,6 +267,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`User`
             ON DELETE NO ACTION
             ON UPDATE NO ACTION
 )
+    AUTO_INCREMENT = 1
     ENGINE = InnoDB;
 
 
@@ -286,6 +288,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroupAuth`
             ON DELETE NO ACTION
             ON UPDATE NO ACTION
 )
+    AUTO_INCREMENT = 1
     ENGINE = InnoDB;
 
 
@@ -305,7 +308,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`LiveSchedule`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 11
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -326,7 +329,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`MP3Schedule`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 4
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -346,7 +349,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Schedule`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 6
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -364,7 +367,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Streaming`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 4
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -382,7 +385,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Subtitle`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 34
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -401,7 +404,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TTS`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 5
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -421,7 +424,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TTSSchedule`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 11
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -439,7 +442,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnitGroup`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 47
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -467,7 +470,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Tv`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 6
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -494,7 +497,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TelevisionControlUnit`
     CONSTRAINT `TelevisionControlUnit_FK` FOREIGN KEY (`GroupId`) REFERENCES `TelevisionControlUnitGroup` (`Id`),
     CONSTRAINT `TelevisionControlUnit_FK_1` FOREIGN KEY (`TvId`) REFERENCES `Tv` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 2
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -508,7 +511,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Type`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 5
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -529,7 +532,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Template`
     KEY `Template_FK_1` (`TypeId`),
     CONSTRAINT `Template_FK_1` FOREIGN KEY (`TypeId`) REFERENCES `Type` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 7
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8;
 
 
@@ -546,7 +549,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroup`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 20
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -569,7 +572,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Contents`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 18
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -592,7 +595,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`AudioControlUnit`
     PRIMARY KEY (`Id`),
     UNIQUE KEY `Name_UNIQUE` (`Name`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 4
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -624,7 +627,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Terminal`
     CONSTRAINT `Terminal_FK` FOREIGN KEY (`AcuId`) REFERENCES `AudioControlUnit` (`Id`),
     CONSTRAINT `Terminal_FK_1` FOREIGN KEY (`TerminalGroupId`) REFERENCES `TerminalGroup` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 3
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
@@ -639,7 +642,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentGroup`
     KEY `ContentGroup_FK` (`ContentId`),
     CONSTRAINT `ContentGroup_FK` FOREIGN KEY (`ContentId`) REFERENCES `Contents` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 24
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
   
@@ -657,7 +660,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentGroup`
     KEY `ContentsList_FK` (`ContentGroupId`),
     CONSTRAINT `ContentsList_FK` FOREIGN KEY (`ContentGroupId`) REFERENCES `ContentGroup` (`Id`)
 ) ENGINE = InnoDB
-  AUTO_INCREMENT = 13
+  AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8
   COLLATE = utf8_unicode_ci;
 
