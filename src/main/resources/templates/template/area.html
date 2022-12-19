@@ -559,15 +559,36 @@
                 insertTr += "<td th:text='"+item.id+"'>"+item.id+"</td>";
                 insertTr += "<td>썸네일</td>";
                 insertTr += "<td>"+item.name+"</td>";
-                insertTr += "<td>콘텐츠 구분</td>";
-                insertTr += "<td>해상도</td>";
-                insertTr += "<td th:text='"+item.size+"'>"+item.size+"</td>";
+                if(item.contentType == 1){
+                    insertTr += "<td>video</td>";
+                }else if(item.contentType == 2){
+                    insertTr += "<td>image</td>";
+                }else if(item.contentType == 3){
+                    insertTr += "<td>url</td>";
+                }else if(item.contentType == 4){
+                    insertTr += "<td>text</td>";
+                }else if(item.contentType == 5){
+                    insertTr += "<td>mp3</td>";
+                }
+                insertTr += "<td>-</td>";
+                item.size == null ? insertTr += "<td>" + "-" + "</td>" : insertTr += "<td th:text='"+item.size+"'>"+item.size+"</td>";
                 insertTr += "<td th:text='"+item.fileExtension +"'>"+item.fileExtension+"</td>";
-                insertTr += "<td>등록일자</td>";
-                insertTr += "<td>등록일자</td>";
+                let formatDate = getFormatDate(item.registerDate);
+                insertTr += "<td>"+formatDate+"</td>"
+                // insertTr += '<td th:text=${#temporals.format('+item.registerDate+','+ 'yyyy-MM-dd'+')}>'+'</td>';
+
+                item.sec == null ? insertTr += "<td>" + "-" + "</td>" : insertTr += "<td th:text='"+item.sec+"'>"+item.sec+"</td>";
                 insertTr += "</tr>";
             }
             return insertTr
+        }
+
+        const getFormatDate = (item) => {
+            let date = new Date(item)
+            const year = date.getFullYear();
+            const month = (1 + date.getMonth());
+            const day = date.getDate();
+            return `${year}-${month}-${day}`;
         }
 
 
