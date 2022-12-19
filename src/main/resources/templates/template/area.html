@@ -575,8 +575,6 @@
                 insertTr += "<td th:text='"+item.fileExtension +"'>"+item.fileExtension+"</td>";
                 let formatDate = getFormatDate(item.registerDate);
                 insertTr += "<td>"+formatDate+"</td>"
-                // insertTr += '<td th:text=${#temporals.format('+item.registerDate+','+ 'yyyy-MM-dd'+')}>'+'</td>';
-
                 item.sec == null ? insertTr += "<td>" + "-" + "</td>" : insertTr += "<td th:text='"+item.sec+"'>"+item.sec+"</td>";
                 insertTr += "</tr>";
             }
