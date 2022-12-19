@@ -20,6 +20,8 @@ public class RelayServerDTO {
     private String dataPort;
     private String multicastIP;
     private String multicastPort;
+    private String multicastAudioIP;
+    private String multicastAudioPort;
     private LocalDateTime registerDate;
 
     public RelayServerDTO(RelayServer relayServer) {
@@ -33,6 +35,8 @@ public class RelayServerDTO {
         dataPort = relayServer.getDataPort();
         multicastIP = relayServer.getMulticastIP();
         multicastPort = relayServer.getMulticastPort();
+        multicastAudioIP = relayServer.getMulticastAudioIP();
+        multicastAudioPort = relayServer.getMulticastAudioPort();
         registerDate = relayServer.getRegisterDate();
     }
 }

@@ -66,7 +66,15 @@
                             </div>
                             <div class="form-group">
                                 <label>Multicast IP</label>
-                                <input type="number" id="multicastIP" name="multicastIP" class="form-control" required>
+                                <input type="text" id="multicastIP" name="multicastIP" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Multicast Audio IP</label>
+                                <input type="text" id="multicastAudioIP" name="multicastPort" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Multicast Audio Port</label>
+                                <input type="number" id="multicastAudioPort" name="multicastIP" class="form-control" required>
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록</button>
@@ -105,6 +113,8 @@
             dto.dataPort = $("#dataPort").val()
             dto.multicastPort = $("#multicastPort").val()
             dto.multicastIP = $("#multicastIP").val()
+            dto.multicastAudioIP = $("#multicastAudioIP").val()
+            dto.multicastAudioPort = $("#multicastAudioPort").val()
             console.log(dto)
             return dto;
         }

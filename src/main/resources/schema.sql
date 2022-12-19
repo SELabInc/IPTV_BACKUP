@@ -99,6 +99,8 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`RelayServer`
     `DataPort`      VARCHAR(15)  NULL DEFAULT NULL COMMENT 'Data Port',
     `MulticastIP`   VARCHAR(15)  NULL DEFAULT NULL COMMENT 'Multicast IP',
     `MulticastPort` VARCHAR(15)  NULL DEFAULT NULL COMMENT 'MulticastPort',
+    `MulticastAudioIP` varchar(15) NULL DEFAULT NULL COMMENT 'MulticastAudio IP',
+    `MulticastAudioPort` varchar(15) NULL DEFAULT NULL COMMENT 'MulticastAudio Port ',
     `RegisterDate`  DATETIME     NOT NULL COMMENT ' 등록일',
     PRIMARY KEY (`Id`)
 )

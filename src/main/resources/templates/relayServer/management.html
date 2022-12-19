@@ -63,11 +63,19 @@
                             </div>
                             <div class="form-group">
                                 <label>Multicast Port</label>
-                                <input type="number" id="multicastPort" name="multicastPort" th:value="${pageData.get().multicastPort}" class="form-control"/>
+                                <input type="text" id="multicastPort" name="multicastPort" th:value="${pageData.get().multicastPort}" class="form-control"/>
                             </div>
                             <div class="form-group">
                                 <label>Multicast IP</label>
-                                <input type="number" id="multicastIP" name="multicastIP" th:value="${pageData.get().multicastIP}" class="form-control"/>
+                                <input type="text" id="multicastIP" name="multicastIP" th:value="${pageData.get().multicastIP}" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Multicast Audio IP</label>
+                                <input type="text" id="multicastAudioIP" name="multicastPort" th:value="${pageData.get().multicastAudioIP}" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Multicast Audio Port</label>
+                                <input type="number" id="multicastAudioPort" name="multicastAudioIP" th:value="${pageData.get().multicastAudioPort}" class="form-control" required>
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
