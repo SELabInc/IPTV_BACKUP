@@ -72,9 +72,9 @@ public class RelayServerServiceImpl implements RelayServerService {
 
     RelayServer DTOToEntity(RelayServerDTO dto) {
         RelayServer relayServer = new RelayServer().builder()
-                .name(dto.getName()).description(dto.getDescription()).ip(dto.getIp()).gateway(dto.getGateway())
+                .name(dto.getName()).description(dto.getDescription()).ip(dto.getIp()).gateway(dto.getGateway()).commandPort(dto.getCommandPort())
                 .subNetMask(dto.getSubNetMask()).multicastIP(dto.getMulticastIP()).multicastPort(dto.getMulticastPort())
-                .dataPort(dto.getDataPort()).build();
+                .dataPort(dto.getDataPort()).multicastAudioPort(dto.getMulticastAudioPort()).multicastAudioIP(dto.getMulticastAudioIP()).build();
         return relayServer;
     }
 }

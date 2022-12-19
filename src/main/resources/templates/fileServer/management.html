@@ -55,11 +55,11 @@
                             </div>
                             <div class="form-group">
                                 <label>Command Port</label>
-                                <input type="text" id="commandPort" name="commandPort" th:value="${pageData.get().commandPort}" class="form-control"/>
+                                <input type="number" id="commandPort" name="commandPort" th:value="${pageData.get().commandPort}" class="form-control"/>
                             </div>
                             <div class="form-group">
                                 <label>Data Port</label>
-                                <input type="text" id="dataPort" name="dataPort" th:value="${pageData.get().dataPort}" class="form-control"/>
+                                <input type="number" id="dataPort" name="dataPort" th:value="${pageData.get().dataPort}" class="form-control"/>
                             </div>
                         </form>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>

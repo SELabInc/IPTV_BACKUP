@@ -55,6 +55,14 @@ public class RelayServer {
     @Column(name = "MulticastPort", length = 15)
     private String multicastPort;
 
+    @Size(max = 15)
+    @Column(name = "MulticastAudioIP", length = 15)
+    private String multicastAudioIP;
+
+    @Size(max = 15)
+    @Column(name = "MulticastAudioPort", length = 15)
+    private String multicastAudioPort;
+
     @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;

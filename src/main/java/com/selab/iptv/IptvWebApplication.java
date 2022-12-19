@@ -11,9 +11,12 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+import javax.annotation.PostConstruct;
+import java.util.TimeZone;
+
 @Slf4j
 @EnableScheduling
-@EnableAspectJAutoProxy
+//@EnableAspectJAutoProxy
 @SpringBootApplication
 public class IptvWebApplication {
 
@@ -25,6 +28,15 @@ public class IptvWebApplication {
 
     @Value("${server.port:8080}")
     private int serverPort;
+
+    @Value("${server.timezone}")
+    private String timezone;
+
+    @PostConstruct
+    public void postConstruct() {
+        TimeZone.setDefault(TimeZone.getTimeZone(timezone));
+        log.info("Server timezone: {}", timezone);
+    }
 
     @EventListener(ApplicationReadyEvent.class)
     public void printUriAfterStartup() {

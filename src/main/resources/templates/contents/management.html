@@ -159,6 +159,7 @@
                 });
         });
 
+
         function register(){
             let payload = new FormData(document.getElementById('contentForm'));
             $("#registerBtn").hide();
@@ -182,8 +183,8 @@
 
     </script>
     <!-- jQuery UI 1.11.4 -->
-    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <script th:src="@{/vendor/sweetalertContent/sweetaletContent.js}"></script>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
     <script>
         $.widget.bridge('uibutton', $.ui.button)
