@@ -58,6 +58,10 @@
                                     <p>mp3</p>
                                 </th:block>
                             </div>
+                            <div class="form-group mt col-12">
+                                <label> 사이즈</label>
+                                <p th:text="${pageData.viewPageContentSize}">- </p>
+                            </div>
                             <th:block th:if="${pageData.contentType == 3}">
                                 <div class="form-group mt col-12">
                                     <label for="url"> WEB URL</label>
@@ -67,7 +71,7 @@
                             <th:block th:if="${pageData.contentType == 4}">
                                 <div class="form-group mt col-12">
                                     <label for="text"> TEXT</label>
-                                    <p th:text="${pageData.text}" id="text">test@selab.com </p>
+                                    <textarea class="form-control" id="text"  rows="10" name="text" th:text="${pageData.text}"></textarea>
                                 </div>
                             </th:block>
                             <th:block th:if="${pageData.contentType == 1}">

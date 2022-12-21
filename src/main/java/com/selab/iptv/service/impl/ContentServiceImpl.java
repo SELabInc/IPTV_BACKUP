@@ -95,9 +95,10 @@ public class ContentServiceImpl implements ContentService {
             Content content = contentOptional.get();
             content.setSec(dto.getSec());
             content.setDescription(dto.getDescription());
+            content.setText(dto.getText());
             content.setRegisterDate(now());
             contentsRepository.save(content);
-            if(!image.isEmpty()){
+            if(image != null){
                 fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
                 fileUploader.saveImage(image,contentOptional.get().getId());
             }

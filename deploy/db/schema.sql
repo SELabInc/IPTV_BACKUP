@@ -397,7 +397,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`TTS`
 (
     `Id`           bigint(20)                          NOT NULL AUTO_INCREMENT,
     `Name`         varchar(45) COLLATE utf8_unicode_ci NOT NULL COMMENT '이름(중복 불가)',
-    `Description`  varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '설명',
+    `Description`  varchar(10000) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '설명',
     `RegisterDate` datetime                            NOT NULL COMMENT '등록일',
     `Contents`     varchar(300) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '내용',
     `Speed`        int(11)                              DEFAULT 2 COMMENT '1=느리게, 2= 보통, 3= 빠르게',
@@ -568,7 +568,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Contents`
     `Sec`           int(11)                              DEFAULT NULL COMMENT '재생시간(초)',
     `size`          int(11)                              DEFAULT NULL COMMENT 'MB',
     `RegisterDate`  datetime                            NOT NULL COMMENT '단말기 등록일',
-    `Text`          varchar(500) COLLATE utf8_unicode_ci DEFAULT NULL,
+    `Text`          varchar(10000) COLLATE utf8_unicode_ci DEFAULT NULL,
     `FileExtension` varchar(50) COLLATE utf8_unicode_ci  DEFAULT NULL,
     `FileName`      varchar(500) COLLATE utf8_unicode_ci DEFAULT NULL,
     PRIMARY KEY (`Id`),

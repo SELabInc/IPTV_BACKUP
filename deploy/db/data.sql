@@ -95,17 +95,10 @@ INSERT INTO IptvDB.TelevisionControlUnitGroup(Name, Description, RegisterDate, T
 INSERT INTO IptvDB.UserGroupAuth(Auth, UserGroupId)VALUES('ADMIN', 3);
 
 
-INSERT INTO IptvDB.TerminalGroup(Name, Description, RegisterDate, Temp1, Temp2, Temp3)VALUES('testGroup', 'test group', now(), NULL, NULL, NULL);
-
 
 INSERT INTO IptvDB.TelevisionControlUnit
 (Name, Description, Ip, Gateway, SubNetMask, GroupId, TvId, RegisterDate, Temp1, Temp2, Temp3)
 VALUES('test tcu', NULL, NULL, NULL, NULL, NULL, NULL, now(), NULL, NULL, NULL);
-
-
-INSERT INTO IptvDB.AudioControlUnit
-(Name, Description, PortName, BaudRate, DataBit, ParityBit, StopBit, RegisterDate, Temp1, Temp2, Temp3)
-VALUES('test acu', NULL, NULL, NULL, NULL, NULL, NULL, now(), NULL, NULL, NULL);
 
 
 
@@ -118,4 +111,3 @@ INSERT INTO IptvDB.TerminalGroup (Id, Name, Description, RegisterDate, Temp1, Te
 
 INSERT INTO IptvDB.AudioControlUnit (Id, Name, Description, PortName, BaudRate, DataBit, ParityBit, StopBit, RegisterDate, Temp1, Temp2, Temp3) VALUES(1, 'default value', 'default value', 'COM1', 1200, NULL, NULL, NULL, now(), NULL, NULL, NULL);
 
-INSERT INTO IptvDB.Terminal (Id, Name, Ip, Gateway, SubNetMask, Mac, MainServerId, DestServerId, RelayServerId, TcuId, AcuId, RegisterDate, Temp1, Temp2, Temp3, Status, Description, TerminalGroupId) VALUES(1, 'client-01', '192.168.0.5', '192.168.0.1', '255.255.0.0', '', NULL, NULL, NULL, NULL, 1, now(), NULL, NULL, NULL, NULL, '테스트단말기1', 1);

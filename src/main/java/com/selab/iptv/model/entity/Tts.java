@@ -22,7 +22,7 @@ public class Tts {
     @Column(name = "Name", nullable = false, length = 45)
     private String name;
 
-    @Column(name = "Description", length = 300)
+    @Column(name = "Description")
     private String description;
 
     @Column(name = "RegisterDate", nullable = false)
