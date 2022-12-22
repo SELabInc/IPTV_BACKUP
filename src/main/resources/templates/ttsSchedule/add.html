@@ -140,6 +140,9 @@
         window.onload =function (){
             buttonHide()
         }
+        function buttonHide() {
+            $("#loadingBtn").hide();
+        }
         function check(){
             const name = $('#scheduleName').val().trim();
             if(name.trim()==""){
