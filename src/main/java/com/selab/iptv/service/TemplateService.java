@@ -1,5 +1,6 @@
 package com.selab.iptv.service;
 
+import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.TemplateDataDTO;
 import com.selab.iptv.model.entity.Content;
 import org.springframework.data.domain.Page;
@@ -13,6 +14,7 @@ public interface TemplateService {
     Page<TemplateDataDTO> getTemplateDTOList(Pageable pageable);
     List<TemplateDataDTO> getTemplateDTOList();
     Page<Content> getSearchData(String optionType, Pageable pageable);
+    Page<ContentDTO> getTypeSearchData(String optionType, Pageable pageable);
 //    Map<Integer, Template> getTemplate(Long id);
 //    List<Content> getContents(Long groupId);
 }

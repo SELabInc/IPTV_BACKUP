@@ -81,7 +81,7 @@ public class TemplateController {
     public ResponseEntity searchType(@RequestParam(defaultValue = "0") int page,
                                                 @RequestParam(defaultValue = "10") int size, String optionType, Model model) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
-        Page<Content> searchData = templateService.getSearchData(optionType, pageable);
+        Page<ContentDTO> searchData = templateService.getTypeSearchData(optionType, pageable);
         Paginate paginate = new Paginate(searchData.getNumber(), searchData.getTotalPages());
         model.addAttribute("pageData", searchData);
         model.addAttribute("paginate", paginate);

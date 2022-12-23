@@ -571,7 +571,7 @@
                     insertTr += "<td>mp3</td>";
                 }
                 insertTr += "<td>-</td>";
-                item.size == null ? insertTr += "<td>" + "-" + "</td>" : insertTr += "<td th:text='"+item.size+"'>"+item.size+"</td>";
+                item.viewPageContentSize == null ? insertTr += "<td>" + "-" + "</td>" : insertTr += "<td th:text='"+item.viewPageContentSize+"'>"+item.viewPageContentSize+"</td>";
                 insertTr += "<td th:text='"+item.fileExtension +"'>"+item.fileExtension+"</td>";
                 let formatDate = getFormatDate(item.registerDate);
                 insertTr += "<td>"+formatDate+"</td>"

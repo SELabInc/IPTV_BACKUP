@@ -1,5 +1,6 @@
 package com.selab.iptv.service.impl;
 
+import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.TemplateDataDTO;
 import com.selab.iptv.model.entity.*;
 import com.selab.iptv.repository.*;
@@ -44,7 +45,11 @@ public class TemplateServiceImpl implements TemplateService {
     public Page<Content> getSearchData(String optionType,Pageable paging) {
         return contentsRepository.findByContentType(Integer.parseInt(optionType), paging);
     }
-
+    @Override
+    public Page<ContentDTO> getTypeSearchData(String optionType, Pageable paging) {
+        return contentsRepository.findByContentType(Integer.parseInt(optionType), paging).map(contentData -> new ContentDTO(contentData));
+    }
+    
     TemplateDataDTO entityToDTO(Template template) {
         return TemplateDataDTO.builder().name(template.getName()).description(template.getDescription())
                                         .type(template.getType().getId().toString()).id(template.getId()).registerDate(template.getRegisterDate()).build();
