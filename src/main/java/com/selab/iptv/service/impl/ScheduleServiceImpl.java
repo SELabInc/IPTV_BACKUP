@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -60,6 +61,11 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Override
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {
         return scheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule,schedule.getTemplateId()));
+    }
+
+    @Override
+    public List<Schedule> getFindAll() {
+        return scheduleRepository.findAll();
     }
 
     @Override

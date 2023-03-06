@@ -1,6 +1,8 @@
 package com.selab.iptv.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -26,10 +28,14 @@ public class Schedule {
     private Long terminalGroupId;
 
     @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+9")
     @Column(name = "StartDate", nullable = false)
     private LocalDateTime startDate;
 
     @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+9")
     @Column(name = "EndDate", nullable = false)
     private LocalDateTime endDate;
 

@@ -4,12 +4,15 @@ import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.ScheduleDTO;
 import com.selab.iptv.model.bean.TemplateDataDTO;
 import com.selab.iptv.model.bean.TerminalGroupDTO;
+import com.selab.iptv.model.entity.Schedule;
 import com.selab.iptv.service.ScheduleService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +23,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Slf4j
@@ -39,6 +43,33 @@ public class ScheduleController {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
+    }
+
+    @GetMapping("/calender")
+    public ModelAndView getList() {
+        ModelAndView modelAndView = new ModelAndView("schedule/calender");
+
+        return modelAndView;
+    }
+
+    @GetMapping("/calenderList")
+    @ResponseBody
+    public List<Schedule> monthPlan() {
+
+        List<Schedule> listAll = scheduleService.getFindAll();
+        JSONObject jsonObj = new JSONObject();
+        JSONArray jsonArr = new JSONArray();
+        HashMap<String, Object> hash = new HashMap<>();
+
+        for (int i = 0; i < listAll.size(); i++) {
+            hash.put("title", listAll.get(i).getName());
+            hash.put("start", listAll.get(i).getStartDate());
+
+            jsonObj = new JSONObject(hash);
+            jsonArr.add(jsonObj);
+        }
+
+        return jsonArr;
     }
 
 
