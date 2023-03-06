@@ -49,6 +49,12 @@ public class ScheduleController {
     public ModelAndView getList() {
         ModelAndView modelAndView = new ModelAndView("schedule/calender");
 
+        List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
+        List<TemplateDataDTO> templateList = templateService.getTemplateDTOList();
+
+        modelAndView.addObject("terminalGroupList", terminalGroupList);
+        modelAndView.addObject("templateList", templateList);
+
         return modelAndView;
     }
 
@@ -64,6 +70,7 @@ public class ScheduleController {
         for (int i = 0; i < listAll.size(); i++) {
             hash.put("title", listAll.get(i).getName());
             hash.put("start", listAll.get(i).getStartDate());
+            hash.put("end", listAll.get(i).getEndDate());
 
             jsonObj = new JSONObject(hash);
             jsonArr.add(jsonObj);
@@ -72,6 +79,30 @@ public class ScheduleController {
         return jsonArr;
     }
 
+    @GetMapping("/addCalender")
+    public Model modalCalenderEvent(Model model) throws Exception {
+
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.KOREA);
+
+//        for (int i = 0; i < param.size(); i++) {
+//            String name = (String) param.get(i).get("title");
+//            String startDateString = (String) param.get(i).get("start");
+//            String endDateString = (String) param.get(i).get("end");
+//
+//            LocalDateTime startDate = LocalDateTime.parse(startDateString, dateTimeFormatter);
+//            LocalDateTime endDate = LocalDateTime.parse(endDateString, dateTimeFormatter);
+//
+//            ScheduleDTO dto = ScheduleDTO.builder()
+//                            .name(name)
+//                            .startDateEntityData(startDate)
+//                            .endDateEntityData(endDate)
+//                            .registerDate(LocalDateTime.now())
+//                            .build();
+//
+//            scheduleService.addSchedule(dto);
+//        }
+        return model;
+    }
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,

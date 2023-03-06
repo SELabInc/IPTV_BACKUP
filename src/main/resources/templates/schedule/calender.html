@@ -26,12 +26,182 @@
     </div>
     <div class="content">
         <div class="container">
-                <div id='calendar'></div>
+            <div id='calendar'></div>
         </div>
-    </div>
-    <script type="text/javascript">
-        document.addEventListener('DOMContentLoaded', function() {
-                     $.ajax({
+        <div class="modal fade" tabindex="-1" id="eventModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title"></h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title"><b style="color:red">*</b>템플릿 목록</h3>
+                                    </div>
+                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                        <table class="table table-head-fixed text-nowrap">
+                                            <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>No</th>
+                                                <th class="col-md-2">템플릿 이름</th>
+                                                <th class="col-md-5">템플릿 설명</th>
+                                                <th>템플릿 형식</th>
+                                                <th>등록일</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="templateList">
+                                            <tr th:each="templateList: ${templateList}">
+                                                <td>
+                                                    <input type="radio" name="templateCheckBox"
+                                                           th:value="${templateList.id}" id="templateData">
+                                                </td>
+                                                <td th:text="${templateList.id}">00</td>
+                                                <td class="col-md-2" th:text="${templateList.name}">group name</td>
+                                                <td th:text="${templateList.description}">00</td>
+                                                <td th:if="${templateList.type == '1'}">전체화면</td>
+                                                <td th:if="${templateList.type == '2'}">가로 2분할</td>
+                                                <td th:if="${templateList.type == '3'}">세로 2분할</td>
+                                                <td th:if="${templateList.type == '4'}">3분할</td>
+                                                <td class="col-md-2"
+                                                    th:text="${#temporals.format(templateList.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                    01066665555
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title"><b style="color:red">*</b>단말기 그룹 목록</h3>
+                                    </div>
+                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                        <table class="table table-head-fixed text-nowrap">
+                                            <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>No</th>
+                                                <th>단말기 그룹 이름</th>
+                                                <th>비고</th>
+                                                <th>소속 단말기 수</th>
+                                                <th>등록일</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="terminalList">
+                                            <tr th:each="group: ${terminalGroupList}" th:id="${group.id}">
+                                                <td><input type="checkbox" name="groupCheckBox" th:value="${group.id}">
+                                                </td>
+                                                <td th:text="${group.id}">00</td>
+                                                <td class="col-md-2" th:text="${group.name}">group name</td>
+                                                <td th:text="${group.description}">00</td>
+                                                <td class="col-md-2" th:text="${group.groupCount}">00</td>
+                                                <td class="col-md-2"
+                                                    th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                    01066665555
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">일정 등록</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <div class="row">
+                                            <div class="col-6">
+                                                <label class="col-xs-6" for="edit-allDay">하루종일</label>
+                                                <input class='allDayNewEvent' id="edit-allDay" type="checkbox"></label>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="col-xs-6" for="edit-color">색상</label>
+                                                <select class="inputModal" name="color" id="edit-color">
+                                                    <option value="#D25565" style="color:#D25565;">빨간색</option>
+                                                    <option value="#9775fa" style="color:#9775fa;">보라색</option>
+                                                    <option value="#ffa94d" style="color:#ffa94d;">주황색</option>
+                                                    <option value="#74c0fc" style="color:#74c0fc;">파란색</option>
+                                                    <option value="#f06595" style="color:#f06595;">핑크색</option>
+                                                    <option value="#63e6be" style="color:#63e6be;">연두색</option>
+                                                    <option value="#a9e34b" style="color:#a9e34b;">초록색</option>
+                                                    <option value="#4d638c" style="color:#4d638c;">남색</option>
+                                                    <option value="#495057" style="color:#495057;">검정색</option>
+                                                </select>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><b style="color:red">*</b>시작시간 </label>
+                                            <input type="datetime-local" id="startDate" name="startDate"
+                                                   class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00"
+                                                   required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><b style="color:red">*</b>종료 시간</label>
+                                            <input type="datetime-local" id="endDate" name="endDate"
+                                                   class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00"
+                                                   required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="scheduleName"><b style="color:red">*</b> 스케줄 이름</label>
+                                        </div>
+                                        <div class="input-group">
+                                            <input type="text" id="scheduleName" name="name" class="form-control"
+                                                   required>
+                                            <div class="input-group-append">
+                                                <button type="button" id="scheduleNameBtn" class="btn btn-info"
+                                                        th:onclick="check()">중복확인
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>스케줄 설명 </label>
+                                            <input type="text" id="description" name="description" class="form-control"
+                                                   required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록
+                        </button>
+                        <button id="loadingBtn" class="btn btn-primary float-right  mr-2" type="button" disabled>
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            <span class="visually-hidden">Loading...</span>
+                        </button>
+                        <button id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="delete()">취소</button>
+                        <a th:href="@{~/schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <script type="text/javascript">
+            window.onload =function (){
+                buttonHide()
+            }
+
+            function buttonHide() {
+                $("#loadingBtn").hide();
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                $.ajax({
                     type: 'GET',
                     url: '/schedule/calenderList',
                     dataType: 'json',
@@ -42,11 +212,17 @@
                             locale: 'ko',
                             expandRows: true,
                             navLinks: true,
+                            selectable: true,
                             droppable: true,
-                            drop: function (arg) {
-                                if (document.getElementById('drop-remove').checked) {
-                                    arg.draggedEl.parentNode.removeChild(arg.draggedEl);
-                                }
+                            eventAdd: function () {
+                            },
+                            headerToolbar: {
+                                left: 'dayGridMonth,timeGridDay',
+                                center: 'title',
+                                right: 'today prev,next'
+                            },
+                            select: function (arg) {
+                                $("#eventModal").modal('show');
                             },
                             events: data
                         });
