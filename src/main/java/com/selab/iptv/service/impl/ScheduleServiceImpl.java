@@ -15,18 +15,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientRequestException;
-import reactor.core.publisher.Mono;
-import reactor.netty.http.client.HttpClient;
 
-import java.net.ConnectException;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -58,6 +49,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
                 .type(type.getId()).build();
     }
+
     @Override
     public Page<ScheduleDTO> getAllScheduleList(Pageable pageable) {
         return scheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule,schedule.getTemplateId()));
@@ -96,25 +88,25 @@ public class ScheduleServiceImpl implements ScheduleService {
         finalSchedule.get().setTerminalGroupId(terminalGroupListId);
         scheduleRepository.save(finalSchedule.get());
 
-        //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
-        HttpClient client = HttpClient.create()
-                .responseTimeout(Duration.ofSeconds(1));
-        apiClient = WebClient.builder()
-                .baseUrl(schedulerAddResultApi)
-                .clientConnector(new ReactorClientHttpConnector(client))
-                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                .build();
-
-        Mono<String> mono = apiClient.get()
-                .uri("/schedule/add?id="+scheduleId)
-                .acceptCharset(StandardCharsets.UTF_8)
-                .retrieve()
-                .bodyToMono(String.class)
-                .doOnError(error -> log.info("schedule api call error : {}, {}",error.getMessage(), error.getClass()))
-                .onErrorReturn(ConnectException.class, "connectionError")
-                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
-        String responseString = mono.block();
-        log.info("Schedule api response = ", responseString);
+        //TODO  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+//        HttpClient client = HttpClient.create()
+//                .responseTimeout(Duration.ofSeconds(1));
+//        apiClient = WebClient.builder()
+//                .baseUrl(schedulerAddResultApi)
+//                .clientConnector(new ReactorClientHttpConnector(client))
+//                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+//                .build();
+//
+//        Mono<String> mono = apiClient.get()
+//                .uri("/schedule/add?id="+scheduleId)
+//                .acceptCharset(StandardCharsets.UTF_8)
+//                .retrieve()
+//                .bodyToMono(String.class)
+//                .doOnError(error -> log.info("schedule api call error : {}, {}",error.getMessage(), error.getClass()))
+//                .onErrorReturn(ConnectException.class, "connectionError")
+//                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
+//        String responseString = mono.block();
+//        log.info("Schedule api response = ", responseString);
     }
 
     private void insertTerminalGroupIdForSchedule(ScheduleDTO dto, Long terminalGroupForSchedule_groupId) {
@@ -125,5 +117,21 @@ public class ScheduleServiceImpl implements ScheduleService {
                     .registerDate(Instant.now()).build();
             terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
         }
+    }
+    @Override
+    public void deleteBySchedule(Long scheduleId){
+        scheduleRepository.deleteById(scheduleId);
+    }
+
+    @Override
+    public ScheduleDTO getFindName(String name) {
+        Schedule schedule = scheduleRepository.findAllByName(name);
+        Long templateId = schedule.getTemplateId();
+        return entityToDto(schedule, templateId);
+    }
+
+    @Override
+    public List<Schedule> getFindById(Long scheduleId) {
+        return scheduleRepository.findAllById(scheduleId);
     }
 }

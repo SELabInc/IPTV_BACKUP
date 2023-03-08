@@ -25,6 +25,7 @@
         </div>
     </div>
     <div class="content">
+        <input type="hidden" value="title" id="title">
         <div class="container">
             <div id='calendar'></div>
         </div>
@@ -172,7 +173,7 @@
                         </div>
                         <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록
                         </button>
-                        <button name="loadingBtn" class="btn btn-primary float-right  mr-2" type="button" disabled>
+                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button" disabled>
                             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                             <span class="visually-hidden">Loading...</span>
                         </button>
@@ -181,6 +182,44 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal fade" tabindex="-1" id="selectModal">
+            <input type="hidden" value="updateStartDate" id="updateStartDate">
+            <input type="hidden" value="updateEndDate" id="updateEndDate">
+            <input type="hidden" value="updateStartDate" id="updateName">
+            <input type="hidden" value="updateStartDate" id="updateDescription">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">스케줄</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                        <table id="scheduleList" class="table table-head-fixed text-nowrap">
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a th:href="@{~/schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                        <button type="submit" id="modifyBtn" class="btn btn-primary float-right  mr-2" th:onclick="updateSchedule()">수정
+                        </button>
+                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button" disabled>
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            <span class="visually-hidden">Loading...</span>
+                        </button>
+                        <button id="deleteSchedule" class="btn btn-danger float-right mr-2" th:onclick="deleteSchedule()">삭제</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         </div>
         <script type="text/javascript">
             window.onload =function (){
@@ -188,7 +227,7 @@
             }
 
             function buttonHide() {
-                $('#loadingBtn').hide();
+                $('.loadingBtn').hide();
             }
 
             function register(){
@@ -231,7 +270,7 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: '/schedule/addData',
+                    url: '/schedule/addSchedule',
                     dataType : 'json',
                     data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
                     success: function (result) {
@@ -294,6 +333,65 @@
                 return data;
             }
 
+            function reset() {
+                const scheduleList = document.getElementById('scheduleList');
+                while (scheduleList.firstChild) {
+                    scheduleList.removeChild(scheduleList.firstChild);
+                }
+            }
+
+            function deleteSchedule() {
+                let title = document.getElementById('title').value;
+                $.ajax({
+                    type: 'delete',
+                    url: '/schedule/deleteSchedule/' + title,
+                    data: title,
+                    success: function (result) {
+                        swal({
+                            title : "삭제되었습니다.",
+                            text: "",
+                            type: "success",
+                            closeOnClickOutside : false
+                        }, function(){
+                            location.href = "/schedule/calender";
+                        });
+                    }
+                });
+            }
+
+            function setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType) {
+                $("#updateName").val(updateName);
+                $("#updateStartDate").val(updateStartDate);
+                $("#updateEndDate").val(updateEndDate);
+                $("#updateDescription").val(updateDescription);
+                $("#updateTemplateType").val(updateTemplateType);
+            }
+
+            function updateSchedule() {
+                let title = document.getElementById('title').value;
+                let updateName = document.getElementById('updateName').value;
+                let updateEndDate = document.getElementById('updateEndDate').value;
+                let updateDescription = document.getElementById('updateDescription').value;
+                let updateStartDate = document.getElementById('updateStartDate').value;
+                let updateTemplateType = document.getElementById('updateTemplateType').value;
+
+                $.ajax({
+                    type: 'put',
+                    url: '/schedule/updateSchedule/' + title,
+                    data: setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType),
+                    success: function (result) {
+                        swal({
+                            title : "수정되었습니다.",
+                            text: "",
+                            type: "success",
+                            closeOnClickOutside : false
+                        }, function(){
+                            location.href = "/schedule/calender";
+                        });
+                    }
+                });
+            }
+
             document.addEventListener('DOMContentLoaded', function () {
                 $.ajax({
                     type: 'GET',
@@ -321,12 +419,63 @@
                                    let date = arg.startStr;
                                    setStartDate(date)
                             },
-                            events: data
+                            events: data,
+                            eventClick: function(info) {
+                                let title =info.event.title;
+                                $.ajax({
+                                    type: 'GET',
+                                    url: '/schedule/scheduleList?title=' + title,
+                                    data: title,
+                                    success: function (data) {
+                                        reset();
+                                        let templateType;
+                                        let templateId = data.type;
+
+                                        switch (templateId) {
+                                            case 1:
+                                                templateType = "전체화면";
+                                                break;
+                                            case 2:
+                                                templateType = "가로 2분할";
+                                                break;
+                                            case 3:
+                                                templateType = "세로 2분할";
+                                                break;
+                                            case 4:
+                                                templateType = "3분할";
+                                                break;
+                                        }
+
+                                        $("#scheduleList").append(
+                                            '<tr><th>No</th>' + '<td>'+ data.id + '</td></tr>'
+                                            + '<tr><th>스케줄 이름</th>' + '<td><input type="text" value="'+ data.name + '"/></td></tr>'
+                                            + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" value="'+ data.description + '"/></td></tr>'
+                                            + '<tr><th>템플릿 형식</th>' + '<td>'+ templateType + '</td></tr>'
+                                            + '<tr><th>시작시간</th>' +  '<td><input type="datetime-local" value="'+ data.startDateEntityData + '"/></td></tr>'
+                                            + '<tr><th>종료시간</th>' +  '<td><input type="datetime-local" value="'+ data.endDateEntityData + '"/></td></tr>');
+
+                                        var modalEl = document.getElementById('selectModal');
+                                        var modal = new bootstrap.Modal(modalEl);
+                                        modal.show();
+
+                                        let updateStartDate = data.startDateEntityData;
+                                        let updateEndDate = data.endDateEntityData;
+                                        let updateDescription = data.description;
+                                        let updateTemplateType = templateId;
+                                        let updateName =  data.name;
+
+                                        setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType)
+
+                                    }
+                                });
+                            }
                         });
                         calendar.render();
                     },
                 });
             });
+
+
 
     </script>
 </th:block>

@@ -58,10 +58,17 @@ public class ScheduleController {
         return modelAndView;
     }
 
+    @GetMapping("/scheduleList")
+    @ResponseBody
+    public ScheduleDTO getScheduleList(String title){
+        ScheduleDTO scheduleList = scheduleService.getFindName(title);
+        return scheduleList;
+    }
+
     @GetMapping("/calenderList")
     @ResponseBody
-    public List<Schedule> monthPlan() {
-
+    public List<Schedule> getMonthPlan() {
+        ModelAndView modelAndView = new ModelAndView("schedule/calenderList");
         List<Schedule> listAll = scheduleService.getFindAll();
         JSONObject jsonObj = new JSONObject();
         JSONArray jsonArr = new JSONArray();
@@ -79,31 +86,6 @@ public class ScheduleController {
         return jsonArr;
     }
 
-    @GetMapping("/addCalender")
-    public Model modalCalenderEvent(Model model) throws Exception {
-
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.KOREA);
-
-//        for (int i = 0; i < param.size(); i++) {
-//            String name = (String) param.get(i).get("title");
-//            String startDateString = (String) param.get(i).get("start");
-//            String endDateString = (String) param.get(i).get("end");
-//
-//            LocalDateTime startDate = LocalDateTime.parse(startDateString, dateTimeFormatter);
-//            LocalDateTime endDate = LocalDateTime.parse(endDateString, dateTimeFormatter);
-//
-//            ScheduleDTO dto = ScheduleDTO.builder()
-//                            .name(name)
-//                            .startDateEntityData(startDate)
-//                            .endDateEntityData(endDate)
-//                            .registerDate(LocalDateTime.now())
-//                            .build();
-//
-//            scheduleService.addSchedule(dto);
-//        }
-        return model;
-    }
-
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
                           @RequestParam(defaultValue = "10") int size) {
@@ -117,7 +99,7 @@ public class ScheduleController {
         return modelAndView;
     }
 
-    @GetMapping("/addData")
+    @GetMapping("/addSchedule")
     public ModelAndView resister(){
         ModelAndView modelAndView = new ModelAndView("schedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
@@ -128,10 +110,20 @@ public class ScheduleController {
         return modelAndView;
     }
 
-    @PostMapping("/addData")
+    @PostMapping("/addSchedule")
     public ResponseEntity<PostResponseStatus> resisterSchedule(ScheduleDTO dto){
         PostResponseStatus result = PostResponseStatus.OK;
         scheduleService.addSchedule(dto);
-        return new ResponseEntity<>(result, HttpStatus.OK);
+
+        return ResponseEntity.ok(result);
+    }
+
+    @DeleteMapping("/deleteSchedule/{title}")
+    public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        ScheduleDTO scheduleList = scheduleService.getFindName(title);
+        scheduleService.deleteBySchedule(scheduleList.getId());
+
+        return ResponseEntity.ok(result);
     }
 }

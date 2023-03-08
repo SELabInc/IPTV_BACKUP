@@ -13,4 +13,8 @@ public interface ScheduleService {
     Page<ScheduleDTO> getAllScheduleList(Pageable pageable);
     List<Schedule> getFindAll();
     boolean isExist(String name);
+    ScheduleDTO getFindName(String name);
+    List<Schedule> getFindById(Long scheduleId);
+    void deleteBySchedule(Long scheduleId);
+    void updateSchedule(ScheduleDTO dto);
 }

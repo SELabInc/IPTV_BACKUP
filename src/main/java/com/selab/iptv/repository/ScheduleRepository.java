@@ -9,4 +9,7 @@ import java.util.Optional;
 @Repository
 public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
     Optional<Schedule> findByName(String name);
+    Schedule findAllByName(String name);
+    void deleteById(Long scheduleId);
+    List<Schedule> findAllById(Long scheduleId);
 }
