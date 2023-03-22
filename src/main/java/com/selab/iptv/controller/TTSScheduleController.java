@@ -1,26 +1,27 @@
 package com.selab.iptv.controller;
 
-import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.TTSScheduleDTO;
-import com.selab.iptv.model.bean.TerminalGroupDTO;
-import com.selab.iptv.model.bean.TtsDTO;
+import com.selab.iptv.model.bean.*;
+import com.selab.iptv.model.entity.TTSSchedule;
 import com.selab.iptv.service.TTSScheduleService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.iptv.service.TtsService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -54,20 +55,89 @@ public class TTSScheduleController {
         return modelAndView;
     }
 
+    @GetMapping("/calender")
+    public ModelAndView getList() {
+        ModelAndView modelAndView = new ModelAndView("ttsSchedule/calender");
+        List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
+        List<TtsDTO> ttsList = ttsService.getAllTtsDTO();
+
+        modelAndView.addObject("terminalGroupList", terminalGroupList);
+        modelAndView.addObject("ttsList", ttsList);
+
+        return modelAndView;
+    }
+
+
+    @GetMapping("/calenderList")
+    @ResponseBody
+    public List<TTSSchedule> getMonthPlan() {
+        ModelAndView modelAndView = new ModelAndView("ttsSchedule/calenderList");
+        List<TTSSchedule> listAll = ttsScheduleService.getFindAll();
+        JSONArray jsonArr = new JSONArray();
+        Map<String, Object> calenderList = new HashMap<>();
+
+        for (int i = 0; i < listAll.size(); i++) {
+            calenderList.put("title", listAll.get(i).getName());
+            calenderList.put("start", listAll.get(i).getStartDate());
+            calenderList.put("end", listAll.get(i).getEndDate());
+            calenderList.put("color", listAll.get(i).getColor());
+
+            JSONObject jsonObj = new JSONObject(calenderList);
+            jsonArr.add(jsonObj);
+        }
+
+        return jsonArr;
+    }
+
     @GetMapping("/addData")
     public ModelAndView resister(){
         ModelAndView modelAndView = new ModelAndView("ttsSchedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
         List<TtsDTO> ttsList = ttsService.getAllTtsDTO();
+
         modelAndView.addObject("terminalGroupList", terminalGroupList);
         modelAndView.addObject("ttsList", ttsList);
         return modelAndView;
     }
 
-    @PostMapping("/addData")
+    @PostMapping("/addSchedule")
     public ResponseEntity<PostResponseStatus> resisterSchedule(TTSScheduleDTO dto){
         PostResponseStatus result = PostResponseStatus.OK;
         ttsScheduleService.addTTSSchedule(dto);
-        return new ResponseEntity<>(result, HttpStatus.OK);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/scheduleList")
+    @ResponseBody
+    public TTSScheduleDTO getScheduleList(String title){
+        TTSScheduleDTO scheduleList = ttsScheduleService.getFindName(title);
+        TtsDTO tts = ttsService.getTts(scheduleList.getTtsId());
+        scheduleList.setTtsName(tts.getName());
+
+        return scheduleList;
+    }
+
+    @PostMapping("/updateSchedule/{title}")
+    public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, TTSScheduleDTO ttsScheduleDTO) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        TTSScheduleDTO ttsList = ttsScheduleService.getFindName(title);
+        
+        ttsScheduleDTO.setId(ttsList.getId());
+        ttsScheduleDTO.setTtsId(ttsList.getTtsId());
+        ttsScheduleDTO.setIsSucceed(ttsList.getIsSucceed());
+        ttsScheduleDTO.setTerminalGroupId(ttsList.getTerminalGroupId());
+
+        ttsScheduleService.updateTTSSchedule(ttsScheduleDTO);
+
+        return ResponseEntity.ok(result);
+    }
+
+    @DeleteMapping("/deleteSchedule/{title}")
+    public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        TTSScheduleDTO scheduleList = ttsScheduleService.getFindName(title);
+        ttsScheduleService.deleteByTTSSchedule(scheduleList.getId());
+
+        return ResponseEntity.ok(result);
     }
 }

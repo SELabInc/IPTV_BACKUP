@@ -28,4 +28,6 @@ public class TTSScheduleDTO {
     private LocalDateTime endDateEntityData;
     private Long terminalGroupId;
     private Long ttsId;
+    private String ttsName;
+    private String color;
 }

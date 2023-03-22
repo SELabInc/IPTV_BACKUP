@@ -1,6 +1,5 @@
 package com.selab.iptv.service.impl;
 
-import com.fasterxml.jackson.databind.node.TextNode;
 import com.selab.iptv.model.bean.TTSScheduleDTO;
 import com.selab.iptv.model.entity.TTSSchedule;
 import com.selab.iptv.model.entity.TTSTerminalGroupList;
@@ -27,6 +26,8 @@ import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -44,8 +45,10 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule){
         return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId())
                 .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
-                .name(ttsSchedule.getName()).registerDate(ttsSchedule.getRegisterDate()).build();
+                .name(ttsSchedule.getName()).isSucceed(ttsSchedule.getIsSucceed()).registerDate(ttsSchedule.getRegisterDate()).color(ttsSchedule.getColor()).build();
     }
+    @Override
+    public List<TTSSchedule> getFindAll() { return ttsScheduleRepository.findAll();}
 
     @Override
     public void addTTSSchedule(TTSScheduleDTO dto) {
@@ -53,7 +56,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
         TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0)))
                 .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
-                .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).build();
+                .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
 
         Optional<Integer> lastGroupIdTerminalGroupForTTSSchedule = terminalGroupForTtsScheduleRepo.getLastGroupId();
@@ -114,5 +117,41 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     @Override
     public boolean isExist(String name) {
         return ttsScheduleRepository.findByName(name).isPresent();
+    }
+
+
+    @Override
+    public TTSScheduleDTO getFindName(String name) {
+        TTSSchedule ttsSchedule = ttsScheduleRepository.findAllByName(name);
+
+        return entityToDto(ttsSchedule);
+    }
+
+    @Override
+    public List<TTSSchedule> getFindById(Long ttsId) {
+        return ttsScheduleRepository.findAllById(ttsId);
+    }
+
+    @Override
+    public void deleteByTTSSchedule(Long ttsId) {
+        ttsScheduleRepository.deleteById(ttsId);
+    }
+
+    @Override
+    public void updateTTSSchedule(TTSScheduleDTO dto) {
+        TTSSchedule ttsSchedule = TTSSchedule.builder()
+                        .id(dto.getId())
+                        .ttsId(dto.getTtsId())
+                        .color(dto.getColor())
+                        .isSucceed(dto.getIsSucceed())
+                        .description(dto.getDescription())
+                        .terminalGroupId(dto.getTerminalGroupId())
+                        .name(dto.getName())
+                        .startDate(LocalDateTime.parse(dto.getStartDate()))
+                        .endDate(LocalDateTime.parse(dto.getEndDate()))
+                        .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))
+                        .build();
+
+        ttsScheduleRepository.save(ttsSchedule);
     }
 }
