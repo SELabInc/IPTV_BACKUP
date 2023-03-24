@@ -40,4 +40,7 @@ public class MP3Schedule {
 
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
+
+    @Column(name = "Color")
+    private String color;
 }

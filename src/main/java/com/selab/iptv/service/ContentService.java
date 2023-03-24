@@ -2,7 +2,6 @@ package com.selab.iptv.service;
 
 import com.jcraft.jsch.JSchException;
 import com.selab.iptv.model.bean.ContentDTO;
-import com.selab.iptv.model.bean.TerminalGroupDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -22,5 +21,4 @@ public interface ContentService {
     void updateContent(@RequestParam(value = "image", required = false) MultipartFile image,ContentDTO dto) throws IOException;
     List<ContentDTO> getMp3TypeContentDto();
     Page<ContentDTO> getAllContentNotInMp3(Pageable pageable);
-
 }

@@ -21,7 +21,10 @@ public class Mp3ScheduleDTO {
     private String description;
     private String name;
     private LocalDateTime registerDate;
+    private String isSucceed;
 
+    private String color;
+    private String mp3Name;
     private Long id;
     private Long mp3Id;
     private Long terminalGroupId;

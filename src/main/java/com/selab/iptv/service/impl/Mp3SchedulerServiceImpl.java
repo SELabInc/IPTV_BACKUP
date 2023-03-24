@@ -26,6 +26,8 @@ import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -41,8 +43,8 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
 
     public Mp3ScheduleDTO entityToDto(MP3Schedule mp3){
         return Mp3ScheduleDTO.builder().id(mp3.getId()).mp3Id(mp3.getMp3Id()).terminalGroupId(mp3.getTerminalGroupId())
-                .startDateEntityData(mp3.getStartDate()).endDateEntityData(mp3.getEndDate())
-                .description(mp3.getDescription()).name(mp3.getName()).registerDate(mp3.getRegisterDate()).build();
+                .startDateEntityData(mp3.getStartDate()).endDateEntityData(mp3.getEndDate()).isSucceed(mp3.getIsSucceed())
+                .color(mp3.getColor()).description(mp3.getDescription()).name(mp3.getName()).registerDate(mp3.getRegisterDate()).build();
     }
 
 
@@ -50,8 +52,8 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
     public void addSchedule(Mp3ScheduleDTO dto) {
         Long terminalGroupForMp3Schedule_groupId;
 
-        MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription())
-                .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate()))
+        MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription()).color(dto.getColor())
+                .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate())).terminalGroupId(dto.getTerminalGroupId())
                 .isSucceed("F").mp3Id(Long.valueOf(dto.getMp3IdList().get(0))).registerDate(LocalDateTime.now()).build();
 
         Long mp3ScheduleId = mp3ScheduleRepository.save(schedule).getId();
@@ -114,5 +116,45 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
     @Override
     public boolean isExist(String name) {
         return mp3ScheduleRepository.findByName(name).isPresent();
+    }
+
+    @Override
+    public Mp3ScheduleDTO getFindName(String name) {
+        MP3Schedule mp3Schedule =  mp3ScheduleRepository.findAllByName(name);
+
+        return entityToDto(mp3Schedule);
+    }
+
+    @Override
+    public List<MP3Schedule> getFindAll() {
+        return mp3ScheduleRepository.findAll();
+    }
+
+    @Override
+    public List<MP3Schedule> getFindById(Long mp3Id) {
+        return mp3ScheduleRepository.findAllById(mp3Id);
+    }
+
+    @Override
+    public void deleteByMp3Schedule(Long mp3Id) {
+        mp3ScheduleRepository.deleteById(mp3Id);
+    }
+
+    @Override
+    public void updateMp3Schedule(Mp3ScheduleDTO dto) {
+        MP3Schedule mp3Schedule = MP3Schedule.builder()
+                .id(dto.getId())
+                .mp3Id(dto.getMp3Id())
+                .name(dto.getName())
+                .color(dto.getColor())
+                .isSucceed(dto.getIsSucceed())
+                .description(dto.getDescription())
+                .terminalGroupId(dto.getTerminalGroupId())
+                .startDate(LocalDateTime.parse(dto.getStartDate()))
+                .endDate(LocalDateTime.parse(dto.getEndDate()))
+                .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))
+                .build();
+
+        mp3ScheduleRepository.save(mp3Schedule);
     }
 }
