@@ -17,8 +17,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
-                        <li class="breadcrumb-item"><a th:href="@{~/schedule/list}">스케줄 관리</a></li>
                         <li class="breadcrumb-item active">스케줄 목록</li>
+                        <li class="breadcrumb-item"><a th:href="@{~/schedule/calender}">스케줄 관리</a></li>
                     </ol>
                 </div>
             </div>
@@ -59,9 +59,6 @@
                                 </tr>
                                 </tbody>
                             </table>
-                            <div class="mt-4">
-                                <a th:href="@{~/schedule/addData}" type="button" class="btn btn-info float-right">등록</a>
-                            </div>
                         </div>
                         <div class="card-footer">
                             <div class="row" th:with="pageable = ${scheduleList.getPageable()}">

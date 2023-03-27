@@ -17,8 +17,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
-                        <li class="breadcrumb-item"><a th:href="@{~/ttsSchedule/list}">TTS 스케줄 관리</a></li>
-                        <li class="breadcrumb-item active">스케줄 목록</li>
+                        <li class="breadcrumb-item"><a th:href="@{~/ttsSchedule/list}">TTS 스케줄 목록</a></li>
+                        <li class="breadcrumb-item active">TTS 스케줄 관리</li>
                     </ol>
                 </div>
             </div>
@@ -156,8 +156,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label>스케줄 설명 </label>
-                                            <input type="text" id="description" name="description" class="form-control"
-                                                   required>
+                                            <input type="text" id="description" name="description" class="form-control" required>
                                         </div>
                                     </div>
                                 </div>
@@ -429,7 +428,7 @@
                                         $("#scheduleList").append(
                                             '<tr><th>No</th>' + '<td>'+ data.id + '</td></tr>'
                                             + '<tr><th>스케줄 이름</th>' + '<td><input type="text" id="updateName" name="name" value="'+ data.name + '"/></td></tr>'
-                                            + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" id="updateDescription" name="description" value="'+ data.description + '"/></td></tr>'
+                                            + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" id="description" name="description" value="'+ data.description + '"/></td></tr>'
                                             + '<tr><th className="col-md-4">등록한 TTS</th>' + '<td>'+ data.ttsName + '</td></tr>'
                                             + '<tr><th>색상</th>' + '<td><select name="color" id="color"  style="color:' + data.color + '"/>'+'<option value="'+ data.color +'">현재색상</option>'
                                                +'<option value="#D25565" style="color:#D25565;">빨간색</option>'

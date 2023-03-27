@@ -16,9 +16,9 @@
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="/">홈</a></li>
-                        <li class="breadcrumb-item"><a>스케줄 관리</a></li>
-                        <li class="breadcrumb-item active">스케줄 달력</li>
+                        <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{~/schedule/list}">스케줄 목록</a></li>
+                        <li class="breadcrumb-item active">스케줄 관리</li>
                     </ol>
                 </div>
             </div>
@@ -129,8 +129,8 @@
                                                 <input class='allDayNewEvent' id="edit-allDay" type="checkbox"></label>
                                             </div>
                                             <div class="col-6">
-                                                <label class="col-xs-6" for="edit-color">색상</label>
-                                                <select class="inputModal" name="color" id="edit-color">
+                                                <label class="col-xs-6">색상</label>
+                                                <select class="inputModal" name="color" id="color">
                                                     <option value="#D25565" style="color:#D25565;">빨간색</option>
                                                     <option value="#9775fa" style="color:#9775fa;">보라색</option>
                                                     <option value="#ffa94d" style="color:#ffa94d;">주황색</option>
@@ -200,8 +200,8 @@
                             <div class="col-12">
                                 <div class="card">
                                     <div class="card-body table-responsive p-0" style="height: 300px;">
-                                        <table id="scheduleList" class="table table-head-fixed text-nowrap">
-                                        </table>
+                                        <form id="scheduleList" class="table table-head-fixed text-nowrap">
+                                        </form>
                                     </div>
                                 </div>
                             </div>
@@ -233,6 +233,7 @@
             function register(){
                 let startDate = document.getElementById('startDate').value;
                 let endDate = document.getElementById('endDate').value;
+                let color = document.getElementById('color').value;
                 let description = document.getElementById('description').value;
                 let templateList = getCheckedList('templateCheckBox');
                 let terminalGroupList = getCheckedList('groupCheckBox');
@@ -272,7 +273,7 @@
                     type: 'POST',
                     url: '/schedule/addSchedule',
                     dataType : 'json',
-                    data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description),
+                    data : getScheduleData(templateList,terminalGroupList,startDate,endDate,description,color),
                     success: function (result) {
                         swal({
                             title : "등록되었습니다.",
@@ -322,8 +323,9 @@
                 });
             }
 
-            function getScheduleData(templateList,groupList,start,end,des) {
+            function getScheduleData(templateList,groupList,start,end,des,color) {
                 let data = {};
+                data.color = color
                 data.templateIdList = templateList
                 data.terminalGroupIdList = groupList
                 data.startDate = start
@@ -342,6 +344,7 @@
 
             function deleteSchedule() {
                 let title = document.getElementById('title').value;
+
                 $.ajax({
                     type: 'delete',
                     url: '/schedule/deleteSchedule/' + title,
@@ -359,26 +362,27 @@
                 });
             }
 
-            function setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType) {
-                $("#updateName").val(updateName);
-                $("#updateStartDate").val(updateStartDate);
-                $("#updateEndDate").val(updateEndDate);
-                $("#updateDescription").val(updateDescription);
-                $("#updateTemplateType").val(updateTemplateType);
+            function getFormData($form) {
+                let unindexed_array = $form.serializeArray();
+                let indexed_array = {};
+
+                $.map(unindexed_array, function (n, i) {
+                    indexed_array[n['name']] = n['value'];
+                });
+
+                return indexed_array;
             }
 
             function updateSchedule() {
                 let title = document.getElementById('title').value;
-                let updateName = document.getElementById('updateName').value;
-                let updateEndDate = document.getElementById('updateEndDate').value;
-                let updateDescription = document.getElementById('updateDescription').value;
-                let updateStartDate = document.getElementById('updateStartDate').value;
-                let updateTemplateType = document.getElementById('updateTemplateType').value;
+                let $form = $("#scheduleList");
+                let data = getFormData($form);
 
                 $.ajax({
                     type: 'put',
                     url: '/schedule/updateSchedule/' + title,
-                    data: setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType),
+                    data: data,
+                    dataType : 'json',
                     success: function (result) {
                         swal({
                             title : "수정되었습니다.",
@@ -422,6 +426,8 @@
                             events: data,
                             eventClick: function(info) {
                                 let title =info.event.title;
+                                document.getElementById("title").value = title;
+
                                 $.ajax({
                                     type: 'GET',
                                     url: '/schedule/scheduleList?title=' + title,
@@ -448,24 +454,25 @@
 
                                         $("#scheduleList").append(
                                             '<tr><th>No</th>' + '<td>'+ data.id + '</td></tr>'
-                                            + '<tr><th>스케줄 이름</th>' + '<td><input type="text" value="'+ data.name + '"/></td></tr>'
-                                            + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" value="'+ data.description + '"/></td></tr>'
-                                            + '<tr><th>템플릿 형식</th>' + '<td>'+ templateType + '</td></tr>'
-                                            + '<tr><th>시작시간</th>' +  '<td><input type="datetime-local" value="'+ data.startDateEntityData + '"/></td></tr>'
-                                            + '<tr><th>종료시간</th>' +  '<td><input type="datetime-local" value="'+ data.endDateEntityData + '"/></td></tr>');
+                                            + '<tr><th>스케줄 이름</th>' + '<td><input type="text"  name="name" value="'+ data.name + '"/></td></tr>'
+                                            + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" name="description" value="'+ data.description + '"/></td></tr>'
+                                            + '<tr><th>템플릿 형식</th>' + '<td name="templateType">'+ templateType + '</td></tr>'
+                                            + '<tr><th>색상</th>' + '<td><select name="color" id="color"  style="color:' + data.color + '"/>'+'<option value="'+ data.color +'">현재색상</option>'
+                                            +'<option value="#D25565" style="color:#D25565;">빨간색</option>'
+                                            +'<option value="#9775fa" style="color:#9775fa;">보라색</option>'
+                                            +'<option value="#ffa94d" style="color:#ffa94d;">주황색</option>'
+                                            +'<option value="#74c0fc" style="color:#74c0fc;">파란색</option>'
+                                            +'<option value="#f06595" style="color:#f06595;">핑크색</option>'
+                                            +'<option value="#63e6be" style="color:#63e6be;">연두색</option>'
+                                            +'<option value="#a9e34b" style="color:#a9e34b;">초록색</option>'
+                                            +'<option value="#4d638c" style="color:#4d638c;">남색</option>'
+                                            +'<option value="#495057" style="color:#495057;">검정색</option></select></td></tr>'
+                                            + '<tr><th>시작시간</th>' +  '<td><input type="datetime-local" name="startDate" value="'+ data.startDateEntityData + '"/></td></tr>'
+                                            + '<tr><th>종료시간</th>' +  '<td><input type="datetime-local" name="endDate" value="'+ data.endDateEntityData + '"/></td></tr>');
 
                                         var modalEl = document.getElementById('selectModal');
                                         var modal = new bootstrap.Modal(modalEl);
                                         modal.show();
-
-                                        let updateStartDate = data.startDateEntityData;
-                                        let updateEndDate = data.endDateEntityData;
-                                        let updateDescription = data.description;
-                                        let updateTemplateType = templateId;
-                                        let updateName =  data.name;
-
-                                        setSchedule(updateName, updateStartDate, updateEndDate, updateDescription, updateTemplateType)
-
                                     }
                                 });
                             }

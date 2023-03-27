@@ -130,7 +130,7 @@
                         <span class="visually-hidden">Loading...</span>
                     </button>
                     <button  id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="delete()">취소</button>
-                    <a th:href="@{~/mp3schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                    <a th:href="@{~/mp3Schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                 </div>
             </div>
 
@@ -151,7 +151,7 @@
             }
             $.ajax({
                 type : 'GET',
-                url : '/mp3schedule/check?name='+name,
+                url : '/mp3Schedule/check?name='+name,
                 data: name,
                 success : function(result){
                     if (result == 'ID_DUPLICATED') {
@@ -201,7 +201,7 @@
             $("#loadingBtn").show();
             $.ajax({
                 type: 'POST',
-                url: '/mp3schedule/addData',
+                url: '/mp3Schedule/addData',
                 dataType : 'json',
                 data : getScheduleData(mp3List,terminalGroupList,startDate,endDate,description),
                 success: function (result) {
@@ -211,7 +211,7 @@
                         type: "success",
                         closeOnClickOutside : false
                     }, function(){
-                        location.href = "/mp3schedule/list";
+                        location.href = "/mp3Schedule/list";
                     });
                 }
             })
