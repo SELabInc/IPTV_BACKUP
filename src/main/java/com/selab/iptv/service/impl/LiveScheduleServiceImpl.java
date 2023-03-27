@@ -3,6 +3,7 @@ package com.selab.iptv.service.impl;
 import com.selab.iptv.model.bean.LiveScheduleDTO;
 import com.selab.iptv.model.entity.LiveSchedule;
 import com.selab.iptv.model.entity.LiveTerminalGroupList;
+import com.selab.iptv.model.entity.MP3Schedule;
 import com.selab.iptv.model.entity.TerminalGroupForLiveSchedule;
 import com.selab.iptv.repository.LiveScheduleRepository;
 import com.selab.iptv.repository.LiveTerminalGroupListRepository;
@@ -24,17 +25,15 @@ import reactor.netty.http.client.HttpClient;
 
 import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
+import java.time.*;
+import java.util.List;
 import java.util.Optional;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class LiveScheduleServiceImpl implements LiveScheduleService {
-    private WebClient apiClient;
+
     @Value("${addResult.api}")
     private String schedulerAddResultApi;
 
@@ -42,11 +41,12 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
     private final LiveTerminalGroupListRepository liveTerminalGroupListRepository;
     private final TerminalGroupForLiveScheduleRepository TgForLiveScheduleRepo;
 
+    private WebClient apiClient;
 
     public LiveScheduleDTO entityToDto(LiveSchedule schedule){
         return LiveScheduleDTO.builder()
                 .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId())
-                .startDateEntityData(schedule.getStartDate())
+                .startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).isSucceed(schedule.getIsSucceed())
                 .endDateEntityData(schedule.getEndDate())
                 .registerDate(schedule.getRegisterDate())
                 .name(schedule.getName()).description(schedule.getDescription())
@@ -81,8 +81,8 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
     public void addSchedule(LiveScheduleDTO dto) {
         Long terminalGroupForLiveSchedule_groupId;
 
-        LiveSchedule liveSchedule = new LiveSchedule().builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingList().get(0)))
-                .isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now()).build();
+        LiveSchedule liveSchedule = LiveSchedule.builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingIdList().get(0))).terminalGroupId(dto.getTerminalGroupId())
+                .isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
 
         Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();
@@ -114,7 +114,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .build();
 
         Mono<String> mono = apiClient.get()
-                .uri("/schedule/live/add?id="+1)
+                .uri("/schedule/liveSchedule/add?id="+liveScheduleId)
                 .acceptCharset(StandardCharsets.UTF_8)
                 .retrieve()
                 .bodyToMono(String.class)
@@ -137,5 +137,43 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
         }
     }
 
+    @Override
+    public LiveScheduleDTO getFindName(String name) {
+        LiveSchedule liveSchedule = liveScheduleRepository.findAllByName(name);
 
+        return entityToDto(liveSchedule);
+    }
+
+    @Override
+    public List<LiveSchedule> getFindAll() {
+        return liveScheduleRepository.findAll();
+    }
+
+    @Override
+    public List<LiveSchedule> getFindById(Long liveId) {
+        return liveScheduleRepository.findAllById(liveId);
+    }
+
+    @Override
+    public void deleteByLiveSchedule(Long liveId) {
+        liveScheduleRepository.deleteById(liveId);
+    }
+
+    @Override
+    public void updateLiveSchedule(LiveScheduleDTO dto) {
+        LiveSchedule liveSchedule = LiveSchedule.builder()
+                .id(dto.getId())
+                .streamingId(dto.getStreamingId())
+                .name(dto.getName())
+                .color(dto.getColor())
+                .isSucceed(dto.getIsSucceed())
+                .description(dto.getDescription())
+                .terminalGroupId(dto.getTerminalGroupId())
+                .startDate(LocalDateTime.parse(dto.getStartDate()))
+                .endDate(LocalDateTime.parse(dto.getEndDate()))
+                .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))
+                .build();
+
+        liveScheduleRepository.save(liveSchedule);
+    }
 }

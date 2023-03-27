@@ -44,4 +44,7 @@ public class LiveSchedule {
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
 
+    @Column(name = "Color")
+    private String color;
+
 }
