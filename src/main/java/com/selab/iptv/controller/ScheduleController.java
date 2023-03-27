@@ -1,9 +1,6 @@
 package com.selab.iptv.controller;
 
-import com.selab.iptv.model.bean.PostResponseStatus;
-import com.selab.iptv.model.bean.ScheduleDTO;
-import com.selab.iptv.model.bean.TemplateDataDTO;
-import com.selab.iptv.model.bean.TerminalGroupDTO;
+import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.Schedule;
 import com.selab.iptv.service.ScheduleService;
 import com.selab.iptv.service.TemplateService;
@@ -17,14 +14,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -48,7 +43,6 @@ public class ScheduleController {
     @GetMapping("/calender")
     public ModelAndView getList() {
         ModelAndView modelAndView = new ModelAndView("schedule/calender");
-
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
         List<TemplateDataDTO> templateList = templateService.getTemplateDTOList();
 
@@ -72,14 +66,15 @@ public class ScheduleController {
         List<Schedule> listAll = scheduleService.getFindAll();
         JSONObject jsonObj = new JSONObject();
         JSONArray jsonArr = new JSONArray();
-        HashMap<String, Object> hash = new HashMap<>();
+        Map<String, Object> calenderList = new HashMap<>();
 
         for (int i = 0; i < listAll.size(); i++) {
-            hash.put("title", listAll.get(i).getName());
-            hash.put("start", listAll.get(i).getStartDate());
-            hash.put("end", listAll.get(i).getEndDate());
+            calenderList.put("title", listAll.get(i).getName());
+            calenderList.put("start", listAll.get(i).getStartDate());
+            calenderList.put("end", listAll.get(i).getEndDate());
+            calenderList.put("color", listAll.get(i).getColor());
 
-            jsonObj = new JSONObject(hash);
+            jsonObj = new JSONObject(calenderList);
             jsonArr.add(jsonObj);
         }
 
@@ -96,6 +91,7 @@ public class ScheduleController {
 
         modelAndView.addObject("scheduleList", schedulePage);
         modelAndView.addObject("paginate", paginate);
+
         return modelAndView;
     }
 
@@ -123,6 +119,21 @@ public class ScheduleController {
         PostResponseStatus result = PostResponseStatus.OK;
         ScheduleDTO scheduleList = scheduleService.getFindName(title);
         scheduleService.deleteBySchedule(scheduleList.getId());
+
+        return ResponseEntity.ok(result);
+    }
+
+    @PutMapping("/updateSchedule/{title}")
+    public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, ScheduleDTO scheduleDTO) {
+        PostResponseStatus result = PostResponseStatus.OK;
+        ScheduleDTO scheduleList = scheduleService.getFindName(title);
+
+        scheduleDTO.setId(scheduleList.getId());
+        scheduleDTO.setTemplateListId(scheduleList.getTemplateListId());
+        scheduleDTO.setTerminalGroupId(scheduleList.getTerminalGroupId());
+        scheduleDTO.setIsSucceed(scheduleList.getIsSucceed());
+
+        scheduleService.updateSchedule(scheduleDTO);
 
         return ResponseEntity.ok(result);
     }

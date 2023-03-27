@@ -47,6 +47,10 @@ public class Schedule {
     private String name;
 
     @NotNull
+    @Column(name = "Color")
+    private String color;
+
+    @NotNull
     @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 

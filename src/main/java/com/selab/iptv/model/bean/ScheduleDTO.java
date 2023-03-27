@@ -20,7 +20,9 @@ public class ScheduleDTO {
     private String endDate;
     private String description;
     private String name;
+    private String color;
     private LocalDateTime registerDate;
+    private String isSucceed;
 
     private Long id;
     private Long templateListId;
@@ -28,4 +30,5 @@ public class ScheduleDTO {
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private Long type;
+
 }
