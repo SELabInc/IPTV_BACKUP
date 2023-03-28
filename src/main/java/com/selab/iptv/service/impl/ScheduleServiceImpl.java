@@ -53,7 +53,7 @@ public class ScheduleServiceImpl implements ScheduleService {
     public ScheduleDTO entityToDto(Schedule schedule, Long templateId){
         Type type = templateRepository.findById(templateId).get().getType();
         return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId()).name(schedule.getName()).isSucceed(schedule.getIsSucceed())
-                .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate()).color(schedule.getColor())
+                .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).daysOfWeek(schedule.getDaysOfWeek())
                 .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
                 .type(type.getId()).build();
     }
@@ -73,7 +73,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         Long terminalGroupForSchedule_groupId;
         LocalDateTime start = LocalDateTime.parse(dto.getStartDate());
         Schedule schedule = new Schedule().builder().isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
-                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now())
+                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek())
                 .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).name(dto.getName()).color(dto.getColor()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
 
@@ -141,6 +141,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                     .terminalGroupId(dto.getTerminalGroupId())
                     .templateId(dto.getTemplateListId())
                     .name(dto.getName())
+                    .daysOfWeek(dto.getDaysOfWeek())
                     .terminalGroupId(dto.getTerminalGroupId())
                     .startDate(LocalDateTime.parse(dto.getStartDate()))
                     .endDate(LocalDateTime.parse(dto.getEndDate()))

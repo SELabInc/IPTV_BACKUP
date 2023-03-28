@@ -30,5 +30,5 @@ public class ScheduleDTO {
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private Long type;
-
+    private String daysOfWeek;
 }

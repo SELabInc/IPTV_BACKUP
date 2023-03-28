@@ -57,4 +57,7 @@ public class Schedule {
     @Column(name = "IsSucceed")
     private String isSucceed;
 
+    @Column(name = "DaysOfWeek")
+    private String daysOfWeek;
+
 }
