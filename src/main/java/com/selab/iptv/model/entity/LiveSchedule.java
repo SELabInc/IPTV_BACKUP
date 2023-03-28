@@ -47,4 +47,7 @@ public class LiveSchedule {
     @Column(name = "Color")
     private String color;
 
+    @Column(name = "DaysOfWeek")
+    private String daysOfWeek;
+
 }

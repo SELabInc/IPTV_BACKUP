@@ -19,9 +19,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -57,7 +55,7 @@ public class LiveScheduleController {
     }
 
     @GetMapping("/addData")
-    public ModelAndView resister(){
+    public ModelAndView resister() {
         ModelAndView modelAndView = new ModelAndView("liveSchedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
         List<StreamingDTO> streamingList = streamingService.getAllTtsDTO();
@@ -67,7 +65,7 @@ public class LiveScheduleController {
     }
 
     @PostMapping("/addData")
-    public ResponseEntity<PostResponseStatus> resister(LiveScheduleDTO dto){
+    public ResponseEntity<PostResponseStatus> resister(LiveScheduleDTO dto) {
         PostResponseStatus result = PostResponseStatus.OK;
         liveScheduleService.addSchedule(dto);
         return ResponseEntity.ok(result);
@@ -87,7 +85,7 @@ public class LiveScheduleController {
 
     @GetMapping("/scheduleList")
     @ResponseBody
-    public LiveScheduleDTO getScheduleList(String title){
+    public LiveScheduleDTO getScheduleList(String title) {
         LiveScheduleDTO scheduleList = liveScheduleService.getFindName(title);
         StreamingDTO streaming = streamingService.getStreaming(scheduleList.getStreamingId());
         scheduleList.setStreamingName(streaming.getName());
@@ -101,23 +99,34 @@ public class LiveScheduleController {
         ModelAndView modelAndView = new ModelAndView("liveSchedule/calenderList");
         List<LiveSchedule> listAll = liveScheduleService.getFindAll();
         JSONArray jsonArr = new JSONArray();
-        Map<String, Object> calenderList = new HashMap<>();
 
-        for (int i = 0; i < listAll.size(); i++) {
-            calenderList.put("title", listAll.get(i).getName());
-            calenderList.put("start", listAll.get(i).getStartDate());
-            calenderList.put("end", listAll.get(i).getEndDate());
-            calenderList.put("color", listAll.get(i).getColor());
+        for (LiveSchedule schedule : listAll) {
+            JSONObject jsonObj = new JSONObject();
+            jsonObj.put("title", schedule.getName());
+            jsonObj.put("color", schedule.getColor());
+            jsonObj.put("start", schedule.getStartDate());
+            jsonObj.put("end", schedule.getEndDate());
 
-            JSONObject jsonObj = new JSONObject(calenderList);
+            if (schedule.getDaysOfWeek() != null) {
+                String[] daysOfWeekArray = schedule.getDaysOfWeek().split(",");
+                JSONArray daysOfWeek = new JSONArray();
+                for (String dayOfWeek : daysOfWeekArray) {
+                    daysOfWeek.add(Integer.parseInt(dayOfWeek));
+                }
+                jsonObj.put("daysOfWeek", daysOfWeek);
+                jsonObj.put("startRecur", String.valueOf(schedule.getStartDate()).substring(0, 10));
+                jsonObj.put("endRecur", String.valueOf(schedule.getEndDate()).substring(0, 10));
+                jsonObj.put("start", String.valueOf(schedule.getStartDate()).substring(11, 16));
+                jsonObj.put("end", String.valueOf(schedule.getEndDate()).substring(11, 16));
+            }
+
             jsonArr.add(jsonObj);
         }
-
         return jsonArr;
     }
 
     @PostMapping("/addSchedule")
-    public ResponseEntity<PostResponseStatus> resisterSchedule(LiveScheduleDTO dto){
+    public ResponseEntity<PostResponseStatus> resisterSchedule(LiveScheduleDTO dto) {
         PostResponseStatus result = PostResponseStatus.OK;
 
         liveScheduleService.addSchedule(dto);

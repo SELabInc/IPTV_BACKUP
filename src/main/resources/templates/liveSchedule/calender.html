@@ -57,13 +57,17 @@
                                             </thead>
                                             <tbody id="streamingList">
                                             <tr th:each="streamingList: ${streamingList}" th:id="${streamingList.id}">
-                                                <td >
-                                                    <input type="radio" name="streamingCheckBox" th:value="${streamingList.id}" id="mp3Data">
+                                                <td>
+                                                    <input type="radio" name="streamingCheckBox"
+                                                           th:value="${streamingList.id}" id="mp3Data">
                                                 </td>
                                                 <td th:text="${streamingList.id}">00</td>
                                                 <td class="col-md-2" th:text="${streamingList.name}">group name</td>
                                                 <td th:text="${streamingList.description}">00</td>
-                                                <td class="col-md-2" th:text="${#temporals.format(streamingList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                                <td class="col-md-2"
+                                                    th:text="${#temporals.format(streamingList.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                    01066665555
+                                                </td>
                                             </tr>
                                             </tbody>
                                         </table>
@@ -91,12 +95,16 @@
                                             </thead>
                                             <tbody id="terminalList">
                                             <tr th:each="group: ${terminalGroupList}" th:id="${group.id}">
-                                                <td ><input type="checkbox" name="groupCheckBox" th:value="${group.id}"></td>
+                                                <td><input type="checkbox" name="groupCheckBox" th:value="${group.id}">
+                                                </td>
                                                 <td th:text="${group.id}">00</td>
                                                 <td class="col-md-2" th:text="${group.name}">group name</td>
                                                 <td th:text="${group.description}">00</td>
                                                 <td class="col-md-2" th:text="${group.groupCount}">00</td>
-                                                <td class="col-md-2" th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                                <td class="col-md-2"
+                                                    th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                    01066665555
+                                                </td>
                                             </tr>
                                             </tbody>
                                         </table>
@@ -113,9 +121,15 @@
                                     <div class="card-body">
                                         <div class="form-group">
                                             <div class="row">
-                                                <div class="col-6">
-                                                    <label class="col-xs-6" for="edit-allDay">하루종일</label>
-                                                    <input class='allDayNewEvent' id="edit-allDay" type="checkbox"></label>
+                                                <div class="col-12">
+                                                    <label class="col-xs-6">요일반복</label>
+                                                    <input type='checkbox' name='daysOfWeek' value='0'/>일
+                                                    <input type='checkbox' name='daysOfWeek' value='1'/>월
+                                                    <input type='checkbox' name='daysOfWeek' value='2'/>화
+                                                    <input type='checkbox' name='daysOfWeek' value='3'/>수
+                                                    <input type='checkbox' name='daysOfWeek' value='4'/>목
+                                                    <input type='checkbox' name='daysOfWeek' value='5'/>금
+                                                    <input type='checkbox' name='daysOfWeek' value='6'/>토
                                                 </div>
                                                 <div class="col-6">
                                                     <label class="col-xs-6">색상</label>
@@ -135,33 +149,42 @@
                                         </div>
                                         <div class="form-group">
                                             <label><b style="color:red">*</b>시작시간 </label>
-                                            <input type="datetime-local" id="startDate" name="startDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00" required>
+                                            <input type="datetime-local" id="startDate" name="startDate"
+                                                   class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00"
+                                                   required>
                                         </div>
                                         <div class="form-group">
                                             <label><b style="color:red">*</b>종료 시간</label>
-                                            <input type="datetime-local" id="endDate" name="endDate" class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00"  required>
+                                            <input type="datetime-local" id="endDate" name="endDate"
+                                                   class="form-control" min="2022-01-01T00:00" max="2030-12-31T00:00"
+                                                   required>
                                         </div>
                                         <div class="form-group">
                                             <label for="scheduleName"><b style="color:red">*</b> 스케줄 이름</label>
                                         </div>
                                         <div class="input-group">
-                                            <input type="text" id="scheduleName" name="name" class="form-control" required>
+                                            <input type="text" id="scheduleName" name="name" class="form-control"
+                                                   required>
                                             <div class="input-group-append">
-                                                <button type="button" id="scheduleNameBtn" class="btn btn-info" th:onclick="check()">중복확인
+                                                <button type="button" id="scheduleNameBtn" class="btn btn-info"
+                                                        th:onclick="check()">중복확인
                                                 </button>
                                             </div>
                                         </div>
                                         <div class="form-group">
                                             <label>스케줄 설명 </label>
-                                            <input type="text" id="description" name="description" class="form-control" required>
+                                            <input type="text" id="description" name="description" class="form-control"
+                                                   required>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">등록
+                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2"
+                                th:onclick="register()">등록
                         </button>
-                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button" disabled>
+                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button"
+                                disabled>
                             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                             <span class="visually-hidden">Loading...</span>
                         </button>
@@ -195,13 +218,17 @@
                             </div>
                         </div>
                         <a th:href="@{~/schedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
-                        <button type="submit" id="modifyBtn" class="btn btn-primary float-right  mr-2" th:onclick="updateSchedule()">수정
+                        <button type="submit" id="modifyBtn" class="btn btn-primary float-right  mr-2"
+                                th:onclick="updateSchedule()">수정
                         </button>
-                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button" disabled>
+                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2" type="button"
+                                disabled>
                             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                             <span class="visually-hidden">Loading...</span>
                         </button>
-                        <button id="deleteSchedule" class="btn btn-danger float-right mr-2" th:onclick="deleteSchedule()">삭제</button>
+                        <button id="deleteSchedule" class="btn btn-danger float-right mr-2"
+                                th:onclick="deleteSchedule()">삭제
+                        </button>
                     </div>
                 </div>
             </div>
@@ -210,7 +237,7 @@
 
     </div>
     <script type="text/javascript">
-        window.onload =function (){
+        window.onload = function () {
             buttonHide()
         }
 
@@ -218,13 +245,14 @@
             $('.loadingBtn').hide();
         }
 
-        function register(){
+        function register() {
             let startDate = document.getElementById('startDate').value;
             let endDate = document.getElementById('endDate').value;
             let color = document.getElementById('color').value;
             let description = document.getElementById('description').value;
             let streamingIdList = getCheckedList('streamingCheckBox');
             let terminalGroupIdList = getCheckedList('groupCheckBox');
+            let daysOfWeek = getCheckedList('daysOfWeek');
 
 
             if ($("#scheduleName").val().trim() == "") {
@@ -235,21 +263,21 @@
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
                 return;
             }
-            if(streamingIdList.length==0 || terminalGroupIdList.length == 0){
+            if (streamingIdList.length == 0 || terminalGroupIdList.length == 0) {
                 alert("데이터를 선택하세요")
                 return;
             }
 
-            if(startDate.trim()==""){
+            if (startDate.trim() == "") {
                 alert("시작 시간을 입력하세요")
                 return;
             }
-            if(endDate.trim()==""){
+            if (endDate.trim() == "") {
                 alert("종료 시간을 입력하세요")
                 return;
             }
 
-            if(startDate > endDate){
+            if (startDate > endDate) {
                 alert("시작 시간은 종료시간 이후일 수 없습니다.")
                 return;
             }
@@ -260,15 +288,16 @@
             $.ajax({
                 type: 'POST',
                 url: '/liveSchedule/addSchedule',
-                dataType : 'json',
-                data : getScheduleData(streamingIdList,terminalGroupIdList,startDate,endDate,description,color),
+                dataType: 'json',
+                data: getScheduleData(streamingIdList, terminalGroupIdList, startDate, endDate, description, color, daysOfWeek),
                 success: function (result) {
+                    console.log(result)
                     swal({
-                        title : "등록되었습니다.",
+                        title: "등록되었습니다.",
                         text: "",
                         type: "success",
-                        closeOnClickOutside : false
-                    }, function(){
+                        closeOnClickOutside: false
+                    }, function () {
                         location.href = "/liveSchedule/list";
                     });
                 }
@@ -277,33 +306,33 @@
 
         function getCheckedList(pram) {
             let data = [];
-            $(`input[name=${pram}]:checked`).each(function() {
+            $(`input[name=${pram}]:checked`).each(function () {
                 data.push($(this).val());
             });
             return data;
         }
 
         function setStartDate(date) {
-            let dateTime = new Date().toTimeString().slice(0,5);
-            let resultDate = date+"T"+dateTime;
+            let dateTime = new Date().toTimeString().slice(0, 5);
+            let resultDate = date + "T" + dateTime;
             $("#startDate").val(resultDate);
         }
 
-        function check(){
+        function check() {
             const name = $('#scheduleName').val().trim();
-            if(name.trim()==""){
+            if (name.trim() == "") {
                 alert('스케줄 이름을 입력하세요')
                 return;
             }
             $.ajax({
-                type : 'GET',
-                url : '/liveSchedule/check?name='+name,
+                type: 'GET',
+                url: '/liveSchedule/check?name=' + name,
                 data: name,
-                success : function(result){
+                success: function (result) {
                     if (result == 'ID_DUPLICATED') {
-                        swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
-                    }else if (result == 'OK') {
-                        swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
+                        swal("이미 사용중인 이름 입니다. ", "다른 이름으로 등록해주세요 ", "error")
+                    } else if (result == 'OK') {
+                        swal("사용가능한 이름 입니다.", "확인버튼을 눌러주세요 ", "success")
                         $('#scheduleName').attr("readonly", true);
                         $('#scheduleNameBtn').attr("disabled", true);
                     }
@@ -311,10 +340,11 @@
             });
         }
 
-        function getScheduleData(streamingIdList,terminalGroupIdList,startDate,endDate,description,color) {
+        function getScheduleData(streamingIdList, terminalGroupIdList, startDate, endDate, description, color, daysOfWeek) {
             let data = {};
             data.streamingIdList = streamingIdList
             data.terminalGroupIdList = terminalGroupIdList
+            data.daysOfWeek = daysOfWeek
             data.color = color
             data.startDate = startDate
             data.endDate = endDate
@@ -338,27 +368,34 @@
                 data: title,
                 success: function (result) {
                     swal({
-                        title : "삭제되었습니다.",
+                        title: "삭제되었습니다.",
                         text: "",
                         type: "success",
-                        closeOnClickOutside : false
-                    }, function(){
+                        closeOnClickOutside: false
+                    }, function () {
                         location.href = "/liveSchedule/calender";
                     });
                 }
             });
         }
 
-
         function getFormData($form) {
-            let unindexed_array = $form.serializeArray();
-            let indexed_array = {};
+            const formArray = $form.serializeArray();
+            const formData = {};
 
-            $.map(unindexed_array, function (n, i) {
-                indexed_array[n['name']] = n['value'];
-            });
+            for (const { name, value } of formArray) {
+                if (formData.hasOwnProperty(name)) {
+                    if (Array.isArray(formData[name])) {
+                        formData[name].push(value);
+                    } else {
+                        formData[name] = [formData[name], value];
+                    }
+                } else {
+                    formData[name] = value;
+                }
+            }
 
-            return indexed_array;
+            return formData;
         }
 
         function updateSchedule() {
@@ -370,14 +407,14 @@
                 type: 'post',
                 url: '/liveSchedule/updateSchedule/' + title,
                 data: data,
-                dataType : 'json',
+                dataType: 'json',
                 success: function (result) {
                     swal({
-                        title : "수정되었습니다.",
+                        title: "수정되었습니다.",
                         text: "",
                         type: "success",
-                        closeOnClickOutside : false
-                    }, function(){
+                        closeOnClickOutside: false
+                    }, function () {
                         location.href = "/liveSchedule/calender";
                     });
                 }
@@ -390,6 +427,7 @@
                 url: '/liveSchedule/calenderList',
                 dataType: 'json',
                 success: function (data) {
+                    console.log(data)
                     var calendarEl = document.getElementById('liveCalendar');
                     var calendar = new FullCalendar.Calendar(calendarEl, {
                         initialView: 'dayGridMonth',
@@ -420,8 +458,14 @@
                                 url: '/liveSchedule/scheduleList?title=' + title,
                                 data: title,
                                 success: function (data) {
-                                    console.log(data)
                                     reset();
+                                    let daysOfWeekValues = data.daysOfWeek ? data.daysOfWeek.split(',') : [];
+                                    let daysOfWeekCheckboxes = '';
+                                    for (let i = 0; i <= 6; i++) {
+                                        let checked = daysOfWeekValues.includes(String(i)) ? 'checked' : '';
+                                        daysOfWeekCheckboxes += '<input type="checkbox" name="daysOfWeek" value="' + i + '" ' + checked + '/>' + getWeekdayAbbreviation(i) + '&nbsp;';
+                                    }
+
                                     $("#scheduleList").append(
                                         '<tr><th>No</th>' + '<td>'+ data.id + '</td></tr>'
                                         + '<tr><th>스케줄 이름</th>' + '<td><input type="text" id="updateName" name="name" value="'+ data.name + '"/></td></tr>'
@@ -437,9 +481,9 @@
                                         +'<option value="#a9e34b" style="color:#a9e34b;">초록색</option>'
                                         +'<option value="#4d638c" style="color:#4d638c;">남색</option>'
                                         +'<option value="#495057" style="color:#495057;">검정색</option></select></td></tr>'
+                                        +'<tr><th>요일반복</th><td>' + daysOfWeekCheckboxes + '</td></tr>'
                                         + '<tr><th>시작시간</th>' +  '<td><input type="datetime-local"  name="startDate" value="'+ data.startDateEntityData + '"/></td></tr>'
                                         + '<tr><th>종료시간</th>' +  '<td><input type="datetime-local" name="endDate" value="'+ data.endDateEntityData + '"/></td></tr>');
-
                                     var modalEl = document.getElementById('selectModal');
                                     var modal = new bootstrap.Modal(modalEl);
                                     modal.show();
@@ -452,7 +496,10 @@
             });
         });
 
-
+        function getWeekdayAbbreviation(day) {
+            const weekdays = ['일','월', '화', '수', '목', '금', '토'];
+            return weekdays[day];
+        }
 
     </script>
 </th:block>
@@ -461,7 +508,8 @@
     <!-- jQuery UI 1.11.4 -->
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
+    <link href="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css"
+          rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
     <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/bootstrap-table.min.js"></script>
     <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>

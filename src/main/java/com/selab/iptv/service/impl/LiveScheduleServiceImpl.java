@@ -3,7 +3,6 @@ package com.selab.iptv.service.impl;
 import com.selab.iptv.model.bean.LiveScheduleDTO;
 import com.selab.iptv.model.entity.LiveSchedule;
 import com.selab.iptv.model.entity.LiveTerminalGroupList;
-import com.selab.iptv.model.entity.MP3Schedule;
 import com.selab.iptv.model.entity.TerminalGroupForLiveSchedule;
 import com.selab.iptv.repository.LiveScheduleRepository;
 import com.selab.iptv.repository.LiveTerminalGroupListRepository;
@@ -45,9 +44,8 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
 
     public LiveScheduleDTO entityToDto(LiveSchedule schedule){
         return LiveScheduleDTO.builder()
-                .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId())
-                .startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).isSucceed(schedule.getIsSucceed())
-                .endDateEntityData(schedule.getEndDate())
+                .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId()).daysOfWeek(schedule.getDaysOfWeek())
+                .startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).isSucceed(schedule.getIsSucceed()).endDateEntityData(schedule.getEndDate())
                 .registerDate(schedule.getRegisterDate())
                 .name(schedule.getName()).description(schedule.getDescription())
                 .build();
@@ -82,7 +80,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
         Long terminalGroupForLiveSchedule_groupId;
 
         LiveSchedule liveSchedule = LiveSchedule.builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingIdList().get(0))).terminalGroupId(dto.getTerminalGroupId())
-                .isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now()).color(dto.getColor()).build();
+                .isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now()).color(dto.getColor()).daysOfWeek(dto.getDaysOfWeek()).build();
         Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
 
         Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();
@@ -123,8 +121,6 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
         String responseString = mono.block();
         log.info("LIVE Schedule api response = ", responseString);
-
-
     }
 
     private void insertTerminalGroupIdForLiveSchedule(Long groupIdForLiveSchedule, LiveScheduleDTO dto) {
@@ -167,6 +163,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .name(dto.getName())
                 .color(dto.getColor())
                 .isSucceed(dto.getIsSucceed())
+                .daysOfWeek(dto.getDaysOfWeek())
                 .description(dto.getDescription())
                 .terminalGroupId(dto.getTerminalGroupId())
                 .startDate(LocalDateTime.parse(dto.getStartDate()))
