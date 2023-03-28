@@ -43,7 +43,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
 
     public Mp3ScheduleDTO entityToDto(MP3Schedule mp3){
         return Mp3ScheduleDTO.builder().id(mp3.getId()).mp3Id(mp3.getMp3Id()).terminalGroupId(mp3.getTerminalGroupId())
-                .startDateEntityData(mp3.getStartDate()).endDateEntityData(mp3.getEndDate()).isSucceed(mp3.getIsSucceed())
+                .startDateEntityData(mp3.getStartDate()).endDateEntityData(mp3.getEndDate()).isSucceed(mp3.getIsSucceed()).daysOfWeek(mp3.getDaysOfWeek())
                 .color(mp3.getColor()).description(mp3.getDescription()).name(mp3.getName()).registerDate(mp3.getRegisterDate()).build();
     }
 
@@ -52,7 +52,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
     public void addSchedule(Mp3ScheduleDTO dto) {
         Long terminalGroupForMp3Schedule_groupId;
 
-        MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription()).color(dto.getColor())
+        MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription()).color(dto.getColor()).daysOfWeek(dto.getDaysOfWeek())
                 .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate())).terminalGroupId(dto.getTerminalGroupId())
                 .isSucceed("F").mp3Id(Long.valueOf(dto.getMp3IdList().get(0))).registerDate(LocalDateTime.now()).build();
 
@@ -149,6 +149,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
                 .color(dto.getColor())
                 .isSucceed(dto.getIsSucceed())
                 .description(dto.getDescription())
+                .daysOfWeek(dto.getDaysOfWeek())
                 .terminalGroupId(dto.getTerminalGroupId())
                 .startDate(LocalDateTime.parse(dto.getStartDate()))
                 .endDate(LocalDateTime.parse(dto.getEndDate()))

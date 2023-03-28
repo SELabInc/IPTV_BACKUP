@@ -43,4 +43,7 @@ public class MP3Schedule {
 
     @Column(name = "Color")
     private String color;
+
+    @Column(name = "DaysOfWeek")
+    private String daysOfWeek;
 }

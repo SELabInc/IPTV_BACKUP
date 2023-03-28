@@ -113,9 +113,15 @@
                                     <div class="card-body">
                                         <div class="form-group">
                                             <div class="row">
-                                                <div class="col-6">
-                                                    <label class="col-xs-6" for="edit-allDay">하루종일</label>
-                                                    <input class='allDayNewEvent' id="edit-allDay" type="checkbox"></label>
+                                                <div class="col-12">
+                                                    <label class="col-xs-6">요일반복</label>
+                                                    <input type='checkbox' name='daysOfWeek' value='0'/>일
+                                                    <input type='checkbox' name='daysOfWeek' value='1'/>월
+                                                    <input type='checkbox' name='daysOfWeek' value='2'/>화
+                                                    <input type='checkbox' name='daysOfWeek' value='3'/>수
+                                                    <input type='checkbox' name='daysOfWeek' value='4'/>목
+                                                    <input type='checkbox' name='daysOfWeek' value='5'/>금
+                                                    <input type='checkbox' name='daysOfWeek' value='6'/>토
                                                 </div>
                                                 <div class="col-6">
                                                     <label class="col-xs-6">색상</label>
@@ -225,6 +231,7 @@
             let description = document.getElementById('description').value;
             let mp3IdList = getCheckedList('mp3CheckBox');
             let terminalGroupIdList = getCheckedList('groupCheckBox');
+            let daysOfWeek = getCheckedList('daysOfWeek');
 
 
             if ($("#scheduleName").val().trim() == "") {
@@ -261,7 +268,7 @@
                 type: 'POST',
                 url: '/mp3Schedule/addSchedule',
                 dataType : 'json',
-                data : getScheduleData(mp3IdList,terminalGroupIdList,startDate,endDate,description,color),
+                data : getScheduleData(mp3IdList,terminalGroupIdList,startDate,endDate,description,color,daysOfWeek),
                 success: function (result) {
                     swal({
                         title : "등록되었습니다.",
@@ -311,7 +318,7 @@
             });
         }
 
-        function getScheduleData(mp3IdList,terminalGroupIdList,startDate,endDate,description,color) {
+        function getScheduleData(mp3IdList,terminalGroupIdList,startDate,endDate,description,color,daysOfWeek) {
             let data = {};
             data.mp3IdList = mp3IdList
             data.terminalGroupIdList = terminalGroupIdList
@@ -319,6 +326,7 @@
             data.startDate = startDate
             data.endDate = endDate
             data.description = description
+            data.daysOfWeek = daysOfWeek
             data.name = $("#scheduleName").val()
             return data;
         }
@@ -352,15 +360,24 @@
 
 
         function getFormData($form) {
-            let unindexed_array = $form.serializeArray();
-            let indexed_array = {};
+            const formArray = $form.serializeArray();
+            const formData = {};
 
-            $.map(unindexed_array, function (n, i) {
-                indexed_array[n['name']] = n['value'];
-            });
+            for (const { name, value } of formArray) {
+                if (formData.hasOwnProperty(name)) {
+                    if (Array.isArray(formData[name])) {
+                        formData[name].push(value);
+                    } else {
+                        formData[name] = [formData[name], value];
+                    }
+                } else {
+                    formData[name] = value;
+                }
+            }
 
-            return indexed_array;
+            return formData;
         }
+
 
         function updateSchedule() {
             let title = document.getElementById('title').value;
@@ -421,8 +438,14 @@
                                 url: '/mp3Schedule/scheduleList?title=' + title,
                                 data: title,
                                 success: function (data) {
-                                    console.log(data)
                                     reset();
+                                    let daysOfWeekValues = data.daysOfWeek ? data.daysOfWeek.split(',') : [];
+                                    let daysOfWeekCheckboxes = '';
+                                    for (let i = 0; i <= 6; i++) {
+                                        let checked = daysOfWeekValues.includes(String(i)) ? 'checked' : '';
+                                        daysOfWeekCheckboxes += '<input type="checkbox" name="daysOfWeek" value="' + i + '" ' + checked + '/>' + getWeekdayAbbreviation(i) + '&nbsp;';
+                                    }
+
                                     $("#scheduleList").append(
                                         '<tr><th>No</th>' + '<td>'+ data.id + '</td></tr>'
                                         + '<tr><th>스케줄 이름</th>' + '<td><input type="text" id="updateName" name="name" value="'+ data.name + '"/></td></tr>'
@@ -438,6 +461,7 @@
                                         +'<option value="#a9e34b" style="color:#a9e34b;">초록색</option>'
                                         +'<option value="#4d638c" style="color:#4d638c;">남색</option>'
                                         +'<option value="#495057" style="color:#495057;">검정색</option></select></td></tr>'
+                                        +'<tr><th>요일반복</th><td>' + daysOfWeekCheckboxes + '</td></tr>'
                                         + '<tr><th>시작시간</th>' +  '<td><input type="datetime-local"  name="startDate" value="'+ data.startDateEntityData + '"/></td></tr>'
                                         + '<tr><th>종료시간</th>' +  '<td><input type="datetime-local" name="endDate" value="'+ data.endDateEntityData + '"/></td></tr>');
 
@@ -453,7 +477,10 @@
             });
         });
 
-
+        function getWeekdayAbbreviation(day) {
+            const weekdays = ['일','월', '화', '수', '목', '금', '토'];
+            return weekdays[day];
+        }
 
     </script>
 </th:block>
