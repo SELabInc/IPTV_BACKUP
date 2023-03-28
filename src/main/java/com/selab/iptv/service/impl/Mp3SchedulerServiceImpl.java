@@ -77,24 +77,24 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
         mp3ScheduleRepository.save(finalSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
-        HttpClient client = HttpClient.create()
-                .responseTimeout(Duration.ofSeconds(1));
-        apiClient = WebClient.builder()
-                .baseUrl(schedulerAddResultApi)
-                .clientConnector(new ReactorClientHttpConnector(client))
-                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                .build();
-
-        Mono<String> mono = apiClient.get()
-                .uri("/schedule/mp3/add?id="+mp3ScheduleId)
-                .acceptCharset(StandardCharsets.UTF_8)
-                .retrieve()
-                .bodyToMono(String.class)
-                .doOnError(error -> log.error(" MP3 schedule api call error : {}, {}",error.getMessage(), error.getClass()))
-                .onErrorReturn(ConnectException.class, "connectionError")
-                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
-        String responseString = mono.block();
-        log.info("MP3 Schedule api response = ", responseString);
+//        HttpClient client = HttpClient.create()
+//                .responseTimeout(Duration.ofSeconds(1));
+//        apiClient = WebClient.builder()
+//                .baseUrl(schedulerAddResultApi)
+//                .clientConnector(new ReactorClientHttpConnector(client))
+//                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+//                .build();
+//
+//        Mono<String> mono = apiClient.get()
+//                .uri("/schedule/mp3/add?id="+mp3ScheduleId)
+//                .acceptCharset(StandardCharsets.UTF_8)
+//                .retrieve()
+//                .bodyToMono(String.class)
+//                .doOnError(error -> log.error(" MP3 schedule api call error : {}, {}",error.getMessage(), error.getClass()))
+//                .onErrorReturn(ConnectException.class, "connectionError")
+//                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
+//        String responseString = mono.block();
+//        log.info("MP3 Schedule api response = ", responseString);
 
     }
 

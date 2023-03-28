@@ -79,24 +79,24 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
         ttsScheduleRepository.save(finalTtsSchedule.get());
 
         //todo  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
-        HttpClient client = HttpClient.create()
-                .responseTimeout(Duration.ofSeconds(1));
-
-        apiClient = WebClient.builder()
-        .baseUrl(schedulerAddResultApi)
-        .clientConnector(new ReactorClientHttpConnector(client))
-        .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-        .build();
-        Mono<String> mono = apiClient.get()
-                .uri("/schedule/tts/add?id="+ttsScheduleId)
-                .acceptCharset(StandardCharsets.UTF_8)
-                .retrieve()
-                .bodyToMono(String.class)
-                .doOnError(error -> log.error(" TTS schedule api call error : {}, {}",error.getMessage(), error.getClass()))
-                .onErrorReturn(ConnectException.class, "connectionError")
-                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
-        String responseString = mono.block();
-        log.info("TTS Schedule api response {} ", responseString);
+//        HttpClient client = HttpClient.create()
+//                .responseTimeout(Duration.ofSeconds(1));
+//
+//        apiClient = WebClient.builder()
+//        .baseUrl(schedulerAddResultApi)
+//        .clientConnector(new ReactorClientHttpConnector(client))
+//        .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+//        .build();
+//        Mono<String> mono = apiClient.get()
+//                .uri("/schedule/tts/add?id="+ttsScheduleId)
+//                .acceptCharset(StandardCharsets.UTF_8)
+//                .retrieve()
+//                .bodyToMono(String.class)
+//                .doOnError(error -> log.error(" TTS schedule api call error : {}, {}",error.getMessage(), error.getClass()))
+//                .onErrorReturn(ConnectException.class, "connectionError")
+//                .onErrorReturn(WebClientRequestException.class, "WebClientRequestException");
+//        String responseString = mono.block();
+//        log.info("TTS Schedule api response {} ", responseString);
     }
 
     private void insertTerminalGroupIdLIstForTtsSchedule(Long groupIdForTtsSchedule,TTSScheduleDTO dto) {
