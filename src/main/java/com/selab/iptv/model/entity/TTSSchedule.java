@@ -45,4 +45,7 @@ public class TTSSchedule {
 
     @Column(name = "Color")
     private String color;
+
+    @Column(name = "DaysOfWeek")
+    private String daysOfWeek;
 }

@@ -17,17 +17,18 @@ public class TTSScheduleDTO {
     private Long id;
     private List<String> ttsList;
     private List<String> terminalGroupIdList;
+
     private String startDate;
     private String endDate;
     private String description;
     private String name;
     private String isSucceed;
     private LocalDateTime registerDate;
-
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private Long terminalGroupId;
     private Long ttsId;
     private String ttsName;
     private String color;
+    private String daysOfWeek;
 }

@@ -43,7 +43,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     private final TerminalGroupForTTSScheduleRepository terminalGroupForTtsScheduleRepo;
 
     public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule){
-        return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId())
+        return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId()).daysOfWeek(ttsSchedule.getDaysOfWeek())
                 .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
                 .name(ttsSchedule.getName()).isSucceed(ttsSchedule.getIsSucceed()).registerDate(ttsSchedule.getRegisterDate()).color(ttsSchedule.getColor()).build();
     }
@@ -54,7 +54,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     public void addTTSSchedule(TTSScheduleDTO dto) {
         Long terminalGroupForTtsSchedule_groupId;
 
-        TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0)))
+        TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0))).daysOfWeek(dto.getDaysOfWeek())
                 .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
                 .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
@@ -147,6 +147,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
                         .description(dto.getDescription())
                         .terminalGroupId(dto.getTerminalGroupId())
                         .name(dto.getName())
+                        .daysOfWeek(dto.getDaysOfWeek())
                         .startDate(LocalDateTime.parse(dto.getStartDate()))
                         .endDate(LocalDateTime.parse(dto.getEndDate()))
                         .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))

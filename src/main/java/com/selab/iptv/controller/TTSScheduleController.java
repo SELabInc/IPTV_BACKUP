@@ -19,9 +19,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -74,18 +72,28 @@ public class TTSScheduleController {
         ModelAndView modelAndView = new ModelAndView("ttsSchedule/calenderList");
         List<TTSSchedule> listAll = ttsScheduleService.getFindAll();
         JSONArray jsonArr = new JSONArray();
-        Map<String, Object> calenderList = new HashMap<>();
+        for (TTSSchedule schedule : listAll) {
+            JSONObject jsonObj = new JSONObject();
+            jsonObj.put("title", schedule.getName());
+            jsonObj.put("color", schedule.getColor());
+            jsonObj.put("start", schedule.getStartDate());
+            jsonObj.put("end", schedule.getEndDate());
 
-        for (int i = 0; i < listAll.size(); i++) {
-            calenderList.put("title", listAll.get(i).getName());
-            calenderList.put("start", listAll.get(i).getStartDate());
-            calenderList.put("end", listAll.get(i).getEndDate());
-            calenderList.put("color", listAll.get(i).getColor());
+            if (schedule.getDaysOfWeek() != null) {
+                String[] daysOfWeekArray = schedule.getDaysOfWeek().split(",");
+                JSONArray daysOfWeek = new JSONArray();
+                for (String dayOfWeek : daysOfWeekArray) {
+                    daysOfWeek.add(Integer.parseInt(dayOfWeek));
+                }
+                jsonObj.put("daysOfWeek", daysOfWeek);
+                jsonObj.put("startRecur", String.valueOf(schedule.getStartDate()).substring(0, 10));
+                jsonObj.put("endRecur", String.valueOf(schedule.getEndDate()).substring(0, 10));
+                jsonObj.put("start", String.valueOf(schedule.getStartDate()).substring(11, 16));
+                jsonObj.put("end", String.valueOf(schedule.getEndDate()).substring(11, 16));
+            }
 
-            JSONObject jsonObj = new JSONObject(calenderList);
             jsonArr.add(jsonObj);
         }
-
         return jsonArr;
     }
 
