@@ -35,12 +35,19 @@ public class TvController {
     }
     @GetMapping("/list")
     public ModelAndView getTerminalList(@RequestParam(defaultValue = "0") int page,
-                                        @RequestParam(defaultValue = "10") int size) {
+                                        @RequestParam(defaultValue = "10") int size,
+                                        String searchKeyword) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         ModelAndView modelAndView = new ModelAndView("tv/list");
 
         Page<TvDTO> tvPage = tvService.getAllTvList(pageable);
         Paginate paginate = new Paginate(tvPage.getNumber(), tvPage.getTotalPages());
+
+        if(searchKeyword == null){
+            tvPage = tvService.getAllTvList(pageable);
+        }else {
+            tvPage = tvService.getTvSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("tvPage", tvPage);
         modelAndView.addObject("paginate", paginate);

@@ -20,4 +20,5 @@ public interface TvService {
     void delete(Long id);
     List<TelevisionControlUnitDTO> getAllTcuList(Long id);
     void updateDeletedTcuTvId(List<Long> id);
+    Page<TvDTO> getTvSearchList(String searchKeyword, Pageable pageable);
 }
