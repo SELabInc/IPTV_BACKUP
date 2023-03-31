@@ -95,12 +95,19 @@ public class TerminalController {
 
     @GetMapping("/list")
     public ModelAndView getTerminalList(@RequestParam(defaultValue = "0") int page,
-                                        @RequestParam(defaultValue = "10") int size) {
+                                        @RequestParam(defaultValue = "10") int size,
+                                        String searchKeyword) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC ,"registerDate");
         ModelAndView modelAndView = new ModelAndView("terminal/list");
 
         Page<Terminal> terminalPage = terminalService.getAllTerminalList(pageable);
         Paginate paginate = new Paginate(terminalPage.getNumber(), terminalPage.getTotalPages());
+
+        if(searchKeyword == null){
+            terminalPage = terminalService.getAllTerminalList(pageable);
+        }else {
+            terminalPage = terminalService.getTerminalSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("terminalPage", terminalPage);
         modelAndView.addObject("paginate", paginate);

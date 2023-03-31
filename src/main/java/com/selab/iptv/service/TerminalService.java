@@ -20,7 +20,7 @@ public interface TerminalService {
     List<TerminalDTO> getAllTerminalList(Long id);
     void remove(long id);
     void update(long id, TerminalDTO dto);
-
+    Page<Terminal> getTerminalSearchList(String searchKeyword, Pageable pageable);
     /*terminal group*/
 
     Optional<TerminalGroup> getTerminalGroup(long id);

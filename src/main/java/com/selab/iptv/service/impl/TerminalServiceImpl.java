@@ -232,5 +232,9 @@ public class TerminalServiceImpl implements TerminalService {
         return new TerminalDTO(terminal);
     }
 
+    public Page<Terminal> getTerminalSearchList(String searchKeyword, Pageable pageable){
+        return terminalRepository.findByNameContaining(searchKeyword, pageable);
+    }
+
 }
 
