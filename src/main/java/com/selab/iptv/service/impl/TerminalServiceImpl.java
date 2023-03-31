@@ -236,5 +236,9 @@ public class TerminalServiceImpl implements TerminalService {
         return terminalRepository.findByNameContaining(searchKeyword, pageable);
     }
 
+    @Override
+    public Page<TerminalGroupDTO> getTerminalGroupSearchList(String searchKeyword, Pageable pageable) {
+        return terminalGroupRepository.findByNameContaining(searchKeyword, pageable);
+    }
 }
 

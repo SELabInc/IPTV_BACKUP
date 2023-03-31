@@ -36,4 +36,5 @@ public interface TerminalService {
     void deleteGroupById(Long id);
     List<TerminalGroup> getAllTerminalGroupList();
     void setGroup(List<Long> terminalList, Long groupId);
+    Page<TerminalGroupDTO> getTerminalGroupSearchList(String searchKeyword, Pageable pageable);
 }

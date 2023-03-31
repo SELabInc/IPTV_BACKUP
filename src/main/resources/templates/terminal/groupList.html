@@ -31,7 +31,13 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
+                            <div class="col-sm-6">
                             <h3 class="card-title">단말기 그룹 목록</h3>
+                            </div>
+                            <form th:action="@{/terminal/groupList}" method="get" class="float-right">
+                                <input type="text" name="searchKeyword">
+                                <button type="submit" class="btn-sm btn-default float-right">검색</button>
+                            </form>
                         </div>
 
                             <div class="card-body">

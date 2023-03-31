@@ -179,14 +179,21 @@ public class TerminalController {
 
     @GetMapping("/groupList")
     public ModelAndView getTerminalGroupList(@RequestParam(defaultValue = "0") int page,
-                                             @RequestParam(defaultValue = "10") int size) {
+                                             @RequestParam(defaultValue = "10") int size,
+                                             String searchKeyword) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC ,"registerDate");
         ModelAndView modelAndView = new ModelAndView("terminal/groupList");
 
         Page<TerminalGroupDTO> pageData = terminalService.getAllTerminalGroupList(pageable);
-
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+
+        if(searchKeyword == null){
+            pageData = terminalService.getAllTerminalGroupList(pageable);
+        }else {
+            pageData = terminalService.getTerminalGroupSearchList(searchKeyword, pageable);
+        }
+
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);
 

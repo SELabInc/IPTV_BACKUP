@@ -1,6 +1,6 @@
 package com.selab.iptv.repository;
 
-import com.selab.iptv.model.entity.Terminal;
+import com.selab.iptv.model.bean.TerminalGroupDTO;
 import com.selab.iptv.model.entity.TerminalGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,4 +21,6 @@ public interface TerminalGroupRepository extends JpaRepository<TerminalGroup, Lo
     @Query("UPDATE TerminalGroup terminalGroup SET terminalGroup.description = :description , terminalGroup.registerDate = :now  where terminalGroup.id = :id")
     @Transactional
     void updateDescription(String description, Long id, LocalDateTime now);
+
+    Page<TerminalGroupDTO> findByNameContaining(String searchKeyword, Pageable pageable);
 }
