@@ -222,4 +222,13 @@ public class TelevisionControlUnitServiceImpl implements TelevisionControlUnitSe
         televisionControlUnitGroupRepository.deleteById(id);
     }
 
+    @Override
+    public Page<TelevisionControlUnit> getTelevisionSearchList(String searchKeyword, Pageable pageable) {
+        return televisionControlUnitRepository.findByNameContaining(searchKeyword, pageable);
+    }
+
+    @Override
+    public Page<TelevisionControlUnitGroupDTO> getTelevisionGroupSearchList(String searchKeyword, Pageable pageable) {
+        return televisionControlUnitGroupRepository.findByNameContaining(searchKeyword, pageable);
+    }
 }

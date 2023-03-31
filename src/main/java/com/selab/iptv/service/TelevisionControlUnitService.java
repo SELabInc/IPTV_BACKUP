@@ -34,6 +34,7 @@ public interface TelevisionControlUnitService {
     void deleteGroupById(Long id);
     List<TelevisionControlUnit> getAllTelevisionControlUnitList();
     void setGroup(List<Long> terminalList, Long groupId);
-
+    Page<TelevisionControlUnit> getTelevisionSearchList(String searchKeyword, Pageable pageable);
+    Page<TelevisionControlUnitGroupDTO> getTelevisionGroupSearchList(String searchKeyword, Pageable pageable);
 }
 

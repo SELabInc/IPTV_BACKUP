@@ -1,5 +1,6 @@
 package com.selab.iptv.repository;
 
+import com.selab.iptv.model.bean.TelevisionControlUnitGroupDTO;
 import com.selab.iptv.model.entity.TelevisionControlUnitGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,4 +23,6 @@ public interface TelevisionControlUnitGroupRepository extends JpaRepository<Tele
     @Query("UPDATE TelevisionControlUnitGroup tcu SET tcu.description = :description, tcu.registerDate = :now where tcu.id = :id")
     @Transactional
     void updateDescription(String description, Long id, LocalDateTime now);
+
+    Page<TelevisionControlUnitGroupDTO> findByNameContaining(String searchKeyword, Pageable pageable);
 }
