@@ -20,4 +20,5 @@ public interface AudioControlUnitService {
     List<AudioControlUnit> getAllAudioControlUnitList();
     List<TerminalDTO> getAllTerminalList(Long id);
     void updateDeletedTerminalAcuId(List<Long> ids);
+    Page<AudioControlUnit> getAudioControlSearchList(String searchKeyword, Pageable pageable);
 }

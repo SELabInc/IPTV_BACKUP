@@ -85,4 +85,9 @@ public class AudioControlUnitImpl implements AudioControlUnitService {
     public void updateDeletedTerminalAcuId(List<Long> ids) {
         ids.forEach(id -> terminalRepository.updateTerminalAcuId(1L,id));
     }
+
+    @Override
+    public Page<AudioControlUnit> getAudioControlSearchList(String searchKeyword, Pageable pageable) {
+        return audioControlUnitRepository.findByNameContaining(searchKeyword, pageable);
+    }
 }
