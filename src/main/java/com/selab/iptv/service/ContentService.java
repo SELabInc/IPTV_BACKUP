@@ -21,4 +21,5 @@ public interface ContentService {
     void updateContent(@RequestParam(value = "image", required = false) MultipartFile image,ContentDTO dto) throws IOException;
     List<ContentDTO> getMp3TypeContentDto();
     Page<ContentDTO> getAllContentNotInMp3(Pageable pageable);
+    Page<ContentDTO> getContentSearchList(String searchKeyword, Pageable pageable);
 }

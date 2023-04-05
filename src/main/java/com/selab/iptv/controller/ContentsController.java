@@ -32,12 +32,19 @@ public class ContentsController {
 
     @GetMapping("/list")
     public ModelAndView contentsData(@RequestParam(defaultValue = "0") int page,
-                                     @RequestParam(defaultValue = "10") int size) {
+                                     @RequestParam(defaultValue = "10") int size,
+                                     String searchKeyword) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("contents/list");
 
         Page<ContentDTO> contentPage = contentService.getAllContent(pageable);
         Paginate paginate = new Paginate(contentPage.getNumber(), contentPage.getTotalPages());
+
+        if(searchKeyword == null){
+            contentPage = contentService.getAllContent(pageable);
+        }else {
+            contentPage = contentService.getContentSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("pageData", contentPage);
         modelAndView.addObject("paginate", paginate);
