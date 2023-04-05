@@ -19,4 +19,5 @@ public interface StreamingService {
 
     boolean isExist(String name);
     List<StreamingDTO> getAllTtsDTO();
+    Page<StreamingDTO> getStreamingSearchList(String searchKeyword, Pageable pageable);
 }
