@@ -10,7 +10,7 @@ import java.util.List;
 public interface TtsService {
     void add(TtsDTO ttsDTO);
 
-    Page<TtsDTO> list(Pageable pageable);
+    Page<TtsDTO> getAllTtsList(Pageable pageable);
 
     TtsDTO getTts(Long id);
 
@@ -20,4 +20,5 @@ public interface TtsService {
 
     Boolean isExist(String name);
     List<TtsDTO> getAllTtsDTO();
+    Page<TtsDTO> getTtsSearchList(String searchKeyword, Pageable pageable);
 }
