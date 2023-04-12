@@ -22,5 +22,6 @@ public interface TerminalGroupRepository extends JpaRepository<TerminalGroup, Lo
     @Transactional
     void updateDescription(String description, Long id, LocalDateTime now);
 
+    Optional<TerminalGroup> findById(Long id);
     Page<TerminalGroupDTO> findByNameContaining(String searchKeyword, Pageable pageable);
 }

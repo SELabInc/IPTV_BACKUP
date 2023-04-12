@@ -125,6 +125,11 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
+    public Optional<TerminalGroup> getTerminalGroupName(long id) {
+        return terminalGroupRepository.findById(id);
+    }
+
+    @Override
     public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {
         TerminalGroup terminalGroup = new TerminalGroup().builder()
                         .name(terminalGroupDTO.getName()).description(terminalGroupDTO.getDescription()).registerDate(now()).build();

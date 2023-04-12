@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.Schedule;
+import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.ScheduleService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.iptv.service.TerminalService;
@@ -40,6 +41,15 @@ public class ScheduleController {
         return resultValue;
     }
 
+    @GetMapping("/scheduleList")
+    @ResponseBody
+    public ScheduleDTO getScheduleList(String title) {
+        ScheduleDTO scheduleList = scheduleService.getFindName(title);
+        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
+        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
+        return scheduleList;
+    }
+
     @GetMapping("/calender")
     public ModelAndView getList() {
         ModelAndView modelAndView = new ModelAndView("schedule/calender");
@@ -52,18 +62,13 @@ public class ScheduleController {
         return modelAndView;
     }
 
-    @GetMapping("/scheduleList")
-    @ResponseBody
-    public ScheduleDTO getScheduleList(String title){
-        ScheduleDTO scheduleList = scheduleService.getFindName(title);
-        return scheduleList;
-    }
-
     @GetMapping("/calenderList")
     @ResponseBody
-    public List<Schedule> getMonthPlan() {
-        ModelAndView modelAndView = new ModelAndView("schedule/calenderList");
-        List<Schedule> listAll = scheduleService.getFindAll();
+    public List<Schedule> getMonthPlan(String terminalGroup) {
+        List<Schedule> listAll = Optional.ofNullable(terminalGroup)
+                .map(group -> scheduleService.getTerminalGroupList(Long.valueOf(group)))
+                .orElseGet(() -> scheduleService.getFindAll());
+
         JSONArray jsonArr = new JSONArray();
         for (Schedule schedule : listAll) {
             JSONObject jsonObj = new JSONObject();
@@ -92,11 +97,18 @@ public class ScheduleController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                          @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView("schedule/list");
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         Page<ScheduleDTO> schedulePage = scheduleService.getAllScheduleList(pageable);
         Paginate paginate = new Paginate(schedulePage.getNumber(), schedulePage.getTotalPages());
+
+        if(searchKeyword == null){
+            schedulePage = scheduleService.getAllScheduleList(pageable);
+        }else {
+            schedulePage = scheduleService.getScheduleSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("scheduleList", schedulePage);
         modelAndView.addObject("paginate", paginate);
@@ -105,7 +117,7 @@ public class ScheduleController {
     }
 
     @GetMapping("/addSchedule")
-    public ModelAndView resister(){
+    public ModelAndView resister() {
         ModelAndView modelAndView = new ModelAndView("schedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
         List<TemplateDataDTO> templateList = templateService.getTemplateDTOList();
@@ -116,7 +128,7 @@ public class ScheduleController {
     }
 
     @PostMapping("/addSchedule")
-    public ResponseEntity<PostResponseStatus> resisterSchedule(ScheduleDTO dto){
+    public ResponseEntity<PostResponseStatus> resisterSchedule(ScheduleDTO dto) {
         PostResponseStatus result = PostResponseStatus.OK;
         scheduleService.addSchedule(dto);
 

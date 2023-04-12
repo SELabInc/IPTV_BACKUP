@@ -27,6 +27,8 @@ public class ScheduleDTO {
     private Long id;
     private Long templateListId;
     private Long terminalGroupId;
+    private Long terminalGroup;
+    private String terminalGroupName;
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private Long type;

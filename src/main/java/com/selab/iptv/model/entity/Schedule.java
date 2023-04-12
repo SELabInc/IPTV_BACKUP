@@ -8,6 +8,7 @@ import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Builder
@@ -57,7 +58,11 @@ public class Schedule {
     @Column(name = "IsSucceed")
     private String isSucceed;
 
+
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
+
+    @Column(name = "TerminalGroup")
+    private Long terminalGroup;
 
 }

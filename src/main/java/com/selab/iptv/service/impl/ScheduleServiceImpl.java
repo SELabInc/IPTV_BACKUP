@@ -12,18 +12,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientRequestException;
-import reactor.core.publisher.Mono;
-import reactor.netty.http.client.HttpClient;
 
-import java.net.ConnectException;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -54,7 +45,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         Type type = templateRepository.findById(templateId).get().getType();
         return ScheduleDTO.builder().description(schedule.getDescription()).id(schedule.getId()).name(schedule.getName()).isSucceed(schedule.getIsSucceed())
                 .endDateEntityData(schedule.getEndDate()).startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).daysOfWeek(schedule.getDaysOfWeek())
-                .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).registerDate(schedule.getRegisterDate())
+                .templateListId(schedule.getTemplateId()).terminalGroupId(schedule.getTerminalGroupId()).terminalGroup(schedule.getTerminalGroup()).registerDate(schedule.getRegisterDate())
                 .type(type.getId()).build();
     }
 
@@ -69,12 +60,17 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     @Override
+    public List<Schedule> getTerminalGroupList(Long terminalGroup) {
+        return scheduleRepository.findByTerminalGroup(terminalGroup);
+    }
+
+    @Override
     public void addSchedule(ScheduleDTO dto) {
         Long terminalGroupForSchedule_groupId;
         LocalDateTime start = LocalDateTime.parse(dto.getStartDate());
         Schedule schedule = new Schedule().builder().isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
-                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek())
-                .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).name(dto.getName()).color(dto.getColor()).build();
+                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek()).terminalGroup(dto.getTerminalGroup())
+                .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(0))).name(dto.getName()).color(dto.getColor()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
 
         //terminalGroupId List save
@@ -163,5 +159,10 @@ public class ScheduleServiceImpl implements ScheduleService {
         return scheduleRepository.findAllById(scheduleId);
     }
 
+    @Override
+    public Page<ScheduleDTO> getScheduleSearchList(String searchKeyword, Pageable pageable) {
+        Page<Schedule> scheduleList =  scheduleRepository.findByNameContaining(searchKeyword, pageable);
+        return scheduleList.map(schedule -> entityToDto(schedule, schedule.getTemplateId()));
+    }
 
 }
