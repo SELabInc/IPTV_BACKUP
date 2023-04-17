@@ -16,5 +16,5 @@ public interface TTSScheduleService {
     List<TTSSchedule> getFindById(Long ttsId);
     void deleteByTTSSchedule(Long ttsId);
     void updateTTSSchedule(TTSScheduleDTO dto);
-
+    List<TTSSchedule> getTerminalGroupList(Long terminalGroup);
 }

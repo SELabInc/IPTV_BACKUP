@@ -48,4 +48,7 @@ public class TTSSchedule {
 
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
+
+    @Column(name= "TerminalGroup")
+    private Long terminalGroup;
 }

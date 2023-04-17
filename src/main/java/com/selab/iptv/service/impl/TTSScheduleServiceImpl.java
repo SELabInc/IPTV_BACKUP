@@ -44,7 +44,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule){
         return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).terminalGroupId(ttsSchedule.getTerminalGroupId()).daysOfWeek(ttsSchedule.getDaysOfWeek())
-                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
+                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription()).terminalGroup(ttsSchedule.getTerminalGroup())
                 .name(ttsSchedule.getName()).isSucceed(ttsSchedule.getIsSucceed()).registerDate(ttsSchedule.getRegisterDate()).color(ttsSchedule.getColor()).build();
     }
     @Override
@@ -56,7 +56,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
         TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0))).daysOfWeek(dto.getDaysOfWeek())
                 .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
-                .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
+                .terminalGroup(dto.getTerminalGroup()).name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
 
         Optional<Integer> lastGroupIdTerminalGroupForTTSSchedule = terminalGroupForTtsScheduleRepo.getLastGroupId();
@@ -146,6 +146,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
                         .isSucceed(dto.getIsSucceed())
                         .description(dto.getDescription())
                         .terminalGroupId(dto.getTerminalGroupId())
+                        .terminalGroup(dto.getTerminalGroup())
                         .name(dto.getName())
                         .daysOfWeek(dto.getDaysOfWeek())
                         .startDate(LocalDateTime.parse(dto.getStartDate()))
@@ -154,5 +155,10 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
                         .build();
 
         ttsScheduleRepository.save(ttsSchedule);
+    }
+
+    @Override
+    public List<TTSSchedule> getTerminalGroupList(Long terminalGroup) {
+        return ttsScheduleRepository.findByTerminalGroup(terminalGroup);
     }
 }

@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.TTSSchedule;
+import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TTSScheduleService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.iptv.service.TtsService;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -68,9 +70,11 @@ public class TTSScheduleController {
 
     @GetMapping("/calenderList")
     @ResponseBody
-    public List<TTSSchedule> getMonthPlan() {
-        ModelAndView modelAndView = new ModelAndView("ttsSchedule/calenderList");
-        List<TTSSchedule> listAll = ttsScheduleService.getFindAll();
+    public List<TTSSchedule> getMonthPlan(String terminalGroup) {
+        List<TTSSchedule> listAll =  Optional.ofNullable(terminalGroup)
+                .map(group -> ttsScheduleService.getTerminalGroupList(Long.valueOf(group)))
+                .orElseGet(() -> ttsScheduleService.getFindAll());
+
         JSONArray jsonArr = new JSONArray();
         for (TTSSchedule schedule : listAll) {
             JSONObject jsonObj = new JSONObject();
@@ -120,8 +124,9 @@ public class TTSScheduleController {
     public TTSScheduleDTO getScheduleList(String title){
         TTSScheduleDTO scheduleList = ttsScheduleService.getFindName(title);
         TtsDTO tts = ttsService.getTts(scheduleList.getTtsId());
+        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
         scheduleList.setTtsName(tts.getName());
-
+        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
         return scheduleList;
     }
 

@@ -14,4 +14,5 @@ public interface TTSScheduleRepository extends JpaRepository<TTSSchedule,Long> {
     TTSSchedule findAllByName(String name);
     void deleteById(Long id);
     List<TTSSchedule> findAllById(Long id);
+    List<TTSSchedule> findByTerminalGroup(Long terminalGroup);
 }

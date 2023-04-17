@@ -31,4 +31,6 @@ public class TTSScheduleDTO {
     private String ttsName;
     private String color;
     private String daysOfWeek;
+    private Long terminalGroup;
+    private String terminalGroupName;
 }
