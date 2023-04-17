@@ -56,7 +56,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
         TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0))).daysOfWeek(dto.getDaysOfWeek())
                 .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
-                .terminalGroup(dto.getTerminalGroup()).name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
+                .terminalGroup(Long.valueOf(dto.getTerminalGroupIdList().get(0))).name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
 
         Optional<Integer> lastGroupIdTerminalGroupForTTSSchedule = terminalGroupForTtsScheduleRepo.getLastGroupId();

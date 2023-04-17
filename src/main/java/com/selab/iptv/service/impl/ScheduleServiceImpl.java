@@ -69,7 +69,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         Long terminalGroupForSchedule_groupId;
         LocalDateTime start = LocalDateTime.parse(dto.getStartDate());
         Schedule schedule = new Schedule().builder().isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
-                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek()).terminalGroup(dto.getTerminalGroup())
+                .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek()).terminalGroup(Long.valueOf(dto.getTerminalGroupIdList().get(0)))
                 .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(0))).name(dto.getName()).color(dto.getColor()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
 
@@ -138,7 +138,6 @@ public class ScheduleServiceImpl implements ScheduleService {
                     .templateId(dto.getTemplateListId())
                     .name(dto.getName())
                     .daysOfWeek(dto.getDaysOfWeek())
-                    .terminalGroupId(dto.getTerminalGroupId())
                     .startDate(LocalDateTime.parse(dto.getStartDate()))
                     .endDate(LocalDateTime.parse(dto.getEndDate()))
                     .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))
