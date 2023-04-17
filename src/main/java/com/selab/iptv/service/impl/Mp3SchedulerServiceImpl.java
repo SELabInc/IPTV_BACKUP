@@ -42,7 +42,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
     private final TerminalGroupForMp3ScheduleRepository terminalGroupForMp3ScheduleRepository;
 
     public Mp3ScheduleDTO entityToDto(MP3Schedule mp3){
-        return Mp3ScheduleDTO.builder().id(mp3.getId()).mp3Id(mp3.getMp3Id()).terminalGroupId(mp3.getTerminalGroupId())
+        return Mp3ScheduleDTO.builder().id(mp3.getId()).mp3Id(mp3.getMp3Id()).terminalGroupId(mp3.getTerminalGroupId()).terminalGroup(mp3.getTerminalGroup())
                 .startDateEntityData(mp3.getStartDate()).endDateEntityData(mp3.getEndDate()).isSucceed(mp3.getIsSucceed()).daysOfWeek(mp3.getDaysOfWeek())
                 .color(mp3.getColor()).description(mp3.getDescription()).name(mp3.getName()).registerDate(mp3.getRegisterDate()).build();
     }
@@ -53,7 +53,7 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
         Long terminalGroupForMp3Schedule_groupId;
 
         MP3Schedule schedule = MP3Schedule.builder().name(dto.getName()).description(dto.getDescription()).color(dto.getColor()).daysOfWeek(dto.getDaysOfWeek())
-                .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate())).terminalGroupId(dto.getTerminalGroupId())
+                .endDate(LocalDateTime.parse(dto.getEndDate())).startDate(LocalDateTime.parse(dto.getStartDate())).terminalGroupId(dto.getTerminalGroupId()).terminalGroup(Long.valueOf(dto.getTerminalGroupIdList().get(0)))
                 .isSucceed("F").mp3Id(Long.valueOf(dto.getMp3IdList().get(0))).registerDate(LocalDateTime.now()).build();
 
         Long mp3ScheduleId = mp3ScheduleRepository.save(schedule).getId();
@@ -151,11 +151,17 @@ public class Mp3SchedulerServiceImpl implements Mp3ScheduleService {
                 .description(dto.getDescription())
                 .daysOfWeek(dto.getDaysOfWeek())
                 .terminalGroupId(dto.getTerminalGroupId())
+                .terminalGroup(dto.getTerminalGroup())
                 .startDate(LocalDateTime.parse(dto.getStartDate()))
                 .endDate(LocalDateTime.parse(dto.getEndDate()))
                 .registerDate(LocalDateTime.now(ZoneId.of("Asia/Seoul")))
                 .build();
 
         mp3ScheduleRepository.save(mp3Schedule);
+    }
+
+    @Override
+    public List<MP3Schedule> getTerminalGroupList(Long terminalGroup) {
+        return mp3ScheduleRepository.findByTerminalGroup(terminalGroup);
     }
 }

@@ -46,4 +46,7 @@ public class MP3Schedule {
 
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
+
+    @Column(name= "TerminalGroup")
+    private Long terminalGroup;
 }

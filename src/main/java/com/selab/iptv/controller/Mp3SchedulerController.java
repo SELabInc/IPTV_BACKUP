@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.MP3Schedule;
+import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.ContentService;
 import com.selab.iptv.service.Mp3ScheduleService;
 import com.selab.iptv.service.TerminalService;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @Controller
@@ -67,9 +69,11 @@ public class Mp3SchedulerController {
 
     @GetMapping("/calenderList")
     @ResponseBody
-    public List<MP3Schedule> getMonthPlan() {
-        ModelAndView modelAndView = new ModelAndView("mp3Schedule/calenderList");
-        List<MP3Schedule> listAll = mp3SchedulerService.getFindAll();
+    public List<MP3Schedule> getMonthPlan(String terminalGroup) {
+        List<MP3Schedule> listAll =  Optional.ofNullable(terminalGroup)
+                .map(group -> mp3SchedulerService.getTerminalGroupList(Long.valueOf(group)))
+                .orElseGet(() -> mp3SchedulerService.getFindAll());
+
         JSONArray jsonArr = new JSONArray();
         for (MP3Schedule schedule : listAll) {
             JSONObject jsonObj = new JSONObject();
@@ -120,8 +124,9 @@ public class Mp3SchedulerController {
     public Mp3ScheduleDTO getScheduleList(String title){
         Mp3ScheduleDTO scheduleList = mp3SchedulerService.getFindName(title);
         ContentDTO contents = contentService.getContentData(scheduleList.getMp3Id());
+        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
         scheduleList.setMp3Name(contents.getName());
-
+        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
         return scheduleList;
     }
 

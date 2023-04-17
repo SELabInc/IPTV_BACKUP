@@ -16,4 +16,5 @@ public interface Mp3ScheduleService {
     List<MP3Schedule> getFindById(Long mp3Id);
     void deleteByMp3Schedule(Long mp3Id);
     void updateMp3Schedule(Mp3ScheduleDTO dto);
+    List<MP3Schedule> getTerminalGroupList(Long terminalGroup);
 }

@@ -13,4 +13,5 @@ public interface MP3ScheduleRepository extends JpaRepository<MP3Schedule,Long> {
     MP3Schedule findAllByName(String name);
     void deleteById(Long mp3Id);
     List<MP3Schedule> findAllById(Long id);
+    List<MP3Schedule> findByTerminalGroup(Long terminalGroup);
 }
