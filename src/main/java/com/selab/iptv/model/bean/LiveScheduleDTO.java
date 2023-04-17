@@ -31,4 +31,6 @@ public class LiveScheduleDTO {
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private String daysOfWeek;
+    private Long terminalGroup;
+    private String terminalGroupName;
 }

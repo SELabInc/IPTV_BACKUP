@@ -21,6 +21,15 @@
                         <li class="breadcrumb-item active">Live 스케줄 관리</li>
                     </ol>
                 </div>
+                <div class="col-sm-8">
+                </div>
+                <div class="row m-0 col-sm-4">
+                    <select class="col-sm-10 form-control text-center float-sm-right" id="terminalGroup" name="terminalGroup">
+                        <option value="">----단말기 그룹 검색----</option>
+                        <option th:each="group: ${terminalGroupList}" th:value="${group.id}"><span th:text="${group.name}"></span></option>
+                    </select>
+                    <button type="button" class="btn-sm btn-default" th:onclick="getTerminalGroupId()">검색</button>
+                </div>
             </div>
         </div>
     </div>
@@ -291,7 +300,6 @@
                 dataType: 'json',
                 data: getScheduleData(streamingIdList, terminalGroupIdList, startDate, endDate, description, color, daysOfWeek),
                 success: function (result) {
-                    console.log(result)
                     swal({
                         title: "등록되었습니다.",
                         text: "",
@@ -421,13 +429,31 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', getRenderingCalender);
+
+        function getTerminalGroupId() {
+            let terminalValue = document.getElementById("terminalGroup");
+            let terminalGroup = terminalValue.value;
+            getRenderingCalender(terminalGroup);
+        };
+
+
+        function getRenderingCalender(terminalGroup) {
+            let url = '/liveSchedule/calenderList';
+
+            if (terminalGroup instanceof Event) {
+                terminalGroup = terminalGroup.target.value;
+            }
+
+            if (terminalGroup) {
+                url += '?terminalGroup=' + terminalGroup;
+            }
+
             $.ajax({
                 type: 'GET',
-                url: '/liveSchedule/calenderList',
+                url: url,
                 dataType: 'json',
                 success: function (data) {
-                    console.log(data)
                     var calendarEl = document.getElementById('liveCalendar');
                     var calendar = new FullCalendar.Calendar(calendarEl, {
                         initialView: 'dayGridMonth',
@@ -471,6 +497,7 @@
                                         + '<tr><th>스케줄 이름</th>' + '<td><input type="text" id="updateName" name="name" value="'+ data.name + '"/></td></tr>'
                                         + '<tr><th className="col-md-4">스케줄 설명</th>' + '<td><input type="text" name="description" value="'+ data.description + '"/></td></tr>'
                                         + '<tr><th className="col-md-4">등록한 Live</th>' + '<td>'+ data.streamingName + '</td></tr>'
+                                        +'<tr><th>단말기 그룹</th>' + '<td name="terminalGroup">' + data.terminalGroupName + '</td></tr>'
                                         + '<tr><th>색상</th>' + '<td><select name="color" id="color"  style="color:' + data.color + '"/>'+'<option value="'+ data.color +'">현재색상</option>'
                                         +'<option value="#D25565" style="color:#D25565;">빨간색</option>'
                                         +'<option value="#9775fa" style="color:#9775fa;">보라색</option>'
@@ -494,7 +521,7 @@
                     calendar.render();
                 },
             });
-        });
+        }
 
         function getWeekdayAbbreviation(day) {
             const weekdays = ['일','월', '화', '수', '목', '금', '토'];

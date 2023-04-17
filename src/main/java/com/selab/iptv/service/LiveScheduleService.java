@@ -16,4 +16,5 @@ public interface LiveScheduleService {
     List<LiveSchedule> getFindById(Long liveId);
     void deleteByLiveSchedule(Long liveId);
     void updateLiveSchedule(LiveScheduleDTO dto);
+    List<LiveSchedule> getTerminalGroupList(Long terminalGroup);
 }

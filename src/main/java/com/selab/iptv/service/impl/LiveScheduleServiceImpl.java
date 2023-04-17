@@ -46,7 +46,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
         return LiveScheduleDTO.builder()
                 .id(schedule.getId()).streamingId(schedule.getStreamingId()).terminalGroupId(schedule.getTerminalGroupId()).daysOfWeek(schedule.getDaysOfWeek())
                 .startDateEntityData(schedule.getStartDate()).color(schedule.getColor()).isSucceed(schedule.getIsSucceed()).endDateEntityData(schedule.getEndDate())
-                .registerDate(schedule.getRegisterDate())
+                .registerDate(schedule.getRegisterDate()).terminalGroup(schedule.getTerminalGroup())
                 .name(schedule.getName()).description(schedule.getDescription())
                 .build();
     }
@@ -80,7 +80,8 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
         Long terminalGroupForLiveSchedule_groupId;
 
         LiveSchedule liveSchedule = LiveSchedule.builder().description(dto.getDescription()).name(dto.getName()).streamingId(Long.valueOf(dto.getStreamingIdList().get(0))).terminalGroupId(dto.getTerminalGroupId())
-                .isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now()).color(dto.getColor()).daysOfWeek(dto.getDaysOfWeek()).build();
+                .terminalGroup(Long.valueOf(dto.getTerminalGroupIdList().get(0))).isSucceed("F").startDate(dateConvert(dto.getStartDate())).endDate(dateConvert(dto.getEndDate())).registerDate(LocalDateTime.now())
+                .color(dto.getColor()).daysOfWeek(dto.getDaysOfWeek()).build();
         Long liveScheduleId = liveScheduleRepository.save(liveSchedule).getId();
 
         Optional<Integer> lastGroupId = TgForLiveScheduleRepo.getLastGroupId();
@@ -165,6 +166,7 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .isSucceed(dto.getIsSucceed())
                 .daysOfWeek(dto.getDaysOfWeek())
                 .description(dto.getDescription())
+                .terminalGroup(dto.getTerminalGroup())
                 .terminalGroupId(dto.getTerminalGroupId())
                 .startDate(LocalDateTime.parse(dto.getStartDate()))
                 .endDate(LocalDateTime.parse(dto.getEndDate()))
@@ -172,5 +174,10 @@ public class LiveScheduleServiceImpl implements LiveScheduleService {
                 .build();
 
         liveScheduleRepository.save(liveSchedule);
+    }
+
+    @Override
+    public List<LiveSchedule> getTerminalGroupList(Long terminalGroup) {
+        return liveScheduleRepository.findByTerminalGroup(terminalGroup);
     }
 }

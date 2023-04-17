@@ -11,4 +11,5 @@ public interface LiveScheduleRepository extends JpaRepository<LiveSchedule,Long>
     LiveSchedule findAllByName(String name);
     void deleteById(Long liveId);
     List<LiveSchedule> findAllById(Long id);
+    List<LiveSchedule> findByTerminalGroup(Long terminalGroup);
 }

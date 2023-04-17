@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.LiveSchedule;
+import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.LiveScheduleService;
 import com.selab.iptv.service.StreamingService;
 import com.selab.iptv.service.TerminalService;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -88,18 +90,20 @@ public class LiveScheduleController {
     public LiveScheduleDTO getScheduleList(String title) {
         LiveScheduleDTO scheduleList = liveScheduleService.getFindName(title);
         StreamingDTO streaming = streamingService.getStreaming(scheduleList.getStreamingId());
+        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
+        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
         scheduleList.setStreamingName(streaming.getName());
-
         return scheduleList;
     }
 
     @GetMapping("/calenderList")
     @ResponseBody
-    public List<LiveSchedule> getMonthPlan() {
-        ModelAndView modelAndView = new ModelAndView("liveSchedule/calenderList");
-        List<LiveSchedule> listAll = liveScheduleService.getFindAll();
-        JSONArray jsonArr = new JSONArray();
+    public List<LiveSchedule> getMonthPlan(String terminalGroup) {
+        List<LiveSchedule> listAll = Optional.ofNullable(terminalGroup)
+                .map(group -> liveScheduleService.getTerminalGroupList(Long.valueOf(group)))
+                .orElseGet(() -> liveScheduleService.getFindAll());
 
+        JSONArray jsonArr = new JSONArray();
         for (LiveSchedule schedule : listAll) {
             JSONObject jsonObj = new JSONObject();
             jsonObj.put("title", schedule.getName());
