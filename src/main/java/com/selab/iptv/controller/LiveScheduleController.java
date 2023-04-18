@@ -146,6 +146,7 @@ public class LiveScheduleController {
         liveScheduleDTO.setStreamingId(liveScheduleList.getStreamingId());
         liveScheduleDTO.setIsSucceed(liveScheduleList.getIsSucceed());
         liveScheduleDTO.setTerminalGroupId(liveScheduleList.getTerminalGroupId());
+        liveScheduleDTO.setTerminalGroup(liveScheduleList.getTerminalGroup());
 
         liveScheduleService.updateLiveSchedule(liveScheduleDTO);
 

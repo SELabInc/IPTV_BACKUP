@@ -153,6 +153,7 @@ public class ScheduleController {
         scheduleDTO.setTemplateListId(scheduleList.getTemplateListId());
         scheduleDTO.setTerminalGroupId(scheduleList.getTerminalGroupId());
         scheduleDTO.setIsSucceed(scheduleList.getIsSucceed());
+        scheduleDTO.setTerminalGroup(scheduleList.getTerminalGroup());
 
         scheduleService.updateSchedule(scheduleDTO);
 

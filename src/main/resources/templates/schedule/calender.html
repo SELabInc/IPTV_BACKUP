@@ -303,7 +303,7 @@
                 type: 'POST',
                 url: '/schedule/addSchedule',
                 dataType: 'json',
-                data: getScheduleData(templateList, terminalGroupList, startDate, endDate, description, color, daysOfWeek, terminalGroup),
+                data: getScheduleData(templateList, terminalGroupList, startDate, endDate, description, color, daysOfWeek),
                 success: function (result) {
                     swal({
                         title: "등록되었습니다.",
@@ -491,7 +491,6 @@
                                 url: '/schedule/scheduleList?title=' + title,
                                 data: title,
                                 success: function (data) {
-                                    console.log(data)
                                     reset();
                                     let daysOfWeekValues = data.daysOfWeek ? data.daysOfWeek.split(',') : [];
                                     let daysOfWeekCheckboxes = '';

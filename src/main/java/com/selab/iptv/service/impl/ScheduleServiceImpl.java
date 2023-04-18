@@ -136,6 +136,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                     .description(dto.getDescription())
                     .terminalGroupId(dto.getTerminalGroupId())
                     .templateId(dto.getTemplateListId())
+                    .terminalGroup(dto.getTerminalGroup())
                     .name(dto.getName())
                     .daysOfWeek(dto.getDaysOfWeek())
                     .startDate(LocalDateTime.parse(dto.getStartDate()))

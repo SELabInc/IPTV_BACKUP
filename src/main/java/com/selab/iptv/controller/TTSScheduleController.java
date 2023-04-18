@@ -134,11 +134,12 @@ public class TTSScheduleController {
     public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, TTSScheduleDTO ttsScheduleDTO) {
         PostResponseStatus result = PostResponseStatus.OK;
         TTSScheduleDTO ttsList = ttsScheduleService.getFindName(title);
-        
+
         ttsScheduleDTO.setId(ttsList.getId());
         ttsScheduleDTO.setTtsId(ttsList.getTtsId());
         ttsScheduleDTO.setIsSucceed(ttsList.getIsSucceed());
         ttsScheduleDTO.setTerminalGroupId(ttsList.getTerminalGroupId());
+        ttsScheduleDTO.setTerminalGroup(ttsList.getTerminalGroup());
 
         ttsScheduleService.updateTTSSchedule(ttsScheduleDTO);
 

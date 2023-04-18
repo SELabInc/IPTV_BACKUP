@@ -139,6 +139,7 @@ public class Mp3SchedulerController {
         mp3ScheduleDTO.setMp3Id(mp3ScheduleList.getMp3Id());
         mp3ScheduleDTO.setIsSucceed(mp3ScheduleList.getIsSucceed());
         mp3ScheduleDTO.setTerminalGroupId(mp3ScheduleList.getTerminalGroupId());
+        mp3ScheduleDTO.setTerminalGroup(mp3ScheduleList.getTerminalGroup());
 
         mp3SchedulerService.updateMp3Schedule(mp3ScheduleDTO);
 
