@@ -16,5 +16,5 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
     void deleteById(Long scheduleId);
     List<Schedule> findAllById(Long scheduleId);
     Page<Schedule> findByNameContaining(String searchKeyword, Pageable pageable);
-    List<Schedule> findByTerminalGroup(Long terminalGroup);
+    List<Schedule> findByIdIn(List<Long> schedulesId);
 }

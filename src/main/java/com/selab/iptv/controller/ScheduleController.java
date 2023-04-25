@@ -2,7 +2,6 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.Schedule;
-import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.ScheduleService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.iptv.service.TerminalService;
@@ -20,7 +19,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.validation.Valid;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -44,9 +45,10 @@ public class ScheduleController {
     @GetMapping("/scheduleList")
     @ResponseBody
     public ScheduleDTO getScheduleList(String title) {
-        ScheduleDTO scheduleList = scheduleService.getFindName(title);
-        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
-        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
+        Map<String, Object> resultMap = scheduleService.getFindName(title);
+        ScheduleDTO scheduleList = (ScheduleDTO) resultMap.get("scheduleDTO");
+
+        scheduleList.setTerminalGroupName((List<String>) resultMap.get("terminalGroupName"));
         return scheduleList;
     }
 
@@ -65,9 +67,13 @@ public class ScheduleController {
     @GetMapping("/calenderList")
     @ResponseBody
     public List<Schedule> getMonthPlan(String terminalGroup) {
-        List<Schedule> listAll = Optional.ofNullable(terminalGroup)
-                .map(group -> scheduleService.getTerminalGroupList(Long.valueOf(group)))
-                .orElseGet(() -> scheduleService.getFindAll());
+        List<Long> terminalList = Optional.ofNullable(terminalGroup)
+                .map(group -> Arrays.stream(group.split(","))
+                        .map(Long::parseLong)
+                        .collect(Collectors.toList()))
+                .orElse(Collections.emptyList());
+
+        List<Schedule> listAll = scheduleService.getTerminalGroups(terminalList);
 
         JSONArray jsonArr = new JSONArray();
         for (Schedule schedule : listAll) {
@@ -137,26 +143,17 @@ public class ScheduleController {
 
     @DeleteMapping("/deleteSchedule/{title}")
     public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        ScheduleDTO scheduleList = scheduleService.getFindName(title);
-        scheduleService.deleteBySchedule(scheduleList.getId());
-
-        return ResponseEntity.ok(result);
+        Map<String, Object> resultMap = scheduleService.getFindName(title);
+        if (resultMap.containsKey("scheduleDTO")) {
+            scheduleService.deleteBySchedule(((ScheduleDTO) resultMap.get("scheduleDTO")).getId());
+            return ResponseEntity.ok(PostResponseStatus.OK);
+        }
+        return ResponseEntity.ok(PostResponseStatus.FAILED);
     }
 
     @PutMapping("/updateSchedule/{title}")
-    public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, ScheduleDTO scheduleDTO) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        ScheduleDTO scheduleList = scheduleService.getFindName(title);
-
-        scheduleDTO.setId(scheduleList.getId());
-        scheduleDTO.setTemplateListId(scheduleList.getTemplateListId());
-        scheduleDTO.setTerminalGroupId(scheduleList.getTerminalGroupId());
-        scheduleDTO.setIsSucceed(scheduleList.getIsSucceed());
-        scheduleDTO.setTerminalGroup(scheduleList.getTerminalGroup());
-
-        scheduleService.updateSchedule(scheduleDTO);
-
-        return ResponseEntity.ok(result);
+    public ResponseEntity<Void> updateSchedule(@PathVariable String title, ScheduleDTO dto) {
+        scheduleService.updateSchedule(title, dto);
+        return ResponseEntity.noContent().build();
     }
 }

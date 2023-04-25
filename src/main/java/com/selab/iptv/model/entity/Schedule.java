@@ -8,7 +8,6 @@ import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Builder
@@ -16,6 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
+//@Table(name = "Schedules")
 public class Schedule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,9 +24,6 @@ public class Schedule {
 
     @Column(name = "TemplateId")
     private Long templateId;
-
-    @Column(name = "TerminalGroupId")
-    private Long terminalGroupId;
 
     @NotNull
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
@@ -58,11 +55,9 @@ public class Schedule {
     @Column(name = "IsSucceed")
     private String isSucceed;
 
-
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
 
-    @Column(name = "TerminalGroup")
-    private Long terminalGroup;
+
 
 }
