@@ -36,7 +36,7 @@ public class TerminalGroup {
     @Basic
     @Column(name = "Temp3")
     private String temp3;
-
     @OneToMany(mappedBy = "terminalGroup")
     private List<Terminal> terminalList = new ArrayList<>();
+
 }

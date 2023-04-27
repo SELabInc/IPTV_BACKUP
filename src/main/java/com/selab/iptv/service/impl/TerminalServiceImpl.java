@@ -115,6 +115,7 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
+
         return terminalGroupRepository.findById(id);
     }
 
@@ -125,9 +126,10 @@ public class TerminalServiceImpl implements TerminalService {
     }
 
     @Override
-    public Optional<TerminalGroup> getTerminalGroupName(long id) {
-        return terminalGroupRepository.findById(id);
+    public List<TerminalGroup> getTerminalGroupName(List<Long> id) {
+        return terminalGroupRepository.findByIdIn(id);
     }
+
 
     @Override
     public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {

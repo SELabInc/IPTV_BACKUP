@@ -22,10 +22,9 @@ public interface TerminalService {
     void update(long id, TerminalDTO dto);
     Page<Terminal> getTerminalSearchList(String searchKeyword, Pageable pageable);
     /*terminal group*/
-
     Optional<TerminalGroup> getTerminalGroup(long id);
+    List<TerminalGroup> getTerminalGroupName(List<Long> id);
     List<TerminalGroupDTO> getAllTerminalGroupDto();
-    Optional<TerminalGroup> getTerminalGroupName(long id);
     long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO);
     boolean isExistGroup(String name);
     void updateGroup(Long id, List<Long> addedData, List<Long> excludedData);

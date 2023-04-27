@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -22,6 +23,6 @@ public interface TerminalGroupRepository extends JpaRepository<TerminalGroup, Lo
     @Transactional
     void updateDescription(String description, Long id, LocalDateTime now);
 
-    Optional<TerminalGroup> findById(Long id);
+    List<TerminalGroup> findByIdIn(List<Long> id);
     Page<TerminalGroupDTO> findByNameContaining(String searchKeyword, Pageable pageable);
 }
