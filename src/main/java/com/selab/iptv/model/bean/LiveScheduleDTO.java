@@ -16,6 +16,7 @@ import java.util.List;
 public class LiveScheduleDTO {
     private List<String> streamingIdList;
     private List<String> terminalGroupIdList;
+    private List<String> terminalGroupName;
 
     private String startDate;
     private String endDate;
@@ -27,10 +28,7 @@ public class LiveScheduleDTO {
     private String streamingName;
     private Long id;
     private Long streamingId;
-    private Long terminalGroupId;
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private String daysOfWeek;
-    private Long terminalGroup;
-    private String terminalGroupName;
 }

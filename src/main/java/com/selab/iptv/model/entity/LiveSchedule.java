@@ -23,9 +23,6 @@ public class LiveSchedule {
     @Column(name = "StreamingId")
     private Long streamingId;
 
-    @Column(name = "TerminalGroupId")
-    private Long terminalGroupId;
-
     @Column(name = "StartDate")
     private LocalDateTime startDate;
 
@@ -50,6 +47,4 @@ public class LiveSchedule {
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
 
-    @Column(name = "TerminalGroup")
-    private Long terminalGroup;
 }

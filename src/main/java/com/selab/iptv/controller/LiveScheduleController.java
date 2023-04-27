@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.LiveSchedule;
+import com.selab.iptv.model.entity.TTSSchedule;
 import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.LiveScheduleService;
 import com.selab.iptv.service.StreamingService;
@@ -20,8 +21,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.List;
-import java.util.Optional;
+import javax.validation.Valid;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -88,20 +90,25 @@ public class LiveScheduleController {
     @GetMapping("/scheduleList")
     @ResponseBody
     public LiveScheduleDTO getScheduleList(String title) {
-        LiveScheduleDTO scheduleList = liveScheduleService.getFindName(title);
+        Map<String, Object> resultMap = liveScheduleService.getFindName(title);
+        LiveScheduleDTO scheduleList = (LiveScheduleDTO) resultMap.get("liveScheduleDTO");
         StreamingDTO streaming = streamingService.getStreaming(scheduleList.getStreamingId());
-        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
-        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
         scheduleList.setStreamingName(streaming.getName());
+        scheduleList.setTerminalGroupName((List<String>) resultMap.get("terminalGroupName"));
+
         return scheduleList;
     }
 
     @GetMapping("/calenderList")
     @ResponseBody
     public List<LiveSchedule> getMonthPlan(String terminalGroup) {
-        List<LiveSchedule> listAll = Optional.ofNullable(terminalGroup)
-                .map(group -> liveScheduleService.getTerminalGroupList(Long.valueOf(group)))
-                .orElseGet(() -> liveScheduleService.getFindAll());
+        List<Long> terminalList = Optional.ofNullable(terminalGroup)
+                .map(group -> Arrays.stream(group.split(","))
+                        .map(Long::parseLong)
+                        .collect(Collectors.toList()))
+                .orElse(Collections.emptyList());
+
+        List<LiveSchedule> listAll = liveScheduleService.getTerminalGroups(terminalList);
 
         JSONArray jsonArr = new JSONArray();
         for (LiveSchedule schedule : listAll) {
@@ -138,27 +145,18 @@ public class LiveScheduleController {
     }
 
     @PostMapping("/updateSchedule/{title}")
-    public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, LiveScheduleDTO liveScheduleDTO) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        LiveScheduleDTO liveScheduleList = liveScheduleService.getFindName(title);
-
-        liveScheduleDTO.setId(liveScheduleList.getId());
-        liveScheduleDTO.setStreamingId(liveScheduleList.getStreamingId());
-        liveScheduleDTO.setIsSucceed(liveScheduleList.getIsSucceed());
-        liveScheduleDTO.setTerminalGroupId(liveScheduleList.getTerminalGroupId());
-        liveScheduleDTO.setTerminalGroup(liveScheduleList.getTerminalGroup());
-
-        liveScheduleService.updateLiveSchedule(liveScheduleDTO);
-
-        return ResponseEntity.ok(result);
+    public ResponseEntity<Void> updateSchedule(@PathVariable String title, LiveScheduleDTO dto) {
+        liveScheduleService.updateLiveSchedule(title, dto);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/deleteSchedule/{title}")
     public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        LiveScheduleDTO scheduleList = liveScheduleService.getFindName(title);
-        liveScheduleService.deleteByLiveSchedule(scheduleList.getId());
-
-        return ResponseEntity.ok(result);
+        Map<String, Object> resultMap = liveScheduleService.getFindName(title);
+        if (resultMap.containsKey("liveScheduleDTO")) {
+            liveScheduleService.deleteByLiveSchedule(((LiveScheduleDTO) resultMap.get("liveScheduleDTO")).getId());
+            return ResponseEntity.ok(PostResponseStatus.OK);
+        }
+        return ResponseEntity.ok(PostResponseStatus.FAILED);
     }
 }

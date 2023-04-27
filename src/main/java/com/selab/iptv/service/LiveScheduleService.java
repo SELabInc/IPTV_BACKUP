@@ -6,15 +6,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Map;
 
 public interface LiveScheduleService {
     void addSchedule(LiveScheduleDTO dto);
     Page<LiveScheduleDTO> getAllScheduleList(Pageable pageable);
     boolean isExist(String name);
-    LiveScheduleDTO getFindName(String name);
+    Map<String, Object> getFindName(String name);
     List<LiveSchedule> getFindAll();
     List<LiveSchedule> getFindById(Long liveId);
     void deleteByLiveSchedule(Long liveId);
-    void updateLiveSchedule(LiveScheduleDTO dto);
-    List<LiveSchedule> getTerminalGroupList(Long terminalGroup);
+    void updateLiveSchedule(String name, LiveScheduleDTO dto);
+    List<LiveSchedule> getTerminalGroups(List<Long> terminalGroupId);
+    Page<LiveScheduleDTO> getScheduleSearchList(String searchKeyword, Pageable pageable);
 }
