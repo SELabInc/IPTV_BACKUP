@@ -166,8 +166,31 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .map(ids -> {
                     List<TerminalGroupForSchedule> schedulesTerminals = terminalGroupForScheduleRepository.findByTerminalGroupIdIn(ids);
                     List<Long> scheduleGroupList = schedulesTerminals.stream()
-                            .map(TerminalGroupForSchedule::getGroupId)
+                            .collect(Collectors.groupingBy(TerminalGroupForSchedule::getGroupId))
+                            .entrySet()
+                            .stream()
+                            .filter(e -> e.getValue().size() > 1)
+                            .map(Map.Entry::getKey)
                             .collect(Collectors.toList());
+
+                    if (terminalGroupId.size() == 1) {
+                        List<Long> allGroupIds = schedulesTerminals.stream()
+                                .map(TerminalGroupForSchedule::getGroupId)
+                                .collect(Collectors.toList());
+                        scheduleGroupList.addAll(allGroupIds);
+                    }
+
+//                    if (terminalGroupId.size() > 1) {
+//                        schedulesTerminals.stream()
+//                                .collect(Collectors.groupingBy(TerminalGroupForSchedule::getGroupId))
+//                                .entrySet().stream()
+//                                .filter(e -> e.getValue().size() > 1)
+//                                .collect(Collectors.toList());
+//                    }
+//                    List<Long> scheduleGroupList = schedulesTerminals.stream()
+//                            .map(TerminalGroupForSchedule::getGroupId)
+//                            .collect(Collectors.toList());
+
                     return scheduleRepository.findByIdIn(scheduleGroupList);
                 })
                 .orElseGet(() -> scheduleRepository.findAll());
