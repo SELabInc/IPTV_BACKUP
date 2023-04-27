@@ -169,4 +169,8 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
         ttsSchedule.setEndDate(LocalDateTime.parse(dto.getEndDate()));
     }
 
+    @Override
+    public Page<TTSScheduleDTO> getAllScheduleList(Pageable pageable) {
+        return ttsScheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule));
+    }
 }

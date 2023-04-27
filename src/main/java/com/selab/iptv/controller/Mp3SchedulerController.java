@@ -33,11 +33,18 @@ public class Mp3SchedulerController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView("mp3Schedule/list");
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         Page<Mp3ScheduleDTO> schedulePage = mp3SchedulerService.getAllScheduleList(pageable);
         Paginate paginate = new Paginate(schedulePage.getNumber(), schedulePage.getTotalPages());
+
+        if(searchKeyword == null){
+            schedulePage = mp3SchedulerService.getAllScheduleList(pageable);
+        }else {
+            schedulePage = mp3SchedulerService.getScheduleSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("scheduleList", schedulePage);
         modelAndView.addObject("paginate", paginate);

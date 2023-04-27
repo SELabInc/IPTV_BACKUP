@@ -2,7 +2,6 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.TTSSchedule;
-import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.TTSScheduleService;
 import com.selab.iptv.service.TerminalService;
 import com.selab.iptv.service.TtsService;
@@ -46,11 +45,18 @@ public class TTSScheduleController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView("ttsSchedule/list");
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         Page<TTSScheduleDTO> ttsSchedulePage = ttsScheduleService.getAllTTSScheduleList(pageable);
         Paginate paginate = new Paginate(ttsSchedulePage.getNumber(), ttsSchedulePage.getTotalPages());
+
+        if(searchKeyword == null){
+            ttsSchedulePage = ttsScheduleService.getAllScheduleList(pageable);
+        }else {
+            ttsSchedulePage = ttsScheduleService.getScheduleSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("ttsSchedulePage", ttsSchedulePage);
         modelAndView.addObject("paginate", paginate);

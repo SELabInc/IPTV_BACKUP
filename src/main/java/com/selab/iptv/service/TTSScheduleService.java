@@ -22,5 +22,5 @@ public interface TTSScheduleService {
     List<TTSSchedule> getFindById(Long ttsId);
     void deleteByTTSSchedule(Long ttsId);
     void updateTTSSchedule(String title, TTSScheduleDTO dto);
-
+    Page<TTSScheduleDTO> getAllScheduleList(Pageable pageable);
 }

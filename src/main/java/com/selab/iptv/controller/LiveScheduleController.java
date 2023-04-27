@@ -47,11 +47,18 @@ public class LiveScheduleController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView("liveSchedule/list");
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         Page<LiveScheduleDTO> schedulePage = liveScheduleService.getAllScheduleList(pageable);
         Paginate paginate = new Paginate(schedulePage.getNumber(), schedulePage.getTotalPages());
+
+        if(searchKeyword == null){
+            schedulePage = liveScheduleService.getAllScheduleList(pageable);
+        }else {
+            schedulePage = liveScheduleService.getScheduleSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("LiveScheduleList", schedulePage);
         modelAndView.addObject("paginate", paginate);
