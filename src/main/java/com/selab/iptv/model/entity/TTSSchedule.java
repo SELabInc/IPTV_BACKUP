@@ -22,9 +22,6 @@ public class TTSSchedule {
     @Column(name = "TTSId")
     private Long ttsId;
 
-    @Column(name = "TerminalGroupId")
-    private Long terminalGroupId;
-
     @Column(name = "StartDate")
     private LocalDateTime startDate;
 
@@ -49,6 +46,5 @@ public class TTSSchedule {
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
 
-    @Column(name= "TerminalGroup")
-    private Long terminalGroup;
+
 }

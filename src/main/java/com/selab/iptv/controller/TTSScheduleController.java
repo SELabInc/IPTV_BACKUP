@@ -20,8 +20,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
+
 
 @Slf4j
 @RequiredArgsConstructor
@@ -31,6 +32,7 @@ public class TTSScheduleController {
     private final TTSScheduleService ttsScheduleService;
     private final TerminalService terminalGroupService;
     private final TtsService ttsService;
+
 
     @GetMapping("/check")
     @ResponseBody
@@ -67,40 +69,6 @@ public class TTSScheduleController {
         return modelAndView;
     }
 
-
-    @GetMapping("/calenderList")
-    @ResponseBody
-    public List<TTSSchedule> getMonthPlan(String terminalGroup) {
-        List<TTSSchedule> listAll =  Optional.ofNullable(terminalGroup)
-                .map(group -> ttsScheduleService.getTerminalGroupList(Long.valueOf(group)))
-                .orElseGet(() -> ttsScheduleService.getFindAll());
-
-        JSONArray jsonArr = new JSONArray();
-        for (TTSSchedule schedule : listAll) {
-            JSONObject jsonObj = new JSONObject();
-            jsonObj.put("title", schedule.getName());
-            jsonObj.put("color", schedule.getColor());
-            jsonObj.put("start", schedule.getStartDate());
-            jsonObj.put("end", schedule.getEndDate());
-
-            if (schedule.getDaysOfWeek() != null) {
-                String[] daysOfWeekArray = schedule.getDaysOfWeek().split(",");
-                JSONArray daysOfWeek = new JSONArray();
-                for (String dayOfWeek : daysOfWeekArray) {
-                    daysOfWeek.add(Integer.parseInt(dayOfWeek));
-                }
-                jsonObj.put("daysOfWeek", daysOfWeek);
-                jsonObj.put("startRecur", String.valueOf(schedule.getStartDate()).substring(0, 10));
-                jsonObj.put("endRecur", String.valueOf(schedule.getEndDate()).substring(0, 10));
-                jsonObj.put("start", String.valueOf(schedule.getStartDate()).substring(11, 16));
-                jsonObj.put("end", String.valueOf(schedule.getEndDate()).substring(11, 16));
-            }
-
-            jsonArr.add(jsonObj);
-        }
-        return jsonArr;
-    }
-
     @GetMapping("/addData")
     public ModelAndView resister(){
         ModelAndView modelAndView = new ModelAndView("ttsSchedule/add");
@@ -122,36 +90,64 @@ public class TTSScheduleController {
     @GetMapping("/scheduleList")
     @ResponseBody
     public TTSScheduleDTO getScheduleList(String title){
-        TTSScheduleDTO scheduleList = ttsScheduleService.getFindName(title);
+        Map<String, Object> resultMap = ttsScheduleService.getFindName(title);
+        TTSScheduleDTO scheduleList = (TTSScheduleDTO) resultMap.get("ttsScheduleDTO");
         TtsDTO tts = ttsService.getTts(scheduleList.getTtsId());
-        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
         scheduleList.setTtsName(tts.getName());
-        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
+        scheduleList.setTerminalGroupName((List<String>) resultMap.get("terminalGroupName"));
+
         return scheduleList;
     }
 
+    @GetMapping("/calenderList")
+    @ResponseBody
+    public List<TTSSchedule> getMonthPlan(String terminalGroup) {
+        List<Long> terminalList = Optional.ofNullable(terminalGroup)
+                                .map(group -> Arrays.stream(group.split(","))
+                                .map(Long::parseLong)
+                                .collect(Collectors.toList()))
+                                .orElse(Collections.emptyList());
+
+        List<TTSSchedule> listAll = ttsScheduleService.getTerminalGroups(terminalList);
+
+        JSONArray jsonArr = new JSONArray();
+        for (TTSSchedule schedule : listAll) {
+            JSONObject jsonObj = new JSONObject();
+            jsonObj.put("title", schedule.getName());
+            jsonObj.put("color", schedule.getColor());
+            jsonObj.put("start", schedule.getStartDate());
+            jsonObj.put("end", schedule.getEndDate());
+
+            if (schedule.getDaysOfWeek() != null) {
+                String[] daysOfWeekArray = schedule.getDaysOfWeek().split(",");
+                JSONArray daysOfWeek = new JSONArray();
+                for (String dayOfWeek : daysOfWeekArray) {
+                    daysOfWeek.add(Integer.parseInt(dayOfWeek));
+                }
+                jsonObj.put("daysOfWeek", daysOfWeek);
+                jsonObj.put("startRecur", String.valueOf(schedule.getStartDate()).substring(0, 10));
+                jsonObj.put("endRecur", String.valueOf(schedule.getEndDate()).substring(0, 10));
+                jsonObj.put("start", String.valueOf(schedule.getStartDate()).substring(11, 16));
+                jsonObj.put("end", String.valueOf(schedule.getEndDate()).substring(11, 16));
+            }
+            jsonArr.add(jsonObj);
+        }
+        return jsonArr;
+    }
+
     @PostMapping("/updateSchedule/{title}")
-    public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, TTSScheduleDTO ttsScheduleDTO) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        TTSScheduleDTO ttsList = ttsScheduleService.getFindName(title);
-
-        ttsScheduleDTO.setId(ttsList.getId());
-        ttsScheduleDTO.setTtsId(ttsList.getTtsId());
-        ttsScheduleDTO.setIsSucceed(ttsList.getIsSucceed());
-        ttsScheduleDTO.setTerminalGroupId(ttsList.getTerminalGroupId());
-        ttsScheduleDTO.setTerminalGroup(ttsList.getTerminalGroup());
-
-        ttsScheduleService.updateTTSSchedule(ttsScheduleDTO);
-
-        return ResponseEntity.ok(result);
+    public ResponseEntity<Void> updateSchedule(@PathVariable String title, TTSScheduleDTO dto) {
+        ttsScheduleService.updateTTSSchedule(title, dto);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/deleteSchedule/{title}")
     public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        TTSScheduleDTO scheduleList = ttsScheduleService.getFindName(title);
-        ttsScheduleService.deleteByTTSSchedule(scheduleList.getId());
-
-        return ResponseEntity.ok(result);
+        Map<String, Object> resultMap = ttsScheduleService.getFindName(title);
+        if (resultMap.containsKey("ttsScheduleDTO")) {
+            ttsScheduleService.deleteByTTSSchedule(((TTSScheduleDTO) resultMap.get("ttsScheduleDTO")).getId());
+            return ResponseEntity.ok(PostResponseStatus.OK);
+        }
+        return ResponseEntity.ok(PostResponseStatus.FAILED);
     }
 }
