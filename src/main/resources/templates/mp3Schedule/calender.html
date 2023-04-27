@@ -21,14 +21,16 @@
                         <li class="breadcrumb-item active">MP3 스케줄 등록</li>
                     </ol>
                 </div>
-                <div class="col-sm-8">
-                </div>
-                <div class="row m-0 col-sm-4">
-                    <select class="col-sm-10 form-control text-center float-sm-right" id="terminalGroup" name="terminalGroup">
-                        <option value="">----단말기 그룹 검색----</option>
-                        <option th:each="group: ${terminalGroupList}" th:value="${group.id}"><span th:text="${group.name}"></span></option>
-                    </select>
-                    <button type="button" class="btn-sm btn-default" th:onclick="getTerminalGroupId()">검색</button>
+                <div class="col-sm-6 mb-3"></div>
+                <div class="col-sm-6 float-right">
+                    <div class="info-box p-4" style="overflow: auto;">
+                        <div class="input-group" th:each="group: ${terminalGroupList}" th:id="${group.id}">
+                        <span class="input-group-addon">
+                            <input class="custom-checkbox" type="checkbox" id="terminalGroup"  name="terminalGroup" th:value="${group.id}"></span>
+                            <label th:text="${group.name}"/>
+                        </div>
+                        <button type="button" class="btn btn-block btn-dark p-0" th:onclick="getTerminalGroupId()">단말기 그룹 검색</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -414,8 +416,14 @@
         document.addEventListener('DOMContentLoaded', getRenderingCalender);
 
         function getTerminalGroupId() {
-            let terminalValue = document.getElementById("terminalGroup");
-            let terminalGroup = terminalValue.value;
+            const query = 'input[name="terminalGroup"]:checked';
+            const selectedEls = document.querySelectorAll(query);
+
+            let terminalGroup = [];
+            selectedEls.forEach((result) => {
+                terminalGroup.push(result.value);
+            });
+
             getRenderingCalender(terminalGroup);
         };
 

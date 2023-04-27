@@ -2,7 +2,6 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.model.entity.MP3Schedule;
-import com.selab.iptv.model.entity.TerminalGroup;
 import com.selab.iptv.service.ContentService;
 import com.selab.iptv.service.Mp3ScheduleService;
 import com.selab.iptv.service.TerminalService;
@@ -20,8 +19,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -70,9 +69,13 @@ public class Mp3SchedulerController {
     @GetMapping("/calenderList")
     @ResponseBody
     public List<MP3Schedule> getMonthPlan(String terminalGroup) {
-        List<MP3Schedule> listAll =  Optional.ofNullable(terminalGroup)
-                .map(group -> mp3SchedulerService.getTerminalGroupList(Long.valueOf(group)))
-                .orElseGet(() -> mp3SchedulerService.getFindAll());
+        List<Long> terminalList = Optional.ofNullable(terminalGroup)
+                .map(group -> Arrays.stream(group.split(","))
+                        .map(Long::parseLong)
+                        .collect(Collectors.toList()))
+                .orElse(Collections.emptyList());
+
+        List<MP3Schedule> listAll = mp3SchedulerService.getTerminalGroups(terminalList);
 
         JSONArray jsonArr = new JSONArray();
         for (MP3Schedule schedule : listAll) {
@@ -101,7 +104,7 @@ public class Mp3SchedulerController {
     }
 
     @GetMapping("/addData")
-    public ModelAndView resister(){
+    public ModelAndView resister() {
         ModelAndView modelAndView = new ModelAndView("mp3Schedule/add");
         List<TerminalGroupDTO> terminalGroupList = terminalGroupService.getAllTerminalGroupDto();
         List<ContentDTO> mp3ContentList = contentService.getMp3TypeContentDto();
@@ -112,7 +115,7 @@ public class Mp3SchedulerController {
     }
 
     @PostMapping("/addSchedule")
-    public ResponseEntity<PostResponseStatus> resisterSchedule(Mp3ScheduleDTO dto){
+    public ResponseEntity<PostResponseStatus> resisterSchedule(Mp3ScheduleDTO dto) {
         PostResponseStatus result = PostResponseStatus.OK;
 
         mp3SchedulerService.addSchedule(dto);
@@ -121,37 +124,29 @@ public class Mp3SchedulerController {
 
     @GetMapping("/scheduleList")
     @ResponseBody
-    public Mp3ScheduleDTO getScheduleList(String title){
-        Mp3ScheduleDTO scheduleList = mp3SchedulerService.getFindName(title);
-        ContentDTO contents = contentService.getContentData(scheduleList.getMp3Id());
-        Optional<TerminalGroup> terminalGroupName = terminalGroupService.getTerminalGroupName(scheduleList.getTerminalGroup());
-        scheduleList.setMp3Name(contents.getName());
-        scheduleList.setTerminalGroupName(terminalGroupName.get().getName());
-        return scheduleList;
+    public Mp3ScheduleDTO getScheduleList(String title) {
+        Map<String, Object> resultMap = mp3SchedulerService.getFindName(title);
+        Mp3ScheduleDTO mp3scheduleList = (Mp3ScheduleDTO) resultMap.get("mp3ScheduleDTO");
+        ContentDTO contents = contentService.getContentData(mp3scheduleList.getMp3Id());
+        mp3scheduleList.setMp3Name(contents.getName());
+        mp3scheduleList.setTerminalGroupName((List<String>) resultMap.get("terminalGroupName"));
+
+        return mp3scheduleList;
     }
 
     @PostMapping("/updateSchedule/{title}")
     public ResponseEntity<PostResponseStatus> updateSchedule(@PathVariable String title, Mp3ScheduleDTO mp3ScheduleDTO) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        Mp3ScheduleDTO mp3ScheduleList = mp3SchedulerService.getFindName(title);
-
-        mp3ScheduleDTO.setId(mp3ScheduleList.getId());
-        mp3ScheduleDTO.setMp3Id(mp3ScheduleList.getMp3Id());
-        mp3ScheduleDTO.setIsSucceed(mp3ScheduleList.getIsSucceed());
-        mp3ScheduleDTO.setTerminalGroupId(mp3ScheduleList.getTerminalGroupId());
-        mp3ScheduleDTO.setTerminalGroup(mp3ScheduleList.getTerminalGroup());
-
-        mp3SchedulerService.updateMp3Schedule(mp3ScheduleDTO);
-
-        return ResponseEntity.ok(result);
+        mp3SchedulerService.updateMp3Schedule(title, mp3ScheduleDTO);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/deleteSchedule/{title}")
     public ResponseEntity<PostResponseStatus> deleteSchedule(@PathVariable String title) {
-        PostResponseStatus result = PostResponseStatus.OK;
-        Mp3ScheduleDTO scheduleList = mp3SchedulerService.getFindName(title);
-        mp3SchedulerService.deleteByMp3Schedule(scheduleList.getId());
-
-        return ResponseEntity.ok(result);
+        Map<String, Object> resultMap = mp3SchedulerService.getFindName(title);
+        if (resultMap.containsKey("mp3ScheduleDTO")) {
+            mp3SchedulerService.deleteByMp3Schedule(((Mp3ScheduleDTO) resultMap.get("mp3ScheduleDTO")).getId());
+            return ResponseEntity.ok(PostResponseStatus.OK);
+        }
+        return ResponseEntity.ok(PostResponseStatus.FAILED);
     }
 }

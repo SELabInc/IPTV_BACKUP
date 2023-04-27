@@ -1,6 +1,8 @@
 package com.selab.iptv.repository;
 
 import com.selab.iptv.model.entity.MP3Schedule;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,5 +15,6 @@ public interface MP3ScheduleRepository extends JpaRepository<MP3Schedule,Long> {
     MP3Schedule findAllByName(String name);
     void deleteById(Long mp3Id);
     List<MP3Schedule> findAllById(Long id);
-    List<MP3Schedule> findByTerminalGroup(Long terminalGroup);
+    Page<MP3Schedule> findByNameContaining(String searchKeyword, Pageable pageable);
+    List<MP3Schedule> findByIdIn(List<Long> mp3ScheduleId);
 }
