@@ -20,9 +20,6 @@ public class MP3Schedule {
     @Column(name = "Mp3Id")
     private Long mp3Id;
 
-    @Column(name = "TerminalGroupId")
-    private Long terminalGroupId;
-
     @Column(name = "StartDate")
     private LocalDateTime startDate;
 
@@ -40,4 +37,11 @@ public class MP3Schedule {
 
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
+
+    @Column(name = "Color")
+    private String color;
+
+    @Column(name = "DaysOfWeek")
+    private String daysOfWeek;
+
 }

@@ -127,4 +127,11 @@ public class TvServiceImpl implements TvService {
                 .level(tvDTO.getLevel())
                 .build();
     }
+
+    @Override
+    public Page<TvDTO> getTvSearchList(String searchKeyword, Pageable pageable) {
+        Page<Tv> tvList = tvRepository.findByNameContaining(searchKeyword, pageable);
+        return tvList.map(tv -> entityToDTO(tv));
+    }
+
 }

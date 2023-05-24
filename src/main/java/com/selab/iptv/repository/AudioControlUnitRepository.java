@@ -12,4 +12,6 @@ import java.util.Optional;
 public interface AudioControlUnitRepository extends JpaRepository<AudioControlUnit, Long> {
     Page<AudioControlUnit> findAllBy(Pageable pageable);
     Optional<AudioControlUnit> findByName(String name);
+
+    Page<AudioControlUnit> findByNameContaining(String searchKeyword, Pageable pageable);
 }

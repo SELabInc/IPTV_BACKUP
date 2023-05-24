@@ -55,13 +55,20 @@ public class TelevisionControlUnitController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/list");
 
         Page<TelevisionControlUnit> pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable); //엔티티 확인하기
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+
+        if(searchKeyword == null){
+            pageData = televisionControlUnitService.getAllTelevisionControlUnitList(pageable);
+        }else {
+            pageData = televisionControlUnitService.getTelevisionSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);
@@ -150,12 +157,19 @@ public class TelevisionControlUnitController {
 
     @GetMapping("/groupList")
     public ModelAndView getGroupList(@RequestParam(defaultValue = "0") int page,
-                                     @RequestParam(defaultValue = "10") int size) {
+                                     @RequestParam(defaultValue = "10") int size,
+                                     String searchKeyword) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         ModelAndView modelAndView = new ModelAndView("televisionControlUnit/groupList");
 
         Page<TelevisionControlUnitGroupDTO> pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+
+        if(searchKeyword == null){
+            pageData = televisionControlUnitService.getAllTelevisionControlUnitGroupList(pageable);
+        }else {
+            pageData = televisionControlUnitService.getTelevisionGroupSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);

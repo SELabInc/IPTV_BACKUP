@@ -31,61 +31,70 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">단말기 목록</h3>
+                            <div class="col-sm-6">
+                                <h3 class="card-title">단말기 목록</h3>
+                            </div>
+                            <form th:action="@{/terminal/list}" method="get" class="float-right">
+                                <input type="text" name="searchKeyword">
+                                <button type="submit" class="btn-sm btn-default float-right">검색</button>
+                            </form>
                         </div>
-                        <div class="card-body">
-                            <table id="example2" class="table table-bordered table-hover text-center">
-                                <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Terminal Name</th>
-                                    <th>Ip Address</th>
-                                    <th>GateWay</th>
-                                    <th>SubNetMask</th>
-                                    <th>Mac</th>
-                                </tr>
-                                </thead>
-                                <tbody id="listBody">
+                            <div class="card-body">
+                                <table id="example2" class="table table-bordered table-hover text-center">
+                                    <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Terminal Name</th>
+                                        <th>Ip Address</th>
+                                        <th>GateWay</th>
+                                        <th>SubNetMask</th>
+                                        <th>Mac</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="listBody">
                                     <tr th:each="terminal : ${terminalPage.getContent()}">
                                         <td th:text="${terminal.id}">00</td>
-                                        <td class="text-left" ><a th:href="${'/terminal/management/' + terminal.id}"
-                                               th:text="${terminal.name}">jinnyryu</a></td>
+                                        <td class="text-left"><a th:href="${'/terminal/management/' + terminal.id}"
+                                                                 th:text="${terminal.name}">jinnyryu</a></td>
                                         <td class="text-left" th:text="${terminal.ip}">00</td>
                                         <td class="text-left" th:text="${terminal.gateWay}">01066665555</td>
                                         <td class="text-left" th:text="${terminal.subNetMask}">Dev</td>
                                         <td class="text-left" th:text="${terminal.mac}">Dev</td>
                                     </tr>
-                                </tbody>
-                            </table>
-                            <div class="mt-4">
-                                <a th:href="@{~/terminal/add}" type="button" class="btn btn-info float-right">등록</a>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <div class="row" th:with="pageable = ${terminalPage.getPageable()}">
-                                <div class="col-sm-12 col-md-5">
-                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + terminalPage.getNumberOfElements()) + ' of ' + terminalPage.getTotalElements() + ' entries'}">
-                                        Showing 1 to 10 of 100 entries
-                                    </div>
+                                    </tbody>
+                                </table>
+                                <div class="mt-4">
+                                    <a th:href="@{~/terminal/add}" type="button" class="btn btn-info float-right">등록</a>
                                 </div>
-                                <div class="col-sm-12 col-md-7">
-                                    <div class="dataTables_paginate paging_simple_numbers align-content-end" id="dataTable_paginate">
-                                        <ul class="pagination justify-content-end">
-                                            <li th:if="${!terminalPage.isFirst()}" class="paginate_button" id="dataTable_previous">
-                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
-                                                   class="page-link">Previous</a>
-                                            </li>
-                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
-                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
-                                                class="paginate_button page-item">
-                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
-                                                   class="page-link"
-                                                   th:text="${paginateNum + 1}">1</a></li>
-                                            <li th:if="${!terminalPage.isLast()}" class="paginate_button">
-                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
-                                                   class="page-link">Next</a>
-                                            </li>
-                                        </ul>
+                            </div>
+                            <div class="card-footer">
+                                <div class="row" th:with="pageable = ${terminalPage.getPageable()}">
+                                    <div class="col-sm-12 col-md-5">
+                                        <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + terminalPage.getNumberOfElements()) + ' of ' + terminalPage.getTotalElements() + ' entries'}">
+                                            Showing 1 to 10 of 100 entries
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-7">
+                                        <div class="dataTables_paginate paging_simple_numbers align-content-end"
+                                             id="dataTable_paginate">
+                                            <ul class="pagination justify-content-end">
+                                                <li th:if="${!terminalPage.isFirst()}" class="paginate_button"
+                                                    id="dataTable_previous">
+                                                    <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link">Previous</a>
+                                                </li>
+                                                <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                    th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                    class="paginate_button page-item">
+                                                    <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link"
+                                                       th:text="${paginateNum + 1}">1</a></li>
+                                                <li th:if="${!terminalPage.isLast()}" class="paginate_button">
+                                                    <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                       class="page-link">Next</a>
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -94,7 +103,6 @@
                 </div>
             </div>
         </div>
-    </div>
 
 
 </th:block>

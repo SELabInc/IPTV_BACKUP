@@ -17,8 +17,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
-                        <li class="breadcrumb-item"><a th:href="@{~/live/list}">Live 스케줄 관리</a></li>
-                        <li class="breadcrumb-item active">Live 스케줄 목록</li>
+                        <li class="breadcrumb-item active">Live 스케줄 관리</li>
+                        <li class="breadcrumb-item"><a th:href="@{~/liveSchedule/calender}">Live 스케줄 목록</a></li>
                     </ol>
                 </div>
             </div>
@@ -31,7 +31,13 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">Live 스케줄 목록</h3>
+                            <div class="col-sm-6">
+                                <h3 class="card-title">스케줄 목록</h3>
+                            </div>
+                            <form th:action="@{/liveSchedule/list}" method="get" class="float-right">
+                                <input type="text" name="searchKeyword">
+                                <button type="submit" class="btn-sm btn-default float-right">검색</button>
+                            </form>
                         </div>
                         <div class="card-body">
                             <table id="example2" class="table table-bordered table-hover">
@@ -45,18 +51,18 @@
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
-                                <tr th:each="LiveScheduleList : ${LiveScheduleList.getContent()}">
-                                    <td class="text-center" th:text="${LiveScheduleList.id}">00</td>
-                                    <td th:text="${LiveScheduleList.name}">00</td>
-                                    <td th:text="${LiveScheduleList.description}">00</td>
-                                    <td class="text-center" th:text="${#temporals.format(LiveScheduleList.startDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
-                                    <td class="text-center" th:text="${#temporals.format(LiveScheduleList.endDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
-                                </tr>
-                                </tbody>
+
+                                </tbody>       <tr th:each="LiveScheduleList : ${LiveScheduleList.getContent()}">
+                                <td class="text-center" th:text="${LiveScheduleList.id}">00</td>
+                                <td th:text="${LiveScheduleList.name}">00</td>
+                                <td th:text="${LiveScheduleList.description}">00</td>
+                                <td class="text-center" th:text="${#temporals.format(LiveScheduleList.startDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
+                                <td class="text-center" th:text="${#temporals.format(LiveScheduleList.endDateEntityData, 'yyyy-MM-dd HH:mm')}">modelName</td>
+                            </tr>
                             </table>
-                            <div class="mt-4">
-                                <a th:href="@{~/live/addData}" type="button" class="btn btn-info float-right">등록</a>
-                            </div>
+<!--                            <div class="mt-4">-->
+<!--                                <a th:href="@{~/liveSchedule/addData}" type="button" class="btn btn-info float-right">등록</a>-->
+<!--                            </div>-->
                         </div>
                         <div class="card-footer">
                             <div class="row" th:with="pageable = ${LiveScheduleList.getPageable()}">

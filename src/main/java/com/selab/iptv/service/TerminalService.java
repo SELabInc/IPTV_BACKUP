@@ -20,10 +20,10 @@ public interface TerminalService {
     List<TerminalDTO> getAllTerminalList(Long id);
     void remove(long id);
     void update(long id, TerminalDTO dto);
-
+    Page<Terminal> getTerminalSearchList(String searchKeyword, Pageable pageable);
     /*terminal group*/
-
     Optional<TerminalGroup> getTerminalGroup(long id);
+    List<TerminalGroup> getTerminalGroupName(List<Long> id);
     List<TerminalGroupDTO> getAllTerminalGroupDto();
     long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO);
     boolean isExistGroup(String name);
@@ -36,4 +36,5 @@ public interface TerminalService {
     void deleteGroupById(Long id);
     List<TerminalGroup> getAllTerminalGroupList();
     void setGroup(List<Long> terminalList, Long groupId);
+    Page<TerminalGroupDTO> getTerminalGroupSearchList(String searchKeyword, Pageable pageable);
 }

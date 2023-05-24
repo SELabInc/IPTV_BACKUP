@@ -16,16 +16,19 @@ public class ScheduleDTO {
 
     private List<String> templateIdList;
     private List<String> terminalGroupIdList;
+    private List<String> terminalGroupName;
     private String startDate;
     private String endDate;
     private String description;
     private String name;
+    private String color;
     private LocalDateTime registerDate;
+    private String isSucceed;
 
     private Long id;
     private Long templateListId;
-    private Long terminalGroupId;
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
     private Long type;
+    private String daysOfWeek;
 }

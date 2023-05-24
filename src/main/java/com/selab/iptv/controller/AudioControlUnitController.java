@@ -46,14 +46,20 @@ public class AudioControlUnitController {
 
     @GetMapping("/list")
     public ModelAndView getList(@RequestParam(defaultValue = "0") int page,
-                                @RequestParam(defaultValue = "10") int size) {
+                                @RequestParam(defaultValue = "10") int size,
+                                String searchKeyword) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC,"registerDate");
         ModelAndView modelAndView = new ModelAndView("audioControlUnit/list");
 
         Page<AudioControlUnit> pageData = audioControlUnitService.geAudioControlUnitList(pageable);
-
         Paginate paginate = new Paginate(pageData.getNumber(), pageData.getTotalPages());
+
+        if(searchKeyword == null){
+            pageData = audioControlUnitService.geAudioControlUnitList(pageable);
+        }else {
+            pageData = audioControlUnitService.getAudioControlSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("pageData", pageData);
         modelAndView.addObject("paginate", paginate);

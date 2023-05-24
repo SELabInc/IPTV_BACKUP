@@ -40,10 +40,20 @@ public class StreamingController {
     private final StreamingService streamingService;
 
     @GetMapping("/list")
-    public String list(@PageableDefault(size = 10, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable, Model model){
-        Page<StreamingDTO> StreamingPageList = streamingService.getAllStreamingPageList(pageable);
-        Paginate paginate = new Paginate(StreamingPageList.getNumber(), StreamingPageList.getTotalPages());
-        model.addAttribute("streamingList", StreamingPageList);
+    public String list(@PageableDefault(size = 10, sort = "registerDate", direction = Sort.Direction.DESC) Pageable pageable,
+                       String searchKeyword,
+                       Model model){
+
+        Page<StreamingDTO> streamingPageList = streamingService.getAllStreamingPageList(pageable);
+        Paginate paginate = new Paginate(streamingPageList.getNumber(), streamingPageList.getTotalPages());
+
+        if(searchKeyword == null){
+            streamingPageList = streamingService.getAllStreamingPageList(pageable);
+        }else {
+            streamingPageList = streamingService.getStreamingSearchList(searchKeyword, pageable);
+        }
+
+        model.addAttribute("streamingList", streamingPageList);
         model.addAttribute("paginate", paginate);
         return "streaming/list";
     };

@@ -130,7 +130,7 @@
                         <span class="visually-hidden">Loading...</span>
                     </button>
                     <button  id="cancelBtn" class="btn btn-danger float-right  mr-2" th:onclick="delete()">취소</button>
-                    <a th:href="@{~/live/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
+                    <a th:href="@{~/liveSchedule/list}" type="button" class="btn btn-info float-right mr-2">목록</a>
                 </div>
             </div>
 
@@ -151,7 +151,7 @@
             }
             $.ajax({
                 type : 'GET',
-                url : '/live/check?name='+name,
+                url : '/liveSchedule/check?name='+name,
                 data: name,
                 success : function(result){
                     if (result == 'ID_DUPLICATED') {
@@ -201,7 +201,7 @@
             $("#loadingBtn").show();
             $.ajax({
                 type: 'POST',
-                url: '/live/addData',
+                url: '/liveSchedule/addData',
                 dataType : 'json',
                 data : getScheduleData(streamingList,terminalGroupList,startDate,endDate,description),
                 success: function (result) {
@@ -211,7 +211,7 @@
                         type: "success",
                         closeOnClickOutside : false
                     }, function(){
-                        location.href = "/live/list";
+                        location.href = "/liveSchedule/list";
                     });
                 }
             })

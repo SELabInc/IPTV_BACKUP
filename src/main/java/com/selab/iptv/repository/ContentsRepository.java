@@ -19,4 +19,5 @@ public interface ContentsRepository extends JpaRepository<Content, Long> {
     List<Content> findByContentType(Integer optionType);
     Page<Content> findByContentType(int parseInt, Pageable paging);
     List<Content> findByContentTypeNotIn(List<Integer> asList);
+    Page<ContentDTO> findByNameContaining(String searchKeyword, Pageable pageable);
 }

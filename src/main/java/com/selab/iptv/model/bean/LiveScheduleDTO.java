@@ -14,19 +14,21 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LiveScheduleDTO {
-
-    private List<String> streamingList;
+    private List<String> streamingIdList;
     private List<String> terminalGroupIdList;
+    private List<String> terminalGroupName;
+
     private String startDate;
     private String endDate;
     private String description;
     private String name;
     private LocalDateTime registerDate;
-
+    private String color;
+    private String isSucceed;
+    private String streamingName;
     private Long id;
     private Long streamingId;
-    private Long terminalGroupId;
     private LocalDateTime startDateEntityData;
     private LocalDateTime endDateEntityData;
-
+    private String daysOfWeek;
 }

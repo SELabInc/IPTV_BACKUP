@@ -28,15 +28,15 @@ public class TtsServiceImpl implements TtsService {
     }
 
     @Override
-    public Page<TtsDTO> list(Pageable pageable) {
-        return ttsRepository.findAll(pageable).map(this::EntityToDTO);
+    public Page<TtsDTO> getAllTtsList(Pageable pageable) {
+        return ttsRepository.findAll(pageable).map(this::entityToDTO);
     }
 
     @Override
     public TtsDTO getTts(Long id) {
         Tts tts = ttsRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id)));
-        return EntityToDTO(tts);
+        return entityToDTO(tts);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class TtsServiceImpl implements TtsService {
 
     @Override
     public List<TtsDTO> getAllTtsDTO() {
-        return ttsRepository.findAll().stream().map(tts -> EntityToDTO(tts)).collect(Collectors.toList());
+        return ttsRepository.findAll().stream().map(tts -> entityToDTO(tts)).collect(Collectors.toList());
     }
 
 
@@ -76,7 +76,7 @@ public class TtsServiceImpl implements TtsService {
                 .build();
     }
 
-    TtsDTO EntityToDTO(Tts tts) {
+    TtsDTO entityToDTO(Tts tts) {
         return TtsDTO.builder()
                 .contents(tts.getContents())
                 .conversion(tts.getConversion())
@@ -87,5 +87,11 @@ public class TtsServiceImpl implements TtsService {
                 .description(tts.getDescription())
                 .registerDate(tts.getRegisterDate())
                 .build();
+    }
+
+    @Override
+    public Page<TtsDTO> getTtsSearchList(String searchKeyword, Pageable pageable) {
+        Page<Tts> ttsList = ttsRepository.findByNameContaining(searchKeyword, pageable);
+        return ttsList.map(tts -> entityToDTO(tts));
     }
 }

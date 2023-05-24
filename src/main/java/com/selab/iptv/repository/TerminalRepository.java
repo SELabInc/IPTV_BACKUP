@@ -14,7 +14,7 @@ import java.util.Optional;
 @Repository
 public interface TerminalRepository extends JpaRepository<Terminal, Long> {
     Optional<Terminal> findByName(String name);
-
+    Page<Terminal> findByNameContaining(String searchKeyword, Pageable pageable);
     Page<Terminal> findAllBy(Pageable pageable);
     List<Terminal> findByTerminalGroupId(Long id);
     @Modifying

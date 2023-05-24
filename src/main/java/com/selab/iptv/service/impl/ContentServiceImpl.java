@@ -145,4 +145,9 @@ public class ContentServiceImpl implements ContentService {
         return part;
     }
 
+
+    @Override
+    public Page<ContentDTO> getContentSearchList(String searchKeyword, Pageable pageable) {
+        return contentsRepository.findByNameContaining(searchKeyword, pageable);
+    }
 }

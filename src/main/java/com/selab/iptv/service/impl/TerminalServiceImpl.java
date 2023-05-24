@@ -115,6 +115,7 @@ public class TerminalServiceImpl implements TerminalService {
 
     @Override
     public Optional<TerminalGroup> getTerminalGroup(long id) {
+
         return terminalGroupRepository.findById(id);
     }
 
@@ -123,6 +124,12 @@ public class TerminalServiceImpl implements TerminalService {
         List<TerminalGroup> terminalGroupList = terminalGroupRepository.findAll();
         return terminalGroupList.stream().map(TerminalGroupDTO::new).collect(Collectors.toList());
     }
+
+    @Override
+    public List<TerminalGroup> getTerminalGroupName(List<Long> id) {
+        return terminalGroupRepository.findByIdIn(id);
+    }
+
 
     @Override
     public long addTerminalGroupData(TerminalGroupDTO terminalGroupDTO) {
@@ -232,5 +239,13 @@ public class TerminalServiceImpl implements TerminalService {
         return new TerminalDTO(terminal);
     }
 
+    public Page<Terminal> getTerminalSearchList(String searchKeyword, Pageable pageable){
+        return terminalRepository.findByNameContaining(searchKeyword, pageable);
+    }
+
+    @Override
+    public Page<TerminalGroupDTO> getTerminalGroupSearchList(String searchKeyword, Pageable pageable) {
+        return terminalGroupRepository.findByNameContaining(searchKeyword, pageable);
+    }
 }
 

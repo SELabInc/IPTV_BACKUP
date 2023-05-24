@@ -26,14 +26,14 @@ public class StreamingServiceImpl implements StreamingService {
 
     @Override
     public Page<StreamingDTO> getAllStreamingPageList(Pageable pageable) {
-        return streamingRepository.findAll(pageable).map(list -> EntityToDTO(list));
+        return streamingRepository.findAll(pageable).map(list -> entityToDTO(list));
     }
 
     @Override
     public StreamingDTO getStreaming(long id) {
         Streaming streaming = streamingRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("user(id: %s) not exist", id)));
-        return EntityToDTO(streaming);
+        return entityToDTO(streaming);
     }
 
     @Override
@@ -62,11 +62,11 @@ public class StreamingServiceImpl implements StreamingService {
 
     @Override
     public List<StreamingDTO> getAllTtsDTO() {
-        return streamingRepository.findAll().stream().map(streaming -> EntityToDTO(streaming)).collect(Collectors.toList());
+        return streamingRepository.findAll().stream().map(streaming -> entityToDTO(streaming)).collect(Collectors.toList());
     }
 
 
-    StreamingDTO EntityToDTO(Streaming streaming){
+    StreamingDTO entityToDTO(Streaming streaming){
         return StreamingDTO.builder()
                 .id(streaming.getId())
                 .name(streaming.getName())
@@ -87,5 +87,11 @@ public class StreamingServiceImpl implements StreamingService {
                 .protocol(streamingDTO.getProtocol())
                 .port(streamingDTO.getPort())
                 .build();
+    }
+
+    @Override
+    public Page<StreamingDTO> getStreamingSearchList(String searchKeyword, Pageable pageable) {
+        Page<Streaming> streamingList = streamingRepository.findByNameContaining(searchKeyword, pageable);
+        return streamingList.map(streaming -> entityToDTO(streaming));
     }
 }

@@ -11,11 +11,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -62,12 +60,19 @@ public class TtsController {
 
     @GetMapping("/list")
     public ModelAndView list(@RequestParam(defaultValue = "0") int page,
-                       @RequestParam(defaultValue = "10") int size) {
+                             @RequestParam(defaultValue = "10") int size,
+                             String searchKeyword) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
         ModelAndView modelAndView = new ModelAndView("tts/list");
 
-        Page<TtsDTO> ttsList = ttsService.list(pageable);
+        Page<TtsDTO> ttsList = ttsService.getAllTtsList(pageable);
         Paginate paginate = new Paginate(ttsList.getNumber(), ttsList.getTotalPages());
+
+        if (searchKeyword == null) {
+            ttsList = ttsService.getAllTtsList(pageable);
+        } else {
+            ttsList = ttsService.getTtsSearchList(searchKeyword, pageable);
+        }
 
         modelAndView.addObject("paginate", paginate);
         modelAndView.addObject("ttsList", ttsList);
@@ -89,7 +94,7 @@ public class TtsController {
         try {
             ttsService.update(ttsDTO);
             return new ResponseEntity<>("update 성공", HttpStatus.OK);
-        }catch (Exception e) {
+        } catch (Exception e) {
             return new ResponseEntity<>("update 실패" + e, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

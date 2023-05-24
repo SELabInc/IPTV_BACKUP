@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -39,12 +40,11 @@ class TelevisionControlUnitControllerTest {
 
     @Test
     void dateTest() {
-        String strDate = "2022-11-22T10:19";
 
-        LocalDateTime loc = LocalDateTime.parse(strDate);
+        LocalDateTime today = LocalDateTime.now().plusDays(6);
+        DayOfWeek dayOfWeek = today.getDayOfWeek();
 
-        Instant instant = loc.toInstant(ZoneOffset.UTC);
-//        DateTimeFormatter f = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.KOREA);
-//        LocalDateTime ldt = LocalDateTime.parse(dto.getStartDate(), f);
+        int dayOfWeekNumber = dayOfWeek.getValue();
+        System.out.println(dayOfWeekNumber);  // 1 월 2 화 3 수 4 목 5 금 6 토 7 일
     }
 }
