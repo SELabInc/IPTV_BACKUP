@@ -34,7 +34,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .and()
             .formLogin()
             .loginPage("/login")
-            .defaultSuccessUrl("/approval")
+            .defaultSuccessUrl("/")
             .failureForwardUrl("/loginFail")
             .usernameParameter("username")
         .and()
