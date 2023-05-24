@@ -6,11 +6,10 @@ import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.servlet.ModelAndView;
-
-import javax.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.RequestParam;
 import java.security.Principal;
 import java.util.Optional;
 
@@ -23,13 +22,13 @@ public class LoginController {
     private UserService userService;
 
     @GetMapping("/login")
-    public ModelAndView getSignIn(boolean fail) {
-        ModelAndView modelAndView = new ModelAndView("login");
+    public void getLogin(Model model, @RequestParam(name = "fail", defaultValue = "false") boolean fail) {
+        String message = null;
         if (fail) {
-            modelAndView.addObject("message", "incorrect username or password.");
+            message = "로그인 정보가 올바르지 않습니다";
         }
 
-        return modelAndView;
+        model.addAttribute("message", message);
     }
 
     @GetMapping("/logout")
@@ -42,24 +41,19 @@ public class LoginController {
         return "redirect:/login?fail=true";
     }
 
+
     @GetMapping("/accessDenied")
     public void getAccessDenied() {
 
     }
 
     @GetMapping("/approval")
-    public ModelAndView userApproval(Principal principal, HttpServletRequest request) {
-        ModelAndView modelAndView = new ModelAndView();
-
+    public String userApproval(Principal principal){
         Optional<User> userApproval =  userService.getUser(principal.getName());
-
-        if(userApproval.get().getApproval() == Long.valueOf(0)){
-            modelAndView.setViewName("approval");
-            return modelAndView;
+        if(userApproval.get().getApproval() == 0){
+            return "redirect:/approval";
         }
-        modelAndView.setViewName("index");
-
-        return modelAndView;
+        return "forward:/";
     }
 
 }
