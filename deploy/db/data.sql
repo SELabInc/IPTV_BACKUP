@@ -82,9 +82,9 @@ FROM `UserGroup`
 WHERE Name = 'NONE'
 ;
 
-INSERT INTO IptvDB.Tv (Id, Name, Brand, ModelName, PowerOffData, PowerOnData, PowerReData, ChannelData, ChannelReData, InputData, InputReData, VolumeData, VolumeReData, RegisterDate, `Level`, Temp2, Temp3) VALUES(1, 'default value', 'LG', 'default value', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, now(), '0.5V', NULL, NULL);
+INSERT INTO IptvDB.Tv (Name, Brand, ModelName, PowerOffData, PowerOnData, PowerReData, ChannelData, ChannelReData, InputData, InputReData, VolumeData, VolumeReData, RegisterDate, `Level`, Temp2, Temp3) VALUES('default value', 'LG', 'default value', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, now(), '0.5V', NULL, NULL);
 
-INSERT INTO IptvDB.TelevisionControlUnitGroup (Id, Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES(1, '그룹없음', '그룹없음', now(), NULL, NULL, NULL);
+INSERT INTO IptvDB.TelevisionControlUnitGroup (Id, Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES('그룹없음', '그룹없음', now(), NULL, NULL, NULL);
 
 
 
@@ -107,7 +107,9 @@ INSERT INTO IptvDB.`Type`(Description, Name)VALUES(NULL, '가로2분할');
 INSERT INTO IptvDB.`Type`(Description, Name)VALUES(NULL, '세로2분할');
 INSERT INTO IptvDB.`Type`(Description, Name)VALUES(NULL, '3분할');
 
-INSERT INTO IptvDB.TerminalGroup (Id, Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES(1, '그룹없음', '그룹없음', now(), NULL, NULL, NULL);
+INSERT INTO IptvDB.TerminalGroup (Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES('그룹없음', '그룹없음', now(), NULL, NULL, NULL);
 
-INSERT INTO IptvDB.AudioControlUnit (Id, Name, Description, PortName, BaudRate, DataBit, ParityBit, StopBit, RegisterDate, Temp1, Temp2, Temp3) VALUES(1, 'default value', 'default value', 'COM1', 1200, NULL, NULL, NULL, now(), NULL, NULL, NULL);
+INSERT INTO IptvDB.AudioControlUnit (Name, Description, PortName, BaudRate, DataBit, ParityBit, StopBit, RegisterDate, Temp1, Temp2, Temp3) VALUES('default value', 'default value', 'COM1', 1200, NULL, NULL, NULL, now(), NULL, NULL, NULL);
 
+INSERT INTO IptvDB.Monitor (TerminalId, ScheduleName, TVStatus, LED1, LED2, Cpu, Tcpu, Tram, Uram, Tstorage, Ustorage, Status, UpdateDate) VALUES (1, "client-01", null,null,null,100, 0, 80,20,50,50,1,now());
+INSERT INTO IptvDB.Monitor (TerminalId, ScheduleName, TVStatus, LED1, LED2, Cpu, Tcpu, Tram, Uram, Tstorage, Ustorage, Status, UpdateDate) VALUES (2, "schedule-021", null,null,null,100, 0, 20,80,90,10,0,now());
