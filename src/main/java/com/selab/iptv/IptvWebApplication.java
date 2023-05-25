@@ -5,9 +5,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
@@ -18,7 +19,7 @@ import java.util.TimeZone;
 @EnableScheduling
 //@EnableAspectJAutoProxy
 @SpringBootApplication
-public class IptvWebApplication {
+public class IptvWebApplication extends SpringBootServletInitializer {
 
     @Value("${spring.profiles.active:null}")
     private String activeProfile;
@@ -53,6 +54,11 @@ public class IptvWebApplication {
     @Bean
     public ApplicationRunner getApplicationRunner() {
         return new ApplicationInitializer();
+    }
+
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+        return application.sources(IptvWebApplication.class);
     }
 
     public static void main(String[] args) {

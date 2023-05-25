@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`MP3Schedule` (
 -- Table `IptvDB`.`Monitor`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `IptvDB`.`Monitor` (
-    `Id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+    `Index` BIGINT(20) NOT NULL AUTO_INCREMENT,
     `TerminalId` BIGINT(20) NULL DEFAULT NULL,
     `ScheduleName` VARCHAR(100) NULL DEFAULT NULL,
     `TVStatus` INT(11) NULL DEFAULT NULL COMMENT '0 이면 Off, 1이면 On',

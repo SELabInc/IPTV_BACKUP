@@ -13,7 +13,7 @@
     <groupId>com.selab</groupId>
     <artifactId>iptv</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-
+    <packaging>war</packaging>
     <name>iptv</name>
     <description>selab iptv project</description>
 
@@ -36,6 +36,12 @@
     </repositories>
 
     <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Modules Start -->
         <dependency>
             <groupId>com.selab</groupId>
