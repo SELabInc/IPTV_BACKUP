@@ -66,8 +66,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 
     @Override
     public void addSchedule(ScheduleDTO dto) {
-        LocalDateTime start = LocalDateTime.parse(dto.getStartDate());
-        Schedule schedule = new Schedule().builder().isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
+        Schedule schedule = Schedule.builder().isSucceed("F").description(dto.getDescription()).startDate(LocalDateTime.parse(dto.getStartDate()))
                 .endDate(LocalDateTime.parse(dto.getEndDate())).registerDate(LocalDateTime.now()).daysOfWeek(dto.getDaysOfWeek())
                 .templateId(Long.valueOf(dto.getTemplateIdList().get(0))).name(dto.getName()).color(dto.getColor()).build();
         Long scheduleId = scheduleRepository.save(schedule).getId();
@@ -75,6 +74,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         insertTerminalGroupIdForSchedule(scheduleId, dto);
 
         //TODO  api 연동 isSucceed 컬럼 api 응답 정상일때 Y로 변경 (응답값을 알아야함)
+//        LocalDateTime start = LocalDateTime.parse(dto.getStartDate());
 //        HttpClient client = HttpClient.create()
 //                .responseTimeout(Duration.ofSeconds(1));
 //        apiClient = WebClient.builder()
@@ -96,11 +96,14 @@ public class ScheduleServiceImpl implements ScheduleService {
     }
 
     private void insertTerminalGroupIdForSchedule(Long scheduleId, ScheduleDTO dto) {
-        for (int i = 0; i < dto.getTerminalGroupIdList().size(); i++) {
-            TerminalGroupForSchedule terminalGroupForSchedule = new TerminalGroupForSchedule().builder()
+        List<String> terminalGroupIdList = dto.getTerminalGroupIdList();
+
+        for (String terminalGroupId : terminalGroupIdList) {
+            TerminalGroupForSchedule terminalGroupForSchedule = TerminalGroupForSchedule.builder()
                     .groupId(scheduleId)
-                    .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
+                    .terminalGroupId(Long.valueOf(terminalGroupId))
                     .registerDate(Instant.now()).build();
+
             terminalGroupForScheduleRepository.save(terminalGroupForSchedule);
         }
     }
@@ -118,12 +121,7 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Transactional
     public void updateSchedule(String name, ScheduleDTO dto) {
         Schedule schedules = scheduleRepository.findAllByName(name);
-        schedules.setColor(dto.getColor());
-        schedules.setDescription(dto.getDescription());
-        schedules.setName(dto.getName());
-        schedules.setDaysOfWeek(dto.getDaysOfWeek());
-        schedules.setStartDate(LocalDateTime.parse(dto.getStartDate()));
-        schedules.setEndDate(LocalDateTime.parse(dto.getEndDate()));
+        schedules.changeInfo(dto);
         scheduleRepository.save(schedules);
     }
 

@@ -1,5 +1,6 @@
 package com.selab.iptv.model.bean;
 
+import com.selab.iptv.model.entity.TTSSchedule;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -31,4 +32,10 @@ public class TTSScheduleDTO {
     private String ttsName;
     private String color;
     private String daysOfWeek;
+
+    public static TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule) {
+        return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).daysOfWeek(ttsSchedule.getDaysOfWeek())
+                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
+                .name(ttsSchedule.getName()).isSucceed(ttsSchedule.getIsSucceed()).registerDate(ttsSchedule.getRegisterDate()).color(ttsSchedule.getColor()).build();
+    }
 }

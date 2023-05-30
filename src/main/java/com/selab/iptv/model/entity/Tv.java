@@ -5,20 +5,15 @@ import lombok.*;
 import org.hibernate.annotations.DynamicInsert;
 
 import javax.persistence.*;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
-@Builder
-@AllArgsConstructor
-@NoArgsConstructor
 @Getter
-@Setter
 @Entity
+@Setter
 @DynamicInsert
+@Builder @AllArgsConstructor(access = AccessLevel.PROTECTED) @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Tv {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,32 +28,14 @@ public class Tv {
 
     @Column(name = "ModelName", length = 50)
     private String modelName;
-
-    @Column(name = "PowerOffData")
     private Integer powerOffData;
-
-    @Column(name = "PowerOnData")
     private Integer powerOnData;
-
-    @Column(name = "PowerReData")
     private Integer powerReData;
-
-    @Column(name = "ChannelData")
     private Integer channelData;
-
-    @Column(name = "ChannelReData")
     private Integer channelReData;
-
-    @Column(name = "InputData")
     private Integer inputData;
-
-    @Column(name = "InputReData")
     private Integer inputReData;
-
-    @Column(name = "VolumeData")
     private Integer volumeData;
-
-    @Column(name = "VolumeReData")
     private Integer volumeReData;
 
     @Column(name = "RegisterDate", nullable = false)

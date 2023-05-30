@@ -48,7 +48,7 @@ public class TerminalServiceImpl implements TerminalService {
     @Override
     public Page<TerminalGroupDTO> getAllTerminalGroupList(Pageable pageable) {
         Page<TerminalGroup> groupList = terminalGroupRepository.findAllBy(pageable);
-        return groupList.map(group -> new TerminalGroupDTO(group));
+        return groupList.map(TerminalGroupDTO::new);
     }
 
     @Override
