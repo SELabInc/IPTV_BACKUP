@@ -56,17 +56,26 @@
                                 <tr th:each="pageData : ${pageData.getContent()}">
                                     <td th:text="${pageData.id}">00</td>
                                     <td><a th:href="${'/contents/management/' + pageData.id}"
-                                           th:text="${pageData.name}">jinnyryu</a></td>
+                                           th:text="${pageData.title}">jinnyryu</a></td>
                                     <td th:text="${pageData.description}">brand</td>
-                                    <td th:if="${pageData.contentType == 1}">video</td>
-                                    <td th:if="${pageData.contentType == 2}">image</td>
-                                    <td th:if="${pageData.contentType == 3}">url</td>
-                                    <td th:if="${pageData.contentType == 4}">text</td>
-                                    <td th:if="${pageData.contentType == 5}">mp3</td>
-                                    <td th:if="${pageData.sec != null}" th:text="${pageData.sec}">mp3</td>
-                                    <td th:if="${pageData.sec == null}"> - </td>
-                                    <td th:text="${pageData.viewPageContentSize}">brand</td>
+                                    <th:block th:switch="${pageData.type}">
+                                        <th:block th:case="image">
+                                            <td>이미지</td>
+                                        </th:block>
+                                        <th:block th:case="video">
+                                            <td>동영상</td>
+                                        </th:block>
+                                        <th:block th:case="text">
+                                            <td>Text</td>
+                                        </th:block>
+                                        <th:block th:case="mp3">
+                                            <td>mp3</td>
+                                        </th:block>
+                                    </th:block>
+                                    <td th:text="${pageData.sec != null ? pageData.sec + '초' : '-'}"></td>
+                                    <td th:text="${pageData.resultSize != null ? pageData.resultSize : '-'}"></td>
                                     <td class="col-md-2" th:text="${#temporals.format(pageData.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
+                                </tr>
                                 </tr>
                                 </tbody>
                             </table>

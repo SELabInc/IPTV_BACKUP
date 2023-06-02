@@ -2,10 +2,15 @@ package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.entity.Content;
-import com.selab.iptv.repository.ContentsRepository;
+import com.selab.iptv.repository.ContentRepository;
 import com.selab.iptv.service.ContentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jcodec.api.FrameGrab;
+import org.jcodec.api.JCodecException;
+import org.jcodec.common.io.NIOUtils;
+import org.jcodec.common.model.Picture;
+import org.jcodec.scale.AWTUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -13,7 +18,18 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -26,42 +42,182 @@ import static java.time.LocalDateTime.now;
 @RequiredArgsConstructor
 public class ContentServiceImpl implements ContentService {
 
-    private final ContentsRepository contentsRepository;
-    private final fileUploader fileUploader;
-    @Value("${config.share-drive.auth.id}")
-    private String shareDriveLoginId;
+    @Value("${upload.location}")
+    private String uploadPath;
 
-    @Value("${config.share-drive.auth.password}")
-    private String shareDriveLoginPassword;
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "images";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "videos";
+    private final String SHARE_DRIVE_ROOT_DIRECTORY_MP3 = "mp3";
+
+    private final ContentRepository contentRepository;
+
+    public List<File> uploadFiles(List<MultipartFile> files, ContentDTO dto) throws IOException {
+        List<File> result = new ArrayList<>();
+
+        for (MultipartFile file : files) {
+            if (file != null) {
+                InputStream inputStream = file.getInputStream();
+                String fileName = file.getOriginalFilename();
+                File savedFile = uploadFile(inputStream, fileName, dto);
+                result.add(savedFile);
+            } else {
+                result.add(null);
+            }
+        }
+
+        return result;
+    }
+
+    public File uploadFile(InputStream inputStream, String fileName, ContentDTO dto) throws IOException {
+        String dailySavedPath = getDailySavedPath(dto.getType());
+        boolean fileExists = (inputStream != null) && (inputStream.available() > 0);
+        File savedFilePath = null;
+
+        if (fileExists) {
+            savedFilePath = saveFile(inputStream, fileName, dailySavedPath);
+            if (isVideoFile(dto.getType())) {
+                createVideoThumbnail(savedFilePath.toPath(), dailySavedPath);
+            }
+        }
+
+        Content content = createContent(dto, savedFilePath, dailySavedPath, fileExists);
+        contentRepository.save(content);
+
+        return savedFilePath;
+    }
+
+    private Content createContent(ContentDTO dto, File savedFilePath, String dailySavedPath, boolean fileExists) {
+        Content.ContentBuilder contentBuilder = Content.builder()
+                .title(dto.getTitle())
+                .description(dto.getDescription())
+                .type(dto.getType())
+                .text(dto.getText())
+                .registerDate(now());
+
+        if (fileExists) {
+            int fileSize = (int) savedFilePath.length();
+            String fileName = savedFilePath.getName();
+
+            int uploadIndex = dailySavedPath.indexOf("/upload");
+            if (uploadIndex >= 0) {
+                dailySavedPath = dailySavedPath.substring(uploadIndex);
+            }
+
+            contentBuilder
+                    .fileName(fileName)
+                    .savedPath(dailySavedPath)
+                    .sec(dto.getSec())
+                    .size(fileSize);
+
+            if (dto.getType().equals("video")) {
+                String thumbnailPath = getThumbnailPath(savedFilePath.toPath(), dailySavedPath);
+                contentBuilder.thumbnailPath(thumbnailPath);
+            }
+        }
+
+        return contentBuilder.build();
+    }
+
+    private File saveFile(InputStream inputStream, String fileName, String dailySavedPath) throws IOException {
+        if (inputStream == null) {
+            return null;
+        }
+
+        File folder = new File(dailySavedPath);
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+
+        Path filePath = Paths.get(dailySavedPath, fileName);
+        Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+
+        return filePath.toFile();
+    }
 
 
-    @Value("${config.share-drive.address}")
-    private String shareDriveAddress;
+    private String getDailySavedPath(String fileType) {
+        LocalDate currentDate = LocalDate.now();
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
 
-    @Value("${config.share-drive.domain}")
-    private String shareDriveDomain;
+        StringBuilder pathBuilder = new StringBuilder();
+        pathBuilder.append(uploadPath);
+
+        if (fileType.equals("image")) {
+            pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES);
+        } else if (fileType.equals("video")) {
+            pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO);
+        } else if (fileType.equals("mp3")) {
+            pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_MP3);
+        }
+
+        pathBuilder.append('/').append(dateFormatter.format(currentDate));
+
+        return pathBuilder.toString();
+    }
+
+    private void createVideoThumbnail(Path videoFilePath, String dailySavedPath) throws IOException {
+        Path thumbnailFolderPath = Paths.get(dailySavedPath, "thumbnail");
+        Files.createDirectories(thumbnailFolderPath);
+
+        String thumbnailFileName = getThumbnailFileName(videoFilePath);
+        Path thumbnailFilePath = thumbnailFolderPath.resolve(thumbnailFileName);
+
+        File videoFile = videoFilePath.toFile();
+        File thumbnailFile = thumbnailFilePath.toFile();
+
+        generateThumbnailImage(videoFile, thumbnailFile);
+    }
+
+    private void generateThumbnailImage(File videoFile, File thumbnailFile) throws IOException {
+        FrameGrab grab = null;
+        try {
+            grab = FrameGrab.createFrameGrab(NIOUtils.readableFileChannel(String.valueOf(videoFile)));
+        } catch (JCodecException e) {
+        }
+        Picture thumbnailImage = grab.getNativeFrame();
+
+        BufferedImage bufferedImage = AWTUtil.toBufferedImage(thumbnailImage);
+        ImageIO.write(bufferedImage, "jpg", thumbnailFile);
+    }
+
+    private String getThumbnailFileName(Path videoFilePath) {
+        String originalFileName = videoFilePath.getFileName().toString();
+        String thumbnailFileName = originalFileName.substring(0, originalFileName.lastIndexOf(".")) + "_thumbnail.jpg";
+        return thumbnailFileName;
+    }
+
+    private String getThumbnailPath(Path videoFilePath, String dailySavedPath) {
+        String thumbnailFileName = getThumbnailFileName(videoFilePath);
+        String thumbnailPath = dailySavedPath + "/thumbnail/" + thumbnailFileName;
+        return thumbnailPath;
+    }
+
+    private boolean isVideoFile(String type) {
+        return type != null && type.equalsIgnoreCase("video");
+    }
 
     @Override
     public boolean isExist(String name) {
-        return  contentsRepository.findByName(name).isPresent();
+        return contentRepository.findByTitle(name).isPresent();
     }
 
     @Override
     public Page<ContentDTO> getAllContentNotInMp3(Pageable pageable) {
-        List<Content> byContentTypeNotIn = contentsRepository.findByContentTypeNotIn(Arrays.asList(5));
-        Page<Content> notInMp3TypePage = new PageImpl<>(byContentTypeNotIn,pageable,byContentTypeNotIn.size());
+        List<Content> byContentTypeNotIn = contentRepository.findByTypeNotIn(Arrays.asList("Mp3"));
+        Page<Content> notInMp3TypePage = new PageImpl<>(byContentTypeNotIn, pageable, byContentTypeNotIn.size());
         return notInMp3TypePage.map(contentData -> new ContentDTO(contentData));
     }
 
     @Override
     public Page<ContentDTO> getAllContent(Pageable pageable) {
-        Page<Content> contents = contentsRepository.findAllBy(pageable);
+        Page<Content> contents = contentRepository.findAllBy(pageable);
         return contents.map(contentData -> new ContentDTO(contentData));
     }
+
     @Override
     public ContentDTO getContentData(Long id) {
-        Optional<Content> optionalContent = contentsRepository.findById(id);
-        if(!optionalContent.isPresent()){
+        Optional<Content> optionalContent = contentRepository.findById(id);
+        if (!optionalContent.isPresent()) {
             return new ContentDTO();
         }
         Content content = optionalContent.get();
@@ -75,79 +231,96 @@ public class ContentServiceImpl implements ContentService {
                 .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).fileExtension("자막").build();
         return contentsRepository.save(content).getId();
     }
-
+  
     @Override
-    public void deleteContent(Long id){
-        Optional<Content> contentOptional = contentsRepository.findById(id);
-        if(contentOptional.isPresent()){
-            if( contentOptional.get().getFilePath() != null || contentOptional.get().getThumbFilePath() != null){
-                fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
-                fileUploader.deleteFileToShareDrive(contentOptional.get().getFilePath());
+    public void deleteContent(Long id) {
+        Optional<Content> contentOptional = contentRepository.findById(id);
+        if (contentOptional.isPresent()) {
+            String savedPath = contentOptional.get().getSavedPath().substring("/upload".length());
+            String fileName = contentOptional.get().getFileName();
+            String thumbnailPath = contentOptional.get().getThumbnailPath();
+
+            if(thumbnailPath != null && fileName != null){
+                File file = new File(uploadPath + savedPath + "/" + fileName);
+                File thumbnailFile = new File(uploadPath + thumbnailPath.substring("/upload".length()));
+                if (thumbnailFile.exists()) {
+                    file.delete();
+                    thumbnailFile.delete();
+                }
+            } else {
+                File file = new File(uploadPath + savedPath + "/" + fileName);
+                if (file.exists()) {
+                    file.delete();
+                }
             }
-            contentsRepository.deleteById(id);
+
+            contentRepository.deleteById(id);
         }
     }
 
     @Override
     public void updateContent(MultipartFile image, ContentDTO dto) throws IOException {
-        Optional<Content> contentOptional = contentsRepository.findById(dto.getId());
+        Optional<Content> contentOptional = contentRepository.findById(dto.getId());
         if (contentOptional.isPresent()) {
             Content content = contentOptional.get();
             content.setSec(dto.getSec());
             content.setDescription(dto.getDescription());
             content.setText(dto.getText());
             content.setRegisterDate(now());
-            contentsRepository.save(content);
-            if(image != null){
-                fileUploader.deleteFileToShareDrive(contentOptional.get().getThumbFilePath());
-                fileUploader.saveImage(image,contentOptional.get().getId());
-            }
+            contentRepository.save(content);
             log.info("image is empty");
         }
     }
 
     @Override
     public List<ContentDTO> getMp3TypeContentDto() {
-        return contentsRepository.findByContentType(5).stream().map(content -> new ContentDTO(content)).collect(Collectors.toList());
+        return contentRepository.findByType("mp3").stream().map(content -> new ContentDTO(content)).collect(Collectors.toList());
     }
 
-    public ContentDTO entityToDTO(Content content){
+    public ContentDTO entityToDTO(Content content) {
         return new ContentDTO(content);
     }
 
     public String setType(String type) {
-
-        String subtitle = "";
-        if (type.equals("1")) {
-            subtitle = "전체화면";
-        } else if (type.equals("2")) {
-            subtitle = "세로2분할";
-        } else if (type.equals("3")) {
-            subtitle = "가로2분할";
-        } else {
-            subtitle = "3분할";
+        String subtitle;
+        switch (type) {
+            case "1":
+                subtitle = "전체화면";
+                break;
+            case "2":
+                subtitle = "가로2분할";
+                break;
+            case "3":
+                subtitle = "세로2분할";
+                break;
+            default:
+                subtitle = "3분할";
+                break;
         }
         return subtitle;
     }
 
-
     public String setPart(String value) {
-
-        String part = "";
-        if (value.equals("option1value")) {
-            part = "영역1 컨텐츠 ";
-        } else if (value.equals("option2value")) {
-            part = "영역2 컨텐츠 ";
-        } else if (value.equals("option3value")) {
-            part = "영역3 컨텐츠 ";
+        String part;
+        switch (value) {
+            case "option1value":
+                part = "영역1 컨텐츠";
+                break;
+            case "option2value":
+                part = "영역2 컨텐츠";
+                break;
+            case "option3value":
+                part = "영역3 컨텐츠";
+                break;
+            default:
+                part = "";
+                break;
         }
-
         return part;
     }
 
-
     @Override
     public Page<ContentDTO> getContentSearchList(String searchKeyword, Pageable pageable) {
-        return contentsRepository.findByNameContaining(searchKeyword, pageable);
+        return contentRepository.findByTitleContaining(searchKeyword, pageable);
     }
 }

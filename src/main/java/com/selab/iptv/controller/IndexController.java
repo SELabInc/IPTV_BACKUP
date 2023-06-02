@@ -33,7 +33,6 @@ public class IndexController {
     private final UserService userService;
     private final TerminalService terminalService;
     private final MonitorService monitorService;
-    private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "iptv-contents/monitor";
 
 
     @RequestMapping("/")

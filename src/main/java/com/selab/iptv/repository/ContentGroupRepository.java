@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.Optional;
 
 public interface ContentGroupRepository extends JpaRepository<ContentGroup, Long> {
-    @Query(value = "SELECT GroupId FROM ContentGroup cg  ORDER BY GroupId  DESC LIMIT 1;", nativeQuery = true)
-    Optional<Integer> getLastGroupId();
+    @Query(value = "SELECT TemplatePartId FROM ContentGroup cg  ORDER BY TemplatePartId  DESC LIMIT 1;", nativeQuery = true)
+    Optional<Integer> getLastTemplatePartId();
+
 }

@@ -111,7 +111,7 @@
                                             <img id="monitorImage" style="width: 400px; height: 225px;"/>
                                         </div>
                                         <div class="col-3 card-body table-responsive p-2">
-                                            <div class="btn-group-vertical">
+                                            <div class="btn-group-vertical float-right">
                                                     <button type="button" class="btn btn-default" onclick="callingManipulation('REBOOT')" value="REBOOT">REBOOT</button>
                                                     <button type="button" class="btn btn-default" onclick="callingManipulation('TVON')" value="TVON">TVON</button>
                                                     <button type="button" class="btn btn-default" onclick="callingManipulation('TVOFF')" value="TVOFF">TVOFF</button>
@@ -125,13 +125,22 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-4 m-0 p-0 pb-2">
+                                            <div class="text-center">CPU</div>
+                                            <div>
                                             <canvas id="cpu" width="60vw" height="40vh"></canvas>
+                                            </div>
                                         </div>
                                         <div class="col-4 m-0 p-0 pb-2">
+                                            <div class="text-center">RAM</div>
+                                            <div>
                                         <canvas id="ram" width="60vw" height="40vh"></canvas>
+                                            </div>
                                         </div>
                                         <div class="col-4 m-0 p-0 pb-2">
+                                            <div class="text-center">Storage</div>
+                                            <div>
                                             <canvas id="storage" width="60vw" height="40vh"></canvas>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

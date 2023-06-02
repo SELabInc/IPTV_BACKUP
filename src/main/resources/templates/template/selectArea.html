@@ -56,7 +56,7 @@
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template2" value="2">
+                                                <p><input type="radio" name="templateSample" id="template2" value="3">
                                                     세로 2분할</p>
                                                 <img th:src="@{/img/templateSample2.png}" class="w-100">
                                             </div>
@@ -67,7 +67,7 @@
                                     <div class="card card-primary card-outline text-center">
                                         <label>
                                             <div class="card-body ">
-                                                <p><input type="radio" name="templateSample" id="template2-1" value="3">
+                                                <p><input type="radio" name="templateSample" id="template2-1" value="2">
                                                     가로 2분할</p>
                                                 <img th:src="@{/img/templateSample3.png}" class="w-100">
                                             </div>
@@ -96,22 +96,8 @@
 <th:block layout:fragment="pageCustomScript">
     <script th:inline="javascript">
         $('input[type=radio][name=templateSample]').click(function () {
-            if (this.value == "1") {
-
-                $("#typeValue").attr("value", "1");
-
-            } else if (this.value == "2") {
-
-                $("#typeValue").attr("value", "2");
-
-            } else if (this.value == "3") {
-
-                $("#typeValue").attr("value", "3");
-
-            } else if (this.value == "4") {
-                $("#typeValue").attr("value", "4");
-
-            }
+            var value = $(this).val();
+            $("#typeValue").val(value);
         });
         function clear(){
             $("#option1").removeClass( 'disabled' );
