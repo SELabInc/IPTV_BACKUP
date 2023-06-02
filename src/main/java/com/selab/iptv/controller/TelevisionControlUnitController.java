@@ -49,8 +49,7 @@ public class TelevisionControlUnitController {
     @GetMapping("/tvBrand")
     @ResponseBody
     public List<Tv> getTvModels(String brand) {
-        List<Tv> resultValue = tvService.getTvModelList(brand);
-        return resultValue;
+        return tvService.getTvModelList(brand);
     }
 
     @GetMapping("/list")

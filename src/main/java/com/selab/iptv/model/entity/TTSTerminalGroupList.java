@@ -1,10 +1,12 @@
 package com.selab.iptv.model.entity;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,14 +26,11 @@ public class TTSTerminalGroupList {
     @Column(name = "Description", length = 300)
     private String description;
 
-    @Column(name = "TerminalGroupForScheduleGroupId")
     private Long terminalGroupForScheduleGroupId;
 
     @NotNull
-    @Column(name = "TTSScheduleId", nullable = false)
     private Long ttsScheduleId;
 
     @NotNull
-    @Column(name = "RegisterDate", nullable = false)
     private LocalDateTime registerDate;
 }

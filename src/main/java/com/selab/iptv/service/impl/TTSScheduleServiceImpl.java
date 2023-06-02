@@ -20,6 +20,8 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static com.selab.iptv.model.bean.TTSScheduleDTO.entityToDto;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -31,13 +33,8 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     private final TTSScheduleRepository ttsScheduleRepository;
     private final TTSTerminalGroupListRepository ttsTerminalGroupListRepo;
     private final TerminalGroupForTTSScheduleRepository terminalGroupForTTSScheduleRepository;
-    private final TerminalService terminalGroupService;
+    private final TerminalService terminalService;
 
-    public TTSScheduleDTO entityToDto(TTSSchedule ttsSchedule) {
-        return TTSScheduleDTO.builder().id(ttsSchedule.getId()).ttsId(ttsSchedule.getTtsId()).daysOfWeek(ttsSchedule.getDaysOfWeek())
-                .startDateEntityData(ttsSchedule.getStartDate()).endDateEntityData(ttsSchedule.getEndDate()).description(ttsSchedule.getDescription())
-                .name(ttsSchedule.getName()).isSucceed(ttsSchedule.getIsSucceed()).registerDate(ttsSchedule.getRegisterDate()).color(ttsSchedule.getColor()).build();
-    }
 
     @Override
     public List<TTSSchedule> getFindAll() {
@@ -46,7 +43,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     @Override
     public void addTTSSchedule(TTSScheduleDTO dto) {
-        TTSSchedule ttsSchedule = new TTSSchedule().builder().ttsId(Long.valueOf(dto.getTtsList().get(0))).daysOfWeek(dto.getDaysOfWeek())
+        TTSSchedule ttsSchedule = TTSSchedule.builder().ttsId(Long.valueOf(dto.getTtsList().get(0))).daysOfWeek(dto.getDaysOfWeek())
                 .startDate(LocalDateTime.parse(dto.getStartDate())).endDate(LocalDateTime.parse(dto.getEndDate())).description(dto.getDescription())
                 .name(dto.getName()).isSucceed("F").registerDate(LocalDateTime.now()).color(dto.getColor()).build();
         Long ttsScheduleId = ttsScheduleRepository.save(ttsSchedule).getId();
@@ -75,7 +72,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     private void insertTerminalGroupIdLIstForTtsSchedule(Long ttsScheduleId, TTSScheduleDTO dto) {
         for (int i = 0; i < dto.getTerminalGroupIdList().size(); i++) {
-            TerminalGroupForTTSSchedule forTtsSchedule = new TerminalGroupForTTSSchedule().builder()
+            TerminalGroupForTTSSchedule forTtsSchedule = TerminalGroupForTTSSchedule.builder()
                     .groupId(ttsScheduleId)
                     .terminalGroupId(Long.valueOf(dto.getTerminalGroupIdList().get(i)))
                     .registerDate(LocalDateTime.now()).build();
@@ -85,7 +82,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     @Override
     public Page<TTSScheduleDTO> getAllTTSScheduleList(Pageable pageable) {
-        return ttsScheduleRepository.findAll(pageable).map(ttsSchedule -> entityToDto(ttsSchedule));
+        return ttsScheduleRepository.findAll(pageable).map(TTSScheduleDTO::entityToDto);
     }
 
     @Override
@@ -101,7 +98,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
                 .map(TerminalGroupForTTSSchedule::getTerminalGroupId)
                 .collect(Collectors.toList());
 
-        List<TerminalGroup> terminalGroupList = terminalGroupService.getTerminalGroupName(ids);
+        List<TerminalGroup> terminalGroupList = terminalService.getTerminalGroupName(ids);
         List<String> names = terminalGroupList.stream()
                 .map(TerminalGroup::getName)
                 .collect(Collectors.toList());
@@ -134,7 +131,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
                     return ttsScheduleRepository.findByIdIn(ttsGroupList);
                 })
-                .orElseGet(() -> ttsScheduleRepository.findAll());
+                .orElseGet(ttsScheduleRepository::findAll);
     }
 
     @Override
@@ -145,7 +142,7 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
     @Override
     public Page<TTSScheduleDTO> getScheduleSearchList(String searchKeyword, Pageable pageable) {
         Page<TTSSchedule> scheduleList = ttsScheduleRepository.findByNameContaining(searchKeyword, pageable);
-        return scheduleList.map(schedule -> entityToDto(schedule));
+        return scheduleList.map(TTSScheduleDTO::entityToDto);
     }
 
     @Override
@@ -171,6 +168,6 @@ public class TTSScheduleServiceImpl implements TTSScheduleService {
 
     @Override
     public Page<TTSScheduleDTO> getAllScheduleList(Pageable pageable) {
-        return ttsScheduleRepository.findAll(pageable).map(schedule -> entityToDto(schedule));
+        return ttsScheduleRepository.findAll(pageable).map(TTSScheduleDTO::entityToDto);
     }
 }

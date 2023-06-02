@@ -1,6 +1,7 @@
 package com.selab.iptv.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.selab.iptv.model.bean.ScheduleDTO;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -58,6 +59,14 @@ public class Schedule {
     @Column(name = "DaysOfWeek")
     private String daysOfWeek;
 
+    public void changeInfo(ScheduleDTO dto) {
+        this.color = dto.getColor();
+        this.description = dto.getDescription();
+        this.name = dto.getName();
+        this.daysOfWeek = dto.getDaysOfWeek();
+        this.startDate = LocalDateTime.parse(dto.getStartDate());
+        this.endDate = LocalDateTime.parse(dto.getEndDate());
 
+    }
 
 }
