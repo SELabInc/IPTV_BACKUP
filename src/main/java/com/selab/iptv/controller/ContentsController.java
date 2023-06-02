@@ -4,7 +4,7 @@ import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.service.ContentService;
-import com.selab.iptv.service.impl.fileUploader;
+
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.io.IOException;
+import java.io.InputStream;
 
 @Slf4j
 @Controller
@@ -28,7 +29,6 @@ import java.io.IOException;
 public class ContentsController {
 
     private final ContentService contentService;
-    private final fileUploader fileUploader;
 
     @GetMapping("/list")
     public ModelAndView contentsData(@RequestParam(defaultValue = "0") int page,
@@ -53,26 +53,29 @@ public class ContentsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value ="video",required = false) MultipartFile video, @RequestParam(value = "image",required = false) MultipartFile image,
-                                                          @RequestParam(value = "mp3",required = false) MultipartFile mp3, ContentDTO contentDto) throws IOException {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-
-        long returnId = contentService.addContentData(contentDto);
-
-        if(!image.isEmpty()){
-            fileUploader.saveImage(image,returnId);
+    public ResponseEntity<PostResponseStatus> contentData(@RequestParam(value = "file", required = false) MultipartFile file,
+                                                          ContentDTO contentDto) {
+        try {
+            if (file != null) {
+                InputStream inputStream = file.getInputStream();
+                String fileName = file.getOriginalFilename();
+                String fileType = getFileTypeFromFileName(fileName);
+                contentService.uploadFile(inputStream, fileName, contentDto);
+            }
+            return new ResponseEntity<>(PostResponseStatus.OK, HttpStatus.OK);
+        } catch (IOException e) {
+            return new ResponseEntity<>(PostResponseStatus.FAILED, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
 
-        if(!video.isEmpty()){
-            fileUploader.saveVideo(video,returnId);
+    private String getFileTypeFromFileName(String fileName) {
+        if (fileName != null) {
+            int dotIndex = fileName.lastIndexOf(".");
+            if (dotIndex >= 0 && dotIndex < fileName.length() - 1) {
+                return fileName.substring(dotIndex + 1);
+            }
         }
-
-        if(!mp3.isEmpty()){
-            fileUploader.saveMp3(mp3,returnId);
-        }
-
-
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
+        return null;
     }
 
     @GetMapping("/management/{id}")
@@ -88,37 +91,14 @@ public class ContentsController {
 
     }
 
-    @PostMapping("/management")
-    public ResponseEntity<PostResponseStatus> addContentData(ContentDTO dto) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
-        try {
-            contentService.addContentData(dto);
-        } catch (Exception e) {
-            resultValue = PostResponseStatus.FAILED;
-        }
-        return new ResponseEntity<>(resultValue, HttpStatus.OK);
-    }
-
     @GetMapping("/check")
     @ResponseBody
-    public PostResponseStatus nameCheck(String name) {
+    public PostResponseStatus nameCheck(String title) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-        if (contentService.isExist(name)) {
+        if (contentService.isExist(title)) {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
-    }
-
-    @ResponseBody
-    @PostMapping("/management/{id}")
-    public ResponseEntity<PostResponseStatus> putContentData(@RequestParam(value = "image", required = false) MultipartFile image, ContentDTO contentDto) throws IOException {
-        PostResponseStatus result = PostResponseStatus.OK;
-        try {
-            contentService.updateContent(image,contentDto);
-        } catch (UserPasswordValidationException e) {
-            result = PostResponseStatus.FAILED;
-        }
-        return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
     @ResponseBody

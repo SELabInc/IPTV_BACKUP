@@ -12,46 +12,32 @@ import java.time.LocalDateTime;
 public class ContentDTO {
 
     private Long id;
-
-    private String name;
-
+    private String title;
+    private String type;
     private String description;
-
-    private int contentType;  //todo 1:동영상, 2:image, 3:url
-
-    private String filePath;
-
-    private String thumbFilePath;
-
-    private String url;
     private String text;
-
+    private String fileName;
+    private String savedPath;
+    private String thumbnailPath;
     private Integer sec;
-
-    private Integer size ;
-
+    private Integer size;
+    private String resultSize;
     private LocalDateTime registerDate;
 
-    private String fileExtension;
-
-    private String fileName;
-
-    private String viewPageContentSize;
 
     public ContentDTO(Content content) {
         this.id = content.getId();
-        this.name = content.getName();
+        this.title = content.getTitle();
+        this.type = content.getType();
         this.description = content.getDescription();
-        this.contentType = content.getContentType();
-        this.filePath = content.getFilePath();
-        this.thumbFilePath = content.getThumbFilePath();
-        this.url = content.getUrl();
-        this.sec = content.getSec();
-        this.viewPageContentSize = getNetFileSize(content.getSize());
         this.text = content.getText();
+        this.fileName = content.getFileName();
+        this.savedPath = content.getSavedPath();
+        this.thumbnailPath = content.getThumbnailPath();
+        this.sec = content.getSec();
+        this.size = content.getSize();
+        this.resultSize = getNetFileSize(size);
         this.registerDate = content.getRegisterDate();
-        this.fileExtension=content.getFileExtension();
-        this.fileName=content.getFileName();
     }
 
     public String getNetFileSize(Integer size) {
