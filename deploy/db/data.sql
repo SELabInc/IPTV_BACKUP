@@ -84,7 +84,7 @@ WHERE Name = 'NONE'
 
 INSERT INTO IptvDB.Tv (Name, Brand, ModelName, PowerOffData, PowerOnData, PowerReData, ChannelData, ChannelReData, InputData, InputReData, VolumeData, VolumeReData, RegisterDate, `Level`, Temp2, Temp3) VALUES('default value', 'LG', 'default value', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, now(), '0.5V', NULL, NULL);
 
-INSERT INTO IptvDB.TelevisionControlUnitGroup (Id, Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES('그룹없음', '그룹없음', now(), NULL, NULL, NULL);
+INSERT INTO IptvDB.TelevisionControlUnitGroup (Name, Description, RegisterDate, Temp1, Temp2, Temp3) VALUES('그룹없음', '그룹없음', now(), NULL, NULL, NULL);
 
 
 
@@ -113,3 +113,4 @@ INSERT INTO IptvDB.AudioControlUnit (Name, Description, PortName, BaudRate, Data
 
 INSERT INTO IptvDB.Monitor (TerminalId, ScheduleName, TVStatus, LED1, LED2, Cpu, Tcpu, Tram, Uram, Tstorage, Ustorage, Status, UpdateDate) VALUES (1, "client-01", null,null,null,100, 0, 80,20,50,50,1,now());
 INSERT INTO IptvDB.Monitor (TerminalId, ScheduleName, TVStatus, LED1, LED2, Cpu, Tcpu, Tram, Uram, Tstorage, Ustorage, Status, UpdateDate) VALUES (2, "schedule-021", null,null,null,100, 0, 20,80,90,10,0,now());
+INSERT INTO IptvDB.Content (Title , Description,Type,Text ,FileName ,SavedPath ,Sec, Size , RegisterDate) values ("Text", "1", "text", "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",null,null,null,null,now());
