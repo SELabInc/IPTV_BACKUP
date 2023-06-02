@@ -32,10 +32,10 @@
                     <div class="card-body">
                         <form id="contentForm" th:action="@{/terminal/add}" method="post" name="contentForm">
                             <div class="form-group col-12">
-                                <label for="contentName"><b style="color:red">*</b> 제목</label>
+                                <label for="title"><b style="color:red">*</b> 제목</label>
                             </div>
                             <div class="input-group mb-3 col-12">
-                                <input type="text" id="contentName" name="name" class="form-control" required>
+                                <input type="text" id="title" name="title" class="form-control" required>
                                 <div class="input-group-append">
                                     <button type="button" id="contentBtn" class="btn btn-info" th:onclick="check()">
                                         중복확인
@@ -47,40 +47,23 @@
                                 <input type="text" id="description" name="description" class="form-control"/>
                             </div>
                             <div class="form-group mt col-6">
-                                <label for="contentType"><b style="color:red">*</b>종류</label>
-                                <select id="contentType" class="form-control custom-select" name="contentType" th:onchange="changeType()">
-                                    <option  value="1">동영상</option>
-                                    <option  value="2">이미지</option>
-                                    <option  value="4">Text</option>
-                                    <option  value="5">MP3</option>
+                                <label for="type"><b style="color:red">*</b>종류</label>
+                                <select id="type" class="form-control custom-select" name="type" th:onchange="changeType()">
+                                    <option value="video">동영상</option>
+                                    <option value="image">이미지</option>
+                                    <option value="text">TEXT</option>
+                                    <option value="mp3">MP3</option>
                                 </select>
                             </div>
-                            <div class="form-group mt col-6" id="urlDiv">
-                                <label for="url"> WEB URL</label>
-                                <input type="text" id="url" name="url" class="form-control"/>
-                            </div>
                             <div class="form-group mt col-12" id="urlText">
-                                <label for="text"> TEXT</label>
+                                <label for="text"> text</label>
                                 <textarea class="form-control" id="text" name="text" rows="10"></textarea>
                             </div>
-
                             <div class="form-group col-6" id="fileDiv">
                                 <div>
-                                    <label for="filePath">영상 파일 등록</label>
+                                    <label for="file">파일 등록</label>
                                 </div>
-                                <input type="file" id="filePath" name="video" accept="video/mkv, video/x-m4v,video/*">
-                            </div>
-                            <div class="form-group col-6" id="mp3Div">
-                                <div>
-                                    <label for="filePath">mp3 파일 등록</label>
-                                </div>
-                                <input type="file" id="mp3" name="mp3" accept="audio/mp3">
-                            </div>
-                            <div class="form-group col-6" id="imageDiv">
-                                <div>
-                                    <label for="thumbFilePath"> 이미지 등록</label>
-                                </div>
-                                <input type="file" id="thumbFilePath" name="image" accept="image/*">
+                                <input type="file" id="file" name="file">
                             </div>
                             <div class="form-group mt col-2" id="secDiv">
                                 <label for="sec"> 재생시간</label>
@@ -103,12 +86,14 @@
             buttonHide()
             changeType()
         }
+
         function buttonHide() {
             $("#loadingBtn").hide();
         }
+
         function register(){
-            if ($("#contentBtn").attr("disabled") != "disabled") {
-                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요  ", "error")
+            if ($("#contentBtn").attr("disabled") !== "disabled") {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요 ", "error");
                 return;
             }
             let payload = new FormData(document.getElementById('contentForm'));
@@ -116,27 +101,36 @@
             $("#loadingBtn").show();
             fetch('/contents/register', {method:'post', body: payload})
                 .then((response) => {
-                    console.log(response)
+                    if (!response.ok) {
+                        throw new Error(response.statusText);
+                    }
+                    return response.json();
+                })
+                .then((data) => {
                     swal({
-                        title : "컨텐츠 등록을 완료했습니다.",
-                        text: "확인 버튼을 눌러주세요 ",
+                        title: "컨텐츠 등록을 완료했습니다.",
+                        text: "확인 버튼을 눌러주세요",
                         type: "success",
-                        closeOnClickOutside : true
+                        closeOnClickOutside: true
                     }).then(function() {
-                        window.location.href = '/contents/list';}
-                    );
+                        window.location.href = '/contents/list';
+                    });
                 })
                 .catch(function (err) {
                     console.log('Request failed', err);
+                    swal("컨텐츠 등록에 실패했습니다.", "다시 시도해주세요.", "error");
+                    $("#registerBtn").show();
+                    $("#loadingBtn").hide();
                 });
         }
+
         function check(){
-            const name = $('#contentName').val().trim();
-            if(name.trim()==""){
+            const title = $('#title').val().trim();
+            if(title.trim()==""){
                 alert('콘텐츠 이름을 입력하세요')
                 return;
             }
-            fetch('/contents/check?name='+name)
+            fetch('/contents/check?title='+title)
                 .then((response) => {
                     console.log("status", response.status);
                     return response.json();
@@ -146,7 +140,7 @@
                         swal("이미 사용중인 이름 입니다. ","다른 이름으로 등록해주세요 ", "error")
                     }else if (data == 'OK') {
                         swal("사용가능한 이름 입니다.","확인버튼을 눌러주세요 ", "success")
-                        $('#contentName').attr("readonly", true);
+                        $('#title').attr("readonly", true);
                         $('#contentBtn').attr("disabled", true);
 
                     }
@@ -155,56 +149,22 @@
                     console.log('Request failed', err);
                 });
         }
+
         function changeType() {
-            let data = $("option", "select[name='contentType']");
-            let type = data.filter((idx, item) => item.selected).val()
-            if(type=='1'){
-                $("#urlDiv").hide();
-                $("#urlText").hide();
-                $("#filePath").attr("disabled",false);
-                $("#fileDiv").show();
-                $("#imageDiv").hide();
-                $("#secDiv").hide();
-                $("#mp3Div").hide();
-            }
-            if(type=='2'){
-                $("#urlDiv").hide();
-                $("#urlText").hide();
-                $("#fileDiv").hide();
-                $("#thumbFilePath").attr("disabled",false);
-                $("#imageDiv").show();
-                $("#sec").attr("disabled",false);
-                $("#secDiv").show();
-                $("#mp3Div").hide();
-            }
-            if(type=='3'){
-                $("#urlDiv").show();
-                $("#urlText").hide();
+            var type = document.querySelector("select[name='type']").value;
+            var urlText = document.getElementById("urlText");
+            var secDiv = document.getElementById("secDiv");
+            var fileDiv = document.getElementById("fileDiv");
 
-                $("#fileDiv").hide();
-                $("#imageDiv").hide();
-                $("#secDiv").hide();
-                $("#mp3Div").hide();
-            }
-            if(type=='4'){
-                $("#urlText").show();
-                $("#urlDiv").hide();
+            urlText.style.display = "none";
+            secDiv.style.display = "none";
 
-                $("#fileDiv").hide();
-                $("#imageDiv").hide();
-                $("#secDiv").hide();
-                $("#mp3Div").hide();
+            if (type === 'image') {
+                secDiv.style.display = "block";
+            } else if (type === 'text') {
+                urlText.style.display = "block";
+                fileDiv.style.display = "none";
             }
-            if(type=='5'){
-                $("#mp3Div").show();
-                $("#urlDiv").hide();
-
-                $("#fileDiv").hide();
-                $("#imageDiv").hide();
-                $("#secDiv").hide();
-                $("#urlText").hide();
-            }
-
         }
 
     </script>
@@ -229,8 +189,6 @@
     <script th:src="@{/vendor/daterangepicker/daterangepicker.js}"></script>
     <!-- Tempusdominus Bootstrap 4 -->
     <script th:src="@{/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
-    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-    <script th:src="@{/vendor/admin-lte/js/pages/dashboard.js}"></script>
 </th:block>
 
 <th:block layout:fragment="pageCustomCss">

@@ -3,6 +3,7 @@ package com.selab.iptv.model.entity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -10,6 +11,7 @@ import java.time.Instant;
 
 @Entity
 @Builder
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class ContentGroup {
@@ -18,8 +20,8 @@ public class ContentGroup {
     @Column(name = "Id", nullable = false)
     private Long id;
 
-    @Column(name = "GroupId")
-    private Long groupId;
+    @Column(name = "TemplatePartId")
+    private Long templatePartId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ContentId")

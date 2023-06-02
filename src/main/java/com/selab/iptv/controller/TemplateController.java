@@ -3,7 +3,6 @@ package com.selab.iptv.controller;
 import com.selab.iptv.model.bean.ContentDTO;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.model.bean.TemplateDataDTO;
-import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.service.ContentService;
 import com.selab.iptv.service.TemplateService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
@@ -87,7 +86,5 @@ public class TemplateController {
         model.addAttribute("paginate", paginate);
         return new ResponseEntity<>(model, HttpStatus.OK);
     }
-
-// todo 이후에 템플릿 수정 삭제 기능 추가될 가능성 있음
 
 }
