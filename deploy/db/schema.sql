@@ -56,48 +56,44 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`BroadcastServer` (
 
 
 -- -----------------------------------------------------
--- Table `IptvDB`.`Contents`
+-- Table `IptvDB`.`Content`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`Contents` (
+CREATE TABLE IF NOT EXISTS `IptvDB`.`Content` (
     `Id` BIGINT(20) NOT NULL AUTO_INCREMENT,
-    `Name` VARCHAR(45) NOT NULL COMMENT 'Content 이름 (중복 불허)',
+    `Title` VARCHAR(45) NOT NULL COMMENT 'Content 이름 (중복 불허)',
     `Description` VARCHAR(300) NULL DEFAULT NULL COMMENT 'Content 설명',
-    `ContentType` INT(11) NULL DEFAULT NULL COMMENT '1:video, 2:image, 3:url, 4:text, 5: mp3',
-    `FilePath` VARCHAR(500) NULL DEFAULT NULL COMMENT 'content type이 url 일 경우 비활성화',
-    `ThumbFilePath` VARCHAR(300) NULL DEFAULT NULL COMMENT 'image 일 경우 자동 생성',
-    `Url` VARCHAR(500) NULL DEFAULT NULL COMMENT 'web url',
-    `Sec` INT(11) NULL DEFAULT NULL COMMENT '재생시간(초)',
-    `size` INT(11) NULL DEFAULT NULL COMMENT 'MB',
-    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
-    `Text` VARCHAR(500) NULL DEFAULT NULL,
-    `FileExtension` VARCHAR(50) NULL DEFAULT NULL,
+    `Type`  VARCHAR(6) NULL DEFAULT NULL,
+    `TtsSubtitle` VARCHAR(500) NULL DEFAULT NULL,
     `FileName` VARCHAR(500) NULL DEFAULT NULL,
+    `SavedPath` VARCHAR(500) NULL DEFAULT NULL,
+    `ThumbnailPath` VARCHAR(500) NULL DEFAULT NULL,
+    `Sec` INT(11) NULL DEFAULT NULL COMMENT '재생시간(초)',
+    `Size` INT(11) NULL DEFAULT NULL COMMENT 'MB',
+    `RegisterDate` DATETIME NOT NULL COMMENT '단말기 등록일',
     PRIMARY KEY (`Id`),
-    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC) )
+    UNIQUE INDEX `TitleUNIQUE` (`Title` ASC) )
     ENGINE = InnoDB
     AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
-
 
 -- -----------------------------------------------------
 -- Table `IptvDB`.`ContentGroup`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentGroup` (
     `Id` BIGINT(20) NOT NULL AUTO_INCREMENT,
-    `GroupId` BIGINT(20) NULL DEFAULT NULL COMMENT '그룹',
-    `ContentId` BIGINT(20) NULL DEFAULT NULL COMMENT 'content id',
+    `TemplatePartId` BIGINT(20) NULL DEFAULT NULL COMMENT '그룹',
+    `ContentId` BIGINT(20) NULL DEFAULT NULL COMMENT 'contents id',
     `RegisterDate` DATETIME NOT NULL COMMENT ' 등록일',
     PRIMARY KEY (`Id`),
     INDEX `ContentGroup_FK` (`ContentId` ASC) ,
     CONSTRAINT `ContentGroup_FK`
     FOREIGN KEY (`ContentId`)
-    REFERENCES `IptvDB`.`Contents` (`Id`))
+    REFERENCES `IptvDB`.`Content` (`Id`))
     ENGINE = InnoDB
     AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
-
 
 -- -----------------------------------------------------
 -- Table `IptvDB`.`ContentsList`
@@ -110,11 +106,7 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`ContentsList` (
     `TemplateId` BIGINT(20) NULL DEFAULT NULL,
     `ContentGroupId` BIGINT(20) NULL DEFAULT NULL,
     PRIMARY KEY (`Id`),
-    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC) ,
-    INDEX `ContentsList_FK` (`ContentGroupId` ASC) ,
-    CONSTRAINT `ContentsList_FK`
-    FOREIGN KEY (`ContentGroupId`)
-    REFERENCES `IptvDB`.`ContentGroup` (`Id`))
+    UNIQUE INDEX `Name_UNIQUE` (`Name` ASC))
     ENGINE = InnoDB
     AUTO_INCREMENT = 1
     DEFAULT CHARACTER SET = utf8
@@ -505,7 +497,6 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`Template` (
     `Part3` BIGINT(20) NULL DEFAULT NULL,
     `Name` VARCHAR(100) NULL DEFAULT NULL,
     PRIMARY KEY (`Id`),
-    INDEX `Template_FK` (`Part1` ASC) ,
     INDEX `Template_FK_1` (`TypeId` ASC) ,
     CONSTRAINT `Template_FK_1`
     FOREIGN KEY (`TypeId`)

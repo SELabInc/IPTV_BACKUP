@@ -11,13 +11,13 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ContentsRepository extends JpaRepository<Content, Long> {
+public interface ContentRepository extends JpaRepository<Content, Long> {
 
     Page<Content> findAllBy(Pageable pageable);
-
-    Optional<Content> findByName(String name);
-    List<Content> findByContentType(Integer optionType);
-    Page<Content> findByContentType(int parseInt, Pageable paging);
-    List<Content> findByContentTypeNotIn(List<Integer> asList);
-    Page<ContentDTO> findByNameContaining(String searchKeyword, Pageable pageable);
+    Optional<Content> findByTitle(String title);
+    List<Content> findByType(String optionType);
+    Page<Content> findByType(String optionType, Pageable paging);
+    List<Content> findByTypeNotIn(List<String> asList);
+    Page<ContentDTO> findByTitleContaining(String searchKeyword, Pageable pageable);
+    Content findFirstByOrderByIdDesc();
 }

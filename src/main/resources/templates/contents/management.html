@@ -34,74 +34,69 @@
                             <input type="hidden" id="contentId" name="id" th:value="${pageData.id}">
                             <div class="form-group col-12">
                                 <label>제목</label>
-                                <p th:text="${pageData.name}">test@selab.com </p>
+                                <p th:text="${pageData.title}">test@selab.com </p>
                             </div>
                             <div class="form-group mt col-12">
                                 <label for="description"> 설명</label>
                                 <input type="text" id="description" name="description" th:value="${pageData.description}" class="form-control"/>
                             </div>
                             <div class="form-group mt col-12">
-                                <label>종류</label>
-                                <th:block th:if="${pageData.contentType == 1}">
-                                    <p>동영상</p>
-                                </th:block>
-                                <th:block th:if="${pageData.contentType == 2}">
-                                    <p>이미지</p>
-                                </th:block>
-                                <th:block th:if="${pageData.contentType == 3}">
-                                    <p>WEB URL</p>
-                                </th:block>
-                                <th:block th:if="${pageData.contentType == 4}">
-                                    <p>Text</p>
-                                </th:block>
-                                <th:block th:if="${pageData.contentType == 5}">
-                                    <p>mp3</p>
+                                <th:block th:switch="${pageData.type}">
+                                    <label>컨텐츠 종류</label>
+                                    <th:block th:case="image">
+                                        <p>이미지</p>
+                                    </th:block>
+                                    <th:block th:case="video">
+                                        <p>동영상</p>
+                                    </th:block>
+                                    <th:block th:case="text">
+                                        <p>Text</p>
+                                    </th:block>
+                                    <th:block th:case="mp3">
+                                            <p>mp3</p>
+                                    </th:block>
                                 </th:block>
                             </div>
                             <div class="form-group mt col-12">
                                 <label> 사이즈</label>
-                                <p th:text="${pageData.viewPageContentSize}">- </p>
+                                <p th:if="${pageData.resultSize}" th:text="${pageData.resultSize}">-</p>
                             </div>
-                            <th:block th:if="${pageData.contentType == 3}">
-                                <div class="form-group mt col-12">
-                                    <label for="url"> WEB URL</label>
-                                    <p th:text="${pageData.url}" id="url">test@selab.com </p>
-                                </div>
-                            </th:block>
-                            <th:block th:if="${pageData.contentType == 4}">
-                                <div class="form-group mt col-12">
-                                    <label for="text"> TEXT</label>
-                                    <textarea class="form-control" id="text"  rows="10" name="text" th:text="${pageData.text}"></textarea>
-                                </div>
-                            </th:block>
-                            <th:block th:if="${pageData.contentType == 1}">
-                                <div class="form-group col-12">
-                                    <label>동영상 파일 이름</label>
-                                    <p th:text="${pageData.fileName}" id="filepath">test@selab.com </p>
-                                </div>
-                            </th:block>
-                            <th:block th:if="${pageData.contentType == 5}">
-                                <div class="form-group col-12">
-                                    <label>MP3 파일 이름</label>
-                                    <p th:text="${pageData.fileName}" id="mp3FilePath">test@selab.com </p>
-                                </div>
-                            </th:block>
-                            <th:block th:if="${pageData.contentType == 2}">
-                                <div class="form-group col-6">
+                            <th:block th:switch="${pageData.type}">
+                                <th:block th:case="'image'">
                                     <div>
+                                        <div>
+                                        <img th:src="@{${pageData.savedPath} + '/' + ${pageData.fileName}}" style="width: 400px;"/>
+                                        </div>
                                         <label>이미지 파일 이름</label>
                                         <p th:text="${pageData.fileName}" >test@selab.com </p>
+                                        <label for="sec"> 재생시간</label>
+                                        <div class="row"><input type="number" id="sec" name="sec" class="form-control col-2" th:value="${pageData.sec}" placeholder="초 단위 입니다"/>초</div>
                                     </div>
-<!--                                    <input type="file" id="thumbFilePath" name="image" th:value="${pageData.filePath}">-->
-                                </div>
-                                <div class="form-group mt col-12">
-                                    <label for="sec"> 재생시간</label>
-                                    <input type="text" id="sec" name="sec" class="form-control" th:value="${pageData.sec}" placeholder="초 단위 입니다"/>
-                                </div>
+                                </th:block>
+                                <th:block th:case="'video'">
+                                    <div class="form-group col-12">
+                                        <div>
+                                        <img th:src="@{${pageData.thumbnailPath}}" style="width: 400px;"/>
+                                        </div>
+                                        <label>동영상</label>
+                                        <p th:text="${pageData.fileName}" id="filepath">test@selab.com </p>
+                                    </div>
+                                </th:block>
+                                <th:block th:case="'Text'">
+                                    <div class="form-group mt col-12">
+                                        <label for="text"> TEXT</label>
+                                        <textarea class="form-control" id="text"  rows="10" name="text" th:text="${pageData.text}"></textarea>
+                                    </div>
+                                </th:block>
+                                <th:block th:case="'mp3'">
+                                    <div class="form-group col-12">
+                                        <label>MP3 파일 이름</label>
+                                        <p th:text="${pageData.fileName}" id="mp3FilePath">test@selab.com </p>
+                                    </div>
+                                </th:block>
                             </th:block>
                         </form>
                         <button type="submit" id="deleteBtn" class="btn btn-danger float-right  mr-2">삭제</button>
-                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2" th:onclick="register()">수정</button>
                         <button id="loadingBtn" class="btn btn-primary float-right  mr-2" type="button" disabled>
                             <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                             <span class="visually-hidden">Loading...</span>
