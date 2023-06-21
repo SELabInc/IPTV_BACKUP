@@ -72,7 +72,7 @@
                                                     <input type="radio" name="mp3CheckBox" th:value="${mp3ContentList.id}" id="mp3Data">
                                                 </td>
                                                 <td th:text="${mp3ContentList.id}">00</td>
-                                                <td class="col-md-2" th:text="${mp3ContentList.name}">group name</td>
+                                                <td class="col-md-2" th:text="${mp3ContentList.fileName}">group name</td>
                                                 <td th:text="${mp3ContentList.description}">00</td>
                                                 <td class="col-md-2" th:text="${#temporals.format(mp3ContentList.registerDate, 'yyyy-MM-dd HH:mm')}">01066665555</td>
                                             </tr>

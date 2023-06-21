@@ -135,7 +135,7 @@ public class Mp3SchedulerController {
         Map<String, Object> resultMap = mp3SchedulerService.getFindName(title);
         Mp3ScheduleDTO mp3scheduleList = (Mp3ScheduleDTO) resultMap.get("mp3ScheduleDTO");
         ContentDTO contents = contentService.getContentData(mp3scheduleList.getMp3Id());
-        mp3scheduleList.setMp3Name(contents.getName());
+        mp3scheduleList.setMp3Name(contents.getFileName());
         mp3scheduleList.setTerminalGroupName((List<String>) resultMap.get("terminalGroupName"));
 
         return mp3scheduleList;
