@@ -118,14 +118,14 @@
                                         </div>
                                         <div class="col-3 card-body table-responsive p-2">
                                             <div class="btn-group-vertical float-right">
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('REBOOT')" value="REBOOT">REBOOT</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('TVON')" value="TVON">TVON</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('TVOFF')" value="TVOFF">TVOFF</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('MUTE')" value="MUTE">MUTE</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('VOLUME')" value="VOLUME">VOLUME</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI1')" value="HDMI1">HDMI1</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI2')" value="HDMI2">HDMI2</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI3')" value="HDMI3">HDMI2</button>
+                                                    <button type="button" class="btn btn-default calling-button" data-value="REBOOT">REBOOT</button>
+                                                    <button type="button" class="btn btn-default calling-button" data-value="TVON">TVON</button>
+                                                    <button type="button" class="btn btn-default calling-button" data-value="TVOFF">TVOFF</button>
+                                                    <button type="button" class="btn btn-default calling-button" data-value="MUTE">MUTE</button>
+                                                    <button type="button" class="btn btn-default calling-button"  data-value="VOLUME">VOLUME</button>
+                                                    <button type="button" class="btn btn-default calling-button" data-value="HDMI1">HDMI1</button>
+                                                    <button type="button" class="btn btn-default calling-button"  data-value="HDMI2">HDMI2</button>
+                                                    <button type="button" class="btn btn-default calling-button"  data-value="HDMI3">HDMI2</button>
                                             </div>
                                         </div>
                                     </div>
@@ -180,7 +180,14 @@
                 success: function (response) {
                     var modalEl = document.getElementById('terminalView');
                     var modal = new bootstrap.Modal(modalEl);
-                    var statusText = response.monitor.status === 1 ? "정상" : "비정상";
+                    var statusText = response.monitor.status === 1 ? "비정상" : "정상";
+                    var terminalIp = response.terminal.ip;
+
+                    $('.calling-button').on('click', function () {
+                        var value = $(this).data('value');
+                        callingManipulation(value, terminalIp);
+                    });
+
                     function createChart(chartId, datasets) {
                         var chart = new Chart(document.getElementById(chartId), {
                             type: "doughnut",
@@ -277,7 +284,6 @@
             if (autoRefresh) {
                 clearInterval(intervalId);
                 intervalId = setInterval(function() {
-                    console.log(parseInt(terminalId));
                     $.ajax({
                         url: `/monitorView/${parseInt(terminalId)}`,
                         type: "GET",
@@ -395,7 +401,8 @@
             refresh();
         };
 
-        function callingManipulation(value) {
+        function callingManipulation(value,terminalIp) {
+            var requestUrl = "http://"+ terminalIp + ":4863/system";
             var url = {
                 REBOOT: {
                     url: "/reboot?id=client1"
@@ -437,8 +444,8 @@
                 }).then(function (result) {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: "http://192.168.0.3:4863/system" + selectedUrl.url,
-                            type: "GET",
+                            url: requestUrl + selectedUrl.url,
+                            type: "get",
                             success: function (response) {
                                 Swal.fire("성공", "동작이 성공적으로 수행되었습니다.", "success");
                             },
@@ -450,7 +457,6 @@
                 });
             }
         }
-
     </script>
     <!-- Sparkline -->
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
