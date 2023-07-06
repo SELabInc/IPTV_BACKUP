@@ -712,6 +712,23 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroupAuth` (
     DEFAULT CHARACTER SET = utf8
     COLLATE = utf8_unicode_ci;
 
+-- -----------------------------------------------------
+-- Table `IptvDB`.`PointOfContact`
+-- 접점 스케줄
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`PointOfContact` (
+    `Id` BIGINT(20) NOT NULL,
+    `TemplateId` BIGINT(20) NULL,
+    `TtsId` BIGINT(20) NULL,
+    `Mp3Id` BIGINT(20) NULL,
+    `StreamingId` BIGINT(20) NULL,
+    `RegisterDate` DATETIME NOT NULL,
+    `ExpirationDate` DATETIME NOT NULL,
+    `Color` varchar(10) NULL,
+    `PointOfContactName` varchar(40) NULL,
+    PRIMARY KEY (`Id`))
+    ENGINE = InnoDB;
+
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
