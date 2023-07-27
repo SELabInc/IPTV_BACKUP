@@ -39,17 +39,12 @@ public class PointOfContact {
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
 
-    @NotNull
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+9")
-    @Column(name = "ExpirationDate")
-    private LocalDateTime expirationDate;
-
     @Column(name = "PointOfContactName")
     private String pointOfContactName;
 
-    @Column(name = "Color")
-    private String color;
+    @NotNull
+    @Column(name = "SerialPort")
+    private String serialPort;
 
 
 }

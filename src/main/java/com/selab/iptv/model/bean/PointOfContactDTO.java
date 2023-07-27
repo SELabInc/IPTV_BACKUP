@@ -28,8 +28,7 @@ public class PointOfContactDTO {
     private String ttsName;
     private String fileName;
     private String registerDate;
-    private String expirationDate;
-    private String color;
+    private String serialPort;
     private String pointOfContactName;
 
 }
