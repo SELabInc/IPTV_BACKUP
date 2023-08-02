@@ -2,7 +2,6 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
 import com.selab.iptv.service.*;
-import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -13,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 
 import java.util.List;
 
@@ -39,7 +39,7 @@ public class ContactPointBroadcastingController {
         Paginate paginate = new Paginate(broadcastingList.getNumber(), broadcastingList.getTotalPages());
 
         if(searchKeyword == null){
-            broadcastingList = pointOfContactService.getAllBroadCasting(pageable);
+            broadcastingList = pointOfContactService.getFindAll(pageable);
         }else {
             broadcastingList = pointOfContactService.getSearchBroadCasting(searchKeyword, pageable);
         }
@@ -49,8 +49,6 @@ public class ContactPointBroadcastingController {
         List<ContentDTO> mp3ContentList = contentService.getMp3TypeContentDto();
         List<StreamingDTO> streamingList = streamingService.getAllTtsDTO();
         Page<TtsDTO> ttsList = ttsService.getAllTtsList(pageable);
-
-
 
         modelAndView.addObject("terminalGroupList", terminalGroupList);
         modelAndView.addObject("ttsList", ttsList);
@@ -67,7 +65,26 @@ public class ContactPointBroadcastingController {
     public ResponseEntity<PostResponseStatus> resisterBroadcasting(PointOfContactDTO dto) {
         PostResponseStatus result = PostResponseStatus.OK;
         pointOfContactService.add(dto);
-
         return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/check")
+    @ResponseBody
+    public PostResponseStatus nameCheck(String name) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if (pointOfContactService.isExist(name)) {
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
+    }
+
+    @GetMapping("/checkSerialPort")
+    @ResponseBody
+    public PostResponseStatus serialPortCheck(String serialPort) {
+        PostResponseStatus resultValue = PostResponseStatus.OK;
+        if (pointOfContactService.isExistSerialPort(serialPort)) {
+            resultValue = PostResponseStatus.ID_DUPLICATED;
+        }
+        return resultValue;
     }
 }

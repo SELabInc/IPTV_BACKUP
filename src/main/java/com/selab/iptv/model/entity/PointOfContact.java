@@ -7,6 +7,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Builder
@@ -16,8 +17,8 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "PointOfContact")
 public class PointOfContact {
-
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id", nullable = false)
     private Long id;
 
@@ -46,5 +47,8 @@ public class PointOfContact {
     @Column(name = "SerialPort")
     private String serialPort;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "TerminalGroupForPointOfContactId")
+    private TerminalGroupForPointOfContact terminalGroupForPointOfContact;
 
 }

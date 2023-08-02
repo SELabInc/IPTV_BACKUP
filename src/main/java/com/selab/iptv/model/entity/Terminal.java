@@ -57,15 +57,6 @@ public class Terminal {
     @Column(name = "RegisterDate")
     private LocalDateTime registerDate;
 
-    @Column(name = "Temp1")
-    private String temp1;
-
-    @Column(name = "Temp2")
-    private String temp2;
-
-    @Column(name = "Temp3")
-    private String temp3;
-
     @Column(name = "Description")
     private String description;
 

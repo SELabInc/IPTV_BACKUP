@@ -713,22 +713,43 @@ CREATE TABLE IF NOT EXISTS `IptvDB`.`UserGroupAuth` (
     COLLATE = utf8_unicode_ci;
 
 -- -----------------------------------------------------
--- Table `IptvDB`.`PointOfContact`
--- 접점 스케줄
+-- Table `IptvDB`.`TerminalGroupForPointOfContact`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `IptvDB`.`PointOfContact` (
-    `Id` BIGINT(20) NOT NULL,
-    `TemplateId` BIGINT(20) NULL,
-    `TtsId` BIGINT(20) NULL,
-    `Mp3Id` BIGINT(20) NULL,
-    `StreamingId` BIGINT(20) NULL,
-    `RegisterDate` DATETIME NOT NULL,
-    `ExpirationDate` DATETIME NOT NULL,
-    `Color` varchar(10) NULL,
-    `PointOfContactName` varchar(40) NULL,
-    PRIMARY KEY (`Id`))
+CREATE TABLE IF NOT EXISTS `IptvDB`.`TerminalGroupForPointOfContact` (
+    `Id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+    `TerminalGroupId` BIGINT(20) NOT NULL,
+    `RegisterDate` DATETIME(6) NOT NULL,
+    PRIMARY KEY (`Id`),
+    INDEX `fk_TerminalGroupForPointOfContact_TerminalGroup1_idx` (`TerminalGroupId` ASC) ,
+    CONSTRAINT `fk_TerminalGroupForPointOfContact_TerminalGroup1`
+    FOREIGN KEY (`TerminalGroupId`)
+    REFERENCES `IptvDB`.`TerminalGroup` (`Id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
     ENGINE = InnoDB;
 
+
+-- -----------------------------------------------------
+-- Table `IptvDB`.`PointOfContact`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `IptvDB`.`PointOfContact` (
+    `Id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+    `TemplateId` BIGINT(20) NULL DEFAULT NULL,
+    `TtsId` BIGINT(20) NULL DEFAULT NULL,
+    `Mp3Id` BIGINT(20) NULL DEFAULT NULL,
+    `StreamingId` BIGINT(20) NULL DEFAULT NULL,
+    `RegisterDate` DATETIME NOT NULL,
+    `PointOfContactName` VARCHAR(40) NULL DEFAULT NULL,
+    `SerialPort` VARCHAR(20) NULL DEFAULT NULL,
+    `TerminalGroupForPointOfContactId` BIGINT(20) NOT NULL,
+    PRIMARY KEY (`Id`, `TerminalGroupForPointOfContactId`),
+    INDEX `fk_PointOfContact_TerminalGroupForPointOfContact1_idx` (`TerminalGroupForPointOfContactId` ASC) ,
+    CONSTRAINT `fk_PointOfContact_TerminalGroupForPointOfContact1`
+    FOREIGN KEY (`TerminalGroupForPointOfContactId`)
+    REFERENCES `IptvDB`.`TerminalGroupForPointOfContact` (`Id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+    ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

@@ -51,15 +51,16 @@
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
-                                <tr>
-                                    <td class="text-center">00</td>
-                                    <td>00</td>
-                                    <td>00</td>
-                                    <td>전체화면</td>
-                                    <td>가로 2분할</td>
-                                    <td>세로 2분할</td>
-                                    <td>3분할</td>
-                                    <td class="text-center">modelName</td>
+                                <tr th:each="broadcastingList: ${broadcastingList}">
+                                    <td th:text="${broadcastingList.id}"></td>
+                                    <td th:text="${broadcastingList.serialPort}"></td>
+                                    <td th:text="${broadcastingList.pointOfContactName}">00</td>
+                                    <td th:text="${broadcastingList.terminalGroupName}"></td>
+                                    <td th:if="${broadcastingList.templateName}" th:text="${broadcastingList.templateName}"></td>
+                                    <td th:if="${broadcastingList.ttsName}" th:text="${broadcastingList.ttsName}"></td>
+                                    <td th:if="${broadcastingList.mp3Name}"  th:text="${broadcastingList.mp3Name}"></td>
+                                    <td th:if="${broadcastingList.streamingName}"  th:text="${broadcastingList.streamingName}"></td>
+                                    <td th:text="${broadcastingList.registerDate}"></td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -102,6 +103,7 @@
                                                             <tbody id="templateList">
                                                             <tr th:each="templateList: ${templateList}">
                                                                 <td><input type="radio" name="templateCheckBox"
+                                                                           class="checkbox-input"
                                                                            th:value="${templateList.id}"
                                                                            id="templateData"></td>
                                                                 <td th:text="${templateList.id}">00</td>
@@ -141,6 +143,7 @@
                                                             <tr th:each="ttsList: ${ttsList}" th:id="${ttsList.id}">
                                                                 <td>
                                                                     <input type="radio" name="ttsCheckBox"
+                                                                           class="checkbox-input"
                                                                            th:value="${ttsList.id}"
                                                                            id="ttsData">
                                                                 </td>
@@ -162,7 +165,7 @@
                                             <div class="form-wrapper col-12" id="live" style="display: none;">
                                                 <div class="card">
                                                     <div class="card-header">
-                                                        <h3 class="card-title"><b style="color:red">*</b>Live 스케줄 목록
+                                                        <h3 class="card-title"><b style="color:red">*</b>Live 목록
                                                         </h3>
                                                     </div>
                                                     <div class="card-body table-responsive p-0"
@@ -182,6 +185,7 @@
                                                                 th:id="${streamingList.id}">
                                                                 <td>
                                                                     <input type="radio" name="streamingCheckBox"
+                                                                           class="checkbox-input"
                                                                            th:value="${streamingList.id}"
                                                                            id="mp3Data">
                                                                 </td>
@@ -203,7 +207,7 @@
                                             <div class="form-wrapper col-12" id="mp3" style="display: none;">
                                                 <div class="card">
                                                     <div class="card-header">
-                                                        <h3 class="card-title"><b style="color:red">*</b>MP3 스케줄 목록
+                                                        <h3 class="card-title"><b style="color:red">*</b>MP3 목록
                                                         </h3>
                                                     </div>
                                                     <div class="card-body table-responsive p-0"
@@ -223,6 +227,7 @@
                                                                 th:id="${mp3ContentList.id}">
                                                                 <td>
                                                                     <input type="radio" name="mp3CheckBox"
+                                                                           class="checkbox-input"
                                                                            th:value="${mp3ContentList.id}"
                                                                            id="mp3Data">
                                                                 </td>
@@ -427,24 +432,147 @@
 <th:block layout:fragment="pageCustomScript">
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <script>
-        $.widget.bridge('uibutton', $.ui.button)
+        window.onload =function (){
+            buttonHide()
+        }
+
+        function buttonHide() {
+            $('.loadingBtn').hide();
+        }
 
         function add() {
             $("#insertModal").modal('show');
         }
 
         const selectElement = document.getElementById("selectOption");
-
         selectElement.addEventListener("change", function () {
             const selectedValue = selectElement.value;
-
             const formWrappers = document.querySelectorAll(".form-wrapper");
-            formWrappers.forEach(function (formWrapper) {
+            formWrappers.forEach(formWrapper => {
                 formWrapper.style.display = formWrapper.id === selectedValue ? "block" : "none";
             });
-
         });
 
+        document.querySelectorAll(".checkbox-input").forEach(checkbox => {
+            checkbox.addEventListener("click", function (event) {
+                const currentForm = event.target.closest(".form-wrapper");
+                const allForms = document.querySelectorAll(".form-wrapper");
+                allForms.forEach(form => {
+                    if (form !== currentForm) {
+                        form.querySelectorAll(".checkbox-input").forEach(checkbox => {
+                            checkbox.checked = false;
+                        });
+                    }
+                });
+            });
+        });
+
+        function getCheckedList(pram) {
+            return $(`input[name=${pram}]:checked`).map(function() {
+                return $(this).val();
+            }).get();
+        }
+
+        function duplicateCheck(fieldId, url, successMessage, errorMessage) {
+            const fieldValue = $(fieldId).val().trim();
+            if (fieldValue === "") {
+                swal(errorMessage);
+                return;
+            }
+            $.ajax({
+                type: 'GET',
+                url: url + fieldValue,
+                success: function(result) {
+                    if (result === 'ID_DUPLICATED') {
+                        swal(`이미 사용중인 ${fieldId} 입니다.`, `다른 ${fieldId} 등록해주세요`, "error");
+                    } else if (result === 'OK') {
+                        swal(successMessage, "확인버튼을 눌러주세요", "success");
+                        $(fieldId).attr("readonly", true);
+                        $(`${fieldId}Btn`).attr("disabled", true);
+                    }
+                }
+            });
+        }
+
+        function check() {
+            const fieldName = '접점 방송 이름';
+            const successMessage = "사용가능한 이름 입니다.";
+            const errorMessage = `${fieldName}을 입력하세요`;
+            const url = '/contactPointBroadcasting/check?name=';
+            duplicateCheck('#pointOfContactName', url, successMessage, errorMessage);
+        }
+
+        function serialPortCheck() {
+            const fieldName = 'SerialPort';
+            const successMessage = "사용가능한 serialPort 입니다.";
+            const errorMessage = `${fieldName}를 입력하세요`;
+            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
+            duplicateCheck('#serialPort', url, successMessage, errorMessage);
+        }
+
+        function convertListToLong(list) {
+            return list.map(item => Number(item));
+        }
+        function register() {
+            const pointOfContactName = $("#pointOfContactName").val().trim();
+            const serialPort = $("#serialPort").val().trim();
+
+            if (!pointOfContactName) {
+                swal("접점 방송 이름을 입력하세요.");
+                return;
+            }
+
+            if (!$("#pointOfContactNameBtn").prop("disabled")) {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
+                return;
+            }
+
+            if (!serialPort) {
+                swal("serialPort를 입력하세요.");
+                return;
+            }
+
+            if (!$("#serialPortBtn").prop("disabled")) {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
+                return;
+            }
+
+            $("#registerBtn").hide();
+            $("#loadingBtn").show();
+            const mp3List = getCheckedList('mp3CheckBox');
+            const streamingList = getCheckedList('streamingCheckBox');
+            const templateList = getCheckedList('templateCheckBox');
+            const ttsList = getCheckedList('ttsCheckBox');
+            const terminalGroupList = getCheckedList('groupCheckBox');
+
+            const data = {
+                ttsId: convertListToLong(ttsList),
+                terminalGroupList : convertListToLong(terminalGroupList),
+                templateId: convertListToLong(templateList),
+                mp3Id: convertListToLong(mp3List),
+                streamingId: convertListToLong(streamingList),
+                pointOfContactName,
+                serialPort,
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/add',
+                dataType: 'json',
+                data: $.param(data),
+                success: function(result) {
+                    console.log(result);
+                    swal({
+                        title: "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside: false
+                    }, function() {
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
     </script>
     <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
