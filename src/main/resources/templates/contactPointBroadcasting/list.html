@@ -53,13 +53,16 @@
                                 <tbody id="listBody">
                                 <tr th:each="broadcastingList: ${broadcastingList}">
                                     <td th:text="${broadcastingList.id}"></td>
-                                    <td th:text="${broadcastingList.serialPort}"></td>
+                                    <td th:text="${broadcastingList.serialPort}"
+                                        th:attr="onclick='selectList(' + ${broadcastingList.id} + ')'"></td>
                                     <td th:text="${broadcastingList.pointOfContactName}">00</td>
                                     <td th:text="${broadcastingList.terminalGroupName}"></td>
-                                    <td th:if="${broadcastingList.templateName}" th:text="${broadcastingList.templateName}"></td>
+                                    <td th:if="${broadcastingList.templateName}"
+                                        th:text="${broadcastingList.templateName}"></td>
                                     <td th:if="${broadcastingList.ttsName}" th:text="${broadcastingList.ttsName}"></td>
-                                    <td th:if="${broadcastingList.mp3Name}"  th:text="${broadcastingList.mp3Name}"></td>
-                                    <td th:if="${broadcastingList.streamingName}"  th:text="${broadcastingList.streamingName}"></td>
+                                    <td th:if="${broadcastingList.mp3Name}" th:text="${broadcastingList.mp3Name}"></td>
+                                    <td th:if="${broadcastingList.streamingName}"
+                                        th:text="${broadcastingList.streamingName}"></td>
                                     <td th:text="${broadcastingList.registerDate}"></td>
                                 </tr>
                                 </tbody>
@@ -346,10 +349,6 @@
                         </div>
 
                         <div class="modal fade" tabindex="-1" id="selectModal">
-                            <input type="hidden" value="updateStartDate" id="updateStartDate">
-                            <input type="hidden" value="updateEndDate" id="updateEndDate">
-                            <input type="hidden" value="updateStartDate" id="updateName">
-                            <input type="hidden" value="updateStartDate" id="updateDescription">
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -363,7 +362,7 @@
                                             <div class="col-12">
                                                 <div class="card">
                                                     <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                        <form id="broadCastingList"
+                                                        <form id="selectList"
                                                               class="table table-head-fixed text-nowrap">
                                                         </form>
                                                     </div>
@@ -373,17 +372,16 @@
                                         <a th:href="@{~/contactPointBroadcasting/list}" type="button"
                                            class="btn btn-info float-right mr-2">목록</a>
                                         <button type="submit" id="modifyBtn" class="btn btn-primary float-right  mr-2"
-                                                th:onclick="updateSchedule()">수정
+                                                th:onclick="update()">수정
                                         </button>
                                         <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2"
-                                                type="button"
-                                                disabled>
+                                                type="button" disabled>
                                             <span class="spinner-border spinner-border-sm" role="status"
                                                   aria-hidden="true"></span>
                                             <span class="visually-hidden">Loading...</span>
                                         </button>
-                                        <button id="deleteSchedule" class="btn btn-danger float-right mr-2"
-                                                th:onclick="deleteSchedule()">삭제
+                                        <button id="delete" class="btn btn-danger float-right mr-2"
+                                                th:onclick="delete()">삭제
                                         </button>
                                     </div>
                                 </div>
@@ -432,7 +430,7 @@
 <th:block layout:fragment="pageCustomScript">
     <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
     <script>
-        window.onload =function (){
+        window.onload = function () {
             buttonHide()
         }
 
@@ -442,6 +440,93 @@
 
         function add() {
             $("#insertModal").modal('show');
+        }
+
+        function check() {
+            const fieldName = '접점 방송 이름';
+            const successMessage = "사용가능한 이름 입니다.";
+            const errorMessage = `${fieldName}을 입력하세요`;
+            const url = '/contactPointBroadcasting/check?name=';
+            duplicateCheck('#pointOfContactName', url, successMessage, errorMessage);
+        }
+
+        function serialPortCheck() {
+            const fieldName = 'SerialPort';
+            const successMessage = "사용가능한 serialPort 입니다.";
+            const errorMessage = `${fieldName}를 입력하세요`;
+            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
+            duplicateCheck('#serialPort', url, successMessage, errorMessage);
+        }
+
+        function duplicateCheck(fieldId, url, successMessage, errorMessage) {
+            const fieldValue = $(fieldId).val().trim();
+
+            if (fieldValue === "") {
+                swal(errorMessage);
+                return;
+            }
+            $.ajax({
+                type: 'GET',
+                url: url + fieldValue,
+                success: function (result) {
+                    if (result === 'ID_DUPLICATED') {
+                        swal(`이미 사용중인 ${fieldId} 입니다.`, `다른 ${fieldId} 등록해주세요`, "error");
+                    } else if (result === 'OK') {
+                        swal(successMessage, "확인버튼을 눌러주세요", "success");
+                        $(fieldId).attr("readonly", true);
+                        $(`${fieldId}Btn`).attr("disabled", true);
+                    }
+                }
+            });
+        }
+
+        function reset() {
+            const selectList = document.getElementById('selectList');
+            while (selectList.firstChild) {
+                selectList.removeChild(selectList.firstChild);
+            }
+        }
+
+        function selectList(id) {
+            $.ajax({
+                type: "GET",
+                url: "/contactPointBroadcasting/selectList",
+                data: {id: id},
+                success: function (data) {
+                    reset();
+                    const tableElement = document.createElement("table");
+                    const tbodyElement = document.createElement("tbody");
+                    const appendRow = (label, value) => {
+                        if (value !== null) {
+                            const tr = document.createElement("tr");
+                            const th = document.createElement("th");
+                            th.textContent = label;
+                            const td = document.createElement("td");
+                            td.innerHTML = value;
+                            tr.appendChild(th);
+                            tr.appendChild(td);
+                            tbodyElement.appendChild(tr);
+                        }
+                    };
+
+                    appendRow("No", data.id);
+                    appendRow("SerialPort", `<input type="text" id="updateSerialPort" name="updateSerialPort" value="${data.serialPort}"/>
+                            <button type="button" id="serialPortBtn" class="btn btn-info" onclick="updateSerialPortCheck()">중복확인</button>`);
+                    appendRow("접점방송이름", `<input type="text" id="updatePointOfContactName" name="updatePointOfContactName" value="${data.pointOfContactName}"/>
+                                            <button type="button" id="pointOfContactNameBtn" class="btn btn-info" onclick="updateCheck()">중복확인</button>`);
+                    appendRow("단말기그룹", data.terminalGroupName);
+                    appendRow("등록한 MP3", data.mp3Name);
+                    appendRow("등록한 TTS", data.ttsName);
+                    appendRow("등록한 Streaming", data.streamingName);
+                    appendRow("등록한 Template", data.templateName);
+                    tableElement.appendChild(tbodyElement);
+                    $("#selectList").append(tableElement);
+
+                    var modalEl = document.getElementById('selectModal');
+                    var modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                }
+            });
         }
 
         const selectElement = document.getElementById("selectOption");
@@ -468,51 +553,15 @@
         });
 
         function getCheckedList(pram) {
-            return $(`input[name=${pram}]:checked`).map(function() {
+            return $(`input[name=${pram}]:checked`).map(function () {
                 return $(this).val();
             }).get();
-        }
-
-        function duplicateCheck(fieldId, url, successMessage, errorMessage) {
-            const fieldValue = $(fieldId).val().trim();
-            if (fieldValue === "") {
-                swal(errorMessage);
-                return;
-            }
-            $.ajax({
-                type: 'GET',
-                url: url + fieldValue,
-                success: function(result) {
-                    if (result === 'ID_DUPLICATED') {
-                        swal(`이미 사용중인 ${fieldId} 입니다.`, `다른 ${fieldId} 등록해주세요`, "error");
-                    } else if (result === 'OK') {
-                        swal(successMessage, "확인버튼을 눌러주세요", "success");
-                        $(fieldId).attr("readonly", true);
-                        $(`${fieldId}Btn`).attr("disabled", true);
-                    }
-                }
-            });
-        }
-
-        function check() {
-            const fieldName = '접점 방송 이름';
-            const successMessage = "사용가능한 이름 입니다.";
-            const errorMessage = `${fieldName}을 입력하세요`;
-            const url = '/contactPointBroadcasting/check?name=';
-            duplicateCheck('#pointOfContactName', url, successMessage, errorMessage);
-        }
-
-        function serialPortCheck() {
-            const fieldName = 'SerialPort';
-            const successMessage = "사용가능한 serialPort 입니다.";
-            const errorMessage = `${fieldName}를 입력하세요`;
-            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
-            duplicateCheck('#serialPort', url, successMessage, errorMessage);
         }
 
         function convertListToLong(list) {
             return list.map(item => Number(item));
         }
+
         function register() {
             const pointOfContactName = $("#pointOfContactName").val().trim();
             const serialPort = $("#serialPort").val().trim();
@@ -547,7 +596,7 @@
 
             const data = {
                 ttsId: convertListToLong(ttsList),
-                terminalGroupList : convertListToLong(terminalGroupList),
+                terminalGroupList: convertListToLong(terminalGroupList),
                 templateId: convertListToLong(templateList),
                 mp3Id: convertListToLong(mp3List),
                 streamingId: convertListToLong(streamingList),
@@ -560,14 +609,14 @@
                 url: '/contactPointBroadcasting/add',
                 dataType: 'json',
                 data: $.param(data),
-                success: function(result) {
+                success: function (result) {
                     console.log(result);
                     swal({
                         title: "등록되었습니다.",
                         text: "",
                         type: "success",
                         closeOnClickOutside: false
-                    }, function() {
+                    }, function () {
                         location.href = "/contactPointBroadcasting/list";
                     });
                 }

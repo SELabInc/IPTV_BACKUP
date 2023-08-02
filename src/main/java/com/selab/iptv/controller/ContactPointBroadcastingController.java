@@ -38,9 +38,9 @@ public class ContactPointBroadcastingController {
         Page<PointOfContactDTO> broadcastingList = pointOfContactService.getAllBroadCasting(pageable);
         Paginate paginate = new Paginate(broadcastingList.getNumber(), broadcastingList.getTotalPages());
 
-        if(searchKeyword == null){
+        if (searchKeyword == null) {
             broadcastingList = pointOfContactService.getFindAll(pageable);
-        }else {
+        } else {
             broadcastingList = pointOfContactService.getSearchBroadCasting(searchKeyword, pageable);
         }
 
@@ -86,5 +86,27 @@ public class ContactPointBroadcastingController {
             resultValue = PostResponseStatus.ID_DUPLICATED;
         }
         return resultValue;
+    }
+
+    @GetMapping("/selectList")
+    @ResponseBody
+    public PointOfContactDTO getScheduleList(Long id) {
+        return pointOfContactService.getId(id);
+    }
+
+    @PostMapping("/update/{id}")
+    public ResponseEntity<PostResponseStatus> update(@PathVariable Long id, PointOfContactDTO pointOfContactDTO) {
+        pointOfContactService.update(id, pointOfContactDTO);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping ("/delete/{id}")
+    public ResponseEntity<PostResponseStatus> delete(@PathVariable Long id) {
+        PointOfContactDTO selectList = pointOfContactService.getId(id);
+        if (selectList != null) {
+            pointOfContactService.delete(selectList.getId());
+            return ResponseEntity.ok(PostResponseStatus.OK);
+        }
+        return ResponseEntity.ok(PostResponseStatus.FAILED);
     }
 }
