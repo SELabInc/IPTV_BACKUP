@@ -35,33 +35,41 @@
                                 <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Terminal Name</th>
-                                    <th>Ip Address</th>
-                                    <th>GateWay</th>
-                                    <th>SubNetMask</th>
-                                    <th>Mac</th>
+                                    <th>터미널이름</th>
+                                    <th>TV Status</th>
+                                    <th>LED1</th>
+                                    <th>LED2</th>
+                                    <th>사용 CPU</th>
+                                    <th>사용 RAM</th>
+                                    <th>사용 Storage</th>
+                                    <th>Stauts</th>
+                                    <th>갱신시간</th>
                                 </tr>
                                 </thead>
                                 <tbody id="listBody">
-                                <tr th:each="terminal : ${terminalPage.getContent()}">
-                                    <td th:text="${terminal.id}">00</td>
+                                <tr th:each="monitorList : ${monitorList.getContent()}">
+                                    <td th:text="${monitorList.index}">00</td>
                                     <td class="text-left">
-                                        <button type="button" th:onclick="doMonitorView(this.value)" th:value="${terminal.id}">
-                                            <spna th:text="${terminal.name}"></spna>
+                                        <button type="button" th:onclick="doMonitorView(this.value)" th:value="${monitorList.terminalId}">
+                                            <span th:text="${monitorList.scheduleName}"></span>
                                         </button>
                                     </td>
-                                    <td class="text-left" th:text="${terminal.ip}">00</td>
-                                    <td class="text-left" th:text="${terminal.gateWay}">01066665555</td>
-                                    <td class="text-left" th:text="${terminal.subNetMask}">Dev</td>
-                                    <td class="text-left" th:text="${terminal.mac}">Dev</td>
+                                    <td class="text-left" th:text="${monitorList.tvStatus}"></td>
+                                    <td class="text-left" th:text="${monitorList.led1}"></td>
+                                    <td class="text-left" th:text="${monitorList.led2}"></td>
+                                    <td class="text-left" th:text="${monitorList.cpu}"></td>
+                                    <td class="text-left" th:text="${monitorList.uRam}"></td>
+                                    <td class="text-left" th:text="${monitorList.uStorage}"></td>
+                                    <td class="text-left" th:text="${monitorList.status}"></td>
+                                    <td class="text-left" th:text="${monitorList.updateDate}"></td>
                                 </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="card-footer">
-                            <div class="row" th:with="pageable = ${terminalPage.getPageable()}">
+                            <div class="row" th:with="pageable = ${monitorList.getPageable()}">
                                 <div class="col-sm-12 col-md-5">
-                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + terminalPage.getNumberOfElements()) + ' of ' + terminalPage.getTotalElements() + ' entries'}">
+                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + monitorList.getNumberOfElements()) + ' of ' + monitorList.getTotalElements() + ' entries'}">
                                         Showing 1 to 10 of 100 entries
                                     </div>
                                 </div>
@@ -69,7 +77,7 @@
                                     <div class="dataTables_paginate paging_simple_numbers align-content-end"
                                          id="dataTable_paginate">
                                         <ul class="pagination justify-content-end">
-                                            <li th:if="${!terminalPage.isFirst()}" class="paginate_button"
+                                            <li th:if="${!monitorList.isFirst()}" class="paginate_button"
                                                 id="dataTable_previous">
                                                 <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
                                                    class="page-link">Previous</a>
@@ -80,7 +88,7 @@
                                                 <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
                                                    class="page-link"
                                                    th:text="${paginateNum + 1}">1</a></li>
-                                            <li th:if="${!terminalPage.isLast()}" class="paginate_button">
+                                            <li th:if="${!monitorList.isLast()}" class="paginate_button">
                                                 <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
                                                    class="page-link">Next</a>
                                             </li>
@@ -95,7 +103,6 @@
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <input type="hidden" th:each="terminal : ${terminalPage.getContent()}" id="terminalId" th:value="${terminal.id}">
                                 <h3 class="modal-title">Client ID : <span id="terminalName"></span></h3>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                                         aria-hidden="true">&times;</span></button>
@@ -197,6 +204,8 @@
                     url: '/monitorView/' + longTerminalId,
                     type: "GET",
                     success: function (response) {
+                        console.log("doMonitorView" + response)
+
                         var modalEl = document.getElementById('terminalView');
                         var modal = new bootstrap.Modal(modalEl);
                         var statusText = response.monitor.status === 1 ? "비정상" : "정상";
@@ -208,8 +217,8 @@
                             callingManipulation(value, terminalIp, volume);
                         });
 
-                        $("#monitorImage").prop("src", "/monitor/" + response.terminal.name + ".jpg");
-                        $("#terminalName").text(response.terminal.name);
+                        $("#monitorImage").prop("src", "/monitor/" + response.monitor.scheduleName + ".jpg");
+                        $("#terminalName").text(response.scheduleName);
                         $("#cpu").text(response.monitor.cpu);
                         $("#uRam").text(response.monitor.uram);
                         $("#tRam").text(response.monitor.tram);
@@ -237,9 +246,9 @@
                             type: "GET",
                             success: function (response) {
                                 var statusText = response.monitor.status === 1 ? "정상" : "비정상";
-
-                                $("#monitorImage").prop("src", "/monitor/" + response.terminal.name + ".jpg");
-                                $("#terminalName").text(response.terminal.name);
+                                    console.log(response)
+                                $("#monitorImage").prop("src", "/monitor/" + response.monitor.scheduleName + ".jpg");
+                                $("#terminalName").text(response.monitor.scheduleName);
                                 $("#monitorStatus").text(statusText);
                                 $("#monitorUpdateDate").text(response.monitor.updateDate);
                                 $("#monitorScheduleName").text(response.monitor.scheduleName);
@@ -333,7 +342,6 @@
             }
         }
     </script>
-    <!-- Sparkline -->
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
 </th:block>
 
