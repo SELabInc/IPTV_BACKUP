@@ -95,52 +95,75 @@
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
+                                <input type="hidden" th:each="terminal : ${terminalPage.getContent()}" id="terminalId" th:value="${terminal.id}">
                                 <h3 class="modal-title">Client ID : <span id="terminalName"></span></h3>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                                         aria-hidden="true">&times;</span></button>
                             </div>
                             <div class="modal-body">
                                 <div class="card">
-                                    <div class="row">
-                                        <div class="col-12 card-header">
+                                    <div class="row card-header">
+                                        <div class="col-10">
                                             <div>현재상태 : <span id="monitorStatus"></span></div>
                                             <div>갱신시간 : <span id="monitorUpdateDate"></span></div>
                                             <div>Schedule Name : <span id="monitorScheduleName"></span></div>
                                         </div>
-                                        <div class="col-9 p-3" style="color:red; width: 300px; height: 300px;">
-                                            <img id="monitorImage" style="width: 400px; height: 225px;"/>
+                                        <div class="col-2">
+                                            <label for="autoCheck">갱신 <input type="checkbox" name="autoCheck" id="autoCheck" checked></label>
                                         </div>
-                                        <div class="col-3 card-body table-responsive p-2">
-                                            <div class="btn-group-vertical float-right">
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('REBOOT')" value="REBOOT">REBOOT</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('TVON')" value="TVON">TVON</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('TVOFF')" value="TVOFF">TVOFF</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('MUTE')" value="MUTE">MUTE</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('VOLUME')" value="VOLUME">VOLUME</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI1')" value="HDMI1">HDMI1</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI2')" value="HDMI2">HDMI2</button>
-                                                    <button type="button" class="btn btn-default" onclick="callingManipulation('HDMI3')" value="HDMI3">HDMI2</button>
-                                            </div>
+                                        <div class="col-12">
+                                            <table class="table table-hover text-center">
+                                                <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>사용량</th>
+                                                    <th>전체용량</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr>
+                                                    <td>CPU</td>
+                                                    <td colspan="2"><span id="cpu"></span><span>%</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>RAM</td>
+                                                    <td><span id="uRam"></span><span>GB</span></td>
+                                                    <td><span id="tRam"></span><span>GB</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>STORAGE</td>
+                                                    <td><span id="uStorage"></span><span>GB</span></td>
+                                                    <td><span id="tStorage"></span><span>GB</span></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
+
                                     <div class="row">
-                                        <div class="col-4 m-0 p-0 pb-2">
-                                            <div class="text-center">CPU</div>
-                                            <div>
-                                            <canvas id="cpu" width="60vw" height="40vh"></canvas>
-                                            </div>
+                                        <div class="col-12 p-4" style="width: 300px; height: 300px;">
+                                            <img id="monitorImage" style="width: 100%; height: 100%;"/>
                                         </div>
-                                        <div class="col-4 m-0 p-0 pb-2">
-                                            <div class="text-center">RAM</div>
-                                            <div>
-                                        <canvas id="ram" width="60vw" height="40vh"></canvas>
-                                            </div>
+                                    </div>
+                                    <div class="row text-center">
+                                        <div class="card-body p-2">
+                                            <button type="button" class="btn btn-default calling-button" data-value="REBOOT">REBOOT</button>
+                                            <button type="button" class="btn btn-default calling-button" data-value="TVON">TVON</button>
+                                            <button type="button" class="btn btn-default calling-button" data-value="TVOFF">TVOFF</button>
+                                            <button type="button" class="btn btn-default calling-button" data-value="MUTE">MUTE</button>
                                         </div>
-                                        <div class="col-4 m-0 p-0 pb-2">
-                                            <div class="text-center">Storage</div>
-                                            <div>
-                                            <canvas id="storage" width="60vw" height="40vh"></canvas>
-                                            </div>
+                                    </div>
+                                    <div class="row text-center">
+                                        <div class="card-body p-2">
+                                            <button type="button" class="btn btn-default calling-button" data-value="HDMI1">HDMI1</button>
+                                            <button type="button" class="btn btn-default calling-button"  data-value="HDMI2">HDMI2</button>
+                                            <button type="button" class="btn btn-default calling-button"  data-value="HDMI3">HDMI2</button>
+                                        </div>
+                                    </div>
+                                    <div class="row text-center">
+                                        <div class="card-body p-2">
+                                            <input type="number" id="volume">
+                                            <button type="button" class="btn btn-default calling-button"  data-value="VOLUME">VOLUME</button>
                                         </div>
                                     </div>
                                 </div>
@@ -165,105 +188,96 @@
     <script src="https://unpkg.com/bootstrap-table@1.21.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
     <script type="text/javascript">
+        var autoRefresh = true;
+        var intervalId;
         function doMonitorView(terminalId) {
-            $.ajax({
-                url: '/monitorView/' + terminalId,
-                type: "GET",
-                success: function (response) {
-                    var modalEl = document.getElementById('terminalView');
-                    var modal = new bootstrap.Modal(modalEl);
-                    var statusText = response.monitor.status === 1 ? "정상" : "비정상";
-                    function createChart(chartId, datasets) {
-                        var chart = new Chart(document.getElementById(chartId), {
-                            type: "doughnut",
-                            data: {datasets: [datasets]},
-                            options: {
-                                events: []
-                            }
+            var longTerminalId = Number(terminalId);
+            if (!isNaN(longTerminalId) && Number.isInteger(longTerminalId)) {
+                $.ajax({
+                    url: '/monitorView/' + longTerminalId,
+                    type: "GET",
+                    success: function (response) {
+                        var modalEl = document.getElementById('terminalView');
+                        var modal = new bootstrap.Modal(modalEl);
+                        var statusText = response.monitor.status === 1 ? "비정상" : "정상";
+                        var terminalIp = response.terminal.ip;
+
+                        $('.calling-button').on('click', function () {
+                            var value = $(this).data('value');
+                            var volume = document.getElementById("volume").value;
+                            callingManipulation(value, terminalIp, volume);
                         });
 
-                        Chart.pluginService.register({
-                            beforeDraw: function (chart) {
-                                var width = chart.chart.width,
-                                    height = chart.chart.height,
-                                    ctx = chart.chart.ctx;
+                        $("#monitorImage").prop("src", "/monitor/" + response.terminal.name + ".jpg");
+                        $("#terminalName").text(response.terminal.name);
+                        $("#cpu").text(response.monitor.cpu);
+                        $("#uRam").text(response.monitor.uram);
+                        $("#tRam").text(response.monitor.tram);
+                        $("#uStorage").text(response.monitor.ustorage);
+                        $("#tStorage").text(response.monitor.tstorage);
+                        $("#monitorStatus").text(statusText);
+                        $("#monitorUpdateDate").text(response.monitor.updateDate);
+                        $("#monitorScheduleName").text(response.monitor.scheduleName);
 
-                                ctx.restore();
-                                var fontSize = (height / 130).toFixed(2);
-                                ctx.font = fontSize + "em sans-serif";
-                                ctx.textBaseline = "middle";
-
-                                var text = chart.config.data.datasets[0].data[0];
-                                var unit = chart.config.data.datasets[0].unit;
-                                var result = text + " " + unit;
-                                var textX = Math.round((width - ctx.measureText(text).width) / 2.3);
-                                var textY = height / 2;
-
-                                ctx.fillText(result, textX, textY);
-                                ctx.save();
-                            }
-                        });
-                    }
-
-                    function fetchChartData(url) {
-                        return new Promise(function (resolve) {
-                            $.ajax({
-                                type: "GET",
-                                url: url,
-                                dataType: "json",
-                                success: function (result) {
-                                    resolve(result);
-                                }
-                            });
-                        });
-                    }
-
-                    async function initializeCharts() {
-                        var cpuData = fetchChartData(terminalViewChart.cpuChart.getURL);
-                        var ramData = fetchChartData(terminalViewChart.ramChart.getURL);
-                        var storageData = fetchChartData(terminalViewChart.storageChart.getURL);
-                        var datasets = await Promise.all([cpuData, ramData, storageData]);
-
-                        datasets[0] = {...datasets[0], unit: "%", backgroundColor: ["#FFCE56","#808080"]};
-                        datasets[1] = {...datasets[1], unit: "GB", backgroundColor:["#ff62fa","#808080"]};
-                        datasets[2] = {...datasets[2], unit: "GB", backgroundColor:["#00b2ff","#808080"]};
-
-                        createChart("cpu", datasets[0]);
-                        createChart("ram", datasets[1]);
-                        createChart("storage", datasets[2]);
-                    }
-
-                    var terminalViewChart = {
-                        cpuChart: {
-                            type: "doughnut",
-                            title: "CPU",
-                            getURL: "/cpuChart/" + terminalId
-                        },
-                        ramChart: {
-                            type: "doughnut",
-                            title: "RAM",
-                            getURL: "/ramChart/"  + terminalId
-                        },
-                        storageChart: {
-                            type: "doughnut",
-                            title: "Storage",
-                            getURL: "/storageChart/"  + terminalId
-                        }
-                    };
-
-                    initializeCharts();
-
-                    $("#monitorImage").prop("src", "/monitor/" + response.terminal.name + ".jpg");
-                    $("#terminalName").text(response.terminal.name);
-                    $("#monitorStatus").text(statusText);
-                    $("#monitorUpdateDate").text(response.monitor.updateDate);
-                    $("#monitorScheduleName").text(response.monitor.scheduleName);
-                    modal.show();
-                },
-            });
+                        modal.show();
+                        refresh(terminalId);
+                    },
+                });
+            }
         };
 
-        function callingManipulation(value) {
+        function refresh(terminalId) {
+            var longTerminalId = Number(terminalId);
+            if (!isNaN(longTerminalId) && Number.isInteger(longTerminalId)) {
+                if (autoRefresh) {
+                    clearInterval(intervalId);
+                    intervalId = setInterval(function () {
+                        $.ajax({
+                            url: '/monitorView/' + longTerminalId,
+                            type: "GET",
+                            success: function (response) {
+                                var statusText = response.monitor.status === 1 ? "정상" : "비정상";
+
+                                $("#monitorImage").prop("src", "/monitor/" + response.terminal.name + ".jpg");
+                                $("#terminalName").text(response.terminal.name);
+                                $("#monitorStatus").text(statusText);
+                                $("#monitorUpdateDate").text(response.monitor.updateDate);
+                                $("#monitorScheduleName").text(response.monitor.scheduleName);
+                                $("#cpu").text(response.monitor.cpu);
+                                $("#uRam").text(response.monitor.uram);
+                                $("#tRam").text(response.monitor.tram);
+                                $("#uStorage").text(response.monitor.ustorage);
+                                $("#tStorage").text(response.monitor.tstorage);
+                            },
+                        });
+                    }, 5000);
+                }
+            }
+        }
+
+        document.getElementById("autoCheck").addEventListener("change", function() {
+            autoRefresh = this.checked;
+            if (!autoRefresh) {
+                clearInterval(intervalId);
+            } else {
+                refresh();
+            }
+        });
+
+        window.onload = function() {
+            document.getElementById("autoCheck").addEventListener("change", function() {
+                autoRefresh = this.checked;
+                if (!autoRefresh) {
+                    clearInterval(intervalId);
+                } else {
+                    refresh();
+                }
+            });
+            refresh();
+        };
+
+        function callingManipulation(value, terminalIp, volume) {
+            var requestUrl = "http://"+ terminalIp + ":4863/system";
             var url = {
                 REBOOT: {
                     url: "/reboot?id=client1"
@@ -278,7 +292,7 @@
                     url: "/mute?id=client1"
                 },
                 VOLUME: {
-                    url: "/volume?id=client1"
+                    url: "/volume?id=client1&volume=" + volume
                 },
                 HDMI1: {
                     url: "/h1?id=client1"
@@ -305,8 +319,8 @@
                 }).then(function (result) {
                     if (result.isConfirmed) {
                         $.ajax({
-                            url: "http://192.168.0.3:4863/system" + selectedUrl.url,
-                            type: "GET",
+                            url: requestUrl + selectedUrl.url,
+                            type: "get",
                             success: function (response) {
                                 Swal.fire("성공", "동작이 성공적으로 수행되었습니다.", "success");
                             },
@@ -318,7 +332,6 @@
                 });
             }
         }
-
     </script>
     <!-- Sparkline -->
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>

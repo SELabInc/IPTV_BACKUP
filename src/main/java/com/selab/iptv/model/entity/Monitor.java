@@ -1,7 +1,6 @@
 package com.selab.iptv.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.models.auth.In;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -16,7 +15,6 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "Monitor")
 public class Monitor {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="Index", nullable = false)
@@ -30,6 +28,15 @@ public class Monitor {
 
     @Column(name="Cpu")
     private Integer cpu;
+
+    @Column(name="TVStatus")
+    private Integer tvStatus;
+
+    @Column(name ="LED1")
+    private Integer led1;
+
+    @Column(name ="LED2")
+    private Integer led2;
 
     @Column(name="Tcpu")
     private Integer tCpu;

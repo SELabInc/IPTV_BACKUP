@@ -56,6 +56,18 @@
                 <input type="text" name="mac" class="form-control" id="mac" th:value="${pageData.mac}" th:maxlength="12">
               </div>
               <div class="form-group">
+                <label for="tvOutput">TV 출력</label>
+                <input type="text" name="tvOutput" class="form-control" id="tvOutput" th:value="${pageData.tvOutput}" th:maxlength="30">
+              </div>
+              <div class="form-group">
+                <label for="tvVolume">TV 볼륨(1~100)</label>
+                <input type="number" name="tvVolume" class="form-control" id="tvVolume" th:value="${pageData.tvVolume}" th:maxlength="100">
+              </div>
+              <div class="form-group">
+                <label for="serialPort">SerialPort Control</label>
+                <input type="text" name="serialPort" class="form-control" id="serialPort" th:value="${pageData.serialPort}" th:maxlength="30">
+              </div>
+              <div class="form-group">
                 <label for="inputStatus1">중계서버</label>
                 <select id="inputStatus1" class="form-control custom-select" name="userGroup.name">
                   <option value="">메인서버</option>
@@ -138,6 +150,9 @@
       terminal.gateWay = $('#gateWay').val();
       terminal.subNetMask = $('#subNetMask').val();
       terminal.mac = $('#mac').val();
+      terminal.tvOutput = $('#tvOutput').val();
+      terminal.tvVolume = $('#tvVolume').val();
+      terminal.serialPort = $('#serialPort').val();
       terminal.tcuId = $tcu.filter((idx, item) => item.selected).val();
       terminal.acuId = $acu.filter((idx, item) => item.selected).val();
       terminal.terminalGroupId = $terminalGroup.filter((idx, item) => item.selected).val();
