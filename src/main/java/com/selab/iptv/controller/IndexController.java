@@ -18,68 +18,38 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import java.security.Principal;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
 @RequiredArgsConstructor
 public class IndexController {
-
     private final UserService userService;
     private final TerminalService terminalService;
     private final MonitorService monitorService;
-
 
     @RequestMapping("/")
     public ModelAndView getIndex(@RequestParam(defaultValue = "0") int page,
                                  @RequestParam(defaultValue = "10") int size,
                                  Principal principal,
-                                 String searchKeyword,
-                                 Long terminalId) {
-
-        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
+                                 String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView();
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "index");
         modelAndView.setViewName("index");
-
-        Long defaultTerminalId = Long.valueOf(0);
-        if(terminalId == null){
-            terminalId = defaultTerminalId;
-        }
-
         if(principal != null){
             Optional<User> userApproval = userService.getUser(principal.getName());
             modelAndView.addObject("userApproval",userApproval);
         }
-        List<Monitor> monitorList = monitorService.getMonitor();
-
-        List<Terminal> filteredTerminals = terminalService.getAllTerminalList(pageable).stream()
-                .filter(terminal -> monitorList.stream().anyMatch(monitor -> monitor.getTerminalId().equals(terminal.getId())))
-                .collect(Collectors.toList());
-
-        int pageSize = pageable.getPageSize();
-        int currentPage = pageable.getPageNumber();
-        int startItem = currentPage * pageSize;
-        List<Terminal> pagedTerminals;
-
-        if (filteredTerminals.size() < startItem) {
-            pagedTerminals = Collections.emptyList();
-        } else {
-            int toIndex = Math.min(startItem + pageSize, filteredTerminals.size());
-            pagedTerminals = filteredTerminals.subList(startItem, toIndex);
-        }
-
-        Page<Terminal> terminalPage = new PageImpl<>(pagedTerminals, pageable, filteredTerminals.size());
-        Paginate paginate = new Paginate(terminalPage.getNumber(), terminalPage.getTotalPages());
+        Page<MonitorDTO> monitorList = monitorService.getFindAll(pageable);
+        Paginate paginate = new Paginate(monitorList.getNumber(), monitorList.getTotalPages());
 
         if (searchKeyword == null) {
-            terminalPage = new PageImpl<>(pagedTerminals, pageable, filteredTerminals.size());
+            monitorList = monitorService.getFindAll(pageable);
         } else {
-            terminalPage = terminalService.getTerminalSearchList(searchKeyword, pageable);
+            monitorList = monitorService.getSearchMonitorList(searchKeyword, pageable);
         }
 
-        modelAndView.addObject("terminalPage", terminalPage);
+        modelAndView.addObject("monitorList", monitorList);
         modelAndView.addObject("paginate", paginate);
-
         return modelAndView;
     }
 
@@ -92,7 +62,6 @@ public class IndexController {
 
         response.put("monitor", monitor);
         response.put("terminal", terminal);
-
         return response;
     }
 
@@ -113,7 +82,6 @@ public class IndexController {
     @PostMapping("/register")
     public ResponseEntity<PostResponseStatus> postUser(String name, String id, String password, String contact, String description) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-
         try {
             userService.addUser(name, id, password, contact, description);
         } catch (UserNameValidationException e) {
