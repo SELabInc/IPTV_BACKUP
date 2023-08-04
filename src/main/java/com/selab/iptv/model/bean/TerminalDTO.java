@@ -20,7 +20,9 @@ public class TerminalDTO {
     private Long mainServerId;
     private Long destServerId;
     private Long relayServerId;
-
+    private String tvOutput;
+    private Integer tvVolume;
+    private String serialPort;
     private Long tcuId;
     private Long acuId;
     private Long terminalGroupId;
@@ -40,6 +42,9 @@ public class TerminalDTO {
         this.relayServerId = terminal.getRelayServerId();
 //        this.tcuId = terminal.getTerminalGroup().getId();
         this.acuId = terminal.getAudioControlUnit().getId();
+        this.tvOutput = terminal.getTvOutput();
+        this.tvVolume = terminal.getTvVolume();
+        this.serialPort = terminal.getSerialPort();
         this.terminalGroupId = terminal.getTerminalGroup().getId();
         this.status = terminal.getStatus();
     }
