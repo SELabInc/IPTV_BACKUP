@@ -80,8 +80,42 @@ public class PointOfContactServiceImpl implements PointOfContactService {
     @Override
     public Page<PointOfContactDTO> getSearchBroadCasting(String searchKeyword, Pageable pageable) {
         Page<PointOfContact> broadcastingList = pointOfContactRepository.findByPointOfContactNameContaining(searchKeyword, pageable);
-        return broadcastingList.map(PointOfContactServiceImpl::entityToDto);
+
+        List<Long> pointContactGroupIds = broadcastingList.getContent().stream()
+                .map(pointOfContact -> pointOfContact.getTerminalGroupForPointOfContact().getTerminalGroupId())
+                .collect(Collectors.toList());
+
+        List<TerminalGroup> terminalGroups = terminalGroupRepository.findByIdIn(pointContactGroupIds);
+        Map<Long, TerminalGroup> mappingName = terminalGroups.stream().collect(Collectors.toMap(TerminalGroup::getId, terminalGroup -> terminalGroup));
+
+        List<PointOfContactDTO> dtos = broadcastingList.getContent().stream()
+                .map(pointOfContact -> {
+                    Long terminalGroupId = pointOfContact.getTerminalGroupForPointOfContact().getTerminalGroupId();
+                    TerminalGroup terminalGroup = mappingName.getOrDefault(terminalGroupId, null);
+                    PointOfContactDTO pointOfContactDTO = PointOfContactServiceImpl.entityToDto(pointOfContact);
+                    if (terminalGroup != null) {
+                        pointOfContactDTO.setTerminalGroupName(Collections.singletonList(terminalGroup.getName()));
+                    }
+                    if (pointOfContactDTO.getTemplateId() != null) {
+                        Optional<Template> templateId = templateRepository.findById(pointOfContactDTO.getTemplateId());
+                        pointOfContactDTO.setTemplateName(templateId.isPresent() ? templateId.get().getName() : "");
+                    } else if (pointOfContactDTO.getTtsId() != null) {
+                        Optional<Tts> ttsId = ttsRepository.findById(pointOfContactDTO.getTtsId());
+                        pointOfContactDTO.setTtsName(ttsId.isPresent() ? ttsId.get().getName() : "");
+                    } else if (pointOfContactDTO.getMp3Id() != null) {
+                        Optional<Content> mp3Id = contentRepository.findById(pointOfContactDTO.getMp3Id());
+                        pointOfContactDTO.setMp3Name(mp3Id.isPresent() ? mp3Id.get().getFileName() : "");
+                    } else if (pointOfContactDTO.getStreamingId() != null) {
+                        Optional<Content> streamingId = contentRepository.findById(pointOfContactDTO.getStreamingId());
+                        pointOfContactDTO.setStreamingName(streamingId.isPresent() ? streamingId.get().getFileName() : "");
+                    }
+                    return pointOfContactDTO;
+                })
+                .collect(Collectors.toList());
+
+        return new PageImpl<>(dtos, pageable, broadcastingList.getTotalElements());
     }
+
 
     @Override
     public void add(@RequestBody PointOfContactDTO dto) {

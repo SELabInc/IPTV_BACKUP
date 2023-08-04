@@ -30,7 +30,7 @@ public class Monitor {
     private Integer cpu;
 
     @Column(name="TVStatus")
-    private Integer tvStatus;
+    private String tvStatus;
 
     @Column(name ="LED1")
     private Integer led1;

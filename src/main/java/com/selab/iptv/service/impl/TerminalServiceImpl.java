@@ -88,6 +88,9 @@ public class TerminalServiceImpl implements TerminalService {
             terminal.setGateWay(dto.getGateWay());
             terminal.setDescription(dto.getDescription());
             terminal.setSubNetMask(dto.getSubNetMask());
+            terminal.setTvOutput(dto.getTvOutput());
+            terminal.setTvVolume(dto.getTvVolume());
+            terminal.setSerialPort(dto.getSerialPort());
             terminal.setMac(dto.getMac());
             terminal.setAudioControlUnit(acu.get());
             terminal.setTerminalGroup(terminalGroupOptional.get());

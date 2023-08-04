@@ -60,12 +60,12 @@ public class MonitorServiceImpl implements MonitorService {
                 try {
                     Integer numericKeyword = Integer.parseInt(searchKeyword);
                     predicate = criteriaBuilder.or(
-                            criteriaBuilder.equal(root.get("tvStatus"), numericKeyword),
                             criteriaBuilder.equal(root.get("led1"), numericKeyword),
                             criteriaBuilder.equal(root.get("led2"), numericKeyword)
                     );
                 } catch (NumberFormatException e) {
                     predicate = criteriaBuilder.or(
+                            criteriaBuilder.like(root.get("tvStatus"), likeSearchKeyword),
                             criteriaBuilder.like(root.get("scheduleName"), likeSearchKeyword),
                             criteriaBuilder.equal(root.get("status"), Boolean.parseBoolean(searchKeyword))
                     );

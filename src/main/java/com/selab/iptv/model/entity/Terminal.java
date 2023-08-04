@@ -60,4 +60,13 @@ public class Terminal {
     @Column(name = "Description")
     private String description;
 
+    @Column(name = "TvOutput")
+    private String tvOutput;
+
+    @Column(name = "tvVolume")
+    private Integer tvVolume;
+
+    @Column(name = "serialPort")
+    private String serialPort;
+
 }
