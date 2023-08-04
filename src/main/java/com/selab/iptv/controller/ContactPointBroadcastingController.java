@@ -1,6 +1,7 @@
 package com.selab.iptv.controller;
 
 import com.selab.iptv.model.bean.*;
+import com.selab.iptv.model.entity.PointOfContact;
 import com.selab.iptv.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -71,21 +72,19 @@ public class ContactPointBroadcastingController {
     @GetMapping("/check")
     @ResponseBody
     public PostResponseStatus nameCheck(String name) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
         if (pointOfContactService.isExist(name)) {
-            resultValue = PostResponseStatus.ID_DUPLICATED;
+            return PostResponseStatus.ID_DUPLICATED;
         }
-        return resultValue;
+        return PostResponseStatus.OK;
     }
 
     @GetMapping("/checkSerialPort")
     @ResponseBody
     public PostResponseStatus serialPortCheck(String serialPort) {
-        PostResponseStatus resultValue = PostResponseStatus.OK;
         if (pointOfContactService.isExistSerialPort(serialPort)) {
-            resultValue = PostResponseStatus.ID_DUPLICATED;
+            return PostResponseStatus.ID_DUPLICATED;
         }
-        return resultValue;
+        return PostResponseStatus.OK;
     }
 
     @GetMapping("/selectList")
@@ -100,11 +99,11 @@ public class ContactPointBroadcastingController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping ("/delete/{id}")
-    public ResponseEntity<PostResponseStatus> delete(@PathVariable Long id) {
-        PointOfContactDTO selectList = pointOfContactService.getId(id);
+    @PostMapping ("/delete/{pointOfContactName}")
+    public ResponseEntity<PostResponseStatus> delete(@PathVariable String pointOfContactName) {
+        List<PointOfContact> selectList = pointOfContactService.getPointOfContactName(pointOfContactName);
         if (selectList != null) {
-            pointOfContactService.delete(selectList.getId());
+            pointOfContactService.delete(pointOfContactName);
             return ResponseEntity.ok(PostResponseStatus.OK);
         }
         return ResponseEntity.ok(PostResponseStatus.FAILED);

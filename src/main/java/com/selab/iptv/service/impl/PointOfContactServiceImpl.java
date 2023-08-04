@@ -14,10 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -90,7 +87,6 @@ public class PointOfContactServiceImpl implements PointOfContactService {
     public void add(@RequestBody PointOfContactDTO dto) {
         for (int i = 0; i < dto.getTerminalGroupList().size(); i++) {
             PointOfContact broadcastingList = modelMapper.map(dto, PointOfContact.class);
-
             TerminalGroupForPointOfContact terminalGroupForPointOfContact = TerminalGroupForPointOfContact.builder()
                     .terminalGroupId(Long.valueOf(dto.getTerminalGroupList().get(i)))
                     .registerDate(LocalDateTime.now()).build();
@@ -104,11 +100,79 @@ public class PointOfContactServiceImpl implements PointOfContactService {
 
     @Override
     public boolean isExist(String name) {
-        return pointOfContactRepository.findByPointOfContactName(name).isPresent();
+        List<PointOfContact> pointOfContactCount = pointOfContactRepository.findByPointOfContactName(name);
+        List<TerminalGroup> allTerminalGroups = terminalGroupRepository.findAll();
+        if (pointOfContactCount.size() > allTerminalGroups.size()) {
+            return false;
+        }
+        return pointOfContactRepository.existsByPointOfContactName(name);
     }
 
     @Override
     public boolean isExistSerialPort(String serialPort) {
-        return pointOfContactRepository.findBySerialPort(serialPort).isPresent();
+        List<PointOfContact> pointOfContactCount = pointOfContactRepository.findBySerialPort(serialPort);
+        List<TerminalGroup> allTerminalGroups = terminalGroupRepository.findAll();
+        if (pointOfContactCount.size() > allTerminalGroups.size()) {
+            return false;
+        }
+        return pointOfContactRepository.existsBySerialPort(serialPort);
+    }
+
+    @Override
+    public PointOfContactDTO getId(Long id) {
+        Optional<PointOfContact> selectList = pointOfContactRepository.findById(id);
+        PointOfContactDTO resultDTO = null;
+        if (selectList.isPresent()) {
+            PointOfContact pointOfContact = selectList.get();
+            PointOfContactDTO pointOfContactDTO = modelMapper.map(pointOfContact, PointOfContactDTO.class);
+            Long terminalGroupId = pointOfContactDTO.getTerminalGroupForPointOfContact().getTerminalGroupId();
+            terminalGroupRepository.findById(terminalGroupId).ifPresent(terminalGroup -> pointOfContactDTO.setTerminalGroupName(Collections.singletonList(terminalGroup.getName())));
+            if (pointOfContactDTO.getTemplateId() != null) {
+                Optional<Template> templateId = templateRepository.findById(pointOfContactDTO.getTemplateId());
+                pointOfContactDTO.setTemplateName(templateId.isPresent() ? templateId.get().getName() : "");
+            } else if (pointOfContactDTO.getTtsId() != null) {
+                Optional<Tts> ttsId = ttsRepository.findById(pointOfContactDTO.getTtsId());
+                pointOfContactDTO.setTtsName(ttsId.isPresent() ? ttsId.get().getName() : "");
+            } else if (pointOfContactDTO.getMp3Id() != null) {
+                Optional<Content> mp3Id = contentRepository.findById(pointOfContactDTO.getMp3Id());
+                pointOfContactDTO.setMp3Name(mp3Id.isPresent() ? mp3Id.get().getFileName() : "");
+            } else if (pointOfContactDTO.getStreamingId() != null) {
+                Optional<Content> streamingId = contentRepository.findById(pointOfContactDTO.getStreamingId());
+                pointOfContactDTO.setStreamingName(streamingId.isPresent() ? streamingId.get().getFileName() : "");
+            }
+            resultDTO = pointOfContactDTO;
+        }
+        return resultDTO;
+    }
+
+    @Override
+    public List<PointOfContact> getPointOfContactName(String pointOfContactName) {
+        return pointOfContactRepository.findByPointOfContactName(pointOfContactName);
+    }
+
+    @Override
+    public void delete(String pointOfContactName) {
+        List<PointOfContact> nameList = pointOfContactRepository.findByPointOfContactName(pointOfContactName);
+        pointOfContactRepository.deleteAllInBatch(nameList);
+        for (PointOfContact pointOfContact : nameList) {
+            List<TerminalGroupForPointOfContact> terminalGroupForPointOfContacts = Collections.singletonList(pointOfContact.getTerminalGroupForPointOfContact());
+            terminalGroupForPointOfContactRepository.deleteAll(terminalGroupForPointOfContacts);
+        }
+    }
+
+    @Override
+    public void update(Long id, PointOfContactDTO dto) {
+        TerminalGroupForPointOfContact terminalGroupForPointOfContact = TerminalGroupForPointOfContact.builder()
+                                                                        .id(dto.getTerminalGroupForPointOfContactId())
+                                                                        .terminalGroupId(dto.getTerminalGroupId())
+                                                                        .registerDate(dto.getRegisterDate()).build();
+        PointOfContact broadcastingList = modelMapper.map(dto, PointOfContact.class);
+        Optional.ofNullable(dto.getMp3Id()).ifPresent(broadcastingList::setMp3Id);
+        Optional.ofNullable(dto.getStreamingId()).ifPresent(broadcastingList::setStreamingId);
+        Optional.ofNullable(dto.getTtsId()).ifPresent(broadcastingList::setTtsId);
+        Optional.ofNullable(dto.getTemplateId()).ifPresent(broadcastingList::setTemplateId);
+        broadcastingList.setTerminalGroupForPointOfContact(terminalGroupForPointOfContact);
+        broadcastingList.setRegisterDate(LocalDateTime.now());
+        pointOfContactRepository.save(broadcastingList);
     }
 }

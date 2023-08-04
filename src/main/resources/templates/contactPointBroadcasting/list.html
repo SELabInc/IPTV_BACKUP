@@ -362,8 +362,7 @@
                                             <div class="col-12">
                                                 <div class="card">
                                                     <div class="card-body table-responsive p-0" style="height: 300px;">
-                                                        <form id="selectList"
-                                                              class="table table-head-fixed text-nowrap">
+                                                        <form id="selectList" class="table table-head-fixed text-nowrap">
                                                         </form>
                                                     </div>
                                                 </div>
@@ -381,7 +380,7 @@
                                             <span class="visually-hidden">Loading...</span>
                                         </button>
                                         <button id="delete" class="btn btn-danger float-right mr-2"
-                                                th:onclick="delete()">삭제
+                                                th:onclick="deletePointOfContact()">삭제
                                         </button>
                                     </div>
                                 </div>
@@ -460,7 +459,6 @@
 
         function duplicateCheck(fieldId, url, successMessage, errorMessage) {
             const fieldValue = $(fieldId).val().trim();
-
             if (fieldValue === "") {
                 swal(errorMessage);
                 return;
@@ -480,47 +478,104 @@
             });
         }
 
-        function reset() {
-            const selectList = document.getElementById('selectList');
-            while (selectList.firstChild) {
-                selectList.removeChild(selectList.firstChild);
+        function updateCheck() {
+            const fieldName = '접점 방송 이름';
+            const successMessage = "사용가능한 이름 입니다.";
+            const errorMessage = `${fieldName}을 입력하세요`;
+            const url = '/contactPointBroadcasting/check?name=';
+            updateDuplicateCheck('#updatePointOfContactName', url, successMessage, errorMessage, fieldName);
+        }
+
+        function updateSerialPortCheck() {
+            const fieldName = 'SerialPort';
+            const successMessage = "사용가능한 serialPort 입니다.";
+            const errorMessage = `${fieldName}를 입력하세요`;
+            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
+            updateDuplicateCheck('#updateSerialPort', url, successMessage, errorMessage, fieldName);
+        }
+
+        function updateDuplicateCheck(fieldId, url, successMessage, errorMessage, fieldName) {
+            const fieldValue = $(fieldId).val().trim();
+            if (fieldValue === "") {
+                swal(errorMessage);
+                return;
+            }
+            const handleDuplicateResult = (result) => {
+                if (result === 'ID_DUPLICATED') {
+                    swal(`이미 사용 중인 ${fieldName} 입니다.`, `다른 ${fieldName} 등록해주세요`, "error");
+                } else if (result === 'OK') {
+                    swal(successMessage, "확인버튼을 눌러주세요", "success");
+                    $(fieldName).attr("readonly", true);
+                }
+            };
+            if (updateDuplicateCheck.cache[fieldValue] !== undefined) {
+                handleDuplicateResult(updateDuplicateCheck.cache[fieldValue]);
+            } else {
+                $.ajax({
+                    type: 'GET',
+                    url: url + fieldValue,
+                    success: function (result) {
+                        updateDuplicateCheck.cache[fieldValue] = result;
+                        handleDuplicateResult(result);
+                    }
+                });
             }
         }
 
+        updateDuplicateCheck.cache = {};
+        function reset() {
+            let selectList = document.getElementById('selectList');
+            while (selectList.firstChild) {
+                selectList.removeChild(selectList.firstChild);
+            }
+            updateDuplicateCheck.cache = {};
+        }
+
         function selectList(id) {
+            reset()
             $.ajax({
                 type: "GET",
                 url: "/contactPointBroadcasting/selectList",
                 data: {id: id},
                 success: function (data) {
-                    reset();
+                    reset()
                     const tableElement = document.createElement("table");
                     const tbodyElement = document.createElement("tbody");
-                    const appendRow = (label, value) => {
+                    const appendRow = (label, value, onclickHandler) => {
                         if (value !== null) {
                             const tr = document.createElement("tr");
                             const th = document.createElement("th");
                             th.textContent = label;
                             const td = document.createElement("td");
                             td.innerHTML = value;
+                            if (onclickHandler) {
+                                const button = document.createElement("button");
+                                button.setAttribute("type", "button");
+                                button.setAttribute("class", "btn btn-info");
+                                button.textContent = "중복확인";
+                                button.addEventListener("click", onclickHandler);
+                                td.appendChild(button);
+                            }
                             tr.appendChild(th);
                             tr.appendChild(td);
                             tbodyElement.appendChild(tr);
                         }
                     };
-
                     appendRow("No", data.id);
-                    appendRow("SerialPort", `<input type="text" id="updateSerialPort" name="updateSerialPort" value="${data.serialPort}"/>
-                            <button type="button" id="serialPortBtn" class="btn btn-info" onclick="updateSerialPortCheck()">중복확인</button>`);
-                    appendRow("접점방송이름", `<input type="text" id="updatePointOfContactName" name="updatePointOfContactName" value="${data.pointOfContactName}"/>
-                                            <button type="button" id="pointOfContactNameBtn" class="btn btn-info" onclick="updateCheck()">중복확인</button>`);
+                    appendRow("SerialPort", `<input type="text" id="updateSerialPort" name="updateSerialPort" value="${data.serialPort}"/>`, updateSerialPortCheck);
+                    appendRow("접점방송이름", `<input type="text" id="updatePointOfContactName" name="updatePointOfContactName" value="${data.pointOfContactName}"/>`, updateCheck);
                     appendRow("단말기그룹", data.terminalGroupName);
                     appendRow("등록한 MP3", data.mp3Name);
                     appendRow("등록한 TTS", data.ttsName);
                     appendRow("등록한 Streaming", data.streamingName);
                     appendRow("등록한 Template", data.templateName);
                     tableElement.appendChild(tbodyElement);
-                    $("#selectList").append(tableElement);
+                    $("#selectList").append(tableElement).append(`<input type="hidden" id="terminalGroupForPointOfContactId" name="terminalGroupForPointOfContactId" value="${data.terminalGroupForPointOfContact.id}">`
+                        +`<input type="hidden" id="terminalGroupForPointOfContactTerminalGroupId" name="terminalGroupForPointOfContactTerminalGroupId" value="${data.terminalGroupForPointOfContact.terminalGroupId}">`
+                        +`<input type="hidden" id="mp3Id" name="mp3Id" value="${data.mp3Id}">`
+                        +`<input type="hidden" id="templateId" name="templateId" value="${data.templateId}">`
+                        +`<input type="hidden" id="streamingId" name="streamingId" value="${data.streamingId}">`
+                        +`<input type="hidden" id="ttsId" name="ttsId" value="${data.ttsId}">`);
 
                     var modalEl = document.getElementById('selectModal');
                     var modal = new bootstrap.Modal(modalEl);
@@ -565,22 +620,18 @@
         function register() {
             const pointOfContactName = $("#pointOfContactName").val().trim();
             const serialPort = $("#serialPort").val().trim();
-
             if (!pointOfContactName) {
                 swal("접점 방송 이름을 입력하세요.");
                 return;
             }
-
             if (!$("#pointOfContactNameBtn").prop("disabled")) {
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
                 return;
             }
-
             if (!serialPort) {
                 swal("serialPort를 입력하세요.");
                 return;
             }
-
             if (!$("#serialPortBtn").prop("disabled")) {
                 swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
                 return;
@@ -617,6 +668,67 @@
                         type: "success",
                         closeOnClickOutside: false
                     }, function () {
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
+
+        function update() {
+            let id = $("#selectModal th:contains('No')").next("td").text();
+            let updateSerialPortValue = $("#updateSerialPort").val();
+            let updatePointOfContactNameValue = $("#updatePointOfContactName").val();
+            let terminalGroupForPointOfContactId = $("#terminalGroupForPointOfContactId").val();
+            let terminalGroupId = $("#terminalGroupId").val();
+            let registerDate = $("#registerDate").val();
+            let mp3Id = Number($("#mp3Id").val()) || null;
+            let templateId = Number($("#templateId").val()) || null;
+            let streamingId = Number($("#streamingId").val()) || null;
+            let ttsId = Number($("#ttsId").val()) || null;
+
+            let data = {
+                serialPort: updateSerialPortValue,
+                pointOfContactName: updatePointOfContactNameValue,
+                terminalGroupForPointOfContactId: terminalGroupForPointOfContactId,
+                terminalGroupId: terminalGroupId,
+                registerDate: registerDate,
+                templateId: templateId,
+                mp3Id: mp3Id,
+                ttsId: ttsId,
+                streamingId: streamingId
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/update/' + id,
+                data: $.param(data),
+                dataType : 'json',
+                success: function (result) {
+                    swal({
+                        title : "수정되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
+
+        function deletePointOfContact() {
+            let pointOfContactName = $("#updatePointOfContactName").val();
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/delete/' + pointOfContactName,
+                data: {pointOfContactName: pointOfContactName},
+                success: function (result) {
+                    swal({
+                        title : "삭제되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
                         location.href = "/contactPointBroadcasting/list";
                     });
                 }

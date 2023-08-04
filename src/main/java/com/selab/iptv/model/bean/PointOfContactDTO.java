@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -19,7 +20,6 @@ public class PointOfContactDTO {
     private List<String> ttsList;
     private List<String> streamingList;
     private List<String> terminalGroupName;
-
     private Long templateId;
     private String templateName;
     private Long ttsId;
@@ -31,7 +31,8 @@ public class PointOfContactDTO {
     private Long terminalGroupForPointOfContactId;
     private Long id;
     private TerminalGroupForPointOfContact terminalGroupForPointOfContact;
-    private String registerDate;
+    private LocalDateTime registerDate;
     private String serialPort;
     private String pointOfContactName;
+    private Long terminalGroupId;
 }
