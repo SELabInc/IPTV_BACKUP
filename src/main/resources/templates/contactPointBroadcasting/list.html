@@ -33,7 +33,7 @@
                             <div class="col-sm-6">
                                 <h3 class="card-title">접점방송 목록</h3>
                             </div>
-                            <form th:action="@{/schedule/list}" method="get" class="float-right">
+                            <form th:action="@{/contactPointBroadcasting/list}" method="get" class="float-right">
                                 <input type="text" name="searchKeyword">
                                 <button type="submit" class="btn-sm btn-default float-right">검색</button>
                             </form>
@@ -53,7 +53,7 @@
                                 <tbody id="listBody">
                                 <tr th:each="broadcastingList: ${broadcastingList}">
                                     <td th:text="${broadcastingList.id}"></td>
-                                    <td th:text="${broadcastingList.serialPort}"
+                                    <td style="color: #0c84ff; cursor: pointer;" th:text="${broadcastingList.serialPort}"
                                         th:attr="onclick='selectList(' + ${broadcastingList.id} + ')'"></td>
                                     <td th:text="${broadcastingList.pointOfContactName}">00</td>
                                     <td th:text="${broadcastingList.terminalGroupName}"></td>
