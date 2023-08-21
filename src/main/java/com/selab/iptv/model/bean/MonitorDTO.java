@@ -17,6 +17,9 @@ public class MonitorDTO {
     private Long terminalId;
     private String terminalName;
     private String scheduleName;
+    private String tvStatus;
+    private Integer led1;
+    private Integer led2;
     private Integer cpu;
     private Integer tRam;
     private Integer uRam;

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorate="~{adminLTE/layout/headOnlyLayout}">
+<head>
+    <title>접점방송</title>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content-header">
+        <div class="container">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">접점방송 관리</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a th:href="@{~/}">홈</a></li>
+                        <li class="breadcrumb-item active">접점방송 목록</li>
+                    </ol>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="col-sm-6">
+                                <h3 class="card-title">접점방송 목록</h3>
+                            </div>
+                            <form th:action="@{/contactPointBroadcasting/list}" method="get" class="float-right">
+                                <input type="text" name="searchKeyword">
+                                <button type="submit" class="btn-sm btn-default float-right">검색</button>
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                <tr class="something">
+                                    <th>No</th>
+                                    <th>SerialPort</th>
+                                    <th>접점방송이름</th>
+                                    <th>단말기그룹</th>
+                                    <th>등록컨텐츠</th>
+                                    <th>등록일</th>
+                                </tr>
+                                </thead>
+                                <tbody id="listBody">
+                                <tr th:each="broadcastingList: ${broadcastingList}">
+                                    <td th:text="${broadcastingList.id}"></td>
+                                    <td style="color: #0c84ff; cursor: pointer;" th:text="${broadcastingList.serialPort}"
+                                        th:attr="onclick='selectList(' + ${broadcastingList.id} + ')'"></td>
+                                    <td th:text="${broadcastingList.pointOfContactName}">00</td>
+                                    <td th:text="${broadcastingList.terminalGroupName}"></td>
+                                    <td th:if="${broadcastingList.templateName}"
+                                        th:text="${broadcastingList.templateName}"></td>
+                                    <td th:if="${broadcastingList.ttsName}" th:text="${broadcastingList.ttsName}"></td>
+                                    <td th:if="${broadcastingList.mp3Name}" th:text="${broadcastingList.mp3Name}"></td>
+                                    <td th:if="${broadcastingList.streamingName}"
+                                        th:text="${broadcastingList.streamingName}"></td>
+                                    <td th:text="${broadcastingList.registerDate}"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <button type="button" class="btn btn-block btn-dark p-0" th:onclick="add()">접점방송등록</button>
+                        </div>
+                        <div class="modal fade" tabindex="-1" id="insertModal">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <select class="form-control" id="selectOption">
+                                            <option>----------선택----------</option>
+                                            <option value="template">템플릿</option>
+                                            <option value="live">Live 방송</option>
+                                            <option value="mp3">Mp3 방송</option>
+                                            <option value="tts">TTS 방송</option>
+                                        </select>
+                                        <button type="button" class="close" data-dismiss="modal"
+                                                aria-label="Close"><span
+                                                aria-hidden="true">&times;</span></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="form-wrapper col-12" id="template">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title"><b style="color:red">*</b>템플릿 목록</h3>
+                                                    </div>
+                                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                        <table class="table table-head-fixed text-nowrap">
+                                                            <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th>No</th>
+                                                                <th class="col-md-2">템플릿 이름</th>
+                                                                <th class="col-md-5">템플릿 설명</th>
+                                                                <th>템플릿 형식</th>
+                                                                <th>등록일</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody id="templateList">
+                                                            <tr th:each="templateList: ${templateList}">
+                                                                <td><input type="radio" name="templateCheckBox"
+                                                                           class="checkbox-input"
+                                                                           th:value="${templateList.id}"
+                                                                           id="templateData"></td>
+                                                                <td th:text="${templateList.id}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${templateList.name}"></td>
+                                                                <td th:text="${templateList.description}">00</td>
+                                                                <td th:if="${templateList.type == '1'}">전체화면</td>
+                                                                <td th:if="${templateList.type == '2'}">가로 2분할</td>
+                                                                <td th:if="${templateList.type == '3'}">세로 2분할</td>
+                                                                <td th:if="${templateList.type == '4'}">3분할</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${#temporals.format(templateList.registerDate, 'yyyy-MM-dd HH:mm')}"></td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-wrapper col-12" id="tts" style="display: none;">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title"><b style="color:red">*</b>TTS 목록</h3>
+                                                    </div>
+                                                    <div class="card-body table-responsive p-0"
+                                                         style="height: 300px;">
+                                                        <table class="table table-head-fixed text-nowrap">
+                                                            <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th>No</th>
+                                                                <th class="col-md-2">TTS 이름</th>
+                                                                <th class="col-md-5">TTS 설명</th>
+                                                                <th>등록일</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody id="ttsList">
+                                                            <tr th:each="ttsList: ${ttsList}" th:id="${ttsList.id}">
+                                                                <td>
+                                                                    <input type="radio" name="ttsCheckBox"
+                                                                           class="checkbox-input"
+                                                                           th:value="${ttsList.id}"
+                                                                           id="ttsData">
+                                                                </td>
+                                                                <td th:text="${ttsList.id}">00</td>
+                                                                <td class="col-md-2" th:text="${ttsList.name}">group
+                                                                    name
+                                                                </td>
+                                                                <td th:text="${ttsList.description}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${#temporals.format(ttsList.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                                    01066665555
+                                                                </td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-wrapper col-12" id="live" style="display: none;">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title"><b style="color:red">*</b>Live 목록
+                                                        </h3>
+                                                    </div>
+                                                    <div class="card-body table-responsive p-0"
+                                                         style="height: 300px;">
+                                                        <table class="table table-head-fixed text-nowrap">
+                                                            <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th>No</th>
+                                                                <th class="col-md-2">Live 콘텐츠 이름</th>
+                                                                <th class="col-md-5">Live 콘텐츠 설명</th>
+                                                                <th>등록일</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody id="streamingList">
+                                                            <tr th:each="streamingList: ${streamingList}"
+                                                                th:id="${streamingList.id}">
+                                                                <td>
+                                                                    <input type="radio" name="streamingCheckBox"
+                                                                           class="checkbox-input"
+                                                                           th:value="${streamingList.id}"
+                                                                           id="mp3Data">
+                                                                </td>
+                                                                <td th:text="${streamingList.id}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${streamingList.name}">group name
+                                                                </td>
+                                                                <td th:text="${streamingList.description}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${#temporals.format(streamingList.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                                    01066665555
+                                                                </td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-wrapper col-12" id="mp3" style="display: none;">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title"><b style="color:red">*</b>MP3 목록
+                                                        </h3>
+                                                    </div>
+                                                    <div class="card-body table-responsive p-0"
+                                                         style="height: 300px;">
+                                                        <table class="table table-head-fixed text-nowrap">
+                                                            <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th>No</th>
+                                                                <th class="col-md-2">mp3 콘텐츠 이름</th>
+                                                                <th class="col-md-5">mp3 콘텐츠 설명</th>
+                                                                <th>등록일</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody id="mp3List">
+                                                            <tr th:each="mp3ContentList: ${mp3ContentList}"
+                                                                th:id="${mp3ContentList.id}">
+                                                                <td>
+                                                                    <input type="radio" name="mp3CheckBox"
+                                                                           class="checkbox-input"
+                                                                           th:value="${mp3ContentList.id}"
+                                                                           id="mp3Data">
+                                                                </td>
+                                                                <td th:text="${mp3ContentList.id}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${mp3ContentList.fileName}">group name
+                                                                </td>
+                                                                <td th:text="${mp3ContentList.description}">00</td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${#temporals.format(mp3ContentList.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                                    01066665555
+                                                                </td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title"><b style="color:red">*</b>단말기 그룹 목록</h3>
+                                                    </div>
+                                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                        <table class="table table-head-fixed text-nowrap">
+                                                            <thead>
+                                                            <tr>
+                                                                <th></th>
+                                                                <th>No</th>
+                                                                <th>단말기 그룹 이름</th>
+                                                                <th>비고</th>
+                                                                <th>소속 단말기 수</th>
+                                                                <th>등록일</th>
+                                                            </tr>
+                                                            </thead>
+                                                            <tbody id="terminalList">
+                                                            <tr th:each="group: ${terminalGroupList}"
+                                                                th:id="${group.id}">
+                                                                <td><input type="checkbox" name="groupCheckBox"
+                                                                           th:value="${group.id}">
+                                                                </td>
+                                                                <td th:text="${group.id}">00</td>
+                                                                <td class="col-md-2" th:text="${group.name}">group
+                                                                    name
+                                                                </td>
+                                                                <td th:text="${group.description}">00</td>
+                                                                <td class="col-md-2" th:text="${group.groupCount}">00
+                                                                </td>
+                                                                <td class="col-md-2"
+                                                                    th:text="${#temporals.format(group.registerDate, 'yyyy-MM-dd HH:mm')}">
+                                                                    01066665555
+                                                                </td>
+                                                            </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h3 class="card-title">접점방송 등록</h3>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="form-group">
+                                                            <label for="pointOfContactName"><b style="color:red">*</b>접점방송
+                                                                이름</label>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <input type="text" id="pointOfContactName"
+                                                                   name="pointOfContactName" class="form-control"
+                                                                   required>
+                                                            <div class="input-group-append">
+                                                                <button type="button" id="pointOfContactNameBtn"
+                                                                        class="btn btn-info" th:onclick="check()">중복확인
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="serialPort"><b style="color:red">*</b>Serial
+                                                                Port</label>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <input type="text" id="serialPort" name="pointOfContactName"
+                                                                   class="form-control" required>
+                                                            <div class="input-group-append">
+                                                                <button type="button" id="serialPortBtn"
+                                                                        class="btn btn-info"
+                                                                        th:onclick="serialPortCheck()">중복확인
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" id="registerBtn" class="btn btn-primary float-right  mr-2"
+                                                th:onclick="register()">등록
+                                        </button>
+                                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2"
+                                                type="button"
+                                                disabled>
+                                            <span class="spinner-border spinner-border-sm" role="status"
+                                                  aria-hidden="true"></span>
+                                            <span class="visually-hidden">Loading...</span>
+                                        </button>
+                                        <a th:href="@{~/contactPointBroadcasting/list}" type="button"
+                                           class="btn btn-info float-right mr-2">목록</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal fade" tabindex="-1" id="selectModal">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">접점방송</h4>
+                                        <button type="button" class="close" data-dismiss="modal"
+                                                aria-label="Close"><span
+                                                aria-hidden="true">&times;</span></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-body table-responsive p-0" style="height: 300px;">
+                                                        <form id="selectList" class="table table-head-fixed text-nowrap">
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a th:href="@{~/contactPointBroadcasting/list}" type="button"
+                                           class="btn btn-info float-right mr-2">목록</a>
+                                        <button type="submit" id="modifyBtn" class="btn btn-primary float-right  mr-2"
+                                                th:onclick="update()">수정
+                                        </button>
+                                        <button name="loadingBtn" class="loadingBtn btn btn-primary float-right  mr-2"
+                                                type="button" disabled>
+                                            <span class="spinner-border spinner-border-sm" role="status"
+                                                  aria-hidden="true"></span>
+                                            <span class="visually-hidden">Loading...</span>
+                                        </button>
+                                        <button id="delete" class="btn btn-danger float-right mr-2"
+                                                th:onclick="deletePointOfContact()">삭제
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="row" th:with="pageable = ${broadcastingList.getPageable()}">
+                                <div class="col-sm-12 col-md-5">
+                                    <div th:text="${'Showing ' + (pageable.getPageSize() * (pageable.getPageNumber()) + 1) + ' to ' + (pageable.getPageSize() * pageable.getPageNumber() + broadcastingList.getNumberOfElements()) + ' of ' + broadcastingList.getTotalElements() + ' entries'}">
+                                        Showing 1 to 10 of 100 entries
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-7">
+                                    <div class="dataTables_paginate paging_simple_numbers align-content-end"
+                                         id="dataTable_paginate">
+                                        <ul class="pagination justify-content-end">
+                                            <li th:if="${!broadcastingList.isFirst()}" class="paginate_button"
+                                                id="dataTable_previous">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() - 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Previous</a>
+                                            </li>
+                                            <li th:each="paginateNum : ${#numbers.sequence(paginate.getStartNumber(), paginate.getEndNumber())}"
+                                                th:classappend="${paginateNum == pageable.getPageNumber()} ? 'active' : ''"
+                                                class="paginate_button page-item">
+                                                <a th:href="${'./list?page=' +  paginateNum + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link"
+                                                   th:text="${paginateNum + 1}">1</a></li>
+                                            <li th:if="${!broadcastingList.isLast()}" class="paginate_button">
+                                                <a th:href="${'./list?page=' + (pageable.getPageNumber() + 1) + '&size=' + pageable.getPageSize()}"
+                                                   class="page-link">Next</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</th:block>
+
+<th:block layout:fragment="pageCustomScript">
+    <script th:src="@{/vendor/jquery-ui/jquery-ui.min.js}"></script>
+    <script>
+        window.onload = function () {
+            buttonHide()
+        }
+
+        function buttonHide() {
+            $('.loadingBtn').hide();
+        }
+
+        function add() {
+            $("#insertModal").modal('show');
+        }
+
+        function check() {
+            const fieldName = '접점 방송 이름';
+            const successMessage = "사용가능한 이름 입니다.";
+            const errorMessage = `${fieldName}을 입력하세요`;
+            const url = '/contactPointBroadcasting/check?name=';
+            duplicateCheck('#pointOfContactName', url, successMessage, errorMessage);
+        }
+
+        function serialPortCheck() {
+            const fieldName = 'SerialPort';
+            const successMessage = "사용가능한 serialPort 입니다.";
+            const errorMessage = `${fieldName}를 입력하세요`;
+            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
+            duplicateCheck('#serialPort', url, successMessage, errorMessage);
+        }
+
+        function duplicateCheck(fieldId, url, successMessage, errorMessage) {
+            const fieldValue = $(fieldId).val().trim();
+            if (fieldValue === "") {
+                swal(errorMessage);
+                return;
+            }
+            $.ajax({
+                type: 'GET',
+                url: url + fieldValue,
+                success: function (result) {
+                    if (result === 'ID_DUPLICATED') {
+                        swal(`이미 사용중인 ${fieldId} 입니다.`, `다른 ${fieldId} 등록해주세요`, "error");
+                    } else if (result === 'OK') {
+                        swal(successMessage, "확인버튼을 눌러주세요", "success");
+                        $(fieldId).attr("readonly", true);
+                        $(`${fieldId}Btn`).attr("disabled", true);
+                    }
+                }
+            });
+        }
+
+        function updateCheck() {
+            const fieldName = '접점 방송 이름';
+            const successMessage = "사용가능한 이름 입니다.";
+            const errorMessage = `${fieldName}을 입력하세요`;
+            const url = '/contactPointBroadcasting/check?name=';
+            updateDuplicateCheck('#updatePointOfContactName', url, successMessage, errorMessage, fieldName);
+        }
+
+        function updateSerialPortCheck() {
+            const fieldName = 'SerialPort';
+            const successMessage = "사용가능한 serialPort 입니다.";
+            const errorMessage = `${fieldName}를 입력하세요`;
+            const url = '/contactPointBroadcasting/checkSerialPort?serialPort=';
+            updateDuplicateCheck('#updateSerialPort', url, successMessage, errorMessage, fieldName);
+        }
+
+        function updateDuplicateCheck(fieldId, url, successMessage, errorMessage, fieldName) {
+            const fieldValue = $(fieldId).val().trim();
+            if (fieldValue === "") {
+                swal(errorMessage);
+                return;
+            }
+            const handleDuplicateResult = (result) => {
+                if (result === 'ID_DUPLICATED') {
+                    swal(`이미 사용 중인 ${fieldName} 입니다.`, `다른 ${fieldName} 등록해주세요`, "error");
+                } else if (result === 'OK') {
+                    swal(successMessage, "확인버튼을 눌러주세요", "success");
+                    $(fieldName).attr("readonly", true);
+                }
+            };
+            if (updateDuplicateCheck.cache[fieldValue] !== undefined) {
+                handleDuplicateResult(updateDuplicateCheck.cache[fieldValue]);
+            } else {
+                $.ajax({
+                    type: 'GET',
+                    url: url + fieldValue,
+                    success: function (result) {
+                        updateDuplicateCheck.cache[fieldValue] = result;
+                        handleDuplicateResult(result);
+                    }
+                });
+            }
+        }
+
+        updateDuplicateCheck.cache = {};
+        function reset() {
+            let selectList = document.getElementById('selectList');
+            while (selectList.firstChild) {
+                selectList.removeChild(selectList.firstChild);
+            }
+            updateDuplicateCheck.cache = {};
+        }
+
+        function selectList(id) {
+            reset()
+            $.ajax({
+                type: "GET",
+                url: "/contactPointBroadcasting/selectList",
+                data: {id: id},
+                success: function (data) {
+                    reset()
+                    const tableElement = document.createElement("table");
+                    const tbodyElement = document.createElement("tbody");
+                    const appendRow = (label, value, onclickHandler) => {
+                        if (value !== null) {
+                            const tr = document.createElement("tr");
+                            const th = document.createElement("th");
+                            th.textContent = label;
+                            const td = document.createElement("td");
+                            td.innerHTML = value;
+                            if (onclickHandler) {
+                                const button = document.createElement("button");
+                                button.setAttribute("type", "button");
+                                button.setAttribute("class", "btn btn-info");
+                                button.textContent = "중복확인";
+                                button.addEventListener("click", onclickHandler);
+                                td.appendChild(button);
+                            }
+                            tr.appendChild(th);
+                            tr.appendChild(td);
+                            tbodyElement.appendChild(tr);
+                        }
+                    };
+                    appendRow("No", data.id);
+                    appendRow("SerialPort", `<input type="text" id="updateSerialPort" name="updateSerialPort" value="${data.serialPort}"/>`, updateSerialPortCheck);
+                    appendRow("접점방송이름", `<input type="text" id="updatePointOfContactName" name="updatePointOfContactName" value="${data.pointOfContactName}"/>`, updateCheck);
+                    appendRow("단말기그룹", data.terminalGroupName);
+                    appendRow("등록한 MP3", data.mp3Name);
+                    appendRow("등록한 TTS", data.ttsName);
+                    appendRow("등록한 Streaming", data.streamingName);
+                    appendRow("등록한 Template", data.templateName);
+                    tableElement.appendChild(tbodyElement);
+                    $("#selectList").append(tableElement).append(`<input type="hidden" id="terminalGroupForPointOfContactId" name="terminalGroupForPointOfContactId" value="${data.terminalGroupForPointOfContact.id}">`
+                        +`<input type="hidden" id="terminalGroupForPointOfContactTerminalGroupId" name="terminalGroupForPointOfContactTerminalGroupId" value="${data.terminalGroupForPointOfContact.terminalGroupId}">`
+                        +`<input type="hidden" id="mp3Id" name="mp3Id" value="${data.mp3Id}">`
+                        +`<input type="hidden" id="templateId" name="templateId" value="${data.templateId}">`
+                        +`<input type="hidden" id="streamingId" name="streamingId" value="${data.streamingId}">`
+                        +`<input type="hidden" id="ttsId" name="ttsId" value="${data.ttsId}">`);
+
+                    var modalEl = document.getElementById('selectModal');
+                    var modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                }
+            });
+        }
+
+        const selectElement = document.getElementById("selectOption");
+        selectElement.addEventListener("change", function () {
+            const selectedValue = selectElement.value;
+            const formWrappers = document.querySelectorAll(".form-wrapper");
+            formWrappers.forEach(formWrapper => {
+                formWrapper.style.display = formWrapper.id === selectedValue ? "block" : "none";
+            });
+        });
+
+        document.querySelectorAll(".checkbox-input").forEach(checkbox => {
+            checkbox.addEventListener("click", function (event) {
+                const currentForm = event.target.closest(".form-wrapper");
+                const allForms = document.querySelectorAll(".form-wrapper");
+                allForms.forEach(form => {
+                    if (form !== currentForm) {
+                        form.querySelectorAll(".checkbox-input").forEach(checkbox => {
+                            checkbox.checked = false;
+                        });
+                    }
+                });
+            });
+        });
+
+        function getCheckedList(pram) {
+            return $(`input[name=${pram}]:checked`).map(function () {
+                return $(this).val();
+            }).get();
+        }
+
+        function convertListToLong(list) {
+            return list.map(item => Number(item));
+        }
+
+        function register() {
+            const pointOfContactName = $("#pointOfContactName").val().trim();
+            const serialPort = $("#serialPort").val().trim();
+            if (!pointOfContactName) {
+                swal("접점 방송 이름을 입력하세요.");
+                return;
+            }
+            if (!$("#pointOfContactNameBtn").prop("disabled")) {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
+                return;
+            }
+            if (!serialPort) {
+                swal("serialPort를 입력하세요.");
+                return;
+            }
+            if (!$("#serialPortBtn").prop("disabled")) {
+                swal("중복 체크가 필요합니다.", "중복체크 버튼을 눌러주세요.", "error");
+                return;
+            }
+
+            $("#registerBtn").hide();
+            $("#loadingBtn").show();
+            const mp3List = getCheckedList('mp3CheckBox');
+            const streamingList = getCheckedList('streamingCheckBox');
+            const templateList = getCheckedList('templateCheckBox');
+            const ttsList = getCheckedList('ttsCheckBox');
+            const terminalGroupList = getCheckedList('groupCheckBox');
+
+            const data = {
+                ttsId: convertListToLong(ttsList),
+                terminalGroupList: convertListToLong(terminalGroupList),
+                templateId: convertListToLong(templateList),
+                mp3Id: convertListToLong(mp3List),
+                streamingId: convertListToLong(streamingList),
+                pointOfContactName,
+                serialPort,
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/add',
+                dataType: 'json',
+                data: $.param(data),
+                success: function (result) {
+                    console.log(result);
+                    swal({
+                        title: "등록되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside: false
+                    }, function () {
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
+
+        function update() {
+            let id = $("#selectModal th:contains('No')").next("td").text();
+            let updateSerialPortValue = $("#updateSerialPort").val();
+            let updatePointOfContactNameValue = $("#updatePointOfContactName").val();
+            let terminalGroupForPointOfContactId = $("#terminalGroupForPointOfContactId").val();
+            let terminalGroupId = $("#terminalGroupId").val();
+            let registerDate = $("#registerDate").val();
+            let mp3Id = Number($("#mp3Id").val()) || null;
+            let templateId = Number($("#templateId").val()) || null;
+            let streamingId = Number($("#streamingId").val()) || null;
+            let ttsId = Number($("#ttsId").val()) || null;
+
+            let data = {
+                serialPort: updateSerialPortValue,
+                pointOfContactName: updatePointOfContactNameValue,
+                terminalGroupForPointOfContactId: terminalGroupForPointOfContactId,
+                terminalGroupId: terminalGroupId,
+                registerDate: registerDate,
+                templateId: templateId,
+                mp3Id: mp3Id,
+                ttsId: ttsId,
+                streamingId: streamingId
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/update/' + id,
+                data: $.param(data),
+                dataType : 'json',
+                success: function (result) {
+                    swal({
+                        title : "수정되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
+
+        function deletePointOfContact() {
+            let pointOfContactName = $("#updatePointOfContactName").val();
+            $.ajax({
+                type: 'POST',
+                url: '/contactPointBroadcasting/delete/' + pointOfContactName,
+                data: {pointOfContactName: pointOfContactName},
+                success: function (result) {
+                    swal({
+                        title : "삭제되었습니다.",
+                        text: "",
+                        type: "success",
+                        closeOnClickOutside : false
+                    }, function(){
+                        location.href = "/contactPointBroadcasting/list";
+                    });
+                }
+            });
+        }
+    </script>
+    <script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
+    <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
+    <script th:src="@{/vendor/jquery-knob/jquery.knob.min.js}"></script>
+</th:block>
+
+<th:block layout:fragment="pageCustomCss">
+
+</th:block>
+
+</body>
+</html>

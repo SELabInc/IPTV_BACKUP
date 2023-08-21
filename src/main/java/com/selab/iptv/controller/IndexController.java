@@ -3,7 +3,6 @@ package com.selab.iptv.controller;
 import com.selab.iptv.exception.UserNameValidationException;
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.*;
-import com.selab.iptv.model.bean.chart.DoughnutChartJsDatasetVO;
 import com.selab.iptv.model.entity.*;
 import com.selab.iptv.service.MonitorService;
 import com.selab.iptv.service.TerminalService;
@@ -11,81 +10,58 @@ import com.selab.iptv.service.UserService;
 import com.selab.springbootblueprints.lib.commonutil.paginate.Paginate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import java.security.Principal;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Slf4j
 @Controller
 @RequiredArgsConstructor
 public class IndexController {
-
     private final UserService userService;
     private final TerminalService terminalService;
     private final MonitorService monitorService;
-
 
     @RequestMapping("/")
     public ModelAndView getIndex(@RequestParam(defaultValue = "0") int page,
                                  @RequestParam(defaultValue = "10") int size,
                                  Principal principal,
-                                 String searchKeyword,
-                                 Long terminalId) {
-
-        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "registerDate");
+                                 String searchKeyword) {
         ModelAndView modelAndView = new ModelAndView();
+        Pageable pageable = PageRequest.of(page, size, Sort.Direction.DESC, "index");
         modelAndView.setViewName("index");
-
-        Long defaultTerminalId = Long.valueOf(0);
-        if(terminalId == null){
-            terminalId = defaultTerminalId;
-        }
-
         if(principal != null){
             Optional<User> userApproval = userService.getUser(principal.getName());
             modelAndView.addObject("userApproval",userApproval);
         }
-
-        Page<Terminal> terminalPage = terminalService.getAllTerminalList(pageable);
-        Paginate paginate = new Paginate(terminalPage.getNumber(), terminalPage.getTotalPages());
+        Page<MonitorDTO> monitorList = monitorService.getFindAll(pageable);
+        Paginate paginate = new Paginate(monitorList.getNumber(), monitorList.getTotalPages());
 
         if (searchKeyword == null) {
-            terminalPage = terminalService.getAllTerminalList(pageable);
+            monitorList = monitorService.getFindAll(pageable);
         } else {
-            terminalPage = terminalService.getTerminalSearchList(searchKeyword, pageable);
+            monitorList = monitorService.getSearchMonitorList(searchKeyword, pageable);
         }
 
-
-
-        modelAndView.addObject("terminalPage", terminalPage);
+        modelAndView.addObject("monitorList", monitorList);
         modelAndView.addObject("paginate", paginate);
-        modelAndView.addObject("cpuChart", monitorService.getCpuChart(terminalId));
-        modelAndView.addObject("ramChart", monitorService.getRamChart(terminalId));
-        modelAndView.addObject("storageChart", monitorService.getStorageChart(terminalId));
-
         return modelAndView;
     }
 
     @GetMapping("/monitorView/{terminalId}")
     @ResponseBody
-    public Map<String, Object> getMonitorView(@PathVariable long terminalId) {
+    public Map<String, Object> getMonitorView(@PathVariable Long terminalId) {
         Map<String, Object> response = new HashMap<>();
         MonitorDTO monitor = monitorService.getMonitor(terminalId);
         TerminalDTO terminal = terminalService.getTerminal(terminalId);
 
         response.put("monitor", monitor);
         response.put("terminal", terminal);
-
         return response;
     }
 
@@ -106,7 +82,6 @@ public class IndexController {
     @PostMapping("/register")
     public ResponseEntity<PostResponseStatus> postUser(String name, String id, String password, String contact, String description) {
         PostResponseStatus resultValue = PostResponseStatus.OK;
-
         try {
             userService.addUser(name, id, password, contact, description);
         } catch (UserNameValidationException e) {
@@ -129,24 +104,4 @@ public class IndexController {
         return resultValue;
     }
 
-    @ResponseBody
-    @GetMapping("/cpuChart/{terminalId}")
-    public ResponseEntity<DoughnutChartJsDatasetVO<Integer>> getCpuChart(@PathVariable long terminalId) {
-        DoughnutChartJsDatasetVO<Integer> result = monitorService.getCpuChart(terminalId);
-        return new ResponseEntity<>(result, HttpStatus.OK);
-    }
-
-    @ResponseBody
-    @GetMapping("/ramChart/{terminalId}")
-    public ResponseEntity<DoughnutChartJsDatasetVO<Integer>>getRamChart(@PathVariable long terminalId) {
-        DoughnutChartJsDatasetVO<Integer> result = monitorService.getRamChart(terminalId);
-        return new ResponseEntity<>(result, HttpStatus.OK);
-    }
-
-    @ResponseBody
-    @GetMapping("/storageChart/{terminalId}")
-    public ResponseEntity<DoughnutChartJsDatasetVO<Integer>> getStorageChart(@PathVariable long terminalId) {
-        DoughnutChartJsDatasetVO<Integer> result = monitorService.getStorageChart(terminalId);
-        return new ResponseEntity<>(result, HttpStatus.OK);
-    }
 }
