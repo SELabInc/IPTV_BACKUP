@@ -204,21 +204,19 @@
                     url: '/monitorView/' + longTerminalId,
                     type: "GET",
                     success: function (response) {
-                        console.log("doMonitorView" + response)
-
                         var modalEl = document.getElementById('terminalView');
                         var modal = new bootstrap.Modal(modalEl);
                         var statusText = response.monitor.status === 1 ? "비정상" : "정상";
                         var terminalIp = response.terminal.ip;
-
+                        var scheduleName = response.monitor.scheduleName;
                         $('.calling-button').on('click', function () {
                             var value = $(this).data('value');
                             var volume = document.getElementById("volume").value;
-                            callingManipulation(value, terminalIp, volume);
+                            callingManipulation(value, volume, scheduleName);
                         });
 
                         $("#monitorImage").prop("src", "/monitor/" + response.monitor.scheduleName + ".jpg");
-                        $("#terminalName").text(response.scheduleName);
+                        $("#terminalName").text(response.monitor.scheduleName);
                         $("#cpu").text(response.monitor.cpu);
                         $("#uRam").text(response.monitor.uram);
                         $("#tRam").text(response.monitor.tram);
@@ -227,7 +225,6 @@
                         $("#monitorStatus").text(statusText);
                         $("#monitorUpdateDate").text(response.monitor.updateDate);
                         $("#monitorScheduleName").text(response.monitor.scheduleName);
-
                         modal.show();
                         refresh(terminalId);
                     },
@@ -246,7 +243,6 @@
                             type: "GET",
                             success: function (response) {
                                 var statusText = response.monitor.status === 1 ? "정상" : "비정상";
-                                    console.log(response)
                                 $("#monitorImage").prop("src", "/monitor/" + response.monitor.scheduleName + ".jpg");
                                 $("#terminalName").text(response.monitor.scheduleName);
                                 $("#monitorStatus").text(statusText);
@@ -285,32 +281,31 @@
             refresh();
         };
 
-        function callingManipulation(value, terminalIp, volume) {
-            var requestUrl = "http://"+ terminalIp + ":4863/system";
+        function callingManipulation(value, volume, scheduleName) {
             var url = {
                 REBOOT: {
-                    url: "/reboot?id=client1"
+                    url: "/reboot?id=" + scheduleName
                 },
                 TVON: {
-                    url: "/tvon?id=client1"
+                    url: "/tvon?id=" + scheduleName
                 },
                 TVOFF: {
-                    url: "/tvoff?id=client1"
+                    url: "/tvoff?id=" + scheduleName
                 },
                 MUTE: {
-                    url: "/mute?id=client1"
+                    url: "/mute?id=" + scheduleName
                 },
                 VOLUME: {
-                    url: "/volume?id=client1&volume=" + volume
+                    url: "/volume?id=" + scheduleName + "&volume=" + volume
                 },
                 HDMI1: {
-                    url: "/h1?id=client1"
+                    url: "/h1?id=" + scheduleName
                 },
                 HDMI2: {
-                    url: "/h2?id=client1"
+                    url: "/h2?id=" + scheduleName
                 },
                 HDMI3: {
-                    url: "/h3?id=client1"
+                    url: "/h3?id=" + scheduleName
                 }
             };
 
@@ -327,20 +322,27 @@
                     cancelButtonText: "아니오"
                 }).then(function (result) {
                     if (result.isConfirmed) {
-                        $.ajax({
-                            url: requestUrl + selectedUrl.url,
-                            type: "get",
-                            success: function (response) {
-                                Swal.fire("성공", "동작이 성공적으로 수행되었습니다.", "success");
-                            },
-                            error: function () {
+                        fetch(selectedUrl.url)
+                            .then(response => response.text())
+                            .then(data => {
+                                handleResponse(data);
+                            })
+                            .catch(error => {
                                 Swal.fire("실패", "동작 수행 중 오류가 발생했습니다.", "error");
-                            }
-                        });
+                            });
                     }
                 });
             }
         }
+
+        function handleResponse(responseData) {
+            if (responseData === "success") {
+                Swal.fire("성공", "동작이 성공적으로 수행되었습니다.", "success");
+            } else {
+                Swal.fire("실패", "동작 수행 중 오류가 발생했습니다.", "error");
+            }
+        }
+
     </script>
     <script th:src="@{/vendor/sparklines/sparkline.js}"></script>
 </th:block>
