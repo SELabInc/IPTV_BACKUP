@@ -118,6 +118,7 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <scope>runtime</scope>
         </dependency>
         <!-- Database End -->
 
@@ -214,8 +215,22 @@
             <artifactId>jcodec-javase</artifactId>
             <version>0.2.3</version>
         </dependency>
-
     </dependencies>
+
+    <distributionManagement>
+        <repository>
+            <!-- .mvn/settings.xml 설정을 사용해야하며 해당 파일의 repo id와 맞아야 설정의 계정정보를 사용함 -->
+            <id>nexus-releases</id>
+            <name>nexus repository</name>
+            <url>https://nexus.selab.cloud/repository/maven-public/</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>Public Repository(snapshot)</name>
+            <url>https://nexus.selab.cloud/repository/maven-snapshots/</url>
+            <uniqueVersion>true</uniqueVersion>
+        </snapshotRepository>
+    </distributionManagement>
 
     <build>
         <plugins>

@@ -14,17 +14,22 @@
         <server>
             <id>nexus-releases</id>
             <username>selabdev</username>
-            <password>qhdkscjfwj!@</password>
+            <password>vlftnqhdks12#</password>
         </server>
         <server>
             <id>nexus-snapshots</id>
             <username>selabdev</username>
-            <password>qhdkscjfwj!@</password>
+            <password>vlftnqhdks12#</password>
         </server>
         <server>
             <id>nexus-public</id>
             <username>selabdev</username>
-            <password>qhdkscjfwj!@</password>
+            <password>vlftnqhdks12#</password>
+        </server>
+        <server>
+            <id>central-mirror</id>
+            <username>selabdev</username>
+            <password>vlftnqhdks12#</password>
         </server>
     </servers>
 
