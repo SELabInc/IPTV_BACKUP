@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.selab</groupId>
         <artifactId>spring-boot-blueprints</artifactId>
-        <version>0.0.1</version>
+        <version>0.0.1-SNAPSHOT</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -173,6 +173,7 @@
             <version>2.9.2</version>
         </dependency>
         <!-- swagger end -->
+
         <!-- https://mvnrepository.com/artifact/org.springframework.restdocs/spring-restdocs-mockmvc -->
         <dependency>
             <groupId>org.springframework.restdocs</groupId>
