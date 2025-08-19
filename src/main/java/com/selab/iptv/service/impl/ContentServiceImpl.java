@@ -224,13 +224,14 @@ public class ContentServiceImpl implements ContentService {
         return entityToDTO(content);
     }
 
-    @Override
-    public long addContentData(ContentDTO dto) {
-        Content content = Content.builder()
-                .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl()).text(dto.getText())
-                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).fileExtension("자막").build();
-        return contentsRepository.save(content).getId();
-    }
+    // FIXME bhjung: 미사용 매서드로 보임 인터페이스에도 선언되어있지 않고 내부 코드도 컴파일 에러임, 확인 후 제거
+//    @Override
+//    public long addContentData(ContentDTO dto) {
+//        Content content = Content.builder()
+//                .name(dto.getName()).description(dto.getDescription()).contentType(dto.getContentType()).url(dto.getUrl()).text(dto.getText())
+//                .filePath(dto.getFilePath()).thumbFilePath(dto.getThumbFilePath()).sec(dto.getSec()).registerDate(now()).fileExtension("자막").build();
+//        return contentsRepository.save(content).getId();
+//    }
   
     @Override
     public void deleteContent(Long id) {
