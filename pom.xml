@@ -11,10 +11,10 @@
     </parent>
 
     <groupId>com.selab</groupId>
-    <artifactId>iptv</artifactId>
+    <artifactId>iptv-admin</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>war</packaging>
-    <name>iptv</name>
+    <packaging>jar</packaging>
+    <name>iptv-admin</name>
     <description>selab iptv project</description>
 
     <properties>
