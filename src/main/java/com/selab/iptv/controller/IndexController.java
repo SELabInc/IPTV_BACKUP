@@ -39,13 +39,15 @@ public class IndexController {
             Optional<User> userApproval = userService.getUser(principal.getName());
             modelAndView.addObject("userApproval",userApproval);
         }
-        Page<MonitorDTO> monitorList = monitorService.getFindAll(pageable);
-        Paginate paginate = new Paginate(monitorList.getNumber(), monitorList.getTotalPages());
 
+        Page<MonitorDTO> monitorList;
+        Paginate paginate;
         if (searchKeyword == null) {
             monitorList = monitorService.getFindAll(pageable);
+            paginate = new Paginate(monitorList.getNumber(), monitorList.getTotalPages());
         } else {
             monitorList = monitorService.getSearchMonitorList(searchKeyword, pageable);
+            paginate = new Paginate(monitorList.getNumber(), monitorList.getTotalPages());
         }
 
         modelAndView.addObject("monitorList", monitorList);

@@ -20,8 +20,10 @@ public class Monitor {
     @Column(name="Index", nullable = false)
     private Long index;
 
-    @Column(name = "TerminalId")
-    private Long terminalId;
+    @ToString.Exclude
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "TerminalId")
+    private Terminal terminal;
 
     @Column(name = "ScheduleName")
     private String scheduleName;
@@ -60,4 +62,8 @@ public class Monitor {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+9")
     @Column(name = "UpdateDate", nullable = false)
     private LocalDateTime updateDate;
+
+    public Long getTerminalId() {
+        return terminal.getId();
+    }
 }

@@ -4,6 +4,7 @@ import com.selab.iptv.model.bean.MonitorDTO;
 import com.selab.iptv.model.bean.PointOfContactDTO;
 import com.selab.iptv.model.entity.Monitor;
 import com.selab.iptv.model.entity.PointOfContact;
+import com.selab.iptv.model.entity.projection.TerminalScheduleVO;
 import com.selab.iptv.repository.BroadcastServerRepository;
 import com.selab.iptv.repository.MonitorRepository;
 import com.selab.iptv.service.MonitorService;
@@ -48,12 +49,13 @@ public class MonitorServiceImpl implements MonitorService {
 
     @Override
     public Page<MonitorDTO> getFindAll(Pageable pageable) {
-        return monitorRepository.findAll(pageable).map(MonitorServiceImpl::entityToDto);
+        return monitorRepository.findAllWithTerminalName(pageable)
+                .map(this::projectionToDto);
     }
 
     @Override
     public Page<MonitorDTO> getSearchMonitorList(String searchKeyword, Pageable pageable) {
-        Page<Monitor> monitorList = monitorRepository.findAll((Specification<Monitor>) (root, query, criteriaBuilder) -> {
+        Page<TerminalScheduleVO> monitorList = monitorRepository.findAll((Specification<Monitor>) (root, query, criteriaBuilder) -> {
             Predicate predicate = criteriaBuilder.conjunction();
             if (searchKeyword != null && !searchKeyword.isEmpty()) {
                 String likeSearchKeyword = "%" + searchKeyword + "%";
@@ -73,6 +75,25 @@ public class MonitorServiceImpl implements MonitorService {
             }
             return predicate;
         }, pageable);
-        return monitorList.map(MonitorServiceImpl::entityToDto);
+        return monitorList.map(this::projectionToDto);
+    }
+
+    private MonitorDTO projectionToDto(TerminalScheduleVO terminalScheduleVO) {
+        return MonitorDTO.builder()
+                .index(terminalScheduleVO.getIndex())
+                .terminalId(terminalScheduleVO.getTerminalId())
+                .terminalName(terminalScheduleVO.getTerminalName())
+                .scheduleName(terminalScheduleVO.getScheduleName())
+                .tvStatus(terminalScheduleVO.getTvStatus())
+                .led1(terminalScheduleVO.getLed1())
+                .led2(terminalScheduleVO.getLed2())
+                .cpu(terminalScheduleVO.getCpu())
+                .tRam(terminalScheduleVO.getTRam())
+                .uRam(terminalScheduleVO.getURam())
+                .tStorage(terminalScheduleVO.getTStorage())
+                .uStorage(terminalScheduleVO.getUStorage())
+                .status(terminalScheduleVO.getStatus())
+                .updateDate(terminalScheduleVO.getUpdateDate())
+                .build();
     }
 }
