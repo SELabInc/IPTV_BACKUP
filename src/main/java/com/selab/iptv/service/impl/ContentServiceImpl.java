@@ -1,6 +1,7 @@
 package com.selab.iptv.service.impl;
 
 import com.selab.iptv.model.bean.ContentDTO;
+import com.selab.iptv.model.bean.ContentWrapper;
 import com.selab.iptv.model.entity.Content;
 import com.selab.iptv.repository.ContentRepository;
 import com.selab.iptv.service.ContentService;
@@ -48,6 +49,13 @@ public class ContentServiceImpl implements ContentService {
     private final String SHARE_DRIVE_ROOT_DIRECTORY_IMAGES = "images";
     private final String SHARE_DRIVE_ROOT_DIRECTORY_VIDEO = "videos";
     private final String SHARE_DRIVE_ROOT_DIRECTORY_MP3 = "mp3";
+
+    private final String IMAGE_TYPE = "image";
+    private final String VIDEO_TYPE = "video";
+    private final String MP3_TYPE = "mp3";
+
+    private final String IMAGES_URL_PREFIX = "/contents/images/";
+    private final String VIDEO_THUMBNAIL_URL_PREFIX = "/contents/videos/thumbnail/";
 
     private final ContentRepository contentRepository;
 
@@ -109,7 +117,7 @@ public class ContentServiceImpl implements ContentService {
                     .sec(dto.getSec())
                     .size(fileSize);
 
-            if (dto.getType().equals("video")) {
+            if (dto.getType().equals(VIDEO_TYPE)) {
                 String thumbnailPath = getThumbnailPath(savedFilePath.toPath(), dailySavedPath);
                 contentBuilder.thumbnailPath(thumbnailPath);
             }
@@ -134,7 +142,6 @@ public class ContentServiceImpl implements ContentService {
         return filePath.toFile();
     }
 
-
     private String getDailySavedPath(String fileType) {
         LocalDate currentDate = LocalDate.now();
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
@@ -142,11 +149,11 @@ public class ContentServiceImpl implements ContentService {
         StringBuilder pathBuilder = new StringBuilder();
         pathBuilder.append(uploadPath);
 
-        if (fileType.equals("image")) {
+        if (fileType.equals(IMAGE_TYPE)) {
             pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_IMAGES);
-        } else if (fileType.equals("video")) {
+        } else if (fileType.equals(VIDEO_TYPE)) {
             pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_VIDEO);
-        } else if (fileType.equals("mp3")) {
+        } else if (fileType.equals(MP3_TYPE)) {
             pathBuilder.append(SHARE_DRIVE_ROOT_DIRECTORY_MP3);
         }
 
@@ -193,7 +200,7 @@ public class ContentServiceImpl implements ContentService {
     }
 
     private boolean isVideoFile(String type) {
-        return type != null && type.equalsIgnoreCase("video");
+        return type != null && type.equalsIgnoreCase(VIDEO_TYPE);
     }
 
     @Override
@@ -217,11 +224,26 @@ public class ContentServiceImpl implements ContentService {
     @Override
     public ContentDTO getContentData(Long id) {
         Optional<Content> optionalContent = contentRepository.findById(id);
+        ContentDTO result;
         if (!optionalContent.isPresent()) {
             return new ContentDTO();
+        } else {
+            result = this.entityToDTO(optionalContent.get());
+
+            String uploadPath = this.getDailySavedPath(result.getType());
+            if (this.isVideoFile(result.getType())) {
+                String url = VIDEO_THUMBNAIL_URL_PREFIX + result.getId();
+                result.setThumbnailUrl(url);
+            } else if (result.getType().equals(IMAGE_TYPE)) {
+                String url = IMAGES_URL_PREFIX + result.getId();
+                result.setUrl(url);
+            } else {
+                // TODO 다른 타입 처리 추가 필요
+                log.warn("Content type is not image or video. type: {}", result.getType());
+            }
         }
-        Content content = optionalContent.get();
-        return entityToDTO(content);
+
+        return result;
     }
 
     // FIXME bhjung: 미사용 매서드로 보임 인터페이스에도 선언되어있지 않고 내부 코드도 컴파일 에러임, 확인 후 제거
@@ -275,7 +297,7 @@ public class ContentServiceImpl implements ContentService {
 
     @Override
     public List<ContentDTO> getMp3TypeContentDto() {
-        return contentRepository.findByType("mp3").stream().map(content -> new ContentDTO(content)).collect(Collectors.toList());
+        return contentRepository.findByType(MP3_TYPE).stream().map(content -> new ContentDTO(content)).collect(Collectors.toList());
     }
 
     public ContentDTO entityToDTO(Content content) {
@@ -323,5 +345,96 @@ public class ContentServiceImpl implements ContentService {
     @Override
     public Page<ContentDTO> getContentSearchList(String searchKeyword, Pageable pageable) {
         return contentRepository.findByTitleContaining(searchKeyword, pageable);
+    }
+
+    @Override
+    public ContentWrapper<byte[]> getImageData(long imageContentId) {
+        Optional<Content> contentOptional = contentRepository.findById(imageContentId);
+
+        if (contentOptional.isEmpty() || !contentOptional.get().getType().equals(IMAGE_TYPE)) {
+            throw new IllegalArgumentException("Content is not exist or not image type");
+        }
+
+        Content content = contentOptional.get();
+        String path = content.getSavedPath() + "/" + content.getFileName();
+
+        if (path == null) {
+            throw new IllegalArgumentException("Content path is null");
+        }
+
+        return this.getImageData(path);
+    }
+
+    @Override
+    public ContentWrapper<byte[]> getVideoThumbnail(long videoContentId) {
+        Optional<Content> contentOptional = contentRepository.findById(videoContentId);
+
+        if (contentOptional.isEmpty() || !contentOptional.get().getType().equals(VIDEO_TYPE)) {
+            throw new IllegalArgumentException("Content is not exist or not video type");
+        }
+
+        String thumbnailPath = contentOptional.get().getThumbnailPath();
+
+        if (thumbnailPath == null) {
+            throw new IllegalArgumentException("Content thumbnail path is null");
+        }
+
+        return this.getImageData(thumbnailPath);
+    }
+
+    private ContentWrapper<byte[]> getImageData(String path) {
+        try {
+            File file = new File(path);
+            byte[] data = Files.readAllBytes(file.toPath());
+            String contentType = this.getContentType(path);
+
+            return new ContentWrapper<>(data, contentType);
+
+        } catch (IOException e) {
+            log.error("Failed to read file. path: {}", path, e);
+            throw new IllegalArgumentException("File is not exist");
+        }
+    }
+
+    /**
+     * 파일 확장자로부터 Content-Type을 결정하는 헬퍼 메서드
+     * @param filePath 파일 경로
+     * @return Content-Type 문자열
+     */
+    private String getContentType(String filePath) {
+        String extension = getFileExtension(filePath).toLowerCase();
+
+        switch (extension) {
+            case "jpg":
+            case "jpeg":
+                return "image/jpeg";
+            case "png":
+                return "image/png";
+            case "gif":
+                return "image/gif";
+            case "webp":
+                return "image/webp";
+            case "svg":
+                return "image/svg+xml";
+            case "bmp":
+                return "image/bmp";
+            case "ico":
+                return "image/x-icon";
+            default:
+                return null; // 지원하지 않는 이미지 형식
+        }
+    }
+
+    /**
+     * 파일 확장자를 추출하는 헬퍼 메서드
+     * @param fileName 파일명
+     * @return 확장자
+     */
+    private String getFileExtension(String fileName) {
+        int lastDotIndex = fileName.lastIndexOf(".");
+        if (lastDotIndex == -1) {
+            return "";
+        }
+        return fileName.substring(lastDotIndex + 1);
     }
 }

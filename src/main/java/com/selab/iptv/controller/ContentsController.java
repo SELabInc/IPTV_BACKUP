@@ -2,6 +2,7 @@ package com.selab.iptv.controller;
 
 import com.selab.iptv.exception.UserPasswordValidationException;
 import com.selab.iptv.model.bean.ContentDTO;
+import com.selab.iptv.model.bean.ContentWrapper;
 import com.selab.iptv.model.bean.PostResponseStatus;
 import com.selab.iptv.service.ContentService;
 
@@ -12,15 +13,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Duration;
 
 @Slf4j
 @Controller
@@ -113,4 +115,41 @@ public class ContentsController {
         return new ResponseEntity<>(resultValue, HttpStatus.OK);
     }
 
+    @ResponseBody
+    @GetMapping("/images/{id}")
+    public ResponseEntity<byte[]> getImage(@PathVariable long id) {
+        try {
+            ContentWrapper<byte[]> contentWrapper = contentService.getImageData(id);
+            byte[] imageBytes = contentWrapper.getContent();
+            String contentType = contentWrapper.getContentType();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(contentType));
+            headers.setContentLength(imageBytes.length);
+            headers.setCacheControl(CacheControl.maxAge(Duration.ofHours(24))); // 24시간 캐시
+
+            return new ResponseEntity<>(imageBytes, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @ResponseBody
+    @GetMapping("/videos/thumbnail/{id}")
+    public ResponseEntity<byte[]> getVideosThumbnail(@PathVariable long id) {
+        try {
+            ContentWrapper<byte[]> contentWrapper = contentService.getVideoThumbnail(id);
+            byte[] imageBytes = contentWrapper.getContent();
+            String contentType = contentWrapper.getContentType();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType(contentType));
+            headers.setContentLength(imageBytes.length);
+            headers.setCacheControl(CacheControl.maxAge(Duration.ofHours(24))); // 24시간 캐시
+
+            return new ResponseEntity<>(imageBytes, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 }

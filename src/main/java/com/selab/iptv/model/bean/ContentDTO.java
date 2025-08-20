@@ -23,6 +23,8 @@ public class ContentDTO {
     private Integer size;
     private String resultSize;
     private LocalDateTime registerDate;
+    private String url;
+    private String thumbnailUrl;
 
 
     public ContentDTO(Content content) {

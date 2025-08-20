@@ -65,7 +65,7 @@
                                 <th:block th:case="'image'">
                                     <div>
                                         <div>
-                                        <img th:src="@{${pageData.savedPath} + '/' + ${pageData.fileName}}" style="width: 400px;"/>
+                                        <img th:src="@{${pageData.getUrl()}}" style="width: 400px;"/>
                                         </div>
                                         <label>이미지 파일 이름</label>
                                         <p th:text="${pageData.fileName}" >test@selab.com </p>
@@ -76,7 +76,7 @@
                                 <th:block th:case="'video'">
                                     <div class="form-group col-12">
                                         <div>
-                                        <img th:src="@{${pageData.thumbnailPath}}" style="width: 400px;"/>
+                                        <img th:src="@{${pageData.getThumbnailUrl()}}" style="width: 400px;"/>
                                         </div>
                                         <label>동영상</label>
                                         <p th:text="${pageData.fileName}" id="filepath">test@selab.com </p>
